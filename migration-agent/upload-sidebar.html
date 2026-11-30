@@ -1723,6 +1723,20 @@ body.upx.sb4 .sb4-ai .s4-go.ux-sending{pointer-events:none;background:#0f2a66!im
 .ux-trust li{display:inline-flex;align-items:center;gap:4px;font:500 10.5px var(--font);color:#66738f;white-space:nowrap}
 .ux-trust svg{width:11px;height:11px;fill:none;stroke:#1f9d5f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ux-foot{padding-bottom:14px!important}
+/* Quiet, right side: page gutter on the left, empty state centred, copy points right */
+body.upx.sb4[data-sec="b"] .agent{padding-left:26px!important;padding-right:26px!important}
+body.upx.sb4.s4-none[data-sec="b"] .agent{grid-template-areas:"list ai"!important;grid-template-rows:1fr!important}
+body.upx[data-sec="b"] .s4-empty .ux-l{display:none}
+body.upx:not([data-sec="b"]) .s4-empty .ux-r{display:none}
+/* Quiet: the bar sits on the right of the page */
+body.upx.sb4[data-sec="b"] .agent{grid-template-columns:minmax(0,1fr) 372px!important;grid-template-areas:"metrics ai" "sh ai" "bulk ai" "list ai"!important}
+body.upx.sb4.s4-railed[data-sec="b"] .agent{grid-template-columns:minmax(0,1fr) 68px!important}
+body.upx.sb4[data-sec="b"] .sb4-ai{left:auto!important;right:0!important;border-right:0!important;border-left:1px solid #e3e8f1!important}
+body.upx.sb4[data-sec="b"] .sb4-ai .s4-col svg{transform:scaleX(-1)!important}
+body.upx.sb4.s4-railed[data-sec="b"] .sb4-ai .s4-col svg{transform:none!important}
+.ux-pop.rt::before{left:auto;right:-6px;border:0;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.ux-pop.rt{animation-name:ux-popin-r}
+@keyframes ux-popin-r{0%{opacity:0;transform:translateX(6px)}100%{opacity:1;transform:none}}
 /* no session key in the header */
 .ux-key{display:none!important}
 /* drop-zone icon: a two-tone shield with the upload arrow in a soft disc; it lifts when a file is over the zone */
@@ -3563,7 +3577,7 @@ span.r-pick{cursor:default}
     const canvas = $('#canvas');
 
     if (!jobs.length) {
-      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Choose a line of business and add a CSV in the panel on the left. Each file you upload appears here with its status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button></div>`);
+      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Choose a line of business and add a CSV in the panel on the <span class="ux-l">left</span><span class="ux-r">right</span>. Each file you upload appears here with its status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button></div>`);
       return;
     }
 
@@ -5116,7 +5130,7 @@ span.r-pick{cursor:default}
   { const pop = document.createElement('div'); pop.className = 'ux-pop'; pop.id = 'uxPop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'CSV format');
     pop.innerHTML = '<div class="ux-ph"><b>CSV format</b><small>One header row, then one customer per row</small><button type="button" class="s4-rm" id="uxPopX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="ux-cap">Required</p><ul><li class="req"><b>Customer Mobile Number</b><code>10 digit</code></li><li class="req"><b>Consent Collection Date</b><code>YYYY-MM-DD</code></li></ul><p class="ux-cap">Optional</p><ul><li><b>Consent Validity Date</b><code>YYYY-MM-DD</code></li><li><b>Preferable Language</b><code>ISO code</code></li><li><b>Channel Preference</b><code>SMS/Voice</code></li></ul><button type="button" class="s4-tpl" id="uxPopT">Download template</button>';
     document.body.appendChild(pop);
-    const btn = $('#uxFmtB'), set = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { const r = btn.getBoundingClientRect(), s = $('#sb4Ai').getBoundingClientRect(); pop.style.left = s.right + 12 + 'px'; const top = Math.max(12, Math.min(r.top - 56, innerHeight - pop.offsetHeight - 12)); pop.style.top = top + 'px'; pop.style.setProperty('--ay', Math.max(18, Math.min(r.top + r.height / 2 - top, pop.offsetHeight - 18)) + 'px'); } };
+    const btn = $('#uxFmtB'), set = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { const r = btn.getBoundingClientRect(), s = $('#sb4Ai').getBoundingClientRect(); const rt = s.left > innerWidth / 2; pop.classList.toggle('rt', rt); pop.style.left = (rt ? s.left - 12 - pop.offsetWidth : s.right + 12) + 'px'; const top = Math.max(12, Math.min(r.top - 56, innerHeight - pop.offsetHeight - 12)); pop.style.top = top + 'px'; pop.style.setProperty('--ay', Math.max(18, Math.min(r.top + r.height / 2 - top, pop.offsetHeight - 18)) + 'px'); } };
     btn.onclick = () => set(pop.hidden); $('#uxPopX').onclick = () => { set(false); btn.focus(); }; $('#uxPopT').onclick = () => $('#s4Tpl').click();
     document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) set(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
