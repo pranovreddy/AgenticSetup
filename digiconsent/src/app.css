@@ -546,3 +546,11 @@ body{background:hsl(var(--background));color:var(--ink)}
 
 .proc__pct{font-variant-numeric:tabular-nums}
 .proc__pct b{display:inline-block;min-width:2.6em;font-weight:700;color:var(--ink)}
+
+/* the comment is a quiet "Add a comment" button until asked for */
+.cx button.addnote{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:40px;padding:0 14px 0 8px;border-radius:999px;border:1px dashed var(--line-2);background:transparent;font-size:13.5px;font-weight:600;color:var(--ink-2);transition:border-color var(--t1) var(--ease),color var(--t1) var(--ease),background var(--t1) var(--ease)}
+.cx button.addnote:hover{border-color:var(--blue-line);color:var(--blue);background:var(--blue-soft)}
+.addnote__ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface-3);color:var(--mut)}
+.field--open{animation:stepin 320ms var(--ease) both}
+.field__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field__rm{padding:0 2px!important;min-height:0;color:var(--mut)!important}

@@ -411,6 +411,7 @@ const TrailHead = ({ count, canFold, open, onToggle }) => canFold
   ? h("button", { type: "button", className: "trail__head trail__toggle", "aria-expanded": open, onClick: onToggle },
       h("h3", null, "What we checked"), h("span", { className: "num" }, count), ic("chevron", 16, "trail__chev"))
   : h("div", { className: "trail__head" }, h("h3", null, "What we checked"), h("span", { className: "num" }, count));
+const svgPlus = () => h("svg", { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", "aria-hidden": true }, h("path", { d: "M12 5v14M5 12h14" }));
 const Roll = ({ text, cls }) => h("span", { className: "roll " + (cls || "") }, h("span", { key: text }, text));
 
 /* ==================================================================
@@ -479,6 +480,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const [day, setDay] = useState(() => isoDay(new Date()));   // approximate time for a typed-in entry
   const [period, setPeriod] = useState(null);
   const [whenOk, setWhenOk] = useState(false);           // date and time added by hand because the screenshot had none
+  const [noteOpen, setNoteOpen] = useState(false);       // the comment box is opened on request
   const [busy, setBusy] = useState(null);                // a button is working: manual | when | submit
   const [loading, setLoading] = useState(null);          // a step is fetching its content: reasons | more
   const [upPct, setUpPct] = useState(0);                 // upload progress
@@ -685,11 +687,15 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
         loading !== "reasons" && reasons.more.length > 0 && !moreOpen && !reasons.more.some(r => r.id === reasonId) && h("button", { type: "button", className: "link", onClick: () => setMoreOpen(true) }, "More reasons", ic("chevron", 13))),
 
       /* 5. comment and consent, both optional */
-      reason && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: "Both are optional." },
+      reason && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: canRevoke ? "Both are optional." : "This is optional." },
         loading === "more" && h(Skel, { rows: 2, kind: "blocks" }),
-        loading !== "more" && h("div", { className: "field" },
-          h("label", { htmlFor: "cx-note" }, "Comment"),
-          h("textarea", { id: "cx-note", value: note, onChange: ev => setNote(ev.target.value.slice(0, 300)), rows: 3, className: "textarea",
+        /* the comment starts as a small "Add a comment" button and opens into a box on tap */
+        loading !== "more" && !noteOpen && !note && h("button", { type: "button", id: "cx-note-add", className: "addnote", onClick: () => setNoteOpen(true) },
+          h("span", { className: "addnote__ic" }, svgPlus()), "Add a comment"),
+        loading !== "more" && (noteOpen || !!note) && h("div", { className: "field field--open" },
+          h("div", { className: "field__top" }, h("label", { htmlFor: "cx-note" }, "Comment"),
+            h("button", { type: "button", className: "link field__rm", onClick: () => { setNote(""); setNoteOpen(false); } }, "Remove")),
+          h("textarea", { id: "cx-note", autoFocus: true, value: note, onChange: ev => setNote(ev.target.value.slice(0, 300)), rows: 3, className: "textarea",
             placeholder: sel.type === "call" ? "What the caller said or offered" : "Anything else we should know" }),
           h("span", { className: "field__count" }, note.length + "/300")),
         loading !== "more" && canRevoke && h("label", { className: "revoke" + (revoke ? " is-on" : ""), htmlFor: "cx-revoke" },
