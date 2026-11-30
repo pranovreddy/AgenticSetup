@@ -1138,7 +1138,9 @@ const ITEMS = {
   c3: { id: "c3", type: "call", cls: "service", sender: "1600 258 303", brandId: "flipkart", time: "3:05 PM",
     text: "Incoming call · 0 min 48 sec", sub: "Service line (1600 series)" },
 };
-/* sensitive details are never shown back: one-time codes, amounts, rates, offer codes and links */
+/* Masking is off: messages are shown exactly as received. Set MASK to true to hide one-time codes, amounts,
+   rates, offer codes and links again (in the list and on the demo screenshots). */
+const MASK = false;
 const SENSITIVE = /^\d{4,8}\b|Rs\.?\s?[\d,]+|\d+(?:\.\d+)?%|(?<=\bcode )(?=[A-Z0-9]*\d)[A-Z0-9]{4,}|\b[a-z0-9-]+\.(?:in|it|co|com)\/\S*/gi;
 const maskWord = m => (/^Rs/i.test(m) ? "Rs.•••••" : /%$/.test(m) ? "••%" : /\//.test(m) ? "[link hidden]" : "•".repeat(Math.min(6, m.length)));
 const rows = (n, of) => Array.from({ length: n }, (_, i) => ({ x: 0, y: +(i * 100 / of).toFixed(2), w: 100, h: +(100 / of).toFixed(2) }));
@@ -1165,7 +1167,7 @@ const drawShot = (ids, noTime) => {
   g.fillStyle = "#fff"; g.fillRect(0, 0, W, cv.height);
   const line = (txt, x, y, size) => {
     g.font = F(400, size); g.fillStyle = "#334155"; g.fillText(txt, x, y);
-    for (const m of txt.matchAll(SENSITIVE)) {
+    if (MASK) for (const m of txt.matchAll(SENSITIVE)) {
       const x0 = x + g.measureText(txt.slice(0, m.index)).width, w = g.measureText(m[0]).width;
       masks.push({ x: (x0 - 6) / W * 100, y: (y - size) / cv.height * 100, w: (w + 12) / W * 100, h: (size * 1.35) / cv.height * 100 });
     }
@@ -1424,7 +1426,7 @@ const Roll = ({ text, cls }) => h("span", { className: "roll " + (cls || "") }, 
 /* ==================================================================
    Shared pieces
    ================================================================== */
-const maskedText = it => (it.type === "call" ? it.text : it.text.replace(SENSITIVE, maskWord));
+const maskedText = it => (!MASK || it.type === "call" ? it.text : it.text.replace(SENSITIVE, maskWord));
 function Avatar({ it }) {
   const br = it.brandId && BRANDS[it.brandId];
   if (br) return h("span", { className: "ev__av ev__av--brand", style: { background: BRAND_TINT[br.id] || "var(--blue)" } }, br.name.charAt(0));
