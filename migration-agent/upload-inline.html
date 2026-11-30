@@ -1832,104 +1832,113 @@ html{color-scheme:only light!important}
 .ux-pop .s4-tpl{width:100%;margin:14px 0 0}
 /* declaration: no box, just the checkbox and its text */
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
-/* ===== upload as part of the page: A strip above the list, B a row in the list, C a sticky composer ===== */
-body.inl.upx.sb4 .agent,body.inl.upx.sb4[data-sec] .agent,body.inl.upx.sb4.s4-railed .agent{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto 1fr!important;column-gap:0!important;row-gap:14px!important;padding-left:26px!important;padding-right:26px!important;max-width:1240px!important}
-body.inl.upx.sb4[data-inl="a"] .agent{grid-template-areas:"metrics" "ai" "sh" "bulk" "list"!important}
-body.inl.upx.sb4[data-inl="b"] .agent{grid-template-areas:"metrics" "sh" "bulk" "ai" "list"!important}
-body.inl.upx.sb4[data-inl="c"] .agent{grid-template-areas:"ai" "metrics" "sh" "bulk" "list"!important}
-body.inl.upx.sb4.s4-none .agent{grid-template-areas:"ai" "list"!important;grid-template-rows:auto auto!important;padding-top:28px!important}
-body.inl.upx.sb4.s4-none #canvas{align-self:start!important}
-body.inl.upx.sb4 .sb4-ai,body.inl.upx.sb4[data-sec] .sb4-ai{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;height:auto!important;z-index:6;display:flex!important;flex-direction:column;border:1px solid #dfe6f2!important;border-radius:18px!important;background:#fff!important;box-shadow:0 18px 40px -32px rgba(16,33,59,.4)!important;overflow:visible!important}
+/* ===== upload without leaving the page ===== */
+body.inl.upx.sb4 .agent,body.inl.upx.sb4[data-sec] .agent,body.inl.upx.sb4.s4-railed .agent{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto;column-gap:0!important;row-gap:14px!important;padding:18px 26px 40px!important;max-width:1240px!important;align-content:start}
+body.inl.upx.sb4[data-inl="a"] .agent{grid-template-areas:"hd" "ai" "metrics" "sh" "bulk" "list"!important}
+body.inl.upx.sb4[data-inl="d"] .agent{grid-template-areas:"hd" "metrics" "sh" "bulk" "ai" "list"!important}
+body.inl.upx.sb4[data-inl="b"] .agent,body.inl.upx.sb4[data-inl="c"] .agent{grid-template-areas:"hd" "metrics" "sh" "bulk" "list"!important}
+body.inl.upx.sb4.s4-none[data-inl="a"] .agent,body.inl.upx.sb4.s4-none[data-inl="d"] .agent{grid-template-areas:"hd" "ai" "list"!important}
+body.inl.upx.sb4.s4-none[data-inl="b"] .agent,body.inl.upx.sb4.s4-none[data-inl="c"] .agent{grid-template-areas:"hd" "list"!important}
+body.inl.upx.sb4.s4-none #canvas{align-self:start!important;padding-top:40px}
+.inl-hd{grid-area:hd;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.inl-hd h1{margin:0;font:650 22px/1.2 var(--font);letter-spacing:-.015em;color:#0f1a33}
+.inl-hd p{margin:2px 0 0;font-size:13px;color:#5d6b8e}
+.inl-up{display:none!important;align-items:center;gap:8px;height:40px;padding:0 16px!important;border-radius:11px!important;font-size:13.5px!important;box-shadow:0 10px 20px -12px rgba(37,96,246,.85)}
+.inl-up svg,.inl-fab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+body.inl.upx.sb4[data-inl="b"] .inl-up{display:inline-flex!important}
+body.inl.upx.sb4[data-inl="b"] .inl-hd{position:sticky;top:0;z-index:40;margin:-18px -26px 0;padding:14px 26px;background:rgba(246,248,252,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(16,33,59,.07)}
+.inl-eu{display:none}
+body.inl.upx.sb4[data-inl="b"] .inl-eu,body.inl.upx.sb4[data-inl="c"] .inl-eu{display:inline-flex}
+.inl-fab{display:none;position:fixed;right:28px;bottom:28px;z-index:55;align-items:center;gap:9px;height:48px;padding:0 20px;border-radius:99px;background:#2560f6;color:#fff;font:650 14px var(--font);box-shadow:0 16px 30px -14px rgba(37,96,246,.9),0 2px 6px rgba(16,33,59,.15);transition:transform .2s,background .2s}
+.inl-fab:hover{background:#154ace;transform:translateY(-1px)}
+body.inl.upx.sb4[data-inl="c"]:not(.inl-open) .inl-fab{display:inline-flex}
+/* shared resets on the old sidebar */
+body.inl.upx.sb4 .sb4-ai,body.inl.upx.sb4[data-sec] .sb4-ai{left:auto!important;right:auto!important;top:auto!important;width:auto!important;height:auto!important;border:1px solid #dfe6f2!important;background:#fff!important;overflow:visible!important}
 body.inl.upx.sb4 .sb4-ai .s4-col,body.inl.upx.sb4 .sb4-ai .s4-rail,body.inl.upx.sb4 .sb4-ai .ux-shield,body.inl.upx.sb4 .sb4-ai .ux-trust,body.inl.upx.sb4 .sb4-ai .ux-bar{display:none!important}
-/* header: one line */
-body.inl.upx.sb4 .sb4-ai .ag-hero{flex-direction:row!important;align-items:center!important;gap:12px!important;padding:13px 18px!important;border-bottom:1px solid #eef2f8!important;border-radius:18px 18px 0 0;background:none!important}
-body.inl.upx.sb4 .sb4-ai .sb4-hd{flex-direction:row!important;align-items:center!important;gap:12px!important}
-body.inl.upx.sb4 .sb4-ai .sb4-hd b{font-size:15px!important}
-.inl-tg{display:none;margin-left:auto;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font:600 13px var(--font);color:#154ace;background:#eef3ff}
-.inl-tg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.inl-tg:hover{background:#e1eaff}
-/* the form laid out across the page: line of business | file | declaration | action */
-body.inl.upx.sb4 .sb4-ai .s4-up{display:grid!important;grid-template-columns:minmax(0,1fr) 268px;align-items:stretch;flex:none!important;padding:0!important}
-body.inl.upx.sb4 .sb4-ai .ux-steps{display:grid!important;grid-template-columns:200px minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;overflow:visible!important;padding:18px!important}
-body.inl.upx.sb4 .sb4-ai .ux-step{padding:0!important}
-body.inl.upx.sb4 .sb4-ai .s4-drop{min-height:118px!important}
-body.inl.upx.sb4 .sb4-ai .s4-drop.has{min-height:76px!important}
-body.inl.upx.sb4 .sb4-ai .ux-foot{justify-content:center;gap:10px;padding:18px!important;border-top:0!important;border-left:1px solid #eef2f8!important;box-shadow:none!important;background:#fbfcfe!important;border-radius:0 0 18px 0}
-body.inl.upx.sb4 .sb4-ai .s4-go{height:44px!important}
-/* B: a row in the list until it is opened */
-body.inl.upx.sb4[data-inl="b"] .inl-tg{display:inline-flex}
-body.inl.upx.sb4.s4-none[data-inl="b"] .inl-tg{display:none}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .sb4-ai{border-style:dashed!important;border-color:#b9cbf3!important;box-shadow:none!important;background:#fbfcff!important}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .sb4-ai .ag-hero{cursor:pointer;padding:16px 18px!important;border-bottom:0!important}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai .s4-up{display:none!important}
-body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .sb4-ai{border-style:solid!important;border-color:#c9d7f3!important;background:#fff!important;box-shadow:0 18px 40px -30px rgba(37,96,246,.45)!important}
-body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .sb4-ai .ag-hero{border-bottom:1px solid #eef2f8!important}
-body.inl.upx.sb4[data-inl="b"].inl-open .sb4-ai .s4-up{animation:inl-open .28s cubic-bezier(.22,1,.36,1)}
-@keyframes inl-open{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
-/* C: one slim composer pinned to the top; the declaration appears once a file is in */
-body.inl.upx.sb4[data-inl="c"] .sb4-ai{position:sticky!important;top:12px!important;z-index:30;box-shadow:0 14px 34px -24px rgba(16,33,59,.45)!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ag-hero{display:none!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-up{grid-template-columns:minmax(0,1fr) 220px}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-steps{grid-template-columns:200px minmax(0,1fr);gap:10px 14px;padding:14px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-step[data-ux="2"]{display:none!important;grid-column:1/-1}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai:has(.s4-drop.has) .ux-step[data-ux="2"]{display:block!important;animation:inl-open .28s cubic-bezier(.22,1,.36,1)}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop:not(.has){min-height:44px!important;flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;padding:0 14px!important;border-radius:12px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop:not(.has) .ux-di2{width:28px!important;height:28px!important;background:none!important;box-shadow:none!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop:not(.has) .ux-di2 svg{width:26px!important;height:26px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop:not(.has) b{font-size:13px}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop:not(.has) .s4-lim{display:none}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-drop.has{min-height:0!important;padding:8px 12px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-b{gap:7px}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-foot{gap:7px;padding:14px!important;justify-content:flex-start}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-auto{font-size:12px}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-go{height:44px!important}
-/* composer, tighter: button with the auto-fix switch under it; the hint lives in the button's state */
-body.inl.upx.sb4[data-inl="c"] .sb4-ai{top:0!important;box-shadow:0 -12px 0 0 #f4f6fb,0 14px 34px -24px rgba(16,33,59,.45)!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-todo{display:none!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-foot{display:flex!important;flex-direction:column-reverse!important;justify-content:center!important;gap:8px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-auto{font-size:11.5px!important;white-space:nowrap}
-/* format card under its link */
+.inl-ic{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eef3ff;box-shadow:inset 0 0 0 1px #dde7fb}
+.inl-ic svg{width:21px;height:21px}
+.inl-x{display:none;margin-left:auto;width:32px;height:32px;place-items:center;border-radius:9px;color:#5d6b8e}
+.inl-x:hover{background:#f1f4fa;color:#0f1a33}
+.inl-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dec-more{font:inherit;font-weight:600;color:#154ace;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.dec-more:hover{text-decoration-style:solid}
+
+/* ----- A and D: one row. line of business | file | declaration | auto-fix | button ----- */
+body.inl.upx.sb4[data-inl="a"] .sb4-ai,body.inl.upx.sb4[data-inl="d"] .sb4-ai{position:relative!important;z-index:6;display:flex!important;flex-direction:row!important;align-items:center;gap:0;padding:10px 12px 10px 14px!important;border-radius:16px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai{position:sticky!important;top:8px!important;z-index:30;box-shadow:0 16px 34px -24px rgba(16,33,59,.5)!important}
+body.inl.upx.sb4[data-inl="d"] .sb4-ai{border-style:dashed!important;border-color:#b9cbf3!important;background:#fbfcff!important;box-shadow:none!important;padding:14px 16px 14px 22px!important}
+body.inl.upx.sb4[data-inl="d"] .sb4-ai:focus-within{border-style:solid!important;border-color:#9db8f5!important;background:#fff!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ag-hero,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ag-hero{flex:0 0 auto!important;width:auto!important;padding:0 12px 0 0!important;border:0!important;background:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .sb4-hd,body.inl.upx.sb4[data-inl="d"] .sb4-ai .sb4-hd{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-up,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-up{flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:10px 12px!important;padding:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-foot,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-foot{display:contents!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step{position:relative;display:block!important;padding:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="0"],body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step[data-ux="0"]{flex:0 0 178px}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="1"],body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step[data-ux="1"]{flex:1 1 300px;min-width:260px}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="2"],body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step[data-ux="2"]{flex:0 0 auto}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-b,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-b{flex-direction:row!important;align-items:center;gap:12px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-lob,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-lob{height:42px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop{flex:1 1 auto;min-width:0;height:42px!important;min-height:0!important;flex-direction:row!important;justify-content:flex-start!important;gap:9px!important;padding:0 12px!important;border-radius:12px!important;margin:0!important;box-shadow:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop .ux-di2,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop .ux-di2{flex:0 0 24px;width:24px!important;height:24px!important;background:none!important;box-shadow:none!important;transform:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop .ux-di2 svg,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop .ux-di2 svg{width:22px!important;height:22px!important;filter:none}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop>b,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop>b{font-size:13px;white-space:nowrap}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop .s4-dl,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop .s4-dl{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop .s4-lim,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop .s4-lim{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has{padding:0 4px 0 8px!important;border-color:#bfe3cf!important;background:#f3fbf6!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-fi,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-fi{flex:0 0 26px;width:26px!important;height:26px!important;font-size:7.5px!important;border-radius:7px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-fi i,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-fi i{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-fn,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-fn{flex:1 1 auto;min-width:0;display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-fn b,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-fn b{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-fn small,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-fn small{flex:0 0 auto;white-space:nowrap;margin:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-hash,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-hash{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has .s4-encbar,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-drop.has .s4-encbar{position:absolute!important;left:0;right:0;bottom:0;height:2px!important;margin:0!important;border-radius:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-err,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-err{position:absolute;left:0;top:100%;margin-top:6px;white-space:nowrap;z-index:2}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-fmt,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-fmt{flex:0 0 auto;padding:0}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai #s4Tpl,body.inl.upx.sb4[data-inl="d"] .sb4-ai #s4Tpl{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-dec{align-items:center!important;gap:8px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec input,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-dec input{margin:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec .dec-l,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-dec .dec-l{display:none!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec .dec-s,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-dec .dec-s{font-size:13px!important;color:#33415f!important;white-space:nowrap}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-auto{flex:0 0 auto;display:flex!important;align-items:center;gap:8px;padding:0 0 0 12px!important;border:0!important;border-left:1px solid #e6ebf3!important;height:26px;font-size:12.5px!important;color:#5d6b8e!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto #s4AutoT,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-auto #s4AutoT{display:none}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto::before,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-auto::before{content:"Auto-fix"}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-go,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-go{flex:0 0 auto;width:auto!important;height:42px!important;padding:0 18px!important;border-radius:12px!important;font-size:13.5px!important;margin:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-todo,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-todo{display:none!important}
+/* the next thing to do is ringed, so the row needs no hint text */
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step.cur .s4-lob,body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step.cur .s4-drop:not(.has),body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step.cur .s4-lob,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step.cur .s4-drop:not(.has){border-color:#2560f6!important;box-shadow:0 0 0 3px rgba(37,96,246,.13)!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step.cur .s4-dec input,body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step.cur .s4-dec input{border-color:#2560f6!important;box-shadow:0 0 0 3px rgba(37,96,246,.16)}
+
+/* ----- B and C: the full form in a floating panel ----- */
+body.inl.upx.sb4[data-inl="b"] .sb4-ai,body.inl.upx.sb4[data-inl="c"] .sb4-ai{position:fixed!important;z-index:60;display:none!important;flex-direction:column;width:392px!important;border-radius:18px!important;box-shadow:0 30px 70px -28px rgba(16,33,59,.5),0 4px 14px rgba(16,33,59,.08)!important;overflow:hidden!important}
+body.inl.upx.sb4[data-inl="b"].inl-open .sb4-ai{display:flex!important;top:var(--pt,70px)!important;right:var(--pr,26px)!important;max-height:calc(100vh - var(--pt,70px) - 18px);transform-origin:top right;animation:inl-pop .2s cubic-bezier(.22,1,.36,1)}
+body.inl.upx.sb4[data-inl="c"].inl-open .sb4-ai{display:flex!important;right:24px!important;bottom:24px!important;max-height:min(680px,calc(100vh - 48px));transform-origin:bottom right;animation:inl-pop .22s cubic-bezier(.22,1,.36,1)}
+@keyframes inl-pop{0%{opacity:0;transform:scale(.96) translateY(6px)}100%{opacity:1;transform:none}}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .ag-hero,body.inl.upx.sb4[data-inl="c"] .sb4-ai .ag-hero{flex:0 0 auto;flex-direction:row!important;align-items:center!important;gap:12px!important;padding:14px 12px 14px 18px!important;border-bottom:1px solid #eef2f8!important;background:#fff!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .sb4-hd,body.inl.upx.sb4[data-inl="c"] .sb4-ai .sb4-hd{gap:3px!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .sb4-hd b,body.inl.upx.sb4[data-inl="c"] .sb4-ai .sb4-hd b{font-size:15.5px!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .inl-x,body.inl.upx.sb4[data-inl="c"] .sb4-ai .inl-x{display:grid}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-up,body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-up{flex:1 1 auto!important;min-height:0;display:flex!important;flex-direction:column!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-steps{padding:18px 18px 6px!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-foot,body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-foot{padding:14px 18px 16px!important}
+body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-dec .dec-s,body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-dec .dec-s{display:none!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .ag-hero{background:#0f1a33!important;border-bottom:0!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .sb4-hd b{color:#fff!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-enc{color:#5fe0a8!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .inl-ic{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .inl-x{color:rgba(255,255,255,.75)}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .inl-x:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* small cards: declaration, format */
+.inl-decp{position:fixed;z-index:75;width:340px;padding:14px 16px 15px;border:1px solid #e3e8f1;border-radius:14px;background:#fff;color:#0f1a33;box-shadow:0 24px 56px -24px rgba(16,33,59,.4)}
+.inl-decp[hidden]{display:none}
+.inl-decp::before{content:"";position:absolute;left:var(--ax,30px);top:-6px;width:10px;height:10px;margin-left:-5px;background:#fff;border-left:1px solid #e3e8f1;border-top:1px solid #e3e8f1;transform:rotate(45deg)}
+.inl-decp b{font:650 13.5px var(--font);color:#0f1a33}
+.inl-decp p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#33415f}
 .ux-pop.dn::before{left:var(--ax,24px);top:-6px;margin-top:0;border:0;border-left:1px solid var(--line);border-top:1px solid var(--line)}
 .ux-pop.upw::before{left:var(--ax,24px);top:auto;bottom:-6px;margin-top:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ux-pop.dn,.ux-pop.upw{animation:none}
-/* finesse pass. A and B: three balanced columns. Left: line of business, with the auto-fix switch at its foot. Middle: the file. Right: the declaration, with the button under it */
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-up,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-up{display:grid!important;grid-template-columns:216px minmax(0,1fr) 296px!important;grid-template-rows:auto 1fr auto auto;grid-template-areas:"lob file dec" "fix file dec" "fix file go" "fix file todo";column-gap:26px!important;row-gap:10px!important;padding:20px 22px 18px!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-foot,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-foot{display:contents!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="0"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="0"]{grid-area:lob}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="1"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="1"]{grid-area:file}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="2"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="2"]{grid-area:dec}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-auto{grid-area:fix;align-self:end;display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px!important;border:1px solid #e9eef6!important;border-radius:12px;background:#fbfcfe;font-size:12px!important;color:#33415f}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-go,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-go{grid-area:go;height:44px!important;margin-top:6px}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-todo,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-todo{grid-area:todo;justify-content:flex-start!important;margin:0!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-drop{min-height:128px!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-drop.has{min-height:76px!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec span,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-dec span{font-size:11.5px!important;line-height:1.55!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-dec{gap:9px!important}
-body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-fmt,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-fmt{padding:0 2px}
-/* header: a small shield tile, title and status on one line, aligned with the form */
-body.inl.upx.sb4 .sb4-ai .ag-hero{padding:14px 22px!important}
-.inl-ic{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#eef3ff;box-shadow:inset 0 0 0 1px #dde7fb}
-.inl-ic svg{width:20px;height:20px}
-body.inl.upx.sb4[data-inl="c"] .inl-ic{display:none}
-body.inl.upx.sb4 .sb4-ai .ux-enc{font-size:11.5px!important;padding:2px 8px!important;border-radius:99px;background:#ecf8f1!important}
-/* B: the closed row matches a file row: same height, the tile where file icons sit, the action where row actions sit */
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai{min-height:76px;justify-content:center}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai .ag-hero{padding:18px 22px 18px 46px!important}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai:hover{border-color:#8fb0f2!important;background:#f6f9ff!important}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .inl-tg{padding:9px 14px;border-radius:10px;background:#2560f6;color:#fff;box-shadow:0 8px 16px -10px rgba(37,96,246,.8)}
-body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .inl-tg:hover{background:#154ace}
-body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .inl-tg{background:none;color:#5d6b8e;box-shadow:none}
-body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .inl-tg:hover{background:#f1f4fa;color:#0f1a33}
-/* C: one row that reads as a single field; links sit quietly under it */
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-steps{padding:12px 12px 10px 14px!important;row-gap:8px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-lob{height:44px!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-foot{padding:12px 14px!important;background:#fff!important}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-fmt{padding:0 4px}
-body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-dec{padding:10px 2px 2px!important;border-top:1px dashed #e3e8f1!important}
-/* states: clear focus everywhere, a gentle lift on the drop zone */
-body.inl.upx.sb4 .sb4-ai .s4-lob:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-drop:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-go:focus-visible,.inl-tg:focus-visible{outline:2px solid #2560f6!important;outline-offset:2px}
-body.inl.upx.sb4 .sb4-ai .s4-drop:not(.has){transition:border-color .2s,background .2s,box-shadow .2s}
-body.inl.upx.sb4 .sb4-ai .s4-drop:not(.has):hover{border-color:#2560f6!important;background:#f2f6ff!important;box-shadow:0 10px 24px -20px rgba(37,96,246,.8)}
+/* states */
+body.inl.upx.sb4 .sb4-ai .s4-lob:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-drop:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-go:focus-visible,.inl-up:focus-visible,.inl-fab:focus-visible,.inl-x:focus-visible,.dec-more:focus-visible{outline:2px solid #2560f6!important;outline-offset:2px}
 body.inl.upx.sb4 .sb4-ai .s4-go:not(:disabled){box-shadow:0 10px 20px -12px rgba(37,96,246,.85)}
 /* drop anywhere */
 .inl-drop{display:none;position:fixed;inset:14px 14px 14px calc(var(--sidebar) + 14px);z-index:90;pointer-events:none;place-items:center;border:2px dashed #2560f6;border-radius:22px;background:rgba(240,245,255,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -2505,7 +2514,7 @@ span.r-pick{cursor:default}
       <a class="nav-item is-muted" href="#">Integrations</a>
       <a class="nav-item is-muted" href="#">Consent Acquisition</a>
     </nav>
-    <div class="view-sw" role="group" aria-label="Upload placement"><span>Upload placement</span><div class="seg2"><button type="button" class="chip-btn is-on" data-inl="a" aria-pressed="true">A · Strip</button><button type="button" class="chip-btn" data-inl="b" aria-pressed="false">B · In the list</button><button type="button" class="chip-btn" data-inl="c" aria-pressed="false">C · Composer</button></div></div>
+    <div class="view-sw" role="group" aria-label="Upload placement"><span>Upload placement</span><div class="seg2"><button type="button" class="chip-btn is-on" data-inl="a" aria-pressed="true">A · Command bar</button><button type="button" class="chip-btn" data-inl="b" aria-pressed="false">B · Header button</button><button type="button" class="chip-btn" data-inl="c" aria-pressed="false">C · Docked panel</button><button type="button" class="chip-btn" data-inl="d" aria-pressed="false">D · Row in list</button></div></div>
     <div class="sidebar-user"><b>Ravi Menon</b><span>Super Admin</span></div>
   </aside>
 
@@ -2577,7 +2586,7 @@ span.r-pick{cursor:default}
                   <div class="ux-fmt"><button type="button" id="uxFmtB" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>CSV format</button><button type="button" class="ux-tpl" id="s4Tpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 11l5 5 5-5M5 20h14"/></svg>Template</button></div></div></section>
               <section class="ux-step" data-ux="2"><span class="ux-n" aria-hidden="true"><b>3</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
                 <div class="ux-b"><div class="ux-t"><span>Declaration</span></div>
-                  <label class="s4-dec" for="s4Dec"><input type="checkbox" id="s4Dec"><span><b>We, HDFC Bank, confirm</b> that the customer consents uploaded comply with applicable laws, TRAI regulations and directions.<em>We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</em></span></label></div></section>
+                  <label class="s4-dec" for="s4Dec"><input type="checkbox" id="s4Dec"><span class="dec-s">I confirm the <button type="button" class="dec-more" id="decMore" aria-expanded="false">declaration</button></span><span class="dec-l"><b>We, HDFC Bank, confirm</b> that the customer consents uploaded comply with applicable laws, TRAI regulations and directions.<em>We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</em></span></label></div></section>
             </div>
             <div class="ux-foot">
               <p class="s4-auto"><span id="s4AutoT"></span> <button type="button" id="s4AutoB" role="switch" aria-label="Fix safe errors automatically">Change</button></p>
@@ -3683,7 +3692,7 @@ span.r-pick{cursor:default}
     const canvas = $('#canvas');
 
     if (!jobs.length) {
-      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Files you upload appear here with their status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button></div>`);
+      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Files you upload appear here with their status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-pri btn-sm inl-eu">Upload a file</button><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button></div>`);
       return;
     }
 
@@ -5236,7 +5245,7 @@ span.r-pick{cursor:default}
   { const pop = document.createElement('div'); pop.className = 'ux-pop'; pop.id = 'uxPop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'CSV format');
     pop.innerHTML = '<div class="ux-ph"><b>CSV format</b><small>One header row, then one customer per row</small><button type="button" class="s4-rm" id="uxPopX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="ux-cap">Required</p><ul><li class="req"><b>Customer Mobile Number</b><code>10 digit</code></li><li class="req"><b>Consent Collection Date</b><code>YYYY-MM-DD</code></li></ul><p class="ux-cap">Optional</p><ul><li><b>Consent Validity Date</b><code>YYYY-MM-DD</code></li><li><b>Preferable Language</b><code>ISO code</code></li><li><b>Channel Preference</b><code>SMS/Voice</code></li></ul><button type="button" class="s4-tpl" id="uxPopT">Download template</button>';
     document.body.appendChild(pop);
-    const btn = $('#uxFmtB'), set = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { const r = btn.getBoundingClientRect(), s = $('#sb4Ai').getBoundingClientRect(); const rt = s.left > innerWidth / 2; pop.classList.toggle('rt', rt); pop.style.left = (rt ? s.left - 12 - pop.offsetWidth : s.right + 12) + 'px'; const top = Math.max(12, Math.min(r.top - 56, innerHeight - pop.offsetHeight - 12)); pop.style.top = top + 'px'; pop.style.setProperty('--ay', Math.max(18, Math.min(r.top + r.height / 2 - top, pop.offsetHeight - 18)) + 'px'); if (document.body.classList.contains('inl')) { pop.classList.remove('rt'); const l = Math.max(12, Math.min(r.left - 14, innerWidth - pop.offsetWidth - 12)), up = r.bottom + 10 + pop.offsetHeight > innerHeight - 12; pop.classList.toggle('dn', !up); pop.classList.toggle('upw', up); pop.style.left = l + 'px'; pop.style.top = (up ? r.top - 10 - pop.offsetHeight : r.bottom + 10) + 'px'; pop.style.setProperty('--ax', (r.left + 14 - l) + 'px'); } } };
+    const btn = $('#uxFmtB'), set = on => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); if (on) { const r = btn.getBoundingClientRect(), s = $('#sb4Ai').getBoundingClientRect(); const rt = s.left > innerWidth / 2; pop.classList.toggle('rt', rt); pop.style.left = (rt ? s.left - 12 - pop.offsetWidth : s.right + 12) + 'px'; const top = Math.max(12, Math.min(r.top - 56, innerHeight - pop.offsetHeight - 12)); pop.style.top = top + 'px'; pop.style.setProperty('--ay', Math.max(18, Math.min(r.top + r.height / 2 - top, pop.offsetHeight - 18)) + 'px'); pop.classList.remove('dn', 'upw'); if ('ad'.includes(document.body.dataset.inl)) { pop.classList.remove('rt'); const l = Math.max(12, Math.min(r.left - 14, innerWidth - pop.offsetWidth - 12)), up = r.bottom + 10 + pop.offsetHeight > innerHeight - 12; pop.classList.add(up ? 'upw' : 'dn'); pop.style.left = l + 'px'; pop.style.top = (up ? r.top - 10 - pop.offsetHeight : r.bottom + 10) + 'px'; pop.style.setProperty('--ax', (r.left + 14 - l) + 'px'); } } };
     btn.onclick = () => set(pop.hidden); $('#uxPopX').onclick = () => { set(false); btn.focus(); }; $('#uxPopT').onclick = () => $('#s4Tpl').click();
     document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) set(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
@@ -5489,20 +5498,32 @@ span.r-pick{cursor:default}
 
 <script>
 (() => {
-  const B = document.body, $ = s => document.querySelector(s);
+  const B = document.body, $ = s => document.querySelector(s), card = $('#sb4Ai'), view = $('#agentView');
   B.classList.add('inl'); B.dataset.inl = 'a';
-  /* B: the upload is a row in the list that opens in place */
-  const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'inl-tg'; tg.id = 'inlTg'; $('#agHero').appendChild(tg);
-  const sync = () => { const open = B.classList.contains('inl-open'); tg.innerHTML = open ? 'Close' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Upload a file'; tg.setAttribute('aria-expanded', String(open)); };
-  const setOpen = on => { B.classList.toggle('inl-open', on); sync(); if (on) setTimeout(() => $('#s4Lob').focus({ preventScroll: true }), 50); };
-  $('#agHero').addEventListener('click', e => { if (B.dataset.inl !== 'b' || B.classList.contains('s4-none')) return; if (e.target.closest('button') && e.target !== tg && !tg.contains(e.target)) return; setOpen(!B.classList.contains('inl-open')); });
-  $('#s4Go').addEventListener('click', () => { if (B.dataset.inl === 'b' && !$('#s4Go').disabled) setTimeout(() => setOpen(false), 1100); }, true);
-  $('#agentView').addEventListener('dragenter', () => { if (B.dataset.inl === 'b') setOpen(true); });
-  document.querySelectorAll('button[data-inl]').forEach(b => b.onclick = () => { B.dataset.inl = b.dataset.inl; document.querySelectorAll('button[data-inl]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); }); setOpen(false); });
-  sync();
-  { const ic = document.createElement('span'); ic.className = 'inl-ic'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $('#agHero').insertBefore(ic, $('#agHero').firstChild); }
+  const panel = () => 'bc'.includes(B.dataset.inl);
+  /* page header, with the Upload button used by option B */
+  const hd = document.createElement('header'); hd.className = 'inl-hd'; hd.innerHTML = '<div><h1>Migration</h1><p>Consent files, from upload to submission</p></div><button type="button" class="btn btn-pri inl-up" id="inlUp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>'; view.insertBefore(hd, view.firstChild);
+  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'inl-fab'; fab.id = 'inlFab'; fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file'; B.appendChild(fab);
+  const ic = document.createElement('span'); ic.className = 'inl-ic'; ic.title = 'Encrypted end-to-end'; ic.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $('#agHero').insertBefore(ic, $('#agHero').firstChild);
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'inl-x'; x.setAttribute('aria-label', 'Close upload'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; $('#agHero').appendChild(x);
+  const place = () => { if (B.dataset.inl !== 'b') return; const r = $('#inlUp').getBoundingClientRect(); B.style.setProperty('--pt', Math.round(r.bottom + 10) + 'px'); B.style.setProperty('--pr', Math.max(12, Math.round(innerWidth - r.right)) + 'px'); };
+  const setOpen = on => { on = on && panel(); B.classList.toggle('inl-open', on); $('#inlUp').setAttribute('aria-expanded', String(on)); if (on) { place(); setTimeout(() => $('#s4Lob').focus({ preventScroll: true }), 60); } };
+  $('#inlUp').onclick = () => setOpen(!B.classList.contains('inl-open')); fab.onclick = () => setOpen(true); x.onclick = () => setOpen(false);
+  addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.inl-eu')) return setOpen(true); if (!B.classList.contains('inl-open')) return; const p = e.composedPath(); if ([card, $('#uxPop'), dp, $('#inlUp'), fab].some(n => p.includes(n))) return; if (e.target.closest && e.target.closest('button[data-inl],.toast,.snack')) return; setOpen(false); });
+  let sub = false; addEventListener('keydown', () => { sub = !$('#uxPop').hidden || !dp.hidden; }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('inl-open') && !sub) setOpen(false); });
+  $('#s4Go').addEventListener('click', () => { if (panel() && !$('#s4Go').disabled) setTimeout(() => setOpen(false), 1150); }, true);
+  view.addEventListener('dragenter', () => { if (panel()) setOpen(true); });
+  document.querySelectorAll('button[data-inl]').forEach(b => b.onclick = () => { setOpen(false); B.dataset.inl = b.dataset.inl; document.querySelectorAll('button[data-inl]').forEach(n => { const on = n === b; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); scrollTo(0, 0); });
+  /* the full declaration, one click away in the one-row layouts */
+  const dp = document.createElement('div'); dp.className = 'inl-decp'; dp.hidden = true; dp.setAttribute('role', 'dialog'); dp.setAttribute('aria-label', 'Declaration'); dp.innerHTML = '<b>Declaration</b><p>We, HDFC Bank, confirm that the customer consents uploaded comply with applicable laws, TRAI regulations and directions. We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</p>'; B.appendChild(dp);
+  const more = $('#decMore'), showD = on => { dp.hidden = !on; more.setAttribute('aria-expanded', String(on)); if (on) { const r = more.getBoundingClientRect(), l = Math.max(12, Math.min(r.left - 20, innerWidth - dp.offsetWidth - 12)); dp.style.left = l + 'px'; dp.style.top = r.bottom + 12 + 'px'; dp.style.setProperty('--ax', (r.left + r.width / 2 - l) + 'px'); } };
+  more.onclick = e => { e.preventDefault(); e.stopPropagation(); showD(dp.hidden); };
+  document.addEventListener('click', e => { if (!dp.hidden && !dp.contains(e.target) && e.target !== more) showD(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { showD(false); more.focus(); } });
   /* a file dragged anywhere on the page: one clear target */
-  const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; document.body.appendChild(ov);
+  const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; B.appendChild(ov);
 })();
 </script>
 </body></html>
