@@ -497,3 +497,41 @@ body{background:hsl(var(--background));color:var(--ink)}
 .sum__sub--warn{color:#8a5a08}
 .step .btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
 .sum__sub--warn .ic{color:currentColor!important}
+
+/* ---------- loading states and transitions between steps ---------- */
+.spin--on .t{stroke:rgba(255,255,255,.35)}.spin--on .a{stroke:#fff}
+.btn.is-busy,.cta.is-busy{opacity:1!important;cursor:progress;gap:10px}
+.btn.is-busy:disabled,.cta.is-busy:disabled{box-shadow:var(--sh-pop);filter:saturate(.85)}
+.skel{display:flex;flex-direction:column;animation:fadein 240ms var(--ease) both}
+.skel__row{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.skel__row:last-child{border-bottom:0}
+.skel__dot{width:22px;height:22px;flex:none;border-radius:50%;background:var(--sk-a)}
+.skel .sk{height:10px;border-radius:5px}
+.skel--blocks{gap:12px}
+.skel--blocks .skel__row{min-height:0;border:0;padding:0}
+.skel--blocks .skel__dot{display:none}
+.skel--blocks .sk{width:100%!important;height:76px;border-radius:14px}
+.skel--blocks .skel__row:last-child .sk{height:22px;width:70%!important;border-radius:8px}
+.skel--cards{gap:14px}
+.skel--cards .skel__row{min-height:92px;padding:14px 16px;border:1px solid var(--edge);border-radius:18px;background:var(--surface)}
+.skel--cards .skel__dot{display:none}
+.skel__sq{width:38px;height:38px;flex:none;border-radius:12px;background:var(--sk-a)}
+@keyframes fadein{from{opacity:0}}
+/* the upload bar is a real percentage; processing stays indeterminate */
+.proc__bar.is-det i{position:static;display:block;height:100%;width:0;animation:none;transition:width 180ms linear}
+.proc__t{font-size:14.5px;font-weight:700}
+.proc__t>span,.proc__s>span{animation-duration:360ms}
+.proc__x{align-self:center;flex:none}
+/* a step that has just been answered settles into its folded row */
+.steps .step--sum{animation:settle 520ms var(--ease) both}
+@keyframes settle{from{background:rgba(51,102,240,.12)}to{background:var(--surface-2)}}
+.steps .step:not(.step--sum){animation:stepin 420ms var(--ease) both}
+@keyframes stepin{from{opacity:0;transform:translateY(8px)}}
+.step__n{animation:pop 380ms var(--ease) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* pages ease in when you move between them */
+.cx-body,.hm-body{animation:pagein 420ms var(--ease) both}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}}
+.steps[aria-busy="true"] .kind,.steps[aria-busy="true"] .tabsw__tab{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cx-body,.hm-body,.steps .step,.steps .step--sum,.step__n,.skel{animation:none!important}}
+.proc__t.roll>span{white-space:normal;line-height:1.3}
