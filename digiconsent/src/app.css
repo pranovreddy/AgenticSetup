@@ -535,3 +535,14 @@ body{background:hsl(var(--background));color:var(--ink)}
 .steps[aria-busy="true"] .kind,.steps[aria-busy="true"] .tabsw__tab{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cx-body,.hm-body,.steps .step,.steps .step--sum,.step__n,.skel{animation:none!important}}
 .proc__t.roll>span{white-space:normal;line-height:1.3}
+
+/* "What we checked" folds once the result is out; tap the header to open it */
+.cx button.trail__toggle{width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;align-items:center}
+.trail__toggle h3{flex:1}
+.trail__chev{flex:none;margin-left:2px;color:var(--mut);transition:transform var(--t2) var(--ease)}
+.trail__toggle[aria-expanded="true"] .trail__chev{transform:rotate(180deg)}
+.trail.is-folded{gap:0}
+.trail .trail__list{animation:stepin 360ms var(--ease) both}
+
+.proc__pct{font-variant-numeric:tabular-nums}
+.proc__pct b{display:inline-block;min-width:2.6em;font-weight:700;color:var(--ink)}

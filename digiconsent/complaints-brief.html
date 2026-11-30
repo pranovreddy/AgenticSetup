@@ -594,6 +594,17 @@ body{background:hsl(var(--background));color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.cx-body,.hm-body,.steps .step,.steps .step--sum,.step__n,.skel{animation:none!important}}
 .proc__t.roll>span{white-space:normal;line-height:1.3}
 
+/* "What we checked" folds once the result is out; tap the header to open it */
+.cx button.trail__toggle{width:100%;padding:0;border:0;background:none;text-align:left;color:inherit;align-items:center}
+.trail__toggle h3{flex:1}
+.trail__chev{flex:none;margin-left:2px;color:var(--mut);transition:transform var(--t2) var(--ease)}
+.trail__toggle[aria-expanded="true"] .trail__chev{transform:rotate(180deg)}
+.trail.is-folded{gap:0}
+.trail .trail__list{animation:stepin 360ms var(--ease) both}
+
+.proc__pct{font-variant-numeric:tabular-nums}
+.proc__pct b{display:inline-block;min-width:2.6em;font-weight:700;color:var(--ink)}
+
 /* ==========================================================================
    Home screen, from the Consent OS Figma file (node 17952:118133).
    Values are the design's: 430 frame, 20 gutters, #f6f7f9 ground, Inter.
@@ -1401,7 +1412,11 @@ const Skel = ({ rows, kind }) => h("div", { className: "skel skel--" + (kind || 
   Array.from({ length: rows }, (_, i) => h("div", { key: i, className: "skel__row" }, kind === "cards" && h("span", { className: "skel__sq" }), h("span", { className: "skel__dot" }), h("span", { className: "sk", style: { width: 46 + ((i * 17) % 38) + "%" } }))));
 /* how long each wait takes in the prototype (ms). A real app would wait on the network instead. */
 const WAIT = RM ? { upload: 200, read: 300, find: 300, lookup: 250, reasons: 200, when: 150, more: 200, submit: 300, page: 150 }
-  : { upload: 900, read: 1200, find: 1200, lookup: 900, reasons: 650, when: 450, more: 600, submit: 1200, page: 550 };
+  : { upload: 1800, read: 1200, find: 1200, lookup: 900, reasons: 650, when: 450, more: 600, submit: 1200, page: 550 };
+const TrailHead = ({ count, canFold, open, onToggle }) => canFold
+  ? h("button", { type: "button", className: "trail__head trail__toggle", "aria-expanded": open, onClick: onToggle },
+      h("h3", null, "What we checked"), h("span", { className: "num" }, count), ic("chevron", 16, "trail__chev"))
+  : h("div", { className: "trail__head" }, h("h3", null, "What we checked"), h("span", { className: "num" }, count));
 const Roll = ({ text, cls }) => h("span", { className: "roll " + (cls || "") }, h("span", { key: text }, text));
 
 /* ==================================================================
@@ -1503,7 +1518,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
     setShot({ url, shared: null, items: det.items, boxes: null, masked: det.items.some(i => maskedText(i) !== i.text), noTime: !!det.noTime });
     setWhenOk(false);
     setScan("uploading"); setUpPct(0); setAnnounce("Uploading your screenshot");
-    [0.12, 0.3, 0.52, 0.71, 0.88, 1].forEach((f, k) => later(() => setUpPct(Math.round(f * 100)), WAIT.upload * (k + 1) / 6.5));
+    [8, 19, 31, 44, 56, 67, 78, 88, 96, 100].forEach((v, k) => later(() => setUpPct(v), WAIT.upload * (k + 1) / 11));   // 100% holds briefly before processing starts
     later(() => { setScan("reading"); setAnnounce("Processing your screenshot"); }, WAIT.upload);
     (det.masks && det.masks.length ? maskImage(url, det.masks) : Promise.resolve(url)).then(shared => setShot(s => (s && s.url === url ? { ...s, shared } : s)));
     later(() => setScan("finding"), WAIT.upload + WAIT.read);
@@ -1639,7 +1654,9 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
               h("span", { className: "proc__thumb" }, thumb && h("img", { src: thumb, alt: "" })),
               h("div", { className: "proc__b" },
                 h(Roll, { text: scan === "uploading" ? "Uploading your screenshot" : "Processing your screenshot", cls: "proc__t" }),
-                h(Roll, { text: scan === "uploading" ? upPct + "% uploaded" : scan === "reading" ? "Reading the image" : "Finding the " + noun + "s in it", cls: "proc__s" }),
+                /* the percentage is plain text that just counts up; only the processing lines roll in */
+                scan === "uploading" ? h("span", { className: "proc__s proc__pct" }, h("b", null, upPct + "%"), " uploaded")
+                  : h(Roll, { text: scan === "reading" ? "Reading the image" : "Finding the " + noun + "s in it", cls: "proc__s" }),
                 h("span", { className: "proc__bar" + (scan === "uploading" ? " is-det" : "") }, h("i", { style: scan === "uploading" ? { width: upPct + "%" } : null }))),
               scan === "uploading" ? h("button", { type: "button", className: "link proc__x", onClick: clearShot }, "Cancel") : h(Blob, { size: 54, state: "tool", bare: true }))),
 
@@ -1741,6 +1758,7 @@ function Receipt({ c, fast, setFast, onNew }) {
   const [s, setS] = useState({ stage: "register", label: "Registering your complaint", src: plan.src.map(() => "queued"), active: -1, kick: 0, log: [], running: null });
   const [secs, setSecs] = useState(0);
   const [took, setTook] = useState(null);
+  const [trailOpen, setTrailOpen] = useState(false);     // once the result is out, the checks fold away until asked for
   const [settled, setSettled] = useState(false);        // the animation has given way to the resolution
   const [review, setReview] = useState(false);
   const [owned, setOwned] = useState(false);            // "Yes, I gave this consent"
@@ -1856,9 +1874,9 @@ function Receipt({ c, fast, setFast, onNew }) {
           trackEl)),
 
       /* what the agent checked, as it happens */
-      h("section", { className: "trail" },
-        h("div", { className: "trail__head" }, h("h3", null, "What we checked"), h("span", { className: "num" }, s.log.length + (done ? " steps" : " so far"))),
-        h("ol", { className: "trail__list" },
+      h("section", { className: "trail" + (settled && !trailOpen ? " is-folded" : "") },
+        h(TrailHead, { count: s.log.length + (done ? " steps" : " so far"), canFold: settled, open: trailOpen, onToggle: () => setTrailOpen(o => !o) }),
+        (!settled || trailOpen) && h("ol", { className: "trail__list" },
           s.log.map((r, i) => h("li", { key: i, className: "tr" + (r.strong ? " tr--strong" : "") },
             h("span", { className: "tr__ic tr__ic--" + r.tone }, ic(r.icon, 15)),
             h("div", { className: "tr__b" }, h("span", { className: "tr__n" }, r.name), h("span", { className: "tr__t" }, r.text)))),
@@ -1915,6 +1933,7 @@ function PastReceipt({ id }) {
   const c = FILED.concat(SEED).find(x => x.id === id);
   const [ready, setReady] = useState(false);
   useEffect(() => { const t = setTimeout(() => setReady(true), WAIT.page); return () => clearTimeout(t); }, []);
+  const [trailOpen, setTrailOpen] = useState(false);
   if (!c) return h(History);
   if (!ready) return h("div", { className: "cx min-h-screen bg-background" },
     h(Header, { title: "Complaint receipt", sub: "Loading " + c.id, right: false }),
@@ -1947,9 +1966,9 @@ function PastReceipt({ id }) {
             h("p", null, res),
             c.state === "under_review" && h("div", { className: "status status--lg", "data-state": "wait" }, h(Spin), h("span", null, c.pending ? "Waiting on: " + c.pending.name : "Waiting for the sender")),
             c.state === "under_review" && h("p", { className: "fine" }, ic("clock", 12), "Most complaints close in under a minute. This one needs a reply from outside DigiConsent, so it is taking longer. We’ll notify you when it closes.")))),
-      (c.checks || c.pending) && h("section", { className: "trail" },
-        h("div", { className: "trail__head" }, h("h3", null, "What we checked"), h("span", { className: "num" }, (c.checks || []).length + (c.state === "under_review" ? " so far" : " steps"))),
-        h("ol", { className: "trail__list" },
+      (c.checks || c.pending) && h("section", { className: "trail" + (c.state !== "under_review" && !trailOpen ? " is-folded" : "") },
+        h(TrailHead, { count: (c.checks || []).length + (c.state === "under_review" ? " so far" : " steps"), canFold: c.state !== "under_review", open: trailOpen, onToggle: () => setTrailOpen(o => !o) }),
+        (c.state === "under_review" || trailOpen) && h("ol", { className: "trail__list" },
           (c.checks || []).map((r, k) => h("li", { key: k, className: "tr" + (/^Decision/.test(r.name) ? " tr--strong" : "") },
             h("span", { className: "tr__ic tr__ic--" + r.tone }, ic(r.icon, 15)),
             h("div", { className: "tr__b" }, h("span", { className: "tr__n" }, r.name), h("span", { className: "tr__t" }, r.text)))),
