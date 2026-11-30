@@ -1427,7 +1427,8 @@ function Step({ n, done, title, label, hint, children, id, summary, onChange, ch
     onChange && h("button", { type: "button", className: "link sum__chg", onClick: onChange, "aria-label": (changeLabel || "Change") + " " + label.toLowerCase() }, changeLabel || "Change"));
   return h("section", { className: "step" + (done ? " is-done" : ""), id },
     h("div", { className: "step__head" },
-      h("span", { className: "step__n" }, done ? ic("check", 12) : n),
+      /* open steps carry no number: which steps appear depends on the path taken */
+      done && h("span", { className: "step__n" }, ic("check", 12)),
       h("div", { className: "step__ttl" }, h("h2", null, title), hint && h("p", null, hint))),
     children);
 }
