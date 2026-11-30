@@ -1892,6 +1892,45 @@ body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-auto{font-size:11.5px!important;white
 .ux-pop.dn::before{left:var(--ax,24px);top:-6px;margin-top:0;border:0;border-left:1px solid var(--line);border-top:1px solid var(--line)}
 .ux-pop.upw::before{left:var(--ax,24px);top:auto;bottom:-6px;margin-top:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .ux-pop.dn,.ux-pop.upw{animation:none}
+/* finesse pass. A and B: three balanced columns. Left: line of business, with the auto-fix switch at its foot. Middle: the file. Right: the declaration, with the button under it */
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-up,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-up{display:grid!important;grid-template-columns:216px minmax(0,1fr) 296px!important;grid-template-rows:auto 1fr auto auto;grid-template-areas:"lob file dec" "fix file dec" "fix file go" "fix file todo";column-gap:26px!important;row-gap:10px!important;padding:20px 22px 18px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-steps,body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-foot,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-foot{display:contents!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="0"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="0"]{grid-area:lob}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="1"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="1"]{grid-area:file}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="2"],body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-step[data-ux="2"]{grid-area:dec}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-auto{grid-area:fix;align-self:end;display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px!important;border:1px solid #e9eef6!important;border-radius:12px;background:#fbfcfe;font-size:12px!important;color:#33415f}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-go,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-go{grid-area:go;height:44px!important;margin-top:6px}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-todo,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-todo{grid-area:todo;justify-content:flex-start!important;margin:0!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-drop{min-height:128px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-drop.has,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-drop.has{min-height:76px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec span,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-dec span{font-size:11.5px!important;line-height:1.55!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-dec,body.inl.upx.sb4[data-inl="b"] .sb4-ai .s4-dec{gap:9px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-fmt,body.inl.upx.sb4[data-inl="b"] .sb4-ai .ux-fmt{padding:0 2px}
+/* header: a small shield tile, title and status on one line, aligned with the form */
+body.inl.upx.sb4 .sb4-ai .ag-hero{padding:14px 22px!important}
+.inl-ic{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#eef3ff;box-shadow:inset 0 0 0 1px #dde7fb}
+.inl-ic svg{width:20px;height:20px}
+body.inl.upx.sb4[data-inl="c"] .inl-ic{display:none}
+body.inl.upx.sb4 .sb4-ai .ux-enc{font-size:11.5px!important;padding:2px 8px!important;border-radius:99px;background:#ecf8f1!important}
+/* B: the closed row matches a file row: same height, the tile where file icons sit, the action where row actions sit */
+body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai{min-height:76px;justify-content:center}
+body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai .ag-hero{padding:18px 22px 18px 46px!important}
+body.inl.upx.sb4[data-inl="b"]:not(.s4-none):not(.inl-open) .sb4-ai:hover{border-color:#8fb0f2!important;background:#f6f9ff!important}
+body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .inl-tg{padding:9px 14px;border-radius:10px;background:#2560f6;color:#fff;box-shadow:0 8px 16px -10px rgba(37,96,246,.8)}
+body.inl.upx.sb4[data-inl="b"]:not(.s4-none) .inl-tg:hover{background:#154ace}
+body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .inl-tg{background:none;color:#5d6b8e;box-shadow:none}
+body.inl.upx.sb4[data-inl="b"].inl-open:not(.s4-none) .inl-tg:hover{background:#f1f4fa;color:#0f1a33}
+/* C: one row that reads as a single field; links sit quietly under it */
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-steps{padding:12px 12px 10px 14px!important;row-gap:8px!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-lob{height:44px!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-foot{padding:12px 14px!important;background:#fff!important}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .ux-fmt{padding:0 4px}
+body.inl.upx.sb4[data-inl="c"] .sb4-ai .s4-dec{padding:10px 2px 2px!important;border-top:1px dashed #e3e8f1!important}
+/* states: clear focus everywhere, a gentle lift on the drop zone */
+body.inl.upx.sb4 .sb4-ai .s4-lob:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-drop:focus-visible,body.inl.upx.sb4 .sb4-ai .s4-go:focus-visible,.inl-tg:focus-visible{outline:2px solid #2560f6!important;outline-offset:2px}
+body.inl.upx.sb4 .sb4-ai .s4-drop:not(.has){transition:border-color .2s,background .2s,box-shadow .2s}
+body.inl.upx.sb4 .sb4-ai .s4-drop:not(.has):hover{border-color:#2560f6!important;background:#f2f6ff!important;box-shadow:0 10px 24px -20px rgba(37,96,246,.8)}
+body.inl.upx.sb4 .sb4-ai .s4-go:not(:disabled){box-shadow:0 10px 20px -12px rgba(37,96,246,.85)}
 /* drop anywhere */
 .inl-drop{display:none;position:fixed;inset:14px 14px 14px calc(var(--sidebar) + 14px);z-index:90;pointer-events:none;place-items:center;border:2px dashed #2560f6;border-radius:22px;background:rgba(240,245,255,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .inl-drop div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
@@ -5461,6 +5500,7 @@ span.r-pick{cursor:default}
   $('#agentView').addEventListener('dragenter', () => { if (B.dataset.inl === 'b') setOpen(true); });
   document.querySelectorAll('button[data-inl]').forEach(b => b.onclick = () => { B.dataset.inl = b.dataset.inl; document.querySelectorAll('button[data-inl]').forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); }); setOpen(false); });
   sync();
+  { const ic = document.createElement('span'); ic.className = 'inl-ic'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; $('#agHero').insertBefore(ic, $('#agHero').firstChild); }
   /* a file dragged anywhere on the page: one clear target */
   const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; document.body.appendChild(ov);
 })();
