@@ -554,3 +554,6 @@ body{background:hsl(var(--background));color:var(--ink)}
 .field--open{animation:stepin 320ms var(--ease) both}
 .field__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .field__rm{padding:0 2px!important;min-height:0;color:var(--mut)!important}
+/* "Add a comment" spans the row and shares the fields' height and corner radius */
+.cx button.addnote{display:flex;align-self:stretch;width:100%;min-height:48px;padding:0 14px 0 10px;border-radius:14px;gap:10px;text-align:left}
+.addnote__ic{width:28px;height:28px;border-radius:9px}
