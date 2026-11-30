@@ -548,6 +548,14 @@ body{background:hsl(var(--background));color:var(--ink)}
 .tabsw__tab .ic{width:15px;height:15px}
 @media (max-width:379px){.tabsw__tab .ic{display:none}}
 
+/* the screenshot had no readable date and time */
+.notice{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 13px;border-radius:14px;background:var(--amber-soft);border:1px solid var(--amber-line);font-size:13px;line-height:1.45;color:var(--ink-2)}
+.notice .ic{flex:none;margin-top:1px;color:var(--amber)}
+.notice b{font-weight:700;color:var(--ink)}
+.sum__sub--warn{color:#8a5a08}
+.step .btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+.sum__sub--warn .ic{color:currentColor!important}
+
 /* ==========================================================================
    Home screen, from the Consent OS Figma file (node 17952:118133).
    Values are the design's: 430 frame, 20 gutters, #f6f7f9 ground, Inter.
@@ -1091,6 +1099,7 @@ const SAMPLES = {
     { key: "loan", label: "One loan offer", ids: ["m1"] },
     { key: "emi", label: "EMI reminder", ids: ["m3"] },
     { key: "otp", label: "One-time code", ids: ["m4"] },
+    { key: "notime", label: "Inbox, time cut off", ids: ["m1", "m2", "m3", "m4"], noTime: true },
   ],
   call: [
     { key: "calls", label: "Call log, 3 calls", ids: ["c2", "c3", "c1"] },
@@ -1099,7 +1108,7 @@ const SAMPLES = {
 };
 /* a demo screenshot is drawn from its items, the way the phone's own list would show them. Returns the image
    and where each sensitive detail sits (in percent), so those can be blacked out before anything is shared. */
-const drawShot = ids => {
+const drawShot = (ids, noTime) => {
   const list = ids.map(id => ITEMS[id]), RH = 190, W = 1080, cv = document.createElement("canvas");
   cv.width = W; cv.height = RH * list.length;
   const g = cv.getContext("2d"), F = (w, s) => w + " " + s + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif', masks = [];
@@ -1124,7 +1133,7 @@ const drawShot = ids => {
       words.forEach(w => { const t = lines[lines.length - 1] ? lines[lines.length - 1] + " " + w : w; if (g.measureText(t).width > 880 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; });
       lines.slice(0, 2).forEach((t, k) => line(t, 150, y + 114 + k * 40, 28));
     }
-    g.fillStyle = "#64748b"; g.textAlign = "right"; g.font = F(400, 27); g.fillText(it.time, 1030, y + 62); g.textAlign = "left";
+    if (!noTime) { g.fillStyle = "#64748b"; g.textAlign = "right"; g.font = F(400, 27); g.fillText(it.time, 1030, y + 62); g.textAlign = "left"; }
     if (i < list.length - 1) { g.fillStyle = "#e2e8f0"; g.fillRect(150, y + RH - 2, 930, 2); }
   });
   return { url: cv.toDataURL("image/png"), masks };
@@ -1141,6 +1150,13 @@ const generic = type => ({ id: "g1", type, cls: "unknown", sender: type === "cal
 /* an approximate time for typed-in details: a date and one of four six-hour periods */
 const PERIODS = [["am", "6am to 12pm"], ["pm", "12pm to 6pm"], ["eve", "6pm to 12am"], ["night", "12am to 6am"]];
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const whenOf = (day, period) => {
+  const d = new Date(day + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const p = (PERIODS.find(x => x[0] === period) || [])[1] || "";
+  return { time: d + ", " + p, when: "on " + d + " between " + p.replace(" to ", " and ") };
+};
+/* a screenshot where the date and time could not be read: the events are found, but without a time */
+const withoutTime = items => items.map(i => ({ ...i, time: "", noTime: true }));
 const manualItem = (type, raw, day, period) => {
   const dayLabel = new Date(day + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const periodLabel = (PERIODS.find(x => x[0] === period) || [])[1] || "";
@@ -1249,7 +1265,7 @@ const buildPlan = c => {
   const S = (key, icon, name, label, finding, tone) => ({ key, icon, name, label, finding, tone: tone || "ok" });
   const src = [];
   src.push(S("cdr", "tower", "Network record", call ? "Matching your call" : "Matching your message",
-    item.manual ? "Found a " + (call ? "call" : "message") + " from " + item.sender + " to your number " + item.when + "."
+    item.when ? "Found a " + (call ? "call" : "message") + " from " + item.sender + " to your number " + item.when + "."
       : call ? "Call from " + item.sender + " reached your number at " + item.time + "." : "Delivered to your number at " + item.time + " from " + item.sender + "."));
   src.push(cls === "unknown"
     ? S("scrub", "funnel", "Delivery rules", "Checking delivery rules", "No scrub record. This came from a number that isn’t registered for business use.", "bad")
@@ -1365,7 +1381,8 @@ function EventCard({ it, onPick, on, idx, compact }) {
       !compact && h("span", { className: "ev__tags" },
         br && h("span", { className: "tag" }, br.name),
         !it.generic && tag && h("span", { className: "tag tag--" + tag[1] }, tag[0]),
-        maskedText(it) !== it.text && h("span", { className: "tag tag--green" }, ic("lock", 11), "Details hidden"))),
+        maskedText(it) !== it.text && h("span", { className: "tag tag--green" }, ic("lock", 11), "Details hidden"),
+        it.noTime && h("span", { className: "tag tag--amber" }, ic("clock", 11), "Time not found"))),
     onPick && h("span", { className: "radio" + (on ? " is-on" : "") }, on ? ic("check", 12) : null));
 }
 function Header({ title, sub, back, right }) {
@@ -1407,7 +1424,9 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const [manual, setManual] = useState("");              // number or header typed in, instead of a screenshot
   const [day, setDay] = useState(() => isoDay(new Date()));   // approximate time for a typed-in entry
   const [period, setPeriod] = useState(null);
+  const [whenOk, setWhenOk] = useState(false);           // date and time added by hand because the screenshot had none
   const [how, setHow] = useState("shot");                // V2: which of the two ways is open
+  const uploads = useRef(0);
   const fileRef = useRef(null), timers = useRef([]), listRef = useRef(null), locked = useRef(false);
   const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.current.push(id); };
   const clearTimers = () => { timers.current.forEach(clearTimeout); timers.current = []; };
@@ -1431,7 +1450,8 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   /* the screenshot is read, the events in it are found, then they are listed below */
   const begin = (url, det) => {
     clearTimers(); resetChoices();
-    setShot({ url, shared: null, items: det.items, boxes: null, masked: det.items.some(i => maskedText(i) !== i.text) });
+    setShot({ url, shared: null, items: det.items, boxes: null, masked: det.items.some(i => maskedText(i) !== i.text), noTime: !!det.noTime });
+    setWhenOk(false);
     setScan("reading"); setAnnounce("Processing your screenshot");
     (det.masks && det.masks.length ? maskImage(url, det.masks) : Promise.resolve(url)).then(shared => setShot(s => (s && s.url === url ? { ...s, shared } : s)));
     later(() => setScan("finding"), RM ? 300 : 1300);
@@ -1442,14 +1462,19 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
       
     }, RM ? 600 : 2600);
   };
-  const useSample = s => { const sh = drawShot(s.ids); begin(sh.url, { items: s.ids.map(id => ITEMS[id]), masks: sh.masks }); };
+  const useSample = s => { const its = s.ids.map(id => ITEMS[id]), sh = drawShot(s.ids, s.noTime); begin(sh.url, { items: s.noTime ? withoutTime(its) : its, masks: sh.masks, noTime: !!s.noTime }); };
   const onFile = ev => {
     const file = ev.target.files && ev.target.files[0]; ev.target.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) return toast("Please choose an image file");
     if (file.size > 10 * 1024 * 1024) return toast("The file must be under 10MB");
     const rd = new FileReader();
-    rd.onload = e2 => begin(e2.target.result, NO_DEMOS ? { items: SAMPLES[evType][0].ids.map(id => ITEMS[id]) } : { items: [generic(evType)] });
+    rd.onload = e2 => {
+      if (!NO_DEMOS) return begin(e2.target.result, { items: [generic(evType)] });
+      /* mock: uploads alternate. The first is read in full; the next has no readable date and time; and so on. */
+      const its = SAMPLES[evType][0].ids.map(id => ITEMS[id]), miss = uploads.current++ % 2 === 1;
+      begin(e2.target.result, { items: miss ? withoutTime(its) : its, noTime: miss });
+    };
     rd.readAsDataURL(file);
   };
   const today = isoDay(new Date());
@@ -1468,16 +1493,31 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const submit = () => {
     if (!canSubmit || locked.current) return;
     locked.current = true;                                 // a double tap can't file twice
-    onSubmit({ id: newId(), filedAt: new Date(), item: sel, cls: sel.cls, reasonId, reasonLabel: reason.label, note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "" });
+    const item = sel.noTime ? { ...sel, ...whenOf(day, period) } : sel;
+    onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "" });
   };
 
   const stepsDone = [!!evType, scan === "ready" && !!sel, !!reason];
   const isManual = !!(shot && shot.manual), off = isManual ? 1 : 0;   // typed-in details skip the "which one" step
-  const progress = [!!evType, scan === "ready"].concat(isManual ? [] : [!!sel], [!!reason, !!reason && (note.trim().length > 0 || revoke)]);   // one bar per step
+  const needWhen = !!(sel && sel.noTime), plus = needWhen ? 1 : 0, timeOk = !needWhen || whenOk;
+  const progress = [!!evType, scan === "ready"].concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [!!reason, !!reason && (note.trim().length > 0 || revoke)]);   // one bar per step
   const found = items.length === 1 ? "1 " + noun + " found" : items.length + " " + noun + "s found";
   const thumb = shot ? (shot.masked ? shot.shared : shot.url) : null;
   const clearShot = () => { clearTimers(); setShot(null); setScan("idle"); resetChoices(); };
   const multi = items.length > 1;
+
+  const whenRow = h("div", { className: "whenrow" },
+                h("div", { className: "daysel daysel--date" },
+                  h("span", { className: "input daysel__val" }, new Date(day + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })),
+                  ic("calendar", 17),
+                  h("input", { id: "cx-day", type: "date", className: "daysel__native", value: day, max: today, "aria-label": "Date",
+                    onChange: ev => { if (ev.target.value) setDay(ev.target.value); },
+                    onClick: ev => { try { if (ev.target.showPicker) ev.target.showPicker(); } catch (e) {} } })),
+                h("div", { className: "daysel" },
+                  h("select", { id: "cx-period", className: "input" + (period ? "" : " is-empty"), value: period || "", onChange: ev => setPeriod(ev.target.value || null), "aria-label": "Time period" },
+                    h("option", { value: "" }, "Time period"),
+                    PERIODS.map(([id, t]) => h("option", { key: id, value: id }, t))),
+                  ic("chevron", 17)));
 
   return h("div", { className: "cx min-h-screen bg-background" },
     h(Header, { title: "Raise a complaint", sub: "Report an unwanted message or call" }),
@@ -1505,7 +1545,8 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
             h("span", { className: "sum__sub" }, (CLS_TAG[shot.items[0].cls] ? CLS_TAG[shot.items[0].cls][0] + " · " : "") + shot.items[0].time))
           : scan === "ready" ? h("span", { className: "sum__row" },
           h("img", { src: thumb || shot.url, alt: "", className: "sum__thumb" }),
-          h("span", { className: "sum__col" }, found, shot.masked && h("span", { className: "sum__sub" }, ic("lock", 11), "Sensitive details hidden"))) : null,
+          h("span", { className: "sum__col" }, found, shot.masked && h("span", { className: "sum__sub" }, ic("lock", 11), "Sensitive details hidden"),
+            shot.noTime && h("span", { className: "sum__sub sum__sub--warn" }, ic("clock", 11), "Date and time not found"))) : null,
         onChange: clearShot, changeLabel: shot && shot.manual ? "Change" : "Replace" },
         !shot
           ? h("div", { className: "up" },
@@ -1531,18 +1572,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
                 h("span", { className: "manual__lbl", id: "cx-when-l" }, evType === "call" ? "When did they call?" : "When did you get it?", h("span", null, " An approximate time is fine.")),
                 /* the phone's own calendar opens on tap. The real date input sits invisibly over a styled row,
                    so the row looks the same on every device and only the picker itself is native. */
-                h("div", { className: "whenrow" },
-                h("div", { className: "daysel daysel--date" },
-                  h("span", { className: "input daysel__val" }, new Date(day + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })),
-                  ic("calendar", 17),
-                  h("input", { id: "cx-day", type: "date", className: "daysel__native", value: day, max: today, "aria-label": "Date",
-                    onChange: ev => { if (ev.target.value) setDay(ev.target.value); },
-                    onClick: ev => { try { if (ev.target.showPicker) ev.target.showPicker(); } catch (e) {} } })),
-                h("div", { className: "daysel" },
-                  h("select", { id: "cx-period", className: "input" + (period ? "" : " is-empty"), value: period || "", onChange: ev => setPeriod(ev.target.value || null), "aria-label": "Time period" },
-                    h("option", { value: "" }, "Time period"),
-                    PERIODS.map(([id, t]) => h("option", { key: id, value: id }, t))),
-                  ic("chevron", 17))),
+                whenRow,
                 h("button", { type: "submit", className: "btn btn--primary manual__go", disabled: !manualOk }, "Continue")))
           : h("div", { className: "proc" },
               h("span", { className: "proc__thumb" }, thumb && h("img", { src: thumb, alt: "" })),
@@ -1565,7 +1595,14 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
           items.map((it, i) => h(EventCard, { key: it.id, it, idx: i, on: selId === it.id, onPick: () => pickItem(it.id) })))),
 
       /* 4. reason */
-      sel && h(Step, { n: 4 - off, done: !!reason, key: "why-" + sel.id, title: "What bothered you?", label: "Reason",
+      /* the screenshot had no readable date and time: ask for an approximate one before the reasons */
+      needWhen && h(Step, { n: 4, done: whenOk, key: "when-" + sel.id, title: sel.type === "call" ? "When did they call?" : "When did you get it?", label: "Date and time",
+        summary: whenOk && edit !== "when" ? whenOf(day, period).time : null, onChange: () => { setWhenOk(false); setEdit("when"); } },
+        h("p", { className: "notice" }, ic("alert", 15), h("span", null, h("b", null, "We couldn’t find the date and time in your screenshot."), " Add them here. An approximate time is fine.")),
+        whenRow,
+        h("button", { type: "button", className: "btn btn--primary", disabled: !period || !day || day > today, onClick: () => { setWhenOk(true); setEdit(null); } }, "Continue")),
+
+      sel && timeOk && h(Step, { n: 4 - off + plus, done: !!reason, key: "why-" + sel.id, title: "What bothered you?", label: "Reason",
         summary: reason && edit !== 4 ? reason.label : null, onChange: () => setEdit(4) },
         h("div", { className: "reasons", role: "radiogroup", "aria-label": "What bothered you?" },
           reasons.main.concat(moreOpen || reasons.more.some(r => r.id === reasonId) ? reasons.more : []).map((r, i) =>
@@ -1575,7 +1612,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
         reasons.more.length > 0 && !moreOpen && !reasons.more.some(r => r.id === reasonId) && h("button", { type: "button", className: "link", onClick: () => setMoreOpen(true) }, "More reasons", ic("chevron", 13))),
 
       /* 5. comment and consent, both optional */
-      reason && h(Step, { n: 5 - off, key: "more-" + sel.id, title: "Anything to add?", hint: "Both are optional." },
+      reason && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: "Both are optional." },
         h("div", { className: "field" },
           h("label", { htmlFor: "cx-note" }, "Comment"),
           h("textarea", { id: "cx-note", value: note, onChange: ev => setNote(ev.target.value.slice(0, 300)), rows: 3, className: "textarea",
@@ -1589,7 +1626,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
             h("span", { className: "revoke__s" }, "Stop " + sel.permission.purpose + " from " + (br ? br.name : "this sender") + " by " + chan(sel.permission.channels) + ". You can give it again from My Wallet."))))),
 
       /* submit */
-      reason && h("div", { className: "submit" },
+      reason && timeOk && h("div", { className: "submit" },
         h("button", { type: "button", onClick: submit, disabled: !canSubmit, className: "cta" }, "Submit complaint", ic("arrow", 17)),
         h("p", { className: "fine fine--center" }, ic("bolt", 12), "We start investigating straight away. Most complaints close in under a minute.")),
 

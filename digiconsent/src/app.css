@@ -489,3 +489,11 @@ body{background:hsl(var(--background));color:var(--ink)}
 .tabsw__tab{gap:6px;padding:0 4px;font-size:13px!important;letter-spacing:-.005em;min-width:0}
 .tabsw__tab .ic{width:15px;height:15px}
 @media (max-width:379px){.tabsw__tab .ic{display:none}}
+
+/* the screenshot had no readable date and time */
+.notice{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 13px;border-radius:14px;background:var(--amber-soft);border:1px solid var(--amber-line);font-size:13px;line-height:1.45;color:var(--ink-2)}
+.notice .ic{flex:none;margin-top:1px;color:var(--amber)}
+.notice b{font-weight:700;color:var(--ink)}
+.sum__sub--warn{color:#8a5a08}
+.step .btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+.sum__sub--warn .ic{color:currentColor!important}
