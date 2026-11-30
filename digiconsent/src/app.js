@@ -23,6 +23,7 @@ const RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: r
 
 /* ---- icons (stroke set shared with the loaders) ---- */
 const ICON = {
+  pencil: '<path d="M12 20h9"/><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   calendar: '<rect x="3" y="4.500" width="18" height="16.500" rx="2.500"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/>',
   tower: '<path d="M12 12v9"/><path d="m8 21 4-9 4 9"/><circle cx="12" cy="9" r="1.6"/><path d="M8.200 12.800a5.400 5.400 0 0 1 0-7.600M15.800 5.200a5.400 5.400 0 0 1 0 7.600"/><path d="M5.400 15.600a9.400 9.400 0 0 1 0-13.200M18.600 2.400a9.400 9.400 0 0 1 0 13.200"/>',
   funnel: '<path d="M3 4h18l-7 8.500V19l-4 2v-8.500z"/>',
@@ -453,7 +454,7 @@ function Step({ n, done, title, label, hint, children, id, summary, onChange, ch
   if (summary) return h("section", { className: "step step--sum is-done", id },
     h("span", { className: "step__n" }, ic("check", 12)),
     h("div", { className: "sum" }, h("span", { className: "sum__l" }, label), h("div", { className: "sum__v" }, summary)),
-    onChange && h("button", { type: "button", className: "link sum__chg", onClick: onChange, "aria-label": (changeLabel || "Change") + " " + label.toLowerCase() }, changeLabel || "Change"));
+    onChange && h("button", { type: "button", className: "link sum__chg", onClick: onChange, "aria-label": (changeLabel || "Change") + " " + label.toLowerCase(), title: changeLabel || "Change" }, ic("pencil", 16)));
   return h("section", { className: "step" + (done ? " is-done" : ""), id },
     h("div", { className: "step__head" },
       /* open steps carry no number: which steps appear depends on the path taken */
