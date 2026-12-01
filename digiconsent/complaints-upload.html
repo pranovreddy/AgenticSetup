@@ -1218,6 +1218,8 @@ const generic = type => ({ id: "g1", type, cls: "unknown", sender: type === "cal
   text: type === "call" ? "Call found in your screenshot" : "Message found in your screenshot" });
 /* details typed in instead of a screenshot. A known header is matched to its sender; otherwise the
    number series decides the kind: 140 = registered telemarketer, 1600 = service line, anything else unregistered. */
+/* for a call, the subscriber says what kind it was before sharing it */
+const CALL_KINDS = [["voice", "Voice Call"], ["robo", "Robo Call"], ["auto", "Auto Dial Agent"]];
 /* an approximate time for typed-in details: a date and one of four six-hour periods */
 const PERIODS = [["am", "6am to 12pm"], ["pm", "12pm to 6pm"], ["eve", "6pm to 12am"], ["night", "12am to 6am"]];
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1509,6 +1511,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const [day, setDay] = useState(() => isoDay(new Date()));   // approximate time for a typed-in entry
   const [period, setPeriod] = useState(null);
   const [whenOk, setWhenOk] = useState(false);           // date and time added by hand because the screenshot had none
+  const [callKind, setCallKind] = useState(null);        // voice | robo | auto, asked only for calls
   const [noteOpen, setNoteOpen] = useState(false);       // the comment box is opened on request
   const [busy, setBusy] = useState(null);                // a button is working: manual | when | submit
   const [loading, setLoading] = useState(null);          // a step is fetching its content: reasons | more
@@ -1535,8 +1538,10 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const pickType = t => {
     setEdit(null);
     if (t === evType) return;
-    clearTimers(); setEvType(t); setShot(null); setScan("idle"); resetChoices();
+    clearTimers(); setEvType(t); setCallKind(null); setShot(null); setScan("idle"); resetChoices();
   };
+  const kindLabel = (CALL_KINDS.find(k => k[0] === callKind) || [])[1] || "";
+  const kindOk = evType === "message" || (evType === "call" && !!callKind);
   /* the screenshot is read, the events in it are found, then they are listed below */
   const begin = (url, det) => {
     clearTimers(); resetChoices();
@@ -1595,13 +1600,13 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
     locked.current = true;                                 // a double tap can't file twice
     const item = sel.noTime ? { ...sel, ...whenOf(day, period) } : sel;
     setBusy("submit"); setAnnounce("Submitting your complaint");
-    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "" }), WAIT.submit);
+    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "", callKind: evType === "call" ? kindLabel : "" }), WAIT.submit);
   };
 
   const stepsDone = [!!evType, scan === "ready" && !!sel, !!reason];
   const isManual = !!(shot && shot.manual), off = isManual ? 1 : 0;   // typed-in details skip the "which one" step
   const needWhen = !!(sel && sel.noTime), plus = needWhen ? 1 : 0, timeOk = !needWhen || whenOk;
-  const progress = [!!evType, scan === "ready"].concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [!!reason, !!reason && (note.trim().length > 0 || revoke)]);   // one bar per step
+  const progress = [!!evType].concat(evType === "call" ? [!!callKind] : [], [scan === "ready"]).concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [!!reason, !!reason && (note.trim().length > 0 || revoke)]);   // one bar per step
   const found = items.length === 1 ? "1 " + noun + " found" : items.length + " " + noun + "s found";
   const thumb = shot ? (shot.masked ? shot.shared : shot.url) : null;
   const clearShot = () => { clearTimers(); setShot(null); setScan("idle"); resetChoices(); };
@@ -1640,7 +1645,14 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
               h("span", { className: "kind__ck" }, ic("check", 11)))))),
 
       /* 2. the screenshot: upload, then a short "processing" state */
-      evType && h(Step, { n: 2, done: stepsDone[1], key: "shot-" + evType, title: V2 ? "How do you want to share it?" : evType === "call" ? "Which call is it?" : "Which message is it?", label: shot && shot.manual ? "Entered manually" : "Screenshot",
+      /* calls only: what kind of call it was, before the screenshot or details */
+      evType === "call" && h(Step, { n: 2, done: !!callKind, key: "kind", title: "What type of call was it?", label: "Type of call",
+        summary: callKind && edit !== "kind" ? kindLabel : null, onChange: () => setEdit("kind") },
+        h("div", { className: "reasons", role: "radiogroup", "aria-label": "What type of call was it?" },
+          CALL_KINDS.map(([id, t]) => h("button", { key: id, type: "button", role: "radio", "aria-checked": callKind === id, className: "reason" + (callKind === id ? " is-on" : ""), onClick: () => { setCallKind(id); setEdit(null); } },
+            h("span", { className: "radio" + (callKind === id ? " is-on" : "") }, callKind === id ? ic("check", 12) : null), h("span", null, t))))),
+
+      kindOk && h(Step, { n: 2, done: stepsDone[1], key: "shot-" + evType, title: V2 ? "How do you want to share it?" : evType === "call" ? "Which call is it?" : "Which message is it?", label: shot && shot.manual ? "Entered manually" : "Screenshot",
         hint: V2 ? "Choose one way to tell us which " + (evType === "call" ? "call" : "message") + " it is." : evType === "call" ? "Add a screenshot of the call, or enter the number." : "Add a screenshot of the message, or enter the sender.",
         summary: scan === "ready" && shot.manual ? h("span", { className: "sum__col" }, h("span", { className: "sum__row" }, ic(evType === "call" ? "phone" : "message", 15), shot.items[0].sender),
             h("span", { className: "sum__sub" }, (CLS_TAG[shot.items[0].cls] ? CLS_TAG[shot.items[0].cls][0] + " · " : "") + shot.items[0].time))
@@ -1800,7 +1812,7 @@ function Receipt({ c, fast, setFast, onNew }) {
     const at = (ms, fn) => ids.push(setTimeout(fn, ms / speed));
     const up = fn => setS(p => ({ ...p, ...fn(p) }));
     const logRow = (p, row) => { const r = { ...row, at: Math.round(now()) }; if (!logRef.current.some(x => x.name === r.name)) logRef.current.push(r); return p.log.concat([r]); };
-    fileCase({ id: c.id, state: "under_review", mode: c.item.type === "call" ? "Call" : "SMS", desc: c.reasonLabel, brand: c.brandName, sender: c.item.sender, reason: c.reasonLabel, note: c.note, live: "Registering your complaint" });
+    fileCase({ id: c.id, state: "under_review", mode: c.item.type === "call" ? (c.callKind || "Call") : "SMS", desc: c.reasonLabel, brand: c.brandName, sender: c.item.sender, reason: c.reasonLabel, note: c.note, live: "Registering your complaint" });
     const tick = setInterval(() => setSecs(now()), 250);
     let t = 0;
     at(500, () => up(p => ({ log: logRow(p, { icon: "receipt", name: "Complaint registered", text: "Case " + c.id + (c.source === "dialer" ? " opened from your call log." : c.source === "messages" ? " opened from your messages." : c.item.manual ? " opened with the details you entered." : " opened and your screenshot saved."), tone: "ok" }) })));
@@ -1920,6 +1932,7 @@ function Receipt({ c, fast, setFast, onNew }) {
         h(EventCard, { it: c.item, compact: true }),
         h("dl", { className: "facts" },
           c.sim && h("div", null, h("dt", null, "Received on"), h("dd", null, c.sim.slot + " · " + c.sim.number + " (" + c.sim.operator + ")")),
+          c.callKind && h("div", null, h("dt", null, "Type of call"), h("dd", null, c.callKind)),
           h("div", null, h("dt", null, "Reason"), h("dd", null, c.reasonLabel)),
           c.note && h("div", null, h("dt", null, "Your comment"), h("dd", null, c.note)),
           p && h("div", null, h("dt", null, "Consent"), h("dd", null, c.revoke ? "Revoke " + p.purpose + " by " + chan(p.channels) : "Keep as it is")))),
