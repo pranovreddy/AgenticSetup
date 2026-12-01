@@ -1738,11 +1738,11 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
       sel && timeOk && h(Step, { n: 4 - off + plus, done: !!reason, key: "why-" + sel.id, title: "What bothered you?", label: "Reason",
         summary: reason && edit !== 4 ? reason.label : null, onChange: () => setEdit(4) },
         loading === "reasons" ? h(Skel, { rows: 4 }) : h("div", { className: "reasons", role: "radiogroup", "aria-label": "What bothered you?" },
-          reasons.main.concat(moreOpen || reasons.more.some(r => r.id === reasonId) ? reasons.more : []).map((r, i) =>
+          /* every reason is listed up front, with "Something else" last */
+          reasons.main.filter(r => r.id !== "scam" && r.id !== "else").concat(reasons.more, reasons.main.filter(r => r.id === "scam"), reasons.main.filter(r => r.id === "else")).map((r, i) =>
             h("button", { key: r.id, type: "button", role: "radio", "aria-checked": reasonId === r.id, onClick: () => pickReason(r.id), className: "reason" + (reasonId === r.id ? " is-on" : ""), style: { animationDelay: i * 45 + "ms" } },
               h("span", { className: "radio" + (reasonId === r.id ? " is-on" : "") }, reasonId === r.id ? ic("check", 12) : null),
-              h("span", null, r.label)))),
-        loading !== "reasons" && reasons.more.length > 0 && !moreOpen && !reasons.more.some(r => r.id === reasonId) && h("button", { type: "button", className: "link", onClick: () => setMoreOpen(true) }, "More reasons", ic("chevron", 13))),
+              h("span", null, r.label))))),
 
       /* 5. comment and consent, both optional */
       reason && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: canRevoke ? "Both are optional." : "This is optional." },
