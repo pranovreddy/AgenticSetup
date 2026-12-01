@@ -50,4 +50,6 @@ page("complaints-brief.html", "DigiConsent Complaints", ["app.css", "home.css", 
 page("complaints-upload.html", "DigiConsent Complaints Upload", ["app.css", "home.css", "app.js", "home.js"], "App", frag("upload-artifact.html"), pre="window.__CX_NO_DEMOS = true;\n")
 # V2: step 2 is an explicit choice between a screenshot and typed details; otherwise the same as complaints-upload
 page("complaints-v2.html", "DigiConsent Complaints V2", ["app.css", "home.css", "app.js", "home.js"], "App", frag("v2-artifact.html"), pre="window.__CX_NO_DEMOS = true;\nwindow.__CX_V2 = true;\n")
+# V3: V2 without the "date and time not found" scenario
+page("complaints-v3.html", "DigiConsent Complaints V3", ["app.css", "home.css", "app.js", "home.js"], "App", frag("v3-artifact.html"), pre="window.__CX_NO_DEMOS = true;\nwindow.__CX_V2 = true;\nwindow.__CX_NO_MISS = true;\n")
 page("complaints-dialer.html", "DigiConsent In-App Report", ["app.css", "dialer.css", "app.js", "dialer.js"], "DialerApp", frag("dialer-artifact.html"))

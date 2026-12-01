@@ -1226,6 +1226,8 @@ const drawShot = (ids, noTime) => {
 const NO_DEMOS = !!window.__CX_NO_DEMOS;
 /* V2 (complaints-v2.html): step 2 asks you to choose one way, screenshot or details, and shows only that one */
 const V2 = !!window.__CX_V2;
+/* V3 (complaints-v3.html): V2 without the "date and time not found" scenario; every upload is read in full */
+const NO_MISS = !!window.__CX_NO_MISS;
 /* any other upload: one placeholder event, since real screenshots are not read in this prototype */
 const generic = type => ({ id: "g1", type, cls: "unknown", sender: type === "call" ? "Unknown number" : "Unknown sender", brandId: null, time: "Today", generic: true,
   text: type === "call" ? "Call found in your screenshot" : "Message found in your screenshot" });
@@ -1581,7 +1583,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
     rd.onload = e2 => {
       if (!NO_DEMOS) return begin(e2.target.result, { items: [generic(evType)] });
       /* mock: uploads alternate. The first is read in full; the next has no readable date and time; and so on. */
-      const its = SAMPLES[evType][0].ids.map(id => ITEMS[id]), miss = uploads.current++ % 2 === 1;
+      const its = SAMPLES[evType][0].ids.map(id => ITEMS[id]), miss = !NO_MISS && uploads.current++ % 2 === 1;
       begin(e2.target.result, { items: miss ? withoutTime(its) : its, noTime: miss });
     };
     rd.readAsDataURL(file);
@@ -1690,7 +1692,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
                 h("span", { className: "drop__s" }, "PNG or JPG, up to 10MB")),
               !NO_DEMOS && (!V2 || how === "shot") && h("div", { className: "samples" },
                 h("span", { className: "samples__l" }, "No screenshot handy? Try a demo one"),
-                h("div", { className: "samples__row" }, SAMPLES[evType].map(s =>
+                h("div", { className: "samples__row" }, SAMPLES[evType].filter(s => !(NO_MISS && s.noTime)).map(s =>
                   h("button", { key: s.key, type: "button", className: "chipbtn", onClick: () => useSample(s) }, ic("image", 13), s.label)))),
               !V2 && h("div", { className: "or" }, h("span", null, "or enter the details")),
               (!V2 || how === "manual") && h("form", { className: "manual" + (V2 ? " manual--v2" : ""), onSubmit: useManual },
