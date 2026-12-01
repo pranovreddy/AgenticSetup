@@ -639,6 +639,9 @@ body{background:hsl(var(--background));color:var(--ink)}
 .other .textarea{padding-bottom:12px}
 .field__count--up{position:static;align-self:flex-end;margin-top:-4px}
 
+/* when the consent option is the only thing in the last step it needs no divider above it */
+.steps .step__head+.revoke{padding-top:0;border-top:0}
+
 /* ==========================================================================
    Home screen, from the Consent OS Figma file (node 17952:118133).
    Values are the design's: 430 frame, 20 gutters, #f6f7f9 ground, Inter.
@@ -1558,6 +1561,8 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   /* "Something else" needs a few words before it counts as answered */
   const reasonOk = !!reason && (reasonId !== "else" || otherOk);
   const canSubmit = !!sel && reasonOk;
+  /* with "Something else" the typed reason is the comment, so the last step only offers the consent option, or is skipped */
+  const isOther = reasonId === "else", hasLast = !isOther || (!!sel && !!sel.permission);
 
   const loadThen = (what, ms) => { setLoading(what); later(() => setLoading(l => (l === what ? null : l)), ms); };
   const resetChoices = () => { setBusy(null); setLoading(null); setEdit(null); setSelId(null); setReasonId(null); setMoreOpen(false); setRevoke(false); };
@@ -1627,19 +1632,19 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
     setEdit(null); if (first) loadThen("more", WAIT.more);
   };
   const otherReady = otherText.trim().length >= 3;
-  const confirmOther = () => { if (!otherReady) return; const first = !reasonOk; setOtherOk(true); setEdit(null); if (first) loadThen("more", WAIT.more); };
+  const confirmOther = () => { if (!otherReady) return; const first = !reasonOk; setOtherOk(true); setEdit(null); if (first && hasLast) loadThen("more", WAIT.more); };
   const submit = () => {
     if (!canSubmit || locked.current) return;
     locked.current = true;                                 // a double tap can't file twice
     const item = sel.noTime ? { ...sel, ...whenOf(day, period) } : sel;
     setBusy("submit"); setAnnounce("Submitting your complaint");
-    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, reasonDetail: reasonId === "else" ? otherText.trim() : "", note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "", callKind: evType === "call" ? kindLabel : "" }), WAIT.submit);
+    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, reasonDetail: reasonId === "else" ? otherText.trim() : "", note: reasonId === "else" ? "" : note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "", callKind: evType === "call" ? kindLabel : "" }), WAIT.submit);
   };
 
   const stepsDone = [!!evType, scan === "ready" && !!sel, reasonOk];
   const isManual = !!(shot && shot.manual), off = isManual ? 1 : 0;   // typed-in details skip the "which one" step
   const needWhen = !!(sel && sel.noTime), plus = needWhen ? 1 : 0, timeOk = !needWhen || whenOk;
-  const progress = [!!evType].concat(evType === "call" ? [!!callKind] : [], [scan === "ready"]).concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [reasonOk, reasonOk && (note.trim().length > 0 || revoke)]);   // one bar per step
+  const progress = [!!evType].concat(evType === "call" ? [!!callKind] : [], [scan === "ready"]).concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [reasonOk], hasLast ? [reasonOk && ((!isOther && note.trim().length > 0) || revoke)] : []);   // one bar per step
   const found = items.length === 1 ? "1 " + noun + " found" : items.length + " " + noun + "s found";
   const thumb = shot ? (shot.masked ? shot.shared : shot.url) : null;
   const clearShot = () => { clearTimers(); setShot(null); setScan("idle"); resetChoices(); };
@@ -1770,12 +1775,12 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
           h("button", { type: "button", className: "btn btn--primary", disabled: !otherReady, onClick: confirmOther }, "Continue"))),
 
       /* 5. comment and consent, both optional */
-      reasonOk && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: canRevoke ? "Both are optional." : "This is optional." },
-        loading === "more" && h(Skel, { rows: 2, kind: "blocks" }),
+      reasonOk && timeOk && hasLast && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: isOther ? "Your consent" : "Anything to add?", hint: !isOther && canRevoke ? "Both are optional." : "This is optional." },
+        loading === "more" && h(Skel, { rows: isOther ? 1 : 2, kind: "blocks" }),
         /* the comment starts as a small "Add a comment" button and opens into a box on tap */
-        loading !== "more" && !noteOpen && !note && h("button", { type: "button", id: "cx-note-add", className: "addnote", onClick: () => setNoteOpen(true) },
+        loading !== "more" && !isOther && !noteOpen && !note && h("button", { type: "button", id: "cx-note-add", className: "addnote", onClick: () => setNoteOpen(true) },
           h("span", { className: "addnote__ic" }, svgPlus()), "Add a comment"),
-        loading !== "more" && (noteOpen || !!note) && h("div", { className: "field field--open" },
+        loading !== "more" && !isOther && (noteOpen || !!note) && h("div", { className: "field field--open" },
           h("div", { className: "field__top" }, h("label", { htmlFor: "cx-note" }, "Comment"),
             h("button", { type: "button", className: "link field__rm", onClick: () => { setNote(""); setNoteOpen(false); } }, "Remove")),
           h("textarea", { id: "cx-note", autoFocus: true, value: note, onChange: ev => setNote(ev.target.value.slice(0, 300)), rows: 3, className: "textarea",
