@@ -565,3 +565,11 @@ body{background:hsl(var(--background));color:var(--ink)}
 .cx button.sum__chg{position:relative;width:30px;height:30px}
 .cx button.sum__chg .ic{width:13px;height:13px}
 .cx button.sum__chg::before{content:"";position:absolute;inset:-7px}
+
+/* type of call: an icon tile, the name and a one-line description */
+.ckind{min-height:60px}
+.ckind__ic{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:var(--surface-3);color:var(--mut);transition:background var(--t2) var(--ease),color var(--t2) var(--ease)}
+.ckind.is-on .ckind__ic{background:var(--blue-soft);color:var(--blue)}
+.ckind__b{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
+.ckind__t{font-size:14.5px;font-weight:600}
+.ckind__s{font-size:12px;font-weight:400;color:var(--mut)}

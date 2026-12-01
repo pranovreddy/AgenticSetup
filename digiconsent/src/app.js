@@ -23,6 +23,9 @@ const RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: r
 
 /* ---- icons (stroke set shared with the loaders) ---- */
 const ICON = {
+  bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.500"/><circle cx="12" cy="3.500" r="1.200"/><path d="M9 13.500v1.500M15 13.500v1.500M2 13v3M22 13v3"/>',
+  headset: '<path d="M4 13.500V12a8 8 0 0 1 16 0v1.500"/><rect x="2.500" y="13" width="4" height="6" rx="1.500"/><rect x="17.500" y="13" width="4" height="6" rx="1.500"/><path d="M19.500 19v.500a2.500 2.500 0 0 1-2.500 2.500h-3.500"/>',
+  voice: '<path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.120 4.180 2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.130.960.360 1.900.700 2.810a2 2 0 0 1-.450 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.450c.900.340 1.850.570 2.810.700A2 2 0 0 1 22 16.920z"/><path d="M15 3.500a5 5 0 0 1 5 5M15 7a2 2 0 0 1 2 2"/>',
   pencil: '<path d="M12 20h9"/><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   calendar: '<rect x="3" y="4.500" width="18" height="16.500" rx="2.500"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/>',
   tower: '<path d="M12 12v9"/><path d="m8 21 4-9 4 9"/><circle cx="12" cy="9" r="1.6"/><path d="M8.200 12.800a5.400 5.400 0 0 1 0-7.600M15.800 5.200a5.400 5.400 0 0 1 0 7.600"/><path d="M5.400 15.600a9.400 9.400 0 0 1 0-13.200M18.600 2.400a9.400 9.400 0 0 1 0 13.200"/>',
@@ -191,7 +194,7 @@ const generic = type => ({ id: "g1", type, cls: "unknown", sender: type === "cal
 /* details typed in instead of a screenshot. A known header is matched to its sender; otherwise the
    number series decides the kind: 140 = registered telemarketer, 1600 = service line, anything else unregistered. */
 /* for a call, the subscriber says what kind it was before sharing it */
-const CALL_KINDS = [["voice", "Voice Call"], ["robo", "Robo Call"], ["auto", "Auto Dial Agent"]];
+const CALL_KINDS = [["voice", "Voice Call", "voice", "A person spoke to you"], ["robo", "Robo Call", "bot", "A recorded or automated voice"], ["auto", "Auto Dial Agent", "headset", "Auto-dialled, then put through to an agent"]];
 /* an approximate time for typed-in details: a date and one of four six-hour periods */
 const PERIODS = [["am", "6am to 12pm"], ["pm", "12pm to 6pm"], ["eve", "6pm to 12am"], ["night", "12am to 6am"]];
 const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -619,10 +622,12 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
       /* 2. the screenshot: upload, then a short "processing" state */
       /* calls only: what kind of call it was, before the screenshot or details */
       evType === "call" && h(Step, { n: 2, done: !!callKind, key: "kind", title: "What type of call was it?", label: "Type of call",
-        summary: callKind && edit !== "kind" ? kindLabel : null, onChange: () => setEdit("kind") },
+        summary: callKind && edit !== "kind" ? h("span", { className: "sum__row" }, ic((CALL_KINDS.find(k => k[0] === callKind) || [])[2], 15), kindLabel) : null, onChange: () => setEdit("kind") },
         h("div", { className: "reasons", role: "radiogroup", "aria-label": "What type of call was it?" },
-          CALL_KINDS.map(([id, t]) => h("button", { key: id, type: "button", role: "radio", "aria-checked": callKind === id, className: "reason" + (callKind === id ? " is-on" : ""), onClick: () => { setCallKind(id); setEdit(null); } },
-            h("span", { className: "radio" + (callKind === id ? " is-on" : "") }, callKind === id ? ic("check", 12) : null), h("span", null, t))))),
+          CALL_KINDS.map(([id, t, icn, d]) => h("button", { key: id, type: "button", role: "radio", "aria-checked": callKind === id, className: "reason ckind" + (callKind === id ? " is-on" : ""), onClick: () => { setCallKind(id); setEdit(null); } },
+            h("span", { className: "ckind__ic" }, ic(icn, 18)),
+            h("span", { className: "ckind__b" }, h("span", { className: "ckind__t" }, t), h("span", { className: "ckind__s" }, d)),
+            h("span", { className: "radio" + (callKind === id ? " is-on" : "") }, callKind === id ? ic("check", 12) : null))))),
 
       kindOk && h(Step, { n: 2, done: stepsDone[1], key: "shot-" + evType, title: V2 ? "How do you want to share it?" : evType === "call" ? "Which call is it?" : "Which message is it?", label: shot && shot.manual ? "Entered manually" : "Screenshot",
         hint: V2 ? "Choose one way to tell us which " + (evType === "call" ? "call" : "message") + " it is." : evType === "call" ? "Add a screenshot of the call, or enter the number." : "Add a screenshot of the message, or enter the sender.",
