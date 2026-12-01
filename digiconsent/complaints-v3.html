@@ -1627,7 +1627,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const pickItem = id => { setEdit(null); setSelId(id); setReasonId(null); setMoreOpen(false); setRevoke(false); const it = items.find(i => i.id === id); if (!(it && it.noTime && !whenOk)) loadThen("reasons", WAIT.reasons); };
   const pickReason = id => {
     const first = !reasonOk;
-    setReasonId(id); setRevoke(id === "agreed"); setOtherOk(false);
+    setReasonId(id); setRevoke(true); setOtherOk(false);   // the consent box starts ticked; the subscriber can untick it
     if (id === "else") return;                               // stays open: the text box appears under it
     setEdit(null); if (first) loadThen("more", WAIT.more);
   };
@@ -1775,7 +1775,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
           h("button", { type: "button", className: "btn btn--primary", disabled: !otherReady, onClick: confirmOther }, "Continue"))),
 
       /* 5. comment and consent, both optional */
-      reasonOk && timeOk && hasLast && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: isOther ? "Your consent" : "Anything to add?", hint: !isOther && canRevoke ? "Both are optional." : "This is optional." },
+      reasonOk && timeOk && hasLast && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: isOther ? "Want to take action against this consent?" : "Anything to add?", hint: isOther ? null : canRevoke ? "Both are optional." : "This is optional." },
         loading === "more" && h(Skel, { rows: isOther ? 1 : 2, kind: "blocks" }),
         /* the comment starts as a small "Add a comment" button and opens into a box on tap */
         loading !== "more" && !isOther && !noteOpen && !note && h("button", { type: "button", id: "cx-note-add", className: "addnote", onClick: () => setNoteOpen(true) },
