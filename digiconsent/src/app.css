@@ -575,3 +575,8 @@ body{background:hsl(var(--background));color:var(--ink)}
 .ckind__s{font-size:12px;font-weight:400;color:var(--mut)}
 /* call types: the radio leads the row, like the reasons list */
 .ckind .radio{order:-1}
+
+/* "Something else": the text box that opens under the reasons */
+.other{gap:8px;animation:stepin 320ms var(--ease) both}
+.other .textarea{padding-bottom:12px}
+.field__count--up{position:static;align-self:flex-end;margin-top:-4px}

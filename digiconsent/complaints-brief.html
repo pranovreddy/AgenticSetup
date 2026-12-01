@@ -634,6 +634,11 @@ body{background:hsl(var(--background));color:var(--ink)}
 /* call types: the radio leads the row, like the reasons list */
 .ckind .radio{order:-1}
 
+/* "Something else": the text box that opens under the reasons */
+.other{gap:8px;animation:stepin 320ms var(--ease) both}
+.other .textarea{padding-bottom:12px}
+.field__count--up{position:static;align-self:flex-end;margin-top:-4px}
+
 /* ==========================================================================
    Home screen, from the Consent OS Figma file (node 17952:118133).
    Values are the design's: 430 frame, 20 gutters, #f6f7f9 ground, Inter.
@@ -1526,6 +1531,8 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const [period, setPeriod] = useState(null);
   const [whenOk, setWhenOk] = useState(false);           // date and time added by hand because the screenshot had none
   const [callKind, setCallKind] = useState(null);        // voice | robo | auto, asked only for calls
+  const [otherText, setOtherText] = useState("");        // what "Something else" means, in the subscriber's words
+  const [otherOk, setOtherOk] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);       // the comment box is opened on request
   const [busy, setBusy] = useState(null);                // a button is working: manual | when | submit
   const [loading, setLoading] = useState(null);          // a step is fetching its content: reasons | more
@@ -1545,7 +1552,9 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
   const reason = reasons ? reasons.main.concat(reasons.more).find(r => r.id === reasonId) : null;
   const br = sel && sel.brandId ? BRANDS[sel.brandId] : null;
   const canRevoke = !!sel && !!sel.permission && !!reason;
-  const canSubmit = !!sel && !!reason;
+  /* "Something else" needs a few words before it counts as answered */
+  const reasonOk = !!reason && (reasonId !== "else" || otherOk);
+  const canSubmit = !!sel && reasonOk;
 
   const loadThen = (what, ms) => { setLoading(what); later(() => setLoading(l => (l === what ? null : l)), ms); };
   const resetChoices = () => { setBusy(null); setLoading(null); setEdit(null); setSelId(null); setReasonId(null); setMoreOpen(false); setRevoke(false); };
@@ -1608,19 +1617,26 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
     }, WAIT.lookup);
   };
   const pickItem = id => { setEdit(null); setSelId(id); setReasonId(null); setMoreOpen(false); setRevoke(false); const it = items.find(i => i.id === id); if (!(it && it.noTime && !whenOk)) loadThen("reasons", WAIT.reasons); };
-  const pickReason = id => { const first = !reasonId; setEdit(null); setReasonId(id); setRevoke(id === "agreed"); if (first) loadThen("more", WAIT.more); };
+  const pickReason = id => {
+    const first = !reasonOk;
+    setReasonId(id); setRevoke(id === "agreed"); setOtherOk(false);
+    if (id === "else") return;                               // stays open: the text box appears under it
+    setEdit(null); if (first) loadThen("more", WAIT.more);
+  };
+  const otherReady = otherText.trim().length >= 3;
+  const confirmOther = () => { if (!otherReady) return; const first = !reasonOk; setOtherOk(true); setEdit(null); if (first) loadThen("more", WAIT.more); };
   const submit = () => {
     if (!canSubmit || locked.current) return;
     locked.current = true;                                 // a double tap can't file twice
     const item = sel.noTime ? { ...sel, ...whenOf(day, period) } : sel;
     setBusy("submit"); setAnnounce("Submitting your complaint");
-    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "", callKind: evType === "call" ? kindLabel : "" }), WAIT.submit);
+    later(() => onSubmit({ id: newId(), filedAt: new Date(), item, cls: sel.cls, reasonId, reasonLabel: reason.label, reasonDetail: reasonId === "else" ? otherText.trim() : "", note: note.trim(), revoke: canRevoke && revoke, brandName: br ? br.name : "", callKind: evType === "call" ? kindLabel : "" }), WAIT.submit);
   };
 
-  const stepsDone = [!!evType, scan === "ready" && !!sel, !!reason];
+  const stepsDone = [!!evType, scan === "ready" && !!sel, reasonOk];
   const isManual = !!(shot && shot.manual), off = isManual ? 1 : 0;   // typed-in details skip the "which one" step
   const needWhen = !!(sel && sel.noTime), plus = needWhen ? 1 : 0, timeOk = !needWhen || whenOk;
-  const progress = [!!evType].concat(evType === "call" ? [!!callKind] : [], [scan === "ready"]).concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [!!reason, !!reason && (note.trim().length > 0 || revoke)]);   // one bar per step
+  const progress = [!!evType].concat(evType === "call" ? [!!callKind] : [], [scan === "ready"]).concat(isManual ? [] : [!!sel], needWhen ? [whenOk] : [], [reasonOk, reasonOk && (note.trim().length > 0 || revoke)]);   // one bar per step
   const found = items.length === 1 ? "1 " + noun + " found" : items.length + " " + noun + "s found";
   const thumb = shot ? (shot.masked ? shot.shared : shot.url) : null;
   const clearShot = () => { clearTimers(); setShot(null); setScan("idle"); resetChoices(); };
@@ -1734,17 +1750,24 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
         h("button", { type: "button", className: "btn btn--primary" + (busy === "when" ? " is-busy" : ""), disabled: !period || !day || day > today || !!busy,
           onClick: () => { setBusy("when"); later(() => { setBusy(null); setWhenOk(true); setEdit(null); loadThen("reasons", WAIT.reasons); }, WAIT.when); } }, busy === "when" ? [h(SpinOn, { key: "s" }), "Saving"] : "Continue")),
 
-      sel && timeOk && h(Step, { n: 4 - off + plus, done: !!reason, key: "why-" + sel.id, title: "What bothered you?", label: "Reason",
-        summary: reason && edit !== 4 ? reason.label : null, onChange: () => setEdit(4) },
+      sel && timeOk && h(Step, { n: 4 - off + plus, done: reasonOk, key: "why-" + sel.id, title: "What bothered you?", label: "Reason",
+        summary: reasonOk && edit !== 4 ? (reasonId === "else" ? h("span", { className: "sum__col" }, "Something else", h("span", { className: "sum__sub sum__sub--clip" }, otherText.trim())) : reason.label) : null, onChange: () => setEdit(4) },
         loading === "reasons" ? h(Skel, { rows: 4 }) : h("div", { className: "reasons", role: "radiogroup", "aria-label": "What bothered you?" },
           /* every reason is listed up front, with "Something else" last */
           reasons.main.filter(r => r.id !== "scam" && r.id !== "else").concat(reasons.more, reasons.main.filter(r => r.id === "scam"), reasons.main.filter(r => r.id === "else")).map((r, i) =>
             h("button", { key: r.id, type: "button", role: "radio", "aria-checked": reasonId === r.id, onClick: () => pickReason(r.id), className: "reason" + (reasonId === r.id ? " is-on" : ""), style: { animationDelay: i * 45 + "ms" } },
               h("span", { className: "radio" + (reasonId === r.id ? " is-on" : "") }, reasonId === r.id ? ic("check", 12) : null),
-              h("span", null, r.label))))),
+              h("span", null, r.label)))),
+        /* "Something else": a text box opens under the list, and the step waits for it */
+        loading !== "reasons" && reasonId === "else" && h("div", { className: "field other" },
+          h("label", { htmlFor: "cx-other" }, "Tell us what bothered you"),
+          h("textarea", { id: "cx-other", autoFocus: true, value: otherText, onChange: ev => setOtherText(ev.target.value.slice(0, 300)), rows: 3, className: "textarea",
+            placeholder: sel.type === "call" ? "Describe what happened on the call" : "Describe what was wrong with this message" }),
+          h("span", { className: "field__count field__count--up" }, otherText.length + "/300"),
+          h("button", { type: "button", className: "btn btn--primary", disabled: !otherReady, onClick: confirmOther }, "Continue"))),
 
       /* 5. comment and consent, both optional */
-      reason && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: canRevoke ? "Both are optional." : "This is optional." },
+      reasonOk && timeOk && h(Step, { n: 5 - off + plus, key: "more-" + sel.id, title: "Anything to add?", hint: canRevoke ? "Both are optional." : "This is optional." },
         loading === "more" && h(Skel, { rows: 2, kind: "blocks" }),
         /* the comment starts as a small "Add a comment" button and opens into a box on tap */
         loading !== "more" && !noteOpen && !note && h("button", { type: "button", id: "cx-note-add", className: "addnote", onClick: () => setNoteOpen(true) },
@@ -1763,7 +1786,7 @@ function ComplaintForm({ onSubmit, fast, setFast }) {
             h("span", { className: "revoke__s" }, "Stop " + sel.permission.purpose + " from " + (br ? br.name : "this sender") + " by " + chan(sel.permission.channels) + ". You can give it again from My Wallet."))))),
 
       /* submit */
-      reason && timeOk && h("div", { className: "submit" },
+      reasonOk && timeOk && h("div", { className: "submit" },
         h("button", { type: "button", onClick: submit, disabled: !canSubmit || loading === "more" || busy === "submit", className: "cta" + (busy === "submit" ? " is-busy" : "") }, busy === "submit" ? [h(SpinOn, { key: "s" }), "Submitting your complaint"] : ["Submit complaint", ic("arrow", 17)]),
         h("p", { className: "fine fine--center" }, ic("bolt", 12), "We start investigating straight away. Most complaints close in under a minute.")),
 
@@ -1950,6 +1973,7 @@ function Receipt({ c, fast, setFast, onNew }) {
           c.sim && h("div", null, h("dt", null, "Received on"), h("dd", null, c.sim.slot + " · " + c.sim.number + " (" + c.sim.operator + ")")),
           c.callKind && h("div", null, h("dt", null, "Type of call"), h("dd", null, c.callKind)),
           h("div", null, h("dt", null, "Reason"), h("dd", null, c.reasonLabel)),
+          c.reasonDetail && h("div", null, h("dt", null, "In your words"), h("dd", null, c.reasonDetail)),
           c.note && h("div", null, h("dt", null, "Your comment"), h("dd", null, c.note)),
           p && h("div", null, h("dt", null, "Consent"), h("dd", null, c.revoke ? "Revoke " + p.purpose + " by " + chan(p.channels) : "Keep as it is")))),
 
