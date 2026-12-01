@@ -1341,8 +1341,8 @@ const outcome = c => {
     if (reasonId === "never" || reasonId === "scope") {
       if (item.consent === "mismatch") return O("resolved", "Upheld", "Your complaint was upheld.", item.record + " It was used for a " + item.used + ". We’ve told " + who + " to correct its records.",
         ["Violation recorded against " + item.sender, "Correction notice sent to " + who].concat(revoke ? revoked : []), track);
-      return O("resolved", "Sign-up record found", "We found your sign-up record.", item.record + (revoke ? " We’ve revoked it, so these offers stop now." : " It is still active."),
-        (revoke ? revoked : ["Sign-up record attached to this case"]), { label: "I don’t recognise this sign-up", go: "review" });
+      return O("resolved", "Consent receipt found", "We found your consent receipt.", item.record + (revoke ? " We’ve revoked it, so these offers stop now." : " It is still active."),
+        (revoke ? revoked : ["Consent receipt attached to this case"]), { label: "I don’t recognise this sign-up", go: "review" });
     }
     if (reasonId === "optedout") return O("resolved", "Upheld", "This should not have reached you.", "You opted out on " + OPT_OUT_DATE + ". This " + what + " was " + sent + " 2 days later, so it broke the rules. We’ve raised a violation with the operator that delivered it.",
       ["Violation raised with the delivering operator", "Your opt-out re-applied and confirmed"], track);
