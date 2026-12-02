@@ -89,7 +89,15 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .nd{cursor:pointer;transition:opacity .2s;outline:none}
 .nd.dim{opacity:.2}
 .nd .ring{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:11;stroke-linejoin:round;transition:stroke-opacity .2s}
-.nd.sel .ring,.nd:focus-visible .ring{stroke-opacity:.35}
+.nd.sel .ring,.nd:focus-visible .ring{stroke-opacity:.45}
+.nd.hl .ring{stroke-opacity:.3}
+/* a light pulse on whatever is selected (one node, or every node of a selected finding or risk level) */
+.nd .pulse{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:9;stroke-linejoin:round;pointer-events:none}
+.nd.sel .pulse{animation:ndpulse 1.7s cubic-bezier(.2,.6,.3,1) infinite}
+.nd.hl .pulse{animation:ndpulse-soft 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ndpulse{0%{stroke-opacity:.5;stroke-width:9}80%,100%{stroke-opacity:0;stroke-width:34}}
+@keyframes ndpulse-soft{0%{stroke-opacity:.32;stroke-width:9}80%,100%{stroke-opacity:0;stroke-width:26}}
+@media (prefers-reduced-motion:reduce){.nd .pulse{animation:none!important}}
 .nd .halo{fill:none;stroke-width:6;stroke-opacity:.14}
 .nd .disc{fill:var(--s-white);stroke:var(--node-line);stroke-width:1.5}
 .nd .ic{fill:none;stroke:var(--s-ink2);stroke-linecap:round;stroke-linejoin:round}
@@ -361,7 +369,7 @@ const ACTIONS = {
 const FINDINGS = [
   { sev:"critical", ic:"director", t:"Coordinated shell network", s:"3 enterprises share one director", ids:["d1","e2","e3","e4"] },
   { sev:"critical", ic:"address", t:"Address farm", s:"3 entities registered at a single address", ids:["a1","e2","e3","e4"] },
-  { sev:"critical", ic:"cta", t:"Blacklisted CTA domains", s:"3 domains in active DLT templates", ids:["cta1","cta2","cta3","e3","e4","e5"] },
+  { sev:"critical", ic:"cta", t:"Blacklisted CTA domains", s:"3 blocked domains still used in active templates", ids:["cta1","cta2","cta3","e3","e4","e5"] },
   { sev:"medium",   ic:"director", t:"Director Rajesh Kumar", s:"Spans high and critical entities", ids:["d1","e3","e4"] },
   { sev:"medium",   ic:"brand", t:"Brand impersonation confirmed", s:"YONO and Lotus365", ids:["b1","b2","cta2","e3","e5"] },
   { sev:"medium",   ic:"template", t:"Template similarity", s:"Across 3 nominally independent entities", ids:["t1","e2","e3","e4"] },
@@ -481,6 +489,7 @@ const nodeSel = g.append("g").selectAll("g").data(nodes).join("g")
 
 nodeSel.filter(d => d.type === "enterprise" && ["critical", "blacklisted"].includes(tier(d)))
   .append("circle").attr("class", "halo").attr("r", d => R(d) + 5);
+nodeSel.append("path").attr("class", "pulse").attr("d", shapeOf);
 nodeSel.append("path").attr("class", "ring").attr("d", shapeOf);
 nodeSel.append("path").attr("class", "disc").attr("d", shapeOf);
 nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").attr("d", d => GLYPH[d.type] || TYPES[d.type].d)
@@ -536,7 +545,8 @@ function apply() {
   nodeSel.style("display", d => vis(d) ? null : "none")
     .classed("dim", d => ids && !ids.has(d.id))
     .classed("foc", d => ids && ids.has(d.id))
-    .classed("sel", d => mode?.kind === "node" && mode.id === d.id);
+    .classed("sel", d => mode?.kind === "node" && mode.id === d.id)
+    .classed("hl", d => ids && mode.kind !== "node" && ids.has(d.id));
   linkSel.style("display", l => vis(l.source) && vis(l.target) ? null : "none")
     .classed("lit", l => ids && lit(l))
     .classed("dim", l => ids && !lit(l));
