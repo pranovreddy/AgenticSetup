@@ -1834,6 +1834,8 @@ html{color-scheme:only light!important}
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 /* ===== right sidebar only ===== */
 body.rsb .sb4-ai .ux-steps{padding-top:20px!important}
+body.rsb:not([data-pos="bottom"]) .sb4-ai .ux-foot .s4-dec{margin:0 0 4px!important}
+body.rsb:not([data-pos="bottom"]) .sb4-ai .ux-step .s4-auto{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0!important;padding:0!important;border:0!important;font-size:12.5px;color:#33415f}
 /* narrower bar: 320px instead of 372px */
 body.rsb.upx.sb4:not(.s4-railed)[data-sec] .agent{grid-template-columns:minmax(0,1fr) 320px!important}
 body.rsb.upx.sb4:not(.s4-railed) .sb4-ai{width:320px!important}
@@ -5550,7 +5552,11 @@ span.r-pick{cursor:default}
   const B = document.body;
   B.classList.add('rsb'); B.dataset.pos = 'right';
   const $ = s => document.querySelector(s);
-  document.querySelectorAll('button[data-pos]').forEach(b => b.onclick = () => { if (B.classList.contains('s4-railed')) $('#s4Col').click(); B.dataset.pos = b.dataset.pos; document.querySelectorAll('button[data-pos]').forEach(n => { const on = n === b; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); scrollTo(0, 0); });
+  /* side bars: the declaration sits in the footer above the button, auto-fix takes its old place at the foot of the form. The bottom bar keeps its own order */
+  const decL = $('.s4-dec'), auto = $('.s4-auto'), slot = $('.ux-step[data-ux="2"] .ux-b'), foot = $('.ux-foot');
+  const swapSide = () => { if (B.dataset.pos === 'bottom') { slot.appendChild(decL); foot.insertBefore(auto, $('#s4Go')); } else { slot.appendChild(auto); foot.insertBefore(decL, $('#s4Go')); } };
+  swapSide();
+  document.querySelectorAll('button[data-pos]').forEach(b => b.onclick = () => { if (B.classList.contains('s4-railed')) $('#s4Col').click(); B.dataset.pos = b.dataset.pos; swapSide(); document.querySelectorAll('button[data-pos]').forEach(n => { const on = n === b; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); scrollTo(0, 0); });
   /* bottom bar: the full declaration opens above its link, and the whole file well opens the picker */
   const dp = document.createElement('div'); dp.className = 'inl-decp'; dp.hidden = true; dp.setAttribute('role', 'dialog'); dp.setAttribute('aria-label', 'Declaration'); dp.innerHTML = '<b>Declaration</b><p>We, HDFC Bank, confirm that the customer consents uploaded comply with applicable laws, TRAI regulations and directions. We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</p>'; B.appendChild(dp);
   const more = $('#decMore'), showD = on => { dp.hidden = !on; more.setAttribute('aria-expanded', String(on)); if (on) { const r = more.getBoundingClientRect(), l = Math.max(12, Math.min(r.left - 40, innerWidth - dp.offsetWidth - 12)); dp.style.left = l + 'px'; dp.style.top = Math.max(12, $('#sb4Ai').getBoundingClientRect().top - 12 - dp.offsetHeight) + 'px'; dp.style.setProperty('--ax', (r.left + r.width / 2 - l) + 'px'); } };
