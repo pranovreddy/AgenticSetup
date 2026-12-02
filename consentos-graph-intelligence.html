@@ -126,8 +126,10 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .ty .tg .g{fill:none;stroke:var(--s-blue);stroke-linecap:round;stroke-linejoin:round}
 .ty[aria-pressed="false"] .tg{opacity:.4}
 /* enterprises: the disc holds the logo (a monogram until a logo file is supplied); risk shows as the ring and a dot beside the name */
-.nd.ent.ent .disc.disc{stroke-width:2.5}
-.nd.ent text.mono{font:700 15px var(--font);fill:var(--s-ink);stroke:none;letter-spacing:.03em;dominant-baseline:central}
+.nd.ent.ent .disc.disc{stroke-width:3.5;filter:drop-shadow(0 7px 9px rgba(15,27,61,.20))}
+.nd.ent text.lab{font-size:13px}
+.nd.ent text.lab .l2{font-size:11.5px}
+.nd.ent text.mono{font:700 19px var(--font);fill:var(--s-ink);stroke:none;letter-spacing:.03em;dominant-baseline:central}
 .nd .rdot{fill:var(--r-low-ring)}
 .nd.t-medium .rdot{fill:var(--r-med-ring)} .nd.t-high .rdot{fill:var(--r-high-ring)}
 .nd.t-critical .rdot{fill:var(--r-crit-ring)} .nd.t-blacklisted .rdot{fill:var(--r-black)}
@@ -385,7 +387,7 @@ const FINDINGS = [
 
 // ───────────────────────────── CONFIG ─────────────────────────────
 const TYPES = {
-  enterprise:{ label:"Enterprise",  r:26, d:"M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7.5h4M8 11.5h4M8 15.5h4" },
+  enterprise:{ label:"Enterprise",  r:33, d:"M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7.5h4M8 11.5h4M8 15.5h4" },
   director:  { label:"Director",    r:17, d:"M20 21a8 8 0 0 0-16 0M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" },
   address:   { label:"Address",     r:17, d:"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" },
   pan:       { label:"PAN",         r:17, d:"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM6.5 15.5c.6-1.3 1.6-2 2.5-2s1.9.7 2.5 2M10.5 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM15 10h3M15 14h3" },
@@ -423,7 +425,7 @@ const circ = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r}
 const rrect = (w, h, q) => `M${-w / 2 + q},${-h / 2}h${w - 2 * q}a${q},${q} 0 0 1 ${q},${q}v${h - 2 * q}a${q},${q} 0 0 1 ${-q},${q}h${-(w - 2 * q)}a${q},${q} 0 0 1 ${-q},${-q}v${-(h - 2 * q)}a${q},${q} 0 0 1 ${q},${-q}Z`;
 const poly = pts => "M" + pts.map(p => p.join(",")).join("L") + "Z";
 const SHAPE = {
-  enterprise: circ(26),                                                   // organisation: large circle with its logo
+  enterprise: circ(33),                                                   // organisation: large circle with its logo
   director:   circ(17),                                                   // person: small circle
   address:    rrect(33, 33, 8),                                           // place: rounded square
   pan:        rrect(46, 30, 6),                                           // ID card: landscape card
@@ -483,7 +485,7 @@ const sim = d3.forceSimulation(nodes)
     // a shared DLT platform is a weak tie: it should not pull unrelated enterprises together
     .strength(l => l.target.type === "dlt" ? .06 : .4))
   .force("charge", d3.forceManyBody().strength(-680))
-  .force("collide", d3.forceCollide().radius(d => R(d) + 30))
+  .force("collide", d3.forceCollide().radius(d => R(d) + (d.type === "enterprise" ? 36 : 30)))
   .force("x", d3.forceX(0).strength(.075))
   .force("y", d3.forceY(0).strength(.05))
   .stop();
@@ -514,14 +516,14 @@ nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").
   .attr("stroke-width", 1.6 / IC).attr("transform", d => `translate(${-12 * IC},${-12 * IC + (ICDY[d.type] || 0)}) scale(${IC})`);
 const entSel = nodeSel.filter(d => d.type === "enterprise");
 entSel.classed("lt", d => !LOGOS[d.id]);                 // "lt" = letters on the blue ground, for enterprises with no logo yet
-entSel.filter(d => LOGOS[d.id]).append("g").attr("class", "logo").html(d => LOGOS[d.id]);
+entSel.filter(d => LOGOS[d.id]).append("g").attr("class", "logo").attr("transform", "scale(1.3)").html(d => LOGOS[d.id]);
 entSel.filter(d => !LOGOS[d.id]).append("text").attr("class", "mono").text(mono);
 nodeSel.append("text").attr("class", "lab").attr("y", d => R(d) + 15).each(function (d) {
   d.name.split("\n").forEach((line, i) =>
     d3.select(this).append("tspan").attr("class", i ? "l2" : "l1").attr("x", d.type === "enterprise" ? 5 : 0).attr("dy", i ? "1.25em" : 0).text(line));
 });
 // risk colour as a dot just left of the enterprise name
-entSel.append("circle").attr("class", "rdot").attr("r", 4).attr("cy", d => R(d) + 11);
+entSel.append("circle").attr("class", "rdot").attr("r", 4.5).attr("cy", d => R(d) + 10.5);
 function placeDots() {
   entSel.each(function () {
     const w = d3.select(this).select("text.lab .l1").node().getComputedTextLength();
