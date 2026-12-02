@@ -662,11 +662,6 @@ function renderDetail() {
       <div class="tx"><h2>${esc(l1)}${rest.length && ent ? " " + esc(rest.join(" ")) : ""}</h2>
       <div class="sub">${TYPES[d.type].label}${rest.length && !ent && rest.join(" ") !== TYPES[d.type].label ? " · " + esc(rest.join(" ")) : ""}</div>${chip(d)}</div></div>`;
 
-  if (ACTIONS[d.id]) {
-    const done = ACTIONS[d.id].every((a, i) => actioned.has(d.id + ":" + i));
-    h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, on = actioned.has(k);
-      return `<button class="cta${on ? " done" : ""}" data-tab="${k}" aria-pressed="${on}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M5 12.5l4.5 4.5L19 7.5" : "M5 12h14M13 6l6 6-6 6"}"/></svg>${esc(a)}</button>`; }).join("")}${done ? `<p class="cta-note">Marked as done. Select again to undo.</p>` : ""}</div>`;
-  }
   if (ent) {
     h += `<div class="sec"><dl class="kv"><dt>PE ID</dt><dd>${d.peId}</dd><dt>Registered DLT</dt><dd><button class="lk" data-node="${nodes.find(n => n.type === "dlt" && n.name.startsWith(d.dlt + "\n")).id}">${esc(d.dlt)}</button></dd></dl></div>`;
     const sc = d.shell >= 75 ? "var(--r-crit)" : d.shell >= 50 ? "var(--r-high)" : d.shell >= 30 ? "var(--r-med)" : "var(--r-low)";
@@ -684,6 +679,11 @@ function renderDetail() {
   }
   const text = tidy(d.desc), long = text.length > 170;
   h += `<div class="sec"><h6>Analysis</h6><p class="${long ? "clamp" : ""}">${esc(text)}</p>${long ? `<button class="more" data-more="1">Read more</button>` : ""}</div>`;
+  if (ACTIONS[d.id]) {
+    const done = ACTIONS[d.id].every((a, i) => actioned.has(d.id + ":" + i));
+    h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, on = actioned.has(k);
+      return `<button class="cta${on ? " done" : ""}" data-tab="${k}" aria-pressed="${on}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M5 12.5l4.5 4.5L19 7.5" : "M5 12h14M13 6l6 6-6 6"}"/></svg>${esc(a)}</button>`; }).join("")}${done ? `<p class="cta-note">Marked as done. Select again to undo.</p>` : ""}</div>`;
+  }
 
   const conns = adj.get(d.id).map(id => byId.get(id));
   h += `<div class="sec"><h6>Connected to ${conns.length}</h6><div>${conns.map(n =>
