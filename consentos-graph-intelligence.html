@@ -121,10 +121,14 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .nd .edge{fill:#b2bfda;stroke:#b2bfda;stroke-width:8;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(15,27,61,.12))}
 .nd.nd:not(.ent) .disc.disc{fill:var(--s-white);stroke:var(--s-white);stroke-width:5.4;stroke-linejoin:round}
 .nd:not(.ent) .ring{stroke-width:19}
-.nd .badge{stroke:var(--s-white);stroke-width:2;fill:var(--r-low-ring)}
-.nd.t-medium .badge{fill:var(--r-med-ring)} .nd.t-high .badge{fill:var(--r-high-ring)}
-.nd.t-critical .badge{fill:var(--r-crit-ring)} .nd.t-blacklisted .badge{fill:var(--r-black)}
-.nd:hover .edge{fill:#93a7d6;stroke:#93a7d6}
+/* the body's background colour carries the risk: white when clean, a soft tint as risk rises, solid dark when blacklisted */
+.nd.nd.t-medium:not(.ent) .disc.disc{fill:var(--r-med-soft);stroke:var(--r-med-soft)}        .nd.t-medium .edge{fill:var(--r-med-ring);stroke:var(--r-med-ring)}
+.nd.nd.t-high:not(.ent) .disc.disc{fill:var(--r-high-soft);stroke:var(--r-high-soft)}        .nd.t-high .edge{fill:var(--r-high-ring);stroke:var(--r-high-ring)}
+.nd.nd.t-critical:not(.ent) .disc.disc{fill:var(--r-crit-soft);stroke:var(--r-crit-soft)}    .nd.t-critical .edge{fill:var(--r-crit-ring);stroke:var(--r-crit-ring)}
+.nd.nd.t-blacklisted:not(.ent) .disc.disc{fill:var(--r-black);stroke:var(--r-black)}         .nd.t-blacklisted .edge{fill:var(--r-black);stroke:var(--r-black)}
+.nd.t-medium .ic.ic.ic{stroke:var(--r-med)} .nd.t-high .ic.ic.ic{stroke:var(--r-high)}
+.nd.t-critical .ic.ic.ic{stroke:var(--r-crit)} .nd.t-blacklisted .ic.ic.ic{stroke:#fff}
+.nd.t-low:hover .edge{fill:#93a7d6;stroke:#93a7d6}
 /* every type keeps one look: white body in its own shape, dark icon. Risk only changes the outline colour. */
 .nd.nd .disc.disc{fill:var(--s-white);stroke-linejoin:round}
 .nd:not(.t-low) .disc.disc{stroke-width:2}
@@ -538,12 +542,6 @@ entSel.filter(d => !LOGOS[d.id]).append("text").attr("class", "mono").text(mono)
 nodeSel.append("text").attr("class", "lab").attr("y", d => R(d) + 15).each(function (d) {
   d.name.split("\n").forEach((line, i) =>
     d3.select(this).append("tspan").attr("class", i ? "l2" : "l1").attr("x", d.type === "enterprise" ? 5 : 0).attr("dy", i ? "1.25em" : 0).text(line));
-});
-// small nodes with a risk signal carry a status dot on their upper-right edge; clean ones carry none
-smallSel.filter(d => tier(d) !== "low").each(function () {
-  const path = this.querySelector(".edge"), L = path.getTotalLength(); let best = null;
-  for (let i = 0; i < 90; i++) { const q = path.getPointAtLength(L * i / 90); if (!best || q.x - q.y > best.x - best.y) best = q; }
-  d3.select(this).append("circle").attr("class", "badge").attr("r", 5).attr("cx", best.x + 2.5).attr("cy", best.y - 2.5);
 });
 // risk colour as a dot just left of the enterprise name
 entSel.append("circle").attr("class", "rdot").attr("r", 4.5).attr("cy", d => R(d) + 10.5);
