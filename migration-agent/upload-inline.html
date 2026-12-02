@@ -1834,6 +1834,10 @@ html{color-scheme:only light!important}
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 /* ===== right sidebar only ===== */
 body.rsb .sb4-ai .ux-steps{padding-top:20px!important}
+/* the declaration sits at the bottom of the form area, just above the footer */
+body.rsb.sb4:not(.s4-railed) .sb4-ai .ux-steps{display:flex!important;flex-direction:column}
+body.rsb .sb4-ai .ux-step{flex:0 0 auto}
+body.rsb .sb4-ai .ux-step[data-ux="2"]{margin-top:auto;padding-top:16px!important;padding-bottom:14px!important}
 /* no pending-step line under the button */
 body.rsb .sb4-ai .s4-todo{display:none!important}
 body.rsb .sb4-ai .ux-foot{padding-bottom:18px!important}
