@@ -1946,6 +1946,9 @@ body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step.cur .s4-dec input,body.inl.upx.s
 body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-auto{flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:5px!important;height:auto!important;padding:11px 18px 12px!important;border-left:0!important}
 body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-auto::before,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-auto::before{font:600 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#7a869f}
 body.inl.upx.sb4[data-inl="a"] .sb4-ai .s4-go,body.inl.upx.sb4[data-inl="d"] .sb4-ai .s4-go{align-self:center;height:46px!important;margin:8px 8px 8px 0!important;padding:0 20px!important;border-radius:13px!important}
+body.inl.upx.sb4[data-inl="a"] .sb4-ai .ux-step[data-ux="2"],body.inl.upx.sb4[data-inl="d"] .sb4-ai .ux-step[data-ux="2"]{display:none!important}
+.inl-dbt{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.inl-dbt .btn{height:36px;padding:0 14px;border-radius:10px;font-size:13px}
 /* ----- B and C: the full form in a floating panel ----- */
 body.inl.upx.sb4[data-inl="b"] .sb4-ai,body.inl.upx.sb4[data-inl="c"] .sb4-ai{position:fixed!important;z-index:60;display:none!important;flex-direction:column;width:392px!important;border-radius:18px!important;box-shadow:0 30px 70px -28px rgba(16,33,59,.5),0 4px 14px rgba(16,33,59,.08)!important;overflow:hidden!important}
 body.inl.upx.sb4[data-inl="b"].inl-open .sb4-ai{display:flex!important;top:var(--pt,70px)!important;right:var(--pr,26px)!important;max-height:calc(100vh - var(--pt,70px) - 18px);transform-origin:top right;animation:inl-pop .2s cubic-bezier(.22,1,.36,1)}
@@ -5555,10 +5558,18 @@ span.r-pick{cursor:default}
   view.addEventListener('dragenter', () => { if (panel()) setOpen(true); });
   document.querySelectorAll('button[data-inl]').forEach(b => b.onclick = () => { setOpen(false); B.dataset.inl = b.dataset.inl; document.querySelectorAll('button[data-inl]').forEach(n => { const on = n === b; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); scrollTo(0, 0); });
   /* the full declaration, one click away in the one-row layouts */
-  const dp = document.createElement('div'); dp.className = 'inl-decp'; dp.hidden = true; dp.setAttribute('role', 'dialog'); dp.setAttribute('aria-label', 'Declaration'); dp.innerHTML = '<b>Declaration</b><p>We, HDFC Bank, confirm that the customer consents uploaded comply with applicable laws, TRAI regulations and directions. We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</p>'; B.appendChild(dp);
+  const dp = document.createElement('div'); dp.className = 'inl-decp'; dp.hidden = true; dp.setAttribute('role', 'dialog'); dp.setAttribute('aria-label', 'Declaration'); dp.innerHTML = '<b>Declaration</b><p>We, HDFC Bank, confirm that the customer consents uploaded comply with applicable laws, TRAI regulations and directions. We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</p><div class="inl-dbt"><button type="button" class="btn btn-sm" id="decNo">Cancel</button><button type="button" class="btn btn-sm btn-pri" id="decGo">Confirm and upload</button></div>'; B.appendChild(dp);
+  /* one-row layouts: no declaration segment. The Upload button asks for it, once, right where the user clicked */
+  const row = () => 'ad'.includes(B.dataset.inl), dec = $('#s4Dec'), go = $('#s4Go'); let sure = false;
+  let was = null; const keep = () => { const r = row(), flip = was !== null && was !== r; was = r; if ((r && !dec.checked) || (!r && flip && dec.checked)) { dec.checked = r; dec.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const ask = on => { dp.hidden = !on; if (on) { const r = go.getBoundingClientRect(), l = Math.max(12, Math.min(r.right - dp.offsetWidth, innerWidth - dp.offsetWidth - 12)); dp.style.left = l + 'px'; dp.style.top = r.bottom + 12 + 'px'; dp.style.setProperty('--ax', (r.left + r.width / 2 - l) + 'px'); $('#decGo').focus(); } };
+  document.addEventListener('click', e => { if (!row() || sure || !go.contains(e.target) || go.disabled) return; e.preventDefault(); e.stopImmediatePropagation(); ask(dp.hidden); }, true);
+  $('#decNo').onclick = () => { ask(false); go.focus(); };
+  $('#decGo').onclick = () => { ask(false); sure = true; go.click(); sure = false; setTimeout(keep, 1300); };
+  ['click', 'change'].forEach(t => document.addEventListener(t, () => setTimeout(keep, 0))); keep();
   const more = $('#decMore'), showD = on => { dp.hidden = !on; more.setAttribute('aria-expanded', String(on)); if (on) { const r = more.getBoundingClientRect(), l = Math.max(12, Math.min(r.left - 20, innerWidth - dp.offsetWidth - 12)); dp.style.left = l + 'px'; dp.style.top = r.bottom + 12 + 'px'; dp.style.setProperty('--ax', (r.left + r.width / 2 - l) + 'px'); } };
   more.onclick = e => { e.preventDefault(); e.stopPropagation(); showD(dp.hidden); };
-  document.addEventListener('click', e => { if (!dp.hidden && !dp.contains(e.target) && e.target !== more) showD(false); });
+  document.addEventListener('click', e => { if (!dp.hidden && !dp.contains(e.target) && e.target !== more && !$('#s4Go').contains(e.target)) showD(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { showD(false); more.focus(); } });
   /* a file dragged anywhere on the page: one clear target */
   const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; B.appendChild(ov);
