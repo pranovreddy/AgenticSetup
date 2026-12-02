@@ -57,8 +57,16 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .cta:hover{background:#1d54d6;transform:translateY(-1px)}
 .cta:active{transform:scale(.98)}
 .cta+.cta{margin-top:8px}
-.cta.done{background:var(--r-low-soft);color:var(--r-low);box-shadow:none}
-.cta-note{margin:8px 0 0;font-size:12px;color:var(--s-muted);text-align:center}
+.cta[disabled]{cursor:default;transform:none;background:#5d86ea;box-shadow:none}
+.cta .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* once submitted, the action becomes a status line; it cannot be taken back from here */
+.cta-done{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:10px;background:var(--r-low-soft);color:var(--r-low);font-size:14px;font-weight:600;line-height:1.3}
+.cta-done+.cta,.cta+.cta-done,.cta-done+.cta-done{margin-top:8px}
+.cta-done svg.i{margin-top:1px}
+.cta-done small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--s-ink2)}
+.frow.done .tile{background:var(--r-low-soft);color:var(--r-low)}
+.frow.done .ft{color:var(--s-ink2)}
 .fgrp{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .fgrp::after{content:"";flex:1;height:1px;background:var(--s-line)}
 .fgrp.crit{color:var(--r-crit)} .fgrp.med{color:var(--r-med)}
@@ -562,7 +570,23 @@ sim.on("tick", draw); draw();
 
 // ───────────────────────────── STATE ─────────────────────────────
 const hidden = new Set();          // hidden node types
-const actioned = new Set();       // prototype only: actions marked as taken in this visit
+const actioned = new Map();       // prototype only: action key -> "pending" | "done"; nothing is sent anywhere, and it resets on reload
+// what the panel says once an action has been submitted
+const ACTION_DONE = {
+  "Block and escalate": "Sent for approval",
+  "Block new registrations under this PAN": "Sent for approval",
+  "Escalate any new entity registered by this director": "Escalation raised",
+  "Send for manual review": "Sent for manual review",
+  "Treat any new entity with this director as elevated risk": "Director flagged as elevated risk",
+  "Run enhanced due diligence": "Due diligence requested",
+  "Continue standard onboarding": "Standard onboarding confirmed",
+};
+function submitAction(k) {
+  if (actioned.has(k)) return;
+  const redraw = () => { const y = det.scrollTop; renderDetail(); det.scrollTop = y; };
+  actioned.set(k, "pending"); redraw();
+  setTimeout(() => { actioned.set(k, "done"); redraw(); }, 1400);
+}
 const MAIN_ACTIONS = TIERS.flatMap(t => nodes.filter(n => tier(n) === t.k && t.k !== "low" && ACTIONS[n.id]).flatMap(n => ACTIONS[n.id].map(a => [n, a])));
 let mode = null;                   // null | {kind:"node",id} | {kind:"tier",k} | {kind:"finding",i}
 
@@ -622,9 +646,9 @@ $("riskList").addEventListener("click", e => {
   apply();
 });
 det.addEventListener("click", e => {
-  const b = e.target.closest("[data-node],[data-close],[data-more],[data-finding],[data-tab]"); if (!b) return;
+  const b = e.target.closest("[data-node],[data-close],[data-more],[data-finding],[data-act]"); if (!b) return;
   if (b.dataset.node) selectNode(b.dataset.node);
-  else if (b.dataset.tab) { const k = b.dataset.tab; actioned.has(k) ? actioned.delete(k) : actioned.add(k); renderDetail(); }
+  else if (b.dataset.act) submitAction(b.dataset.act);
   else if (b.dataset.finding !== undefined) {
     const i = +b.dataset.finding;
     mode = mode?.kind === "finding" && mode.i === i ? null : { kind:"finding", i };
@@ -648,7 +672,8 @@ function renderDetail() {
       return `<button class="frow ${c}${on ? " on" : ""}" data-finding="${i}" aria-pressed="${on}"><span class="tile">${icon(f.ic)}</span><span class="ft">${esc(f.t)}<small>${esc(f.s)}</small></span><svg class="i loc" viewBox="0 0 24 24" aria-hidden="true"><title>${on ? "Shown on the graph" : "Show on the graph"}</title><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/>${on ? `<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>` : ""}</svg></button>`; };
     const grp = (sev, label, c) => { const rows = FINDINGS.map((f, i) => f.sev === sev ? frow(f, i) : "").filter(Boolean);
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
-    const arow = ([n, t]) => `<button class="frow ${["critical", "blacklisted"].includes(tier(n)) ? "crit" : "med"}" data-node="${n.id}"><span class="tile">${icon(n.type)}</span><span class="ft">${esc(t)}<small>${esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0])} · ${TYPES[n.type].label}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    const arow = ([n, t]) => { const done = actioned.get(n.id + ":" + ACTIONS[n.id].indexOf(t)) === "done", who = esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0]);
+      return `<button class="frow ${done ? "done" : ["critical", "blacklisted"].includes(tier(n)) ? "crit" : "med"}" data-node="${n.id}"><span class="tile">${done ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>` : icon(n.type)}</span><span class="ft">${esc(t)}<small>${done ? esc(ACTION_DONE[t] || "Submitted") + " · " + who : who + " · " + TYPES[n.type].label}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; };
     const agrp = (keys, label, c) => { const rows = MAIN_ACTIONS.filter(([n]) => keys.includes(tier(n))).map(arow);
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
     const head = (t, n, cls) => `<div class="fhd ${cls}"><h2 class="dtitle">${t}</h2><span class="fcount">${n}</span></div>`;
@@ -680,9 +705,10 @@ function renderDetail() {
   const text = tidy(d.desc), long = text.length > 170;
   h += `<div class="sec"><h6>Analysis</h6><p class="${long ? "clamp" : ""}">${esc(text)}</p>${long ? `<button class="more" data-more="1">Read more</button>` : ""}</div>`;
   if (ACTIONS[d.id]) {
-    const done = ACTIONS[d.id].every((a, i) => actioned.has(d.id + ":" + i));
-    h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, on = actioned.has(k);
-      return `<button class="cta${on ? " done" : ""}" data-tab="${k}" aria-pressed="${on}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M5 12.5l4.5 4.5L19 7.5" : "M5 12h14M13 6l6 6-6 6"}"/></svg>${esc(a)}</button>`; }).join("")}${done ? `<p class="cta-note">Marked as done. Select again to undo.</p>` : ""}</div>`;
+    h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, st = actioned.get(k);
+      if (st === "done") return `<div class="cta-done" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(ACTION_DONE[a] || "Submitted")}<small>${esc(a)}</small></span></div>`;
+      if (st === "pending") return `<button class="cta" disabled aria-busy="true"><span class="spin"></span>Submitting…</button>`;
+      return `<button class="cta" data-act="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${esc(a)}</button>`; }).join("")}</div>`;
   }
 
   const conns = adj.get(d.id).map(id => byId.get(id));
