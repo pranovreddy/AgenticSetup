@@ -51,7 +51,9 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .fcount{font-size:12px;font-weight:600;color:var(--s-blue);background:var(--s-white);border:1px solid #cfdcfb;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
 .fhd.next{margin-top:30px;padding-top:22px;border-top:1px solid var(--s-line)}
 /* the recommended action in a node's profile: the one primary button on the panel */
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:9px 14px;border:0;border-radius:10px;cursor:pointer;
+.sec p.act-ctx{margin:0 0 12px;color:var(--s-ink)}
+.cta+.act-ctx,.cta-done+.act-ctx{margin-top:16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;border:0;border-radius:10px;cursor:pointer;
   background:var(--s-blue);color:#fff;font-size:14px;font-weight:600;line-height:1.3;text-align:center;
   box-shadow:0 10px 22px -12px rgba(37,99,235,.75);transition:transform .15s var(--ease-out),background .15s}
 .cta:hover{background:#1d54d6;transform:translateY(-1px)}
@@ -581,6 +583,16 @@ const ACTION_DONE = {
   "Run enhanced due diligence": "Due diligence requested",
   "Continue standard onboarding": "Standard onboarding confirmed",
 };
+// in a node's profile each action is one sentence of context plus a short button that is the action itself
+const ACTION_UI = {
+  "Block and escalate": { ctx:"Shell risk score is in the critical band. Block this enterprise and escalate it.", btn:"Block and escalate" },
+  "Block new registrations under this PAN": { ctx:"One entity under this PAN is blacklisted. Block any new registration under it.", btn:"Block PAN" },
+  "Escalate any new entity registered by this director": { ctx:"This director sits on a critical and a blacklisted enterprise. Escalate any new entity they register.", btn:"Escalate director" },
+  "Send for manual review": { ctx:"Shell risk score is in the high band. Send this enterprise for manual review.", btn:"Send for review" },
+  "Treat any new entity with this director as elevated risk": { ctx:"This director spans three enterprises, from medium to critical. Treat any new entity with them as elevated risk.", btn:"Flag director" },
+  "Run enhanced due diligence": { ctx:"Shell risk score is in the medium band. Run enhanced due diligence on this enterprise.", btn:"Request due diligence" },
+  "Continue standard onboarding": { ctx:"Shell risk score is low and all identity checks pass. Standard onboarding can continue.", btn:"Confirm onboarding" },
+};
 function submitAction(k) {
   if (actioned.has(k)) return;
   const redraw = () => { const y = det.scrollTop; renderDetail(); det.scrollTop = y; };
@@ -707,8 +719,9 @@ function renderDetail() {
   if (ACTIONS[d.id]) {
     h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, st = actioned.get(k);
       if (st === "done") return `<div class="cta-done" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(ACTION_DONE[a] || "Submitted")}<small>${esc(a)}</small></span></div>`;
-      if (st === "pending") return `<button class="cta" disabled aria-busy="true"><span class="spin"></span>Submitting…</button>`;
-      return `<button class="cta" data-act="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${esc(a)}</button>`; }).join("")}</div>`;
+      const ui = ACTION_UI[a] || { ctx:a, btn:a }, ctx = `<p class="act-ctx">${esc(ui.ctx)}</p>`;
+      if (st === "pending") return ctx + `<button class="cta" disabled aria-busy="true"><span class="spin"></span>Submitting…</button>`;
+      return ctx + `<button class="cta" data-act="${k}">${esc(ui.btn)}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`; }).join("")}</div>`;
   }
 
   const conns = adj.get(d.id).map(id => byId.get(id));
