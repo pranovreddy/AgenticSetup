@@ -800,7 +800,7 @@ function renderDetail() {
     const agrp = ([g, label, c]) => { const rows = MAIN_ACTIONS.filter(([, a]) => a.g === g).map(arow(c));
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
     const head = (t, n, cls, info) => `<div class="fhd ${cls}"><h2 class="dtitle">${t}</h2><span class="fcount">${n}</span>${info ? infoTip(...info) : ""}</div>`;
-    det.innerHTML = head("Key findings", FINDINGS.length, "", FINDINGS_INFO) + grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
+    det.innerHTML = head("Key Signals", FINDINGS.length, "", FINDINGS_INFO) + grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
       + head("Recommended actions", MAIN_ACTIONS.length, "next") + GROUPS.map(agrp).join("");
     return;
   }
