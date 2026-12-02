@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance · Hierarchy Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#EEF1F6;--panel:#FFFFFF;--card2:#F4F7FD;--line:#E4E8F0;--line2:#DCE6F8;
+  --pri:#2563EB;--pri2:#1D4ED8;--pridim:#EEF4FF;
+  --text:#0B1A33;--muted:#5C6781;--dim:#8590A8;
+  --ok:#15814C;--okbg:#E0F1E7;--bad:#DC2626;
+  --f:"Geist",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;
+  --rad:12px;--sh:0 4px 8px rgba(11,26,51,.06),0 1px 2px rgba(11,26,51,.04);
+  --sbw:220px;--tbh:56px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,select{font-family:inherit}
+
+/* page chrome */
+.doc-bar{position:sticky;top:0;z-index:40;background:rgba(238,241,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.doc-bar h1{font-size:15px;margin:0;font-weight:650}
+.doc-bar .tag{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.55px;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:#fff}
+.doc-bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.doc-bar nav a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.doc-bar nav a:hover,.doc-bar nav a.on{border-color:var(--pri);color:var(--pri);background:var(--pridim)}
+.doc-wrap{max-width:1320px;margin:0 auto;padding:20px 24px 48px}
+
+/* low-fi (kept below) */
+.opt{margin-bottom:40px;scroll-margin-top:72px}
+.opt-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.opt-h .n{width:28px;height:28px;border-radius:8px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.opt-h h2{font-size:17px;margin:0;font-weight:650}
+.opt-h .p{font-size:12px;color:var(--muted)}
+.opt-note{font-size:12.5px;color:var(--muted);margin:0 0 14px 40px;max-width:780px}
+.frame{border:1px solid var(--line);border-radius:var(--rad);background:#fff;padding:14px;box-shadow:var(--sh)}
+.wf{display:flex;flex-direction:column;gap:11px}
+.box{border:1.5px dashed #B9C2D6;border-radius:10px;background:#F7F9FC;padding:11px 13px}
+.box.solid{border-style:solid;border-color:var(--line2)}
+.box.hero{background:linear-gradient(150deg,#E9F0FF,#F7F9FC);border-color:#C4D5F7}
+.box.faint{background:#FBFCFE}
+.lbl{font-family:var(--f-mono);font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:7px}
+.big{font-size:20px;font-weight:650;letter-spacing:-.4px}
+.big.xl{font-size:28px}
+.sm{font-size:11.5px;color:var(--muted)}
+.rowg{display:grid;gap:11px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.split{display:flex;gap:12px;flex-wrap:wrap}
+.split>*{flex:1;min-width:110px}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff}
+.pill.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tabbar{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.tab{font-size:12.5px;font-weight:600;color:var(--muted);padding:9px 14px;border-bottom:2px solid transparent}
+.tab.on{color:var(--text);border-bottom-color:var(--text)}
+.chart{height:100px;display:flex;align-items:flex-end;gap:5px;padding-top:6px}
+.chart i{flex:1;background:linear-gradient(180deg,#9DBBF6,#DCE7FA);border-radius:4px 4px 0 0;display:block}
+.hbar{height:8px;border-radius:999px;background:linear-gradient(90deg,#2563EB,#9DBBF6);margin:6px 0}
+.tbl{border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.tbl .tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;font-size:11px;color:var(--muted)}
+.tbl .tr+.tr{border-top:1px solid var(--line2)}
+.tbl .tr.h{background:#F2F5FB;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.tbl .tr>div{padding:7px 9px}
+.ribbon{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.ribbon>div{padding:10px 12px}.ribbon>div+div{border-left:1px solid var(--line2)}
+.muted-note{font-size:11px;color:var(--dim);font-style:italic}
+.legend{margin:10px 0 0 40px;font-size:11.5px;color:var(--muted)}
+.zone-label{font-size:10.5px;font-weight:700;color:var(--pri);text-transform:uppercase;letter-spacing:.5px;font-family:var(--f-mono);margin:2px 0 -2px}
+
+/* ===== High-fid Option 2 ===== */
+.hf-intro{margin-bottom:16px}
+.hf-intro h2{font-size:20px;font-weight:650;margin:0 0 6px}
+.hf-intro p{margin:0;font-size:13px;color:var(--muted);max-width:720px}
+.hf-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:11px;font-weight:700;margin-bottom:10px}
+.hf-shell{display:grid;grid-template-columns:var(--sbw) 1fr;height:min(920px,calc(100vh - 100px));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 12px 40px rgba(11,26,51,.08)}
+.hf-sb{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.hf-sb-brand{padding:14px 14px;border-bottom:1px solid #EEF1F6;font-weight:700;font-size:14px;color:var(--text)}
+.hf-sb-brand span{display:block;font-size:10.5px;font-weight:500;color:var(--dim);margin-top:2px}
+.hf-sb-sec{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:14px 14px 6px}
+.hf-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px;font-weight:500;color:#1F2A44;border-left:3px solid transparent;cursor:default}
+.hf-nav.on{background:var(--pridim);color:var(--pri);border-left-color:var(--pri);padding-left:21px;font-weight:600}
+.hf-nav svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8}
+.hf-main{display:grid;grid-template-rows:var(--tbh) 1fr;min-width:0;min-height:0}
+.hf-tb{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:12px}
+.hf-tb b{font-size:13px;font-weight:650}
+.hf-tb .sp{flex:1}
+.hf-tb .org{display:flex;align-items:center;gap:8px;font-size:12px}
+.hf-tb .ava{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563EB,#1E3A8A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.hf-page{overflow:auto;padding:18px 20px 28px;min-height:0}
+.hf-ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.hf-ph h1{font-size:26px;font-weight:600;letter-spacing:-.6px;margin:0;line-height:1.15}
+.hf-ph .sub{font-size:12.5px;color:var(--muted);margin-top:5px;max-width:560px}
+.hf-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border:0;border-radius:11px;background:linear-gradient(180deg,#2F6BF0,#1D4ED8);color:#fff;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(29,78,216,.35);flex-shrink:0}
+.hf-btn svg{width:13px;height:13px}
+
+.hf-hero{background:linear-gradient(165deg,#EEF4FF 0%,#FFFFFF 58%);border:1px solid rgba(37,99,235,.14);box-shadow:var(--sh);border-radius:var(--rad);padding:20px 22px;margin-bottom:14px}
+.hf-hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.hf-k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hf-v{font-size:34px;font-weight:650;letter-spacing:-.7px;line-height:1.1;margin-top:6px}
+.hf-v .u{font-size:14px;font-weight:500;color:var(--muted);margin-left:2px}
+.hf-delta{display:inline-flex;margin-top:8px;font-size:12px;font-weight:600;color:var(--ok)}
+.hf-side{text-align:right}
+.hf-side .hf-v{font-size:24px}
+.hf-proj{display:inline-flex;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);font-size:11.5px;font-weight:650}
+.hf-phase-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.hf-phase-flow .fk{font-size:11.5px;color:var(--muted);font-weight:500}
+.hf-phase-flow .fv{font-size:16px;font-weight:650;margin-top:3px}
+.hf-phase-flow .fd{font-size:11px;color:var(--dim);margin-top:2px}
+
+.hf-dim-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:0 0 12px;border-bottom:1px solid var(--line);background:transparent}
+.hf-dim-tab{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
+.hf-dim-tab .amt{font-family:var(--f-mono);font-size:11px;font-weight:500;color:var(--muted)}
+.hf-dim-tab.on{border-bottom-color:#0B1A33;color:#0B1A33}
+.hf-dim-tab.on .amt{color:var(--ok)}
+.hf-dim-tab:hover:not(.on){color:var(--text)}
+
+.hf-filters{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hf-filters-l{display:flex;flex-wrap:wrap;gap:8px}
+.hf-sel{height:32px;min-width:120px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:11.5px;font-weight:600;padding:0 10px;cursor:pointer}
+.hf-ref{font-size:11.5px;color:var(--dim)}
+.hf-ref b{font-weight:600;color:var(--muted)}
+
+.hf-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.hf-tile{background:var(--panel);border:1px solid rgba(0,0,0,.07);box-shadow:var(--sh);border-radius:var(--rad);padding:14px 15px}
+.hf-tile .k{font-family:var(--f-mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hf-tile .k i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:middle}
+.hf-tile .v{font-size:20px;font-weight:650;letter-spacing:-.3px;margin-top:6px}
+.hf-tile .d{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+.hf-charts{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px}
+.hf-card{background:var(--panel);border:1px solid rgba(0,0,0,.07);box-shadow:var(--sh);border-radius:var(--rad);overflow:hidden}
+.hf-card-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hf-card-h h3{margin:0;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
+.hf-card-h h3 svg{width:18px;height:18px;padding:3px;border-radius:6px;background:var(--pridim);color:var(--pri);stroke:currentColor;fill:none;stroke-width:2}
+.hf-card-h .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.hf-card-b{padding:12px 14px 16px}
+.hf-ech{width:100%;height:220px}
+.hf-link{border:0;background:transparent;color:var(--pri);font-family:var(--f-mono);font-size:10px;font-weight:800;letter-spacing:.3px;cursor:pointer}
+
+.hf-table-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hf-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.hf-table th,.hf-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+.hf-table th{font-family:var(--f-mono);font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;background:var(--card2)}
+.hf-table td.num{text-align:right;font-family:var(--f-mono);font-size:11.5px}
+.hf-table tbody tr:last-child td{border-bottom:0}
+.hf-table tbody tr:hover{background:#F8FAFD}
+.hf-map b{display:block;font-size:12.5px;font-weight:650}
+.hf-map span{font-size:11px;color:var(--muted)}
+
+.hf-zone{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);font-weight:700;margin:4px 0 10px}
+.hf-drivers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hf-driver{background:var(--panel);border:1px solid rgba(0,0,0,.07);box-shadow:var(--sh);border-radius:var(--rad);padding:14px 14px 12px;min-height:148px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hf-driver::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,#2563EB)}
+.hf-driver.refresh{--accent:#F59E0B}
+.hf-driver.base{--accent:#2563EB}
+.hf-driver.acq{--accent:#1D4ED8}
+.hf-driver.scrub{--accent:#64748B}
+.hf-driver-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hf-driver .k{font-family:var(--f-mono);font-size:9px;letter-spacing:.75px;text-transform:uppercase;color:var(--dim);font-weight:700;line-height:1.3}
+.hf-driver .k span{display:block;font-family:var(--f);font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500;margin-top:2px}
+.hf-driver .mini{height:26px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:10.5px;font-weight:600;color:var(--muted);padding:0 7px}
+.hf-driver .v{font-size:22px;font-weight:650;letter-spacing:-.4px;margin-top:10px;line-height:1.1}
+.hf-driver .v .u{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.hf-driver .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.hf-driver .viz{margin-top:12px}
+.hf-driver .d{font-size:11px;color:var(--muted);margin-top:auto;padding-top:10px;line-height:1.35}
+.hf-driver .d b{color:var(--text);font-weight:650}
+.hf-comp{display:flex;height:7px;border-radius:999px;overflow:hidden;background:#EEF2F7}
+.hf-comp i{display:block;height:100%}
+.hf-leg{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px;font-size:11px;color:var(--muted)}
+.hf-leg b{color:var(--text);font-weight:650}
+.hf-dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+.hf-stairs{display:flex;align-items:flex-end;gap:5px;height:36px}
+.hf-stairs .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.hf-stairs .bar{width:100%;border-radius:4px 4px 2px 2px;background:#FDE68A;min-height:4px}
+.hf-stairs .col.on .bar{background:#F59E0B}
+.hf-stairs .col:not(.on) .bar{opacity:.55}
+.hf-stairs .lbl{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hf-stairs .col.on .lbl{color:#B45309}
+.hf-meter{height:7px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+.hf-meter i{display:block;height:100%;width:54%;border-radius:999px;background:linear-gradient(90deg,#94A3B8,#64748B)}
+
+@media(max-width:980px){
+  .hf-shell{grid-template-columns:1fr;height:auto}
+  .hf-sb{display:none}
+  .hf-charts,.hf-tiles,.hf-drivers,.hf-phase-flow{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .c3,.c4,.ribbon,.hf-tiles,.hf-drivers,.hf-charts,.hf-phase-flow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="doc-bar">
+  <h1>Finance — Hierarchy Wireframes</h1>
+  <span class="tag">Option 2 · high-fid</span>
+  <nav>
+    <a href="#hf2" class="on">High-fid · Money vs Drivers</a>
+    <a href="#o1">Low-fi 1</a>
+    <a href="#o2">Low-fi 2</a>
+    <a href="#o3">Low-fi 3</a>
+  </nav>
+</header>
+
+<div class="doc-wrap">
+
+  <!-- ========== HIGH-FID OPTION 2 ========== -->
+  <section id="hf2" style="scroll-margin-top:72px;margin-bottom:48px">
+    <div class="hf-intro">
+      <div class="hf-badge">Selected approach · High fidelity</div>
+      <h2>Option 2 — Money vs Drivers</h2>
+      <p>Zone A is the uninterrupted payable analysis. Zone B compresses operational drivers into a 4-tile band with per-tile period selectors — no long chip rows, no competing full-width cards.</p>
+    </div>
+
+    <div class="hf-shell">
+      <aside class="hf-sb">
+        <div class="hf-sb-brand">ConsentOS<span>HDFC Bank Group</span></div>
+        <div class="hf-sb-sec">Workspace</div>
+        <div class="hf-nav"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</div>
+        <div class="hf-sb-sec">Operate</div>
+        <div class="hf-nav"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Migration</div>
+        <div class="hf-nav on"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Finance</div>
+        <div class="hf-nav"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>GTM Partners</div>
+      </aside>
+
+      <div class="hf-main">
+        <header class="hf-tb">
+          <b>Finance</b>
+          <div class="sp"></div>
+          <div class="org"><div class="ava">HB</div><div><b style="display:block;font-size:12px">HDFC Bank Group</b><span style="font-size:10.5px;color:var(--dim)">Principal Entity</span></div></div>
+        </header>
+
+        <div class="hf-page">
+          <div class="hf-ph">
+            <div>
+              <h1>Finance</h1>
+              <p class="sub">Payable analytics · April 2026 · download CSVs to process invoices in your accounting system</p>
+            </div>
+            <button class="hf-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export Report
+            </button>
+          </div>
+
+          <!-- ZONE A · MONEY -->
+          <div class="hf-zone">Zone A · Money</div>
+
+          <section class="hf-hero">
+            <div class="hf-hero-top">
+              <div>
+                <div class="hf-k">Payable this month · April 2026</div>
+                <div class="hf-v">₹3.45<span class="u">Cr</span></div>
+                <div class="hf-delta">▲ 8.4% vs March · ▲ 14.6% YoY</div>
+              </div>
+              <div class="hf-side">
+                <div class="hf-k">YTD payable</div>
+                <div class="hf-v">₹14.70<span class="u">Cr</span></div>
+                <div class="hf-proj">Projection for FY27: ₹44.1 Cr</div>
+              </div>
+            </div>
+            <div class="hf-phase-flow">
+              <div><div class="fk">Migration</div><div class="fv">₹1.46 Cr</div><div class="fd">42.3% of payable</div></div>
+              <div><div class="fk">Acquisition</div><div class="fv">₹1.18 Cr</div><div class="fd">34.2% of payable</div></div>
+              <div><div class="fk">Refresh</div><div class="fv">₹0.31 Cr</div><div class="fd">9.0% of payable</div></div>
+              <div><div class="fk">Scrubbing</div><div class="fv">₹0.50 Cr</div><div class="fd">14.5% of payable</div></div>
+            </div>
+          </section>
+
+          <div class="hf-dim-tabs" role="tablist">
+            <button class="hf-dim-tab on" type="button"><span>By phase</span><span class="amt">₹3.45 Cr</span></button>
+            <button class="hf-dim-tab" type="button"><span>By Brand</span><span class="amt">₹3.45 Cr</span></button>
+            <button class="hf-dim-tab" type="button"><span>By LoB</span><span class="amt">₹3.45 Cr</span></button>
+            <button class="hf-dim-tab" type="button"><span>By GTM</span><span class="amt">₹3.45 Cr</span></button>
+          </div>
+
+          <div class="hf-filters">
+            <div class="hf-filters-l">
+              <select class="hf-sel"><option>April 2026</option><option>March 2026</option></select>
+              <select class="hf-sel"><option>All brands</option></select>
+              <select class="hf-sel"><option>All LoBs</option></select>
+              <select class="hf-sel"><option>All phases</option></select>
+              <select class="hf-sel"><option>All GTM partners</option></select>
+            </div>
+            <div class="hf-ref">Last refreshed <b>today · 09:14 IST</b></div>
+          </div>
+
+          <div class="hf-tiles">
+            <div class="hf-tile"><div class="k"><i style="background:#1E3A8A"></i>Migration</div><div class="v">₹1.46 Cr</div><div class="d">18.25M consents × ₹0.80</div></div>
+            <div class="hf-tile"><div class="k"><i style="background:#2563EB"></i>Acquisition</div><div class="v">₹1.18 Cr</div><div class="d">9.84M consents × ₹1.20</div></div>
+            <div class="hf-tile"><div class="k"><i style="background:#93C5FD"></i>Refresh</div><div class="v">₹0.31 Cr</div><div class="d">4.77M consents × ₹0.65</div></div>
+            <div class="hf-tile"><div class="k"><i style="background:#3B82F6"></i>Scrubbing</div><div class="v">₹0.50 Cr</div><div class="d">12.5M messages × ₹0.40</div></div>
+          </div>
+
+          <div class="hf-charts">
+            <div class="hf-card">
+              <div class="hf-card-h">
+                <div><h3><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Month-wise comparison</h3><div class="sub">Payable by month · all phases</div></div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <select class="hf-sel" style="min-width:110px"><option>All phases</option><option>Migration</option></select>
+                  <button class="hf-link" type="button">CSV</button>
+                </div>
+              </div>
+              <div class="hf-card-b"><div class="hf-ech" id="hf-month"></div></div>
+            </div>
+            <div class="hf-card">
+              <div class="hf-card-h">
+                <div><h3><svg viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>By Brand</h3><div class="sub">Payable share · April 2026</div></div>
+                <button class="hf-link" type="button">CSV</button>
+              </div>
+              <div class="hf-card-b"><div class="hf-ech" id="hf-break"></div></div>
+            </div>
+          </div>
+
+          <div class="hf-card" style="margin-bottom:18px">
+            <div class="hf-card-h">
+              <div><h3><svg viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Brand breakdown</h3><div class="sub">Phase-wise payable by brand</div></div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="hf-sel" style="width:160px" placeholder="Search…" value="" />
+                <button class="hf-link" type="button">Download CSV</button>
+              </div>
+            </div>
+            <div class="hf-card-b" style="padding-top:0">
+              <div class="hf-table-wrap">
+                <table class="hf-table">
+                  <thead><tr><th>Brand</th><th class="num">Migration</th><th class="num">Acquisition</th><th class="num">Refresh</th><th class="num">Scrubbing</th><th class="num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td><div class="hf-map"><b>HDFC Bank</b><span>8 LoBs</span></div></td><td class="num">₹0.96 Cr</td><td class="num">₹0.78 Cr</td><td class="num">₹0.20 Cr</td><td class="num">₹0.33 Cr</td><td class="num"><b>₹2.27 Cr</b></td></tr>
+                    <tr><td><div class="hf-map"><b>HDFC Life</b><span>4 LoBs</span></div></td><td class="num">₹0.22 Cr</td><td class="num">₹0.18 Cr</td><td class="num">₹0.05 Cr</td><td class="num">₹0.08 Cr</td><td class="num"><b>₹0.53 Cr</b></td></tr>
+                    <tr><td><div class="hf-map"><b>HDFC ERGO</b><span>5 LoBs</span></div></td><td class="num">₹0.16 Cr</td><td class="num">₹0.13 Cr</td><td class="num">₹0.03 Cr</td><td class="num">₹0.05 Cr</td><td class="num"><b>₹0.37 Cr</b></td></tr>
+                    <tr><td><div class="hf-map"><b>HDFC Securities</b><span>4 LoBs</span></div></td><td class="num">₹0.08 Cr</td><td class="num">₹0.06 Cr</td><td class="num">₹0.02 Cr</td><td class="num">₹0.03 Cr</td><td class="num"><b>₹0.19 Cr</b></td></tr>
+                    <tr><td><div class="hf-map"><b>HDFC AMC</b><span>3 LoBs</span></div></td><td class="num">₹0.04 Cr</td><td class="num">₹0.03 Cr</td><td class="num">₹0.01 Cr</td><td class="num">₹0.01 Cr</td><td class="num"><b>₹0.09 Cr</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZONE B · DRIVERS -->
+          <div class="hf-zone">Zone B · Drivers</div>
+          <div class="hf-drivers">
+            <article class="hf-driver refresh">
+              <div class="hf-driver-top">
+                <div class="k">Refresh due<span>Upcoming liability</span></div>
+                <select class="mini" aria-label="Refresh window">
+                  <option>7 days</option>
+                  <option selected>30 days</option>
+                  <option>90 days</option>
+                </select>
+              </div>
+              <div class="v">₹0.31<span class="u">Cr</span></div>
+              <div class="meta">4.77 Cr consents in window</div>
+              <div class="viz">
+                <div class="hf-stairs">
+                  <div class="col"><span class="bar" style="height:16%"></span><span class="lbl">7d</span></div>
+                  <div class="col on"><span class="bar" style="height:42%"></span><span class="lbl">30d</span></div>
+                  <div class="col"><span class="bar" style="height:100%"></span><span class="lbl">90d</span></div>
+                </div>
+              </div>
+              <div class="d">Compare 7 · 30 · 90 day horizons</div>
+            </article>
+            <article class="hf-driver base">
+              <div class="hf-driver-top">
+                <div class="k">Billed base<span>Already charged inventory</span></div>
+              </div>
+              <div class="v">92.5 Cr</div>
+              <div class="meta">Billable ₹18.40 Cr</div>
+              <div class="viz">
+                <div class="hf-comp"><i style="flex:89;background:#2563EB"></i><i style="flex:11;background:#93C5FD"></i></div>
+                <div class="hf-leg">
+                  <span><i class="hf-dot" style="background:#2563EB"></i>In <b>82.0 Cr</b></span>
+                  <span><i class="hf-dot" style="background:#93C5FD"></i>Out <b>10.5 Cr</b></span>
+                </div>
+              </div>
+              <div class="d">Opted-out still billed · <b>₹2.10 Cr</b></div>
+            </article>
+            <article class="hf-driver acq">
+              <div class="hf-driver-top">
+                <div class="k">Acquired<span>New consents</span></div>
+                <select class="mini" aria-label="Acquisition period">
+                  <option>Last day</option>
+                  <option>Last 7 days</option>
+                  <option selected>MTD</option>
+                  <option>Month</option>
+                </select>
+              </div>
+              <div class="v">6.1 Cr</div>
+              <div class="meta">Month to date · billable ₹0.73 Cr</div>
+              <div class="viz">
+                <div class="hf-comp"><i style="flex:85;background:#2563EB"></i><i style="flex:15;background:#93C5FD"></i></div>
+                <div class="hf-leg">
+                  <span><i class="hf-dot" style="background:#2563EB"></i>In <b>₹0.62</b></span>
+                  <span><i class="hf-dot" style="background:#93C5FD"></i>Out <b>₹0.11</b></span>
+                </div>
+              </div>
+              <div class="d">85% opted-in by volume</div>
+            </article>
+            <article class="hf-driver scrub">
+              <div class="hf-driver-top">
+                <div class="k">Scrubbed<span>Message traffic</span></div>
+                <select class="mini" aria-label="Scrubbing period">
+                  <option>Last day</option>
+                  <option>Last 7 days</option>
+                  <option selected>MTD</option>
+                  <option>Month</option>
+                </select>
+              </div>
+              <div class="v">68 Cr</div>
+              <div class="meta">Month to date · billable ₹0.27 Cr</div>
+              <div class="viz"><div class="hf-meter"><i></i></div></div>
+              <div class="d">54% of full-month scrub volume</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:8px 0 36px">
+  <p style="font-size:13px;color:var(--muted);max-width:760px;margin:0 0 24px">
+    Low-fi variants below for comparison. Dashed boxes = structure only.
+  </p>
+
+  <!-- ============ OPTION 1 ============ -->
+  <section class="opt" id="o1">
+    <div class="opt-h"><span class="n">1</span><h2>Now → Next → Explore</h2><span class="p">progressive disclosure · low-fi</span></div>
+    <p class="opt-note">Three tiers, each lighter than the one above. Phase split folds into the hero as a thin strip. Acquisition / Scrubbing / Billed base move behind a tab.</p>
+    <div class="frame wf">
+      <div class="zone-label">Tier 1 · Now</div>
+      <div class="box hero">
+        <div class="split" style="align-items:flex-start">
+          <div style="flex:2">
+            <div class="lbl">Payable this month · April 2026</div>
+            <div class="big xl">₹3.45 Cr</div>
+            <div class="sm">▲ 8.4% vs March · ▲ 14.6% YoY</div>
+          </div>
+          <div style="text-align:right"><div class="lbl">YTD</div><div class="big">₹14.7 Cr</div><div class="sm">Proj FY27 ₹44.1 Cr</div></div>
+        </div>
+        <div class="box faint" style="margin-top:12px;border-style:solid">
+          <div class="sm"><b>Phase split (inline strip):</b> Migration ₹1.46 · Acquisition ₹1.18 · Refresh ₹0.31 · Scrubbing ₹0.50</div>
+          <div class="hbar" style="background:linear-gradient(90deg,#1E3A8A 0 42%,#2563EB 42% 76%,#93C5FD 76% 85%,#3B82F6 85% 100%)"></div>
+        </div>
+      </div>
+      <div class="zone-label">Tier 2 · Next</div>
+      <div class="rowg c3">
+        <div class="box"><div class="lbl">Refresh · next 7d</div><div class="big">₹0.12 Cr</div><div class="sm">1.85 Cr consents</div></div>
+        <div class="box"><div class="lbl">Refresh · next 30d</div><div class="big">₹0.31 Cr</div><div class="sm">4.77 Cr consents</div></div>
+        <div class="box"><div class="lbl">Refresh · next 90d</div><div class="big">₹0.73 Cr</div><div class="sm">11.2 Cr consents</div></div>
+      </div>
+      <div class="zone-label">Tier 3 · Explore</div>
+      <div class="box solid">
+        <div class="tabbar"><span class="tab on">Breakdown</span><span class="tab">Acquisition</span><span class="tab">Scrubbing</span><span class="tab">Billed base</span></div>
+        <div class="pillrow" style="margin:12px 0"><span class="pill on">By phase</span><span class="pill">By Brand</span><span class="pill">By LoB</span><span class="pill">By GTM</span></div>
+        <div class="rowg c2">
+          <div class="box"><div class="lbl">Month-wise</div><div class="chart"><i style="height:40%"></i><i style="height:52%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:100%"></i></div></div>
+          <div class="box"><div class="lbl">Breakdown</div><div class="hbar" style="width:90%"></div><div class="hbar" style="width:68%"></div><div class="hbar" style="width:44%"></div><div class="hbar" style="width:30%"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="legend">✔ Shortest rework · ✔ clear top-down weight · ✘ acq/scrub need a click</p>
+  </section>
+
+  <!-- ============ OPTION 2 LOW-FI ============ -->
+  <section class="opt" id="o2">
+    <div class="opt-h"><span class="n">2</span><h2>Money vs Drivers</h2><span class="p">two zones · low-fi sketch</span></div>
+    <p class="opt-note">Sketch version of the high-fid above. Use <a href="#hf2" style="color:var(--pri);font-weight:600">the high-fid mock</a> for visual review.</p>
+    <div class="frame wf">
+      <div class="zone-label">Zone A · Money</div>
+      <div class="box hero"><div class="lbl">Payable this month</div><div class="big xl">₹3.45 Cr</div><div class="sm">▲ 8.4% MoM · YTD ₹14.7 Cr · Proj FY27 ₹44.1 Cr</div></div>
+      <div class="box solid">
+        <div class="pillrow" style="margin-bottom:12px"><span class="pill on">By phase</span><span class="pill">By Brand</span><span class="pill">By LoB</span><span class="pill">By GTM</span></div>
+        <div class="rowg c4" style="margin-bottom:12px">
+          <div class="box faint"><div class="lbl">Migration</div><div class="big" style="font-size:16px">₹1.46</div></div>
+          <div class="box faint"><div class="lbl">Acquisition</div><div class="big" style="font-size:16px">₹1.18</div></div>
+          <div class="box faint"><div class="lbl">Refresh</div><div class="big" style="font-size:16px">₹0.31</div></div>
+          <div class="box faint"><div class="lbl">Scrubbing</div><div class="big" style="font-size:16px">₹0.50</div></div>
+        </div>
+        <div class="rowg c2">
+          <div class="box"><div class="lbl">Month-wise</div><div class="chart"><i style="height:40%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:100%"></i></div></div>
+          <div class="box"><div class="lbl">Breakdown + table</div><div class="hbar" style="width:88%"></div><div class="hbar" style="width:60%"></div><div class="hbar" style="width:38%"></div></div>
+        </div>
+      </div>
+      <div class="zone-label">Zone B · Drivers</div>
+      <div class="rowg c4">
+        <div class="box faint"><div class="lbl">Refresh due ▾ 30d</div><div class="big" style="font-size:18px">₹0.31 Cr</div><div class="sm">4.77 Cr consents</div></div>
+        <div class="box faint"><div class="lbl">Billed base</div><div class="big" style="font-size:18px">92.5 Cr</div><div class="sm">In 82 Cr · Out 10.5 Cr</div></div>
+        <div class="box faint"><div class="lbl">Acquired ▾ MTD</div><div class="big" style="font-size:18px">6.1 Cr</div><div class="sm">In/out + ₹</div></div>
+        <div class="box faint"><div class="lbl">Scrubbed ▾ MTD</div><div class="big" style="font-size:18px">68 Cr</div><div class="sm">₹0.27 Cr</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 3 ============ -->
+  <section class="opt" id="o3">
+    <div class="opt-h"><span class="n">3</span><h2>Snapshot + Workspace tabs</h2><span class="p">single switcher · low-fi</span></div>
+    <p class="opt-note">Slim hero + KPI ribbon stay pinned. Everything else lives under one tab bar.</p>
+    <div class="frame wf">
+      <div class="zone-label">Always visible</div>
+      <div class="box hero">
+        <div class="split"><div style="flex:2"><div class="lbl">Payable this month</div><div class="big xl">₹3.45 Cr</div></div>
+        <div style="text-align:right"><div class="sm">YTD ₹14.7 Cr</div><div class="sm">Proj FY27 ₹44.1 Cr</div></div></div>
+      </div>
+      <div class="ribbon">
+        <div><div class="lbl">Refresh 30d</div><div class="big" style="font-size:16px">₹0.31 Cr</div></div>
+        <div><div class="lbl">Acquired MTD</div><div class="big" style="font-size:16px">6.1 Cr</div></div>
+        <div><div class="lbl">Scrubbed MTD</div><div class="big" style="font-size:16px">68 Cr</div></div>
+        <div><div class="lbl">Billed base</div><div class="big" style="font-size:16px">92.5 Cr</div></div>
+      </div>
+      <div class="zone-label">Workspace</div>
+      <div class="box solid">
+        <div class="tabbar"><span class="tab on">Overview</span><span class="tab">Acquisition</span><span class="tab">Scrubbing</span><span class="tab">Refresh</span><span class="tab">Breakdown</span></div>
+        <div style="padding-top:14px">
+          <div class="rowg c4" style="margin-bottom:12px">
+            <div class="box faint"><div class="lbl">Migration</div><div class="big" style="font-size:15px">₹1.46</div></div>
+            <div class="box faint"><div class="lbl">Acquisition</div><div class="big" style="font-size:15px">₹1.18</div></div>
+            <div class="box faint"><div class="lbl">Refresh</div><div class="big" style="font-size:15px">₹0.31</div></div>
+            <div class="box faint"><div class="lbl">Scrubbing</div><div class="big" style="font-size:15px">₹0.50</div></div>
+          </div>
+          <div class="box"><div class="lbl">Month-wise payable</div><div class="chart"><i style="height:42%"></i><i style="height:50%"></i><i style="height:58%"></i><i style="height:68%"></i><i style="height:64%"></i><i style="height:100%"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="legend">✔ Shortest page · ✔ scales best · ✘ most rework</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const months=['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+  const totals=[2.36,2.48,2.57,2.66,2.74,2.82,2.93,3.00,3.07,3.14,3.19,3.45];
+  const peak=Math.max(...totals);
+  const tip={backgroundColor:'#fff',borderColor:'#E4E8F0',borderWidth:1,textStyle:{color:'#0B1A33',fontSize:12,fontFamily:'Geist'}};
+  const monthEl=document.getElementById('hf-month');
+  if(monthEl && window.echarts){
+    const c=echarts.init(monthEl);
+    c.setOption({
+      grid:{left:36,right:10,top:22,bottom:26},
+      tooltip:Object.assign({},tip,{trigger:'axis',formatter:p=>`<b>${p[0].axisValue}</b><br/>Payable: <b>₹${p[0].value.toFixed(2)} Cr</b>`}),
+      xAxis:{type:'category',data:months,axisTick:{show:false},axisLine:{lineStyle:{color:'#E4E8F0'}},axisLabel:{color:'#5C6781',fontSize:10}},
+      yAxis:{type:'value',splitLine:{lineStyle:{type:'dashed',color:'#E4E8F0'}},axisLabel:{color:'#8590A8',fontSize:10,formatter:v=>'₹'+v.toFixed(1)},axisLine:{show:false},axisTick:{show:false}},
+      series:[{type:'bar',barWidth:'48%',data:totals.map(v=>({
+        value:v,
+        itemStyle:{color:v===peak?{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#1D4ED8'},{offset:1,color:'#3B82F6'}]}:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'#93C5FD'},{offset:1,color:'#BFDBFE'}]},borderRadius:[4,4,0,0]}
+      })),label:{show:true,position:'top',formatter:p=>p.value===peak?'₹'+p.value.toFixed(2)+' Cr':'',color:'#1D4ED8',fontSize:10,fontWeight:700,fontFamily:'Geist Mono'}}]
+    });
+    window.addEventListener('resize',()=>c.resize());
+  }
+  const breakEl=document.getElementById('hf-break');
+  if(breakEl && window.echarts){
+    const rows=[
+      {n:'HDFC Bank',v:2.27},{n:'HDFC Life',v:0.53},{n:'HDFC ERGO',v:0.37},
+      {n:'HDFC Securities',v:0.19},{n:'HDFC AMC',v:0.09}
+    ].reverse();
+    const c=echarts.init(breakEl);
+    c.setOption({
+      grid:{left:8,right:52,top:6,bottom:6,containLabel:true},
+      tooltip:Object.assign({},tip,{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>`<b>${p[0].name}</b><br/>Payable: <b>₹${p[0].value.toFixed(2)} Cr</b>`}),
+      xAxis:{type:'value',show:false,max:v=>v.max*1.25},
+      yAxis:{type:'category',data:rows.map(r=>r.n),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#0B1A33',fontSize:11,fontFamily:'Geist'}},
+      series:[{type:'bar',barWidth:12,data:rows.map(r=>r.v),itemStyle:{color:{type:'linear',x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:'#1D4ED8'},{offset:1,color:'#60A5FA'}]},borderRadius:[0,6,6,0]},
+        label:{show:true,position:'right',formatter:p=>'₹'+p.value.toFixed(2),color:'#0B1A33',fontSize:10,fontFamily:'Geist Mono',fontWeight:600}}]
+    });
+    window.addEventListener('resize',()=>c.resize());
+  }
+  document.querySelectorAll('.hf-dim-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.hf-dim-tab').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
