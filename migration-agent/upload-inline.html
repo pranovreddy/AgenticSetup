@@ -1833,10 +1833,9 @@ html{color-scheme:only light!important}
 /* declaration: no box, just the checkbox and its text */
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 /* ===== right sidebar only ===== */
-body.rsb .sb4-ai .ux-step[data-ux="2"]{display:none!important}
-body.rsb .sb4-ai .s4-pips{display:none!important}
 body.rsb .sb4-ai .ux-steps{padding-top:20px!important}
-body.rsb .sb4-ai .s4-drop:not(.has){min-height:176px!important}
+/* the page uses the full width up to the bar, with the same gutter on both sides */
+body.rsb.upx.sb4 .agent{max-width:none!important;width:100%;margin:0!important;padding-left:26px!important;padding-right:0!important;column-gap:26px!important}
 .inl-decp{position:fixed;z-index:75;width:340px;padding:16px 18px 16px;border:1px solid #e3e8f1;border-radius:16px;background:#fff;color:#0f1a33;box-shadow:0 24px 56px -24px rgba(16,33,59,.42),0 2px 6px rgba(16,33,59,.06);animation:rsb-in .2s cubic-bezier(.22,1,.36,1)}
 .inl-decp[hidden]{display:none}
 @keyframes rsb-in{0%{opacity:0;transform:translateX(6px)}100%{opacity:1;transform:none}}
@@ -5402,20 +5401,8 @@ span.r-pick{cursor:default}
 
 <script>
 (() => {
-  const B = document.body, $ = s => document.querySelector(s), dec = $('#s4Dec'), go = $('#s4Go');
+  const B = document.body;
   B.classList.add('rsb');
-  /* the declaration is the confirm step of Upload, shown beside the button */
-  const dp = document.createElement('div'); dp.className = 'inl-decp'; dp.hidden = true; dp.setAttribute('role', 'dialog'); dp.setAttribute('aria-label', 'Declaration');
-  dp.innerHTML = '<b>Declaration</b><p>We, HDFC Bank, confirm that the customer consents uploaded comply with applicable laws, TRAI regulations and directions. We affirm the verification and accuracy of the uploaded consents and acknowledge that false declarations may lead to legal action.</p><div class="inl-dbt"><button type="button" class="btn btn-sm" id="decNo">Cancel</button><button type="button" class="btn btn-sm btn-pri" id="decGo">Confirm and upload</button></div>'; B.appendChild(dp);
-  let sure = false;
-  const keep = () => { if (!dec.checked) { dec.checked = true; dec.dispatchEvent(new Event('change', { bubbles: true })); } };
-  const ask = on => { dp.hidden = !on; if (on) { const r = go.getBoundingClientRect(), a = $('#sb4Ai').getBoundingClientRect(), top = Math.max(12, Math.min(r.bottom - dp.offsetHeight + 8, innerHeight - dp.offsetHeight - 12)); dp.style.left = Math.max(12, a.left - 14 - dp.offsetWidth) + 'px'; dp.style.top = top + 'px'; dp.style.setProperty('--ay', (r.top + r.height / 2 - top) + 'px'); $('#decGo').focus(); } };
-  document.addEventListener('click', e => { if (sure || !go.contains(e.target) || go.disabled) return; e.preventDefault(); e.stopImmediatePropagation(); ask(dp.hidden); }, true);
-  $('#decNo').onclick = () => { ask(false); go.focus(); };
-  $('#decGo').onclick = () => { ask(false); sure = true; go.click(); sure = false; setTimeout(keep, 1300); };
-  document.addEventListener('click', e => { if (!dp.hidden && !dp.contains(e.target) && !go.contains(e.target)) ask(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { ask(false); go.focus(); } });
-  ['click', 'change'].forEach(t => document.addEventListener(t, () => setTimeout(keep, 0))); keep();
   /* a file dragged anywhere on the page: one clear target */
   const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; B.appendChild(ov);
 })();
