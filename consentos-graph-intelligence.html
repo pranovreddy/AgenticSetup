@@ -407,12 +407,12 @@ const ACTIONS = {
 };
 
 const FINDINGS = [
-  { sev:"critical", ic:"director", t:"Coordinated shell network", s:"3 enterprises share one director", ids:["d1","e2","e3","e4"] },
-  { sev:"critical", ic:"address", t:"Address farm", s:"3 entities registered at a single address", ids:["a1","e2","e3","e4"] },
-  { sev:"critical", ic:"cta", t:"Blacklisted CTA domains", s:"3 blocked domains still used in active templates", ids:["cta1","cta2","cta3","e3","e4","e5"] },
-  { sev:"medium",   ic:"director", t:"Director Rajesh Kumar", s:"Spans across high and critical entities", ids:["d1","e3","e4"] },
-  { sev:"medium",   ic:"brand", t:"Brand impersonation confirmed", s:"YONO and Lotus365", ids:["b1","b2","cta2","e3","e5"] },
-  { sev:"medium",   ic:"template", t:"Template similarity", s:"Across 3 nominally independent entities", ids:["t1","e2","e3","e4"] },
+  { sev:"critical", ic:"director", t:"Coordinated shell network", s:"3 enterprises share one director", ids:["d1","e2","e3","e4"], pri:["d1"] },
+  { sev:"critical", ic:"address", t:"Address farm", s:"3 entities registered at a single address", ids:["a1","e2","e3","e4"], pri:["a1"] },
+  { sev:"critical", ic:"cta", t:"Blacklisted CTA domains", s:"3 blocked domains still used in active templates", ids:["cta1","cta2","cta3","e3","e4","e5"], pri:["cta1","cta2","cta3"] },
+  { sev:"medium",   ic:"director", t:"Director Rajesh Kumar", s:"Spans across high and critical entities", ids:["d1","e3","e4"], pri:["d1"] },
+  { sev:"medium",   ic:"brand", t:"Brand impersonation confirmed", s:"YONO and Lotus365", ids:["b1","b2","cta2","e3","e5"], pri:["b1","b2"] },
+  { sev:"medium",   ic:"template", t:"Template similarity", s:"Across 3 nominally independent entities", ids:["t1","e2","e3","e4"], pri:["t1"] },
 ];
 
 // ───────────────────────────── CONFIG ─────────────────────────────
@@ -619,15 +619,17 @@ function apply() {
     ids = new Set(nodes.filter(n => tier(n) === mode.k).map(n => n.id));
     lit = l => ids.has(l.source.id) && ids.has(l.target.id);
   } else if (mode?.kind === "finding") {
+    // a finding is about its primary node(s); the related nodes stay visible but only the primary and its links are highlighted
+    const pri = new Set(FINDINGS[mode.i].pri);
     ids = new Set(FINDINGS[mode.i].ids);
-    lit = l => ids.has(l.source.id) && ids.has(l.target.id);
+    lit = l => ids.has(l.source.id) && ids.has(l.target.id) && (pri.has(l.source.id) || pri.has(l.target.id));
   }
   const vis = d => !hidden.has(d.type);
   nodeSel.style("display", d => vis(d) ? null : "none")
     .classed("dim", d => ids && !ids.has(d.id))
     .classed("foc", d => ids && ids.has(d.id))
     .classed("sel", d => mode?.kind === "node" && mode.id === d.id)
-    .classed("hl", d => ids && mode.kind !== "node" && ids.has(d.id));
+    .classed("hl", d => ids && mode.kind !== "node" && ids.has(d.id) && (mode.kind !== "finding" || FINDINGS[mode.i].pri.includes(d.id)));
   linkSel.style("display", l => vis(l.source) && vis(l.target) ? null : "none")
     .classed("lit", l => ids && lit(l))
     .classed("dim", l => ids && !lit(l));
