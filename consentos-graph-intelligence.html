@@ -396,8 +396,8 @@ const LINKS = [
 
 // Recommended actions, taken from the AA team's own notes (score tiers and the "should be..." lines)
 const ACTIONS = {
-  e5:["Block and escalate"],
-  e4:["Block and escalate"],
+  e5:["Block"],
+  e4:["Block"],
   p2:["Block new registrations under this PAN"],
   d3:["Escalate any new entity registered by this director"],
   e3:["Send for manual review"],
@@ -583,7 +583,7 @@ const hidden = new Set();          // hidden node types
 const actioned = new Map();       // prototype only: action key -> "pending" | "done"; nothing is sent anywhere, and it resets on reload
 // what the panel says once an action has been submitted
 const ACTION_DONE = {
-  "Block and escalate": "Sent for approval",
+  "Block": "Sent for approval",
   "Block new registrations under this PAN": "Sent for approval",
   "Escalate any new entity registered by this director": "Escalation raised",
   "Send for manual review": "Sent for manual review",
@@ -593,7 +593,7 @@ const ACTION_DONE = {
 };
 // in a node's profile each action is one sentence of context plus a short button that is the action itself
 const ACTION_UI = {
-  "Block and escalate": { ctx:"Shell risk score is in the critical band. Block this enterprise and escalate it.", btn:"Block and escalate" },
+  "Block": { ctx:"Shell risk score is in the critical band. Block this enterprise.", btn:"Block" },
   "Block new registrations under this PAN": { ctx:"One entity under this PAN is blacklisted. Block any new registration under it.", btn:"Block PAN" },
   "Escalate any new entity registered by this director": { ctx:"This director sits on a critical and a blacklisted enterprise. Escalate any new entity they register.", btn:"Escalate director" },
   "Send for manual review": { ctx:"Shell risk score is in the high band. Send this enterprise for manual review.", btn:"Send for review" },
