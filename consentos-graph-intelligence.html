@@ -77,6 +77,9 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .frow.med .tile{background:var(--r-med-soft);color:var(--r-med)}
 .frow .go{color:#b6c0d2;transition:transform .2s var(--ease-out),color .15s}
 .frow:hover .go,.frow.on .go{color:var(--s-blue);transform:translateX(2px)}
+/* findings stay on this page and light up the graph, so they carry a locate mark, not a chevron */
+.frow .loc{color:#b6c0d2;transition:color .15s}
+.frow:hover .loc,.frow.on .loc{color:var(--s-blue)}
 
 /* graph canvas */
 .graph{position:relative;min-width:0;min-height:0;overflow:hidden;
@@ -619,7 +622,7 @@ const tidy = s => { const t = s.replace(/^(critical|blacklisted|high|suspicious|
 function renderDetail() {
   if (mode?.kind !== "node") {
     const frow = (f, i) => { const on = mode?.kind === "finding" && mode.i === i, c = f.sev === "critical" ? "crit" : "med";
-      return `<button class="frow ${c}${on ? " on" : ""}" data-finding="${i}" aria-pressed="${on}"><span class="tile">${icon(f.ic)}</span><span class="ft">${esc(f.t)}<small>${esc(f.s)}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; };
+      return `<button class="frow ${c}${on ? " on" : ""}" data-finding="${i}" aria-pressed="${on}"><span class="tile">${icon(f.ic)}</span><span class="ft">${esc(f.t)}<small>${esc(f.s)}</small></span><svg class="i loc" viewBox="0 0 24 24" aria-hidden="true"><title>${on ? "Shown on the graph" : "Show on the graph"}</title><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/>${on ? `<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>` : ""}</svg></button>`; };
     const grp = (sev, label, c) => { const rows = FINDINGS.map((f, i) => f.sev === sev ? frow(f, i) : "").filter(Boolean);
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
     const arow = ([n, t]) => `<button class="frow ${["critical", "blacklisted"].includes(tier(n)) ? "crit" : "med"}" data-node="${n.id}"><span class="tile">${icon(n.type)}</span><span class="ft">${esc(t)}<small>${esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0])} · ${TYPES[n.type].label}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
