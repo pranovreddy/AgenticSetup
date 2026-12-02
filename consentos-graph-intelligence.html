@@ -128,7 +128,12 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .nd .rdot{fill:var(--r-low-ring)}
 .nd.t-medium .rdot{fill:var(--r-med-ring)} .nd.t-high .rdot{fill:var(--r-high-ring)}
 .nd.t-critical .rdot{fill:var(--r-crit-ring)} .nd.t-blacklisted .rdot{fill:var(--r-black)}
-.tile .mono{font-weight:700;font-size:14px;letter-spacing:.03em;color:var(--s-ink)}
+.nd.nd.lt .disc.disc{fill:var(--s-blue)}
+.nd.ent.lt text.mono{fill:#fff}
+.nd .logo{pointer-events:none}
+.tile .mono{font-weight:700;font-size:14px;letter-spacing:.03em}
+.dh .tile.lt-t{background:var(--s-blue);color:#fff}
+.dh .tile.lg-t{background:var(--s-white);box-shadow:inset 0 0 0 1px var(--s-line2)}
 
 /* frosted bands along the top and bottom of the canvas: the graph blurs and fades as it passes behind the
    logo, page name, controls and highlight chips instead of colliding with them */
@@ -432,6 +437,16 @@ const IC = .6;                                                            // ico
 const ICDY = { complaint: 4.5 };                                          // sits lower inside the triangle
 const GLYPH = { complaint: "M12 7.5v6M12 17h.01" };                       // the triangle is the shape, so only the mark goes inside
 const typeGlyph = k => `<svg class="tg" viewBox="-27 -23 54 46" aria-hidden="true"><path class="b" d="${k === "enterprise" ? circ(19) : SHAPE[k]}"/><path class="g" stroke-width="${1.9 / .62}" transform="translate(${-12 * .62},${-12 * .62 + (ICDY[k] || 0)}) scale(.62)" d="${GLYPH[k] || TYPES[k].d}"/></svg>`;
+// Made-up placeholder logos (drawn in a -16..16 box) for some enterprises, until the real logo files arrive.
+// Enterprises without one get their initials on the brand blue.
+const LOGOS = {
+  e1: `<rect x="-11" y="-12" width="6" height="24" rx="2" fill="#0e9f8e"/><rect x="5" y="-12" width="6" height="24" rx="2" fill="#0e9f8e"/><path d="M-6,6 6,-6" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" fill="none"/>`,
+  e2: `<path d="M-9,-13H-1A13,13 0 0 1 -1,13H-9Z" fill="#6d4aff"/><circle cx="0" cy="0" r="4" fill="#fff"/>`,
+  e3: `<path d="M3.5,-15 -9,2.5H-1.5L-3.5,15 9,-2.5H1.5Z" fill="#f97316" stroke="#f97316" stroke-width="1.5" stroke-linejoin="round"/>`,
+};
+const entMark = d => LOGOS[d.id]
+  ? `<div class="tile lg-t"><svg viewBox="-20 -20 40 40" width="26" height="26" aria-hidden="true">${LOGOS[d.id]}</svg></div>`
+  : `<div class="tile lt-t"><b class="mono">${mono(d)}</b></div>`;
 const mono = d => d.name.replace(/\n/g, " ").split(/\s+/).filter(w => !/^(the|and|&|of)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
 const nodes = NODES.map(n => ({ ...n }));
@@ -495,13 +510,9 @@ nodeSel.append("path").attr("class", "disc").attr("d", shapeOf);
 nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").attr("d", d => GLYPH[d.type] || TYPES[d.type].d)
   .attr("stroke-width", 1.6 / IC).attr("transform", d => `translate(${-12 * IC},${-12 * IC + (ICDY[d.type] || 0)}) scale(${IC})`);
 const entSel = nodeSel.filter(d => d.type === "enterprise");
-entSel.filter(d => d.logo).each(function (d) {          // a real logo, when the data has one: { logo:"data:image/..." }
-  const r = R(d) - 4, id = "clip-" + d.id;
-  d3.select(this).append("clipPath").attr("id", id).append("circle").attr("r", r);
-  d3.select(this).append("image").attr("href", d.logo).attr("x", -r).attr("y", -r).attr("width", 2 * r).attr("height", 2 * r)
-    .attr("preserveAspectRatio", "xMidYMid meet").attr("clip-path", `url(#${id})`);
-});
-entSel.filter(d => !d.logo).append("text").attr("class", "mono").text(mono);
+entSel.classed("lt", d => !LOGOS[d.id]);                 // "lt" = letters on the blue ground, for enterprises with no logo yet
+entSel.filter(d => LOGOS[d.id]).append("g").attr("class", "logo").html(d => LOGOS[d.id]);
+entSel.filter(d => !LOGOS[d.id]).append("text").attr("class", "mono").text(mono);
 nodeSel.append("text").attr("class", "lab").attr("y", d => R(d) + 15).each(function (d) {
   d.name.split("\n").forEach((line, i) =>
     d3.select(this).append("tspan").attr("class", i ? "l2" : "l1").attr("x", d.type === "enterprise" ? 5 : 0).attr("dy", i ? "1.25em" : 0).text(line));
@@ -621,7 +632,7 @@ function renderDetail() {
   }
   const d = byId.get(mode.id), [l1, ...rest] = d.name.split("\n"), ent = d.type === "enterprise";
   let h = `<button class="back" data-close="1"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
-    <div class="dh"><div class="tile">${ent ? `<b class="mono">${mono(d)}</b>` : icon(d.type)}</div>
+    <div class="dh">${ent ? entMark(d) : `<div class="tile">${icon(d.type)}</div>`}
       <div class="tx"><h2>${esc(l1)}${rest.length && ent ? " " + esc(rest.join(" ")) : ""}</h2>
       <div class="sub">${TYPES[d.type].label}${rest.length && !ent && rest.join(" ") !== TYPES[d.type].label ? " · " + esc(rest.join(" ")) : ""}</div>${chip(d)}</div></div>`;
 
