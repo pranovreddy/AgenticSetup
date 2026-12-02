@@ -242,7 +242,15 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .lk:hover{text-decoration:underline;text-underline-offset:3px}
 .met{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px}
 .met+.met{margin-top:14px}
-.met .k{font-size:13px;color:var(--s-muted)}
+.met{position:relative}
+.met .k{font-size:13px;color:var(--s-muted);display:inline-flex;align-items:center;gap:6px}
+/* info icon beside a score: hover, focus or tap shows what the score means */
+.info{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--s-faint);cursor:help}
+.info svg.i{width:15px;height:15px}
+.info:hover,.info:focus{color:var(--s-blue)}
+.infobox{display:none;position:absolute;left:0;right:0;top:26px;z-index:6;background:var(--s-white);border:1px solid var(--s-line2);border-radius:10px;
+  padding:10px 12px;box-shadow:var(--shadow);font-size:12.5px;line-height:1.5;color:var(--s-ink2);font-weight:400}
+.info:hover+.infobox,.info:focus+.infobox{display:block}
 .met .v{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .met .v small{font-size:12px;font-weight:500;color:var(--s-faint);letter-spacing:0}
 .met .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--s-line);overflow:hidden;margin-top:4px}
@@ -671,8 +679,13 @@ det.addEventListener("click", e => {
 });
 
 // ───────────────────────────── DETAIL PANEL ─────────────────────────────
+const SCORE_INFO = {
+  "Shell risk score": "How likely this enterprise is a shell company, from 0 to 100. Higher is worse. It adds up signals such as a shared address, a shared PAN, blacklisted headers, complaints and message volume. 75 and above is critical, 50 to 74 high, 30 to 49 medium, below 30 low.",
+  "Enterprise trust score": "How much this enterprise can be trusted, from 0 to 100. Higher is better. 70 and above is trusted, 50 to 69 moderate, 30 to 49 low, below 30 very low.",
+};
 function metric(label, v, color, note) {
-  return `<div class="met"><span class="k">${label}</span><span class="v" style="color:${color}">${v}<small> / 100</small></span>
+  const info = SCORE_INFO[label] ? `<button class="info" type="button" aria-label="About the ${label.toLowerCase()}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></button><span class="infobox" role="tooltip">${SCORE_INFO[label]}</span>` : "";
+  return `<div class="met"><span class="k">${label}${info}</span><span class="v" style="color:${color}">${v}<small> / 100</small></span>
     <div class="bar"><i style="width:${v}%;background:${color}"></i></div><span class="note">${note}</span></div>`;
 }
 // the status chip already says it, so drop the shouted status the notes open with
