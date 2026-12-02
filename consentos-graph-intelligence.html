@@ -49,16 +49,16 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .fhd{display:flex;align-items:center;gap:10px;margin:0}
 .dtitle{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
 .fcount{font-size:12px;font-weight:600;color:var(--s-blue);background:var(--s-white);border:1px solid #cfdcfb;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(255,255,255,.6);border:1px solid var(--tint-line)}
-.seg button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:32px;padding:0 8px;border:0;border-radius:8px;background:none;
-  font-size:13px;font-weight:600;color:var(--s-muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
-.seg button b{font-weight:600;font-size:12px;color:var(--s-faint);font-variant-numeric:tabular-nums}
-.seg button:hover{color:var(--s-ink)}
-.seg button.on{background:var(--s-white);color:var(--s-ink);box-shadow:0 1px 2px rgba(15,27,61,.10),0 0 0 1px var(--tint-line)}
-.seg button.on b{color:var(--s-blue)}
-.act{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:500;line-height:1.45;color:var(--s-ink)}
-.act+.act{margin-top:8px}
-.act svg.i{color:var(--s-blue);margin-top:2px}
+.fhd.next{margin-top:30px;padding-top:22px;border-top:1px solid var(--s-line)}
+/* the recommended action in a node's profile: the one primary button on the panel */
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:9px 14px;border:0;border-radius:10px;cursor:pointer;
+  background:var(--s-blue);color:#fff;font-size:14px;font-weight:600;line-height:1.3;text-align:center;
+  box-shadow:0 10px 22px -12px rgba(37,99,235,.75);transition:transform .15s var(--ease-out),background .15s}
+.cta:hover{background:#1d54d6;transform:translateY(-1px)}
+.cta:active{transform:scale(.98)}
+.cta+.cta{margin-top:8px}
+.cta.done{background:var(--r-low-soft);color:var(--r-low);box-shadow:none}
+.cta-note{margin:8px 0 0;font-size:12px;color:var(--s-muted);text-align:center}
 .fgrp{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .fgrp::after{content:"";flex:1;height:1px;background:var(--s-line)}
 .fgrp.crit{color:var(--r-crit)} .fgrp.med{color:var(--r-med)}
@@ -88,7 +88,7 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .lnk.dim{opacity:.18}
 .nd{cursor:pointer;transition:opacity .2s;outline:none}
 .nd.dim{opacity:.2}
-.nd .ring{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:4;transition:stroke-opacity .2s}
+.nd .ring{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:11;stroke-linejoin:round;transition:stroke-opacity .2s}
 .nd.sel .ring,.nd:focus-visible .ring{stroke-opacity:.35}
 .nd .halo{fill:none;stroke-width:6;stroke-opacity:.14}
 .nd .disc{fill:var(--s-white);stroke:var(--node-line);stroke-width:1.5}
@@ -106,8 +106,16 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .nd.t-critical .halo{stroke:var(--r-crit-ring)}
 .nd.t-blacklisted .disc{fill:var(--r-black);stroke:var(--r-black)}          .nd.t-blacklisted .ic{stroke:#fff}
 .nd.t-blacklisted.ent .halo{stroke:var(--r-black)}
+/* every type keeps one look: white body in its own shape, dark icon. Risk only changes the outline colour. */
+.nd.nd .disc.disc{fill:var(--s-white);stroke-linejoin:round}
+.nd:not(.t-low) .disc.disc{stroke-width:2}
+.nd .ic.ic{stroke:var(--s-ink2)}
+.ty .tg{width:27px;height:23px;flex:none}
+.ty .tg .b{fill:var(--s-white);stroke:#9fb0cf;stroke-width:2.4;stroke-linejoin:round}
+.ty .tg .g{fill:none;stroke:var(--s-blue);stroke-linecap:round;stroke-linejoin:round}
+.ty[aria-pressed="false"] .tg{opacity:.4}
 /* enterprises: the disc holds the logo (a monogram until a logo file is supplied); risk shows as the ring and a dot beside the name */
-.nd.ent.ent .disc{fill:var(--s-white);stroke-width:2.5}
+.nd.ent.ent .disc.disc{stroke-width:2.5}
 .nd.ent text.mono{font:700 15px var(--font);fill:var(--s-ink);stroke:none;letter-spacing:.03em;dominant-baseline:central}
 .nd .rdot{fill:var(--r-low-ring)}
 .nd.t-medium .rdot{fill:var(--r-med-ring)} .nd.t-high .rdot{fill:var(--r-high-ring)}
@@ -134,13 +142,13 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .zg button{width:36px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--s-ink2)}
 .zg button+button{border-left:1px solid var(--s-line)}
 .zg button:hover{background:var(--s-soft);color:var(--s-blue)}
-.pop{position:absolute;right:0;top:44px;width:312px;max-width:calc(100vw - 32px);background:var(--s-white);border:1px solid var(--s-line2);
+.pop{position:absolute;right:0;top:44px;width:356px;max-width:calc(100vw - 32px);background:var(--s-white);border:1px solid var(--s-line2);
   border-radius:14px;box-shadow:var(--shadow);padding:12px}
 .pop-h{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
 .pop-h h6{margin:0}
 .pop-h button{border:0;background:none;padding:0;color:var(--s-blue);font-size:12.5px;font-weight:600;cursor:pointer}
 .pop-g{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.ty{display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;cursor:pointer;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--s-ink)}
+.ty{white-space:nowrap;display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;cursor:pointer;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--s-ink)}
 .ty:hover{background:var(--s-canvas)}
 .ty svg.i{color:var(--s-blue)}
 .ty .n{margin-left:auto;font-size:12px;color:var(--s-faint);font-variant-numeric:tabular-nums}
@@ -392,6 +400,30 @@ const tier = d => TIER_OF[d.risk] || "low";
 const chip = d => `<span class="chip t-${tier(d)}">${STATUS[d.risk] || d.risk}</span>`;
 const flat = d => d.name.replace(/\n/g, " · ");
 const R = d => TYPES[d.type].r;
+
+// One body shape per node type, so nodes of a type always look alike and types look different from each other.
+// The shape says what the thing is; colour (the outline) still says how risky it is.
+const circ = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+const rrect = (w, h, q) => `M${-w / 2 + q},${-h / 2}h${w - 2 * q}a${q},${q} 0 0 1 ${q},${q}v${h - 2 * q}a${q},${q} 0 0 1 ${-q},${q}h${-(w - 2 * q)}a${q},${q} 0 0 1 ${-q},${-q}v${-(h - 2 * q)}a${q},${q} 0 0 1 ${q},${-q}Z`;
+const poly = pts => "M" + pts.map(p => p.join(",")).join("L") + "Z";
+const SHAPE = {
+  enterprise: circ(26),                                                   // organisation: large circle with its logo
+  director:   circ(17),                                                   // person: small circle
+  address:    rrect(33, 33, 8),                                           // place: rounded square
+  pan:        rrect(46, 30, 6),                                           // ID card: landscape card
+  dlt:        rrect(36, 36, 3) + rrect(27, 27, 1.5),                      // platform: double square
+  cta:        rrect(48, 28, 14),                                          // link: pill
+  template:   "M-13,-19H5L14,-10V19H-13ZM5,-19V-10H14",                   // document: page with a folded corner
+  brand:      poly([[-20, 0], [-10, -17.5], [10, -17.5], [20, 0], [10, 17.5], [-10, 17.5]]),   // brand: hexagon
+  header:     poly([[0, -21], [21, 0], [0, 21], [-21, 0]]),               // sender header: diamond
+  complaint:  poly([[0, -20], [22, 16], [-22, 16]]),                      // complaints: warning triangle
+  traffic:    poly([[-8, -19], [8, -19], [19, -8], [19, 8], [8, 19], [-8, 19], [-19, 8], [-19, -8]]),   // traffic: octagon
+};
+const shapeOf = d => SHAPE[d.type] || circ(R(d));
+const IC = .6;                                                            // icon scale inside a shape (24px icon grid)
+const ICDY = { complaint: 4.5 };                                          // sits lower inside the triangle
+const GLYPH = { complaint: "M12 7.5v6M12 17h.01" };                       // the triangle is the shape, so only the mark goes inside
+const typeGlyph = k => `<svg class="tg" viewBox="-27 -23 54 46" aria-hidden="true"><path class="b" d="${k === "enterprise" ? circ(19) : SHAPE[k]}"/><path class="g" stroke-width="${1.9 / .62}" transform="translate(${-12 * .62},${-12 * .62 + (ICDY[k] || 0)}) scale(.62)" d="${GLYPH[k] || TYPES[k].d}"/></svg>`;
 const mono = d => d.name.replace(/\n/g, " ").split(/\s+/).filter(w => !/^(the|and|&|of)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 
 const nodes = NODES.map(n => ({ ...n }));
@@ -403,7 +435,7 @@ LINKS.forEach(([s, t]) => { adj.get(s).push(t); adj.get(t).push(s); });
 // ───────────────────────────── CHROME ─────────────────────────────
 const ents = nodes.filter(n => n.type === "enterprise");
 $("typeList").innerHTML = Object.entries(TYPES).map(([k, t]) =>
-  `<button class="ty" data-type="${k}" aria-pressed="true">${icon(k)}<span>${t.label}</span><span class="n">${nodes.filter(n => n.type === k).length}</span></button>`).join("");
+  `<button class="ty" data-type="${k}" aria-pressed="true">${typeGlyph(k)}<span>${t.label}</span><span class="n">${nodes.filter(n => n.type === k).length}</span></button>`).join("");
 $("riskList").innerHTML = `<span class="lab">Highlight</span>` + TIERS.map(t =>
   `<button class="rp" data-tier="${t.k}" aria-pressed="false"><i style="background:${t.c}"></i>${t.label}<span class="n">${nodes.filter(n => tier(n) === t.k).length}</span></button>`).join("");
 
@@ -449,11 +481,10 @@ const nodeSel = g.append("g").selectAll("g").data(nodes).join("g")
 
 nodeSel.filter(d => d.type === "enterprise" && ["critical", "blacklisted"].includes(tier(d)))
   .append("circle").attr("class", "halo").attr("r", d => R(d) + 5);
-nodeSel.append("circle").attr("class", "ring").attr("r", d => R(d) + 5);
-nodeSel.append("circle").attr("class", "disc").attr("r", R);
-nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").attr("d", d => TYPES[d.type].d)
-  .attr("stroke-width", d => 1.6 / (R(d) * 1.02 / 24))
-  .attr("transform", d => { const s = R(d) * 1.02 / 24; return `translate(${-12 * s},${-12 * s}) scale(${s})`; });
+nodeSel.append("path").attr("class", "ring").attr("d", shapeOf);
+nodeSel.append("path").attr("class", "disc").attr("d", shapeOf);
+nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").attr("d", d => GLYPH[d.type] || TYPES[d.type].d)
+  .attr("stroke-width", 1.6 / IC).attr("transform", d => `translate(${-12 * IC},${-12 * IC + (ICDY[d.type] || 0)}) scale(${IC})`);
 const entSel = nodeSel.filter(d => d.type === "enterprise");
 entSel.filter(d => d.logo).each(function (d) {          // a real logo, when the data has one: { logo:"data:image/..." }
   const r = R(d) - 4, id = "clip-" + d.id;
@@ -485,7 +516,7 @@ sim.on("tick", draw); draw();
 
 // ───────────────────────────── STATE ─────────────────────────────
 const hidden = new Set();          // hidden node types
-let tab = "findings";            // which list the right panel shows when no node is selected
+const actioned = new Set();       // prototype only: actions marked as taken in this visit
 const MAIN_ACTIONS = TIERS.flatMap(t => nodes.filter(n => tier(n) === t.k && t.k !== "low" && ACTIONS[n.id]).flatMap(n => ACTIONS[n.id].map(a => [n, a])));
 let mode = null;                   // null | {kind:"node",id} | {kind:"tier",k} | {kind:"finding",i}
 
@@ -546,7 +577,7 @@ $("riskList").addEventListener("click", e => {
 det.addEventListener("click", e => {
   const b = e.target.closest("[data-node],[data-close],[data-more],[data-finding],[data-tab]"); if (!b) return;
   if (b.dataset.node) selectNode(b.dataset.node);
-  else if (b.dataset.tab) { tab = b.dataset.tab; if (mode?.kind === "finding") mode = null; apply(); }
+  else if (b.dataset.tab) { const k = b.dataset.tab; actioned.has(k) ? actioned.delete(k) : actioned.add(k); renderDetail(); }
   else if (b.dataset.finding !== undefined) {
     const i = +b.dataset.finding;
     mode = mode?.kind === "finding" && mode.i === i ? null : { kind:"finding", i };
@@ -573,11 +604,9 @@ function renderDetail() {
     const arow = ([n, t]) => `<button class="frow ${["critical", "blacklisted"].includes(tier(n)) ? "crit" : "med"}" data-node="${n.id}"><span class="tile">${icon(n.type)}</span><span class="ft">${esc(t)}<small>${esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0])} · ${TYPES[n.type].label}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
     const agrp = (keys, label, c) => { const rows = MAIN_ACTIONS.filter(([n]) => keys.includes(tier(n))).map(arow);
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
-    const tabs = `<div class="seg" role="tablist">${[["findings", "Key findings", FINDINGS.length], ["actions", "Recommended actions", MAIN_ACTIONS.length]].map(([k, l, n]) =>
-      `<button role="tab" data-tab="${k}" aria-selected="${tab === k}" class="${tab === k ? "on" : ""}">${l}<b>${n}</b></button>`).join("")}</div>`;
-    det.innerHTML = tabs + (tab === "findings"
-      ? grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
-      : agrp(["blacklisted", "critical"], "Act now", "crit") + agrp(["high", "medium"], "Review", "med"));
+    const head = (t, n, cls) => `<div class="fhd ${cls}"><h2 class="dtitle">${t}</h2><span class="fcount">${n}</span></div>`;
+    det.innerHTML = head("Key findings", FINDINGS.length, "") + grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
+      + head("Recommended actions", MAIN_ACTIONS.length, "next") + agrp(["blacklisted", "critical"], "Act now", "crit") + agrp(["high", "medium"], "Review", "med");
     return;
   }
   const d = byId.get(mode.id), [l1, ...rest] = d.name.split("\n"), ent = d.type === "enterprise";
@@ -586,6 +615,11 @@ function renderDetail() {
       <div class="tx"><h2>${esc(l1)}${rest.length && ent ? " " + esc(rest.join(" ")) : ""}</h2>
       <div class="sub">${TYPES[d.type].label}${rest.length && !ent && rest.join(" ") !== TYPES[d.type].label ? " · " + esc(rest.join(" ")) : ""}</div>${chip(d)}</div></div>`;
 
+  if (ACTIONS[d.id]) {
+    const done = ACTIONS[d.id].every((a, i) => actioned.has(d.id + ":" + i));
+    h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => { const k = d.id + ":" + i, on = actioned.has(k);
+      return `<button class="cta${on ? " done" : ""}" data-tab="${k}" aria-pressed="${on}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M5 12.5l4.5 4.5L19 7.5" : "M5 12h14M13 6l6 6-6 6"}"/></svg>${esc(a)}</button>`; }).join("")}${done ? `<p class="cta-note">Marked as done. Select again to undo.</p>` : ""}</div>`;
+  }
   if (ent) {
     h += `<div class="sec"><dl class="kv"><dt>PE ID</dt><dd>${d.peId}</dd><dt>Registered DLT</dt><dd><button class="lk" data-node="${nodes.find(n => n.type === "dlt" && n.name.startsWith(d.dlt + "\n")).id}">${esc(d.dlt)}</button></dd></dl></div>`;
     const sc = d.shell >= 75 ? "var(--r-crit)" : d.shell >= 50 ? "var(--r-high)" : d.shell >= 30 ? "var(--r-med)" : "var(--r-low)";
@@ -601,8 +635,6 @@ function renderDetail() {
   if (d.type === "pan" && d.entityCount) {
     h += `<div class="sec"><div class="met"><span class="k">Entities under this PAN</span><span class="v">${d.entityCount}</span><span class="note">${d.entityCount >= 3 ? "+10" : "+5"} risk points · signal F9</span></div></div>`;
   }
-  if (ACTIONS[d.id]) h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map(a =>
-    `<div class="act"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8.5l3.5 3.5-3.5 3.5"/></svg>${esc(a)}</div>`).join("")}</div>`;
   const text = tidy(d.desc), long = text.length > 170;
   h += `<div class="sec"><h6>Analysis</h6><p class="${long ? "clamp" : ""}">${esc(text)}</p>${long ? `<button class="more" data-more="1">Read more</button>` : ""}</div>`;
 
