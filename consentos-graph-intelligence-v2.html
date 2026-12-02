@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ConsentOS Graph Intelligence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+/* Layout: one open dotted canvas for the graph, full height, with the brand, page name and controls sitting on it,
+   and one full-height panel on the right for the key findings, which turn into the node's profile when a node
+   is selected. Colour is reserved for risk; node types are told apart by icon and size. */
+:root{
+  color-scheme:light;
+  --s-ink:#0f1b3d; --s-ink2:#35466a; --s-muted:#5b6b8c; --s-faint:#8a96ad;
+  --s-line:#e6ebf3; --s-line2:#d9e0ec; --s-blue:#2563eb; --s-soft:#eef3ff;
+  --s-canvas:#f6f8fc; --s-white:#fff;
+  --tint-1:#dfe9ff; --tint-2:#ecf2ff; --tint-3:#f5f8ff; --tint-line:#d5e0f8;
+  --r-low:#0f8a5f;  --r-low-soft:#e5f6ee;  --r-low-ring:#1aa772;
+  --r-med:#a55a05;  --r-med-soft:#fff4e0;  --r-med-ring:#e0a020;
+  --r-high:#c2410c; --r-high-soft:#fff1e6; --r-high-ring:#e8662a;
+  --r-crit:#b42318; --r-crit-soft:#fdecec; --r-crit-ring:#d92d20;
+  --r-black:#0f1b3d; --r-black-soft:#e9edf5;
+  --node-line:#c3cde0; --link:#c9d2e3;
+  --shadow:0 18px 40px -22px rgba(15,27,61,.35);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --font:Inter,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--s-canvas);color:var(--s-ink);font:14px/1.45 var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--s-blue);outline-offset:2px;border-radius:8px}
+h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--s-faint);font-weight:600}
+
+.shell{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 348px;grid-template-rows:minmax(0,1fr)}
+
+/* right panel: brand head on a blue wash, then findings or the selected node */
+.panel{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--tint-line);
+  background:radial-gradient(420px 220px at 100% 0,rgba(72,104,255,.20),transparent 70%),
+    linear-gradient(180deg,#e7eeff 0,#f1f5ff 130px,var(--s-white) 300px) var(--s-white)}
+/* brand and page name: on the canvas, top left, above the controls */
+.brand{position:absolute;left:18px;top:18px;z-index:3;display:flex;align-items:center;gap:14px;pointer-events:none}
+.brand img{display:block;height:24px;width:auto}
+.brand h1{margin:0;padding-left:14px;border-left:1px solid #c5d0e6;font-size:17px;font-weight:650;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+
+/* key findings (default content of the right panel) */
+.fhd{display:flex;align-items:center;gap:10px;margin:0}
+.dtitle{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
+.fcount{font-size:12px;font-weight:600;color:var(--s-blue);background:var(--s-white);border:1px solid #cfdcfb;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.fhd.next{margin-top:30px;padding-top:22px;border-top:1px solid var(--s-line)}
+/* the recommended action in a node's profile: the one primary button on the panel */
+.sec p.act-ctx{margin:0 0 12px;color:var(--s-ink)}
+.sec p.act-ctx.only{margin:0}
+.cta+.act-ctx,.cta-done+.act-ctx{margin-top:16px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;border:0;border-radius:10px;cursor:pointer;
+  background:var(--s-blue);color:#fff;font-size:14px;font-weight:600;line-height:1.3;text-align:center;
+  box-shadow:0 10px 22px -12px rgba(37,99,235,.75);transition:transform .15s var(--ease-out),background .15s}
+.cta:hover{background:#1d54d6;transform:translateY(-1px)}
+.cta:active{transform:scale(.98)}
+.cta+.cta{margin-top:8px}
+.cta[disabled]{cursor:default;transform:none;background:#5d86ea;box-shadow:none}
+.cta .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* once submitted, the action becomes a status line; it cannot be taken back from here */
+.cta-done{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:10px;background:var(--r-low-soft);color:var(--r-low);font-size:14px;font-weight:600;line-height:1.3}
+.cta-done+.cta,.cta+.cta-done,.cta-done+.cta-done{margin-top:8px}
+.cta-done svg.i{margin-top:1px}
+.cta-done small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--s-ink2)}
+/* the reasons that go to the telcos with a block: listed above the button before the click, kept under the status line after it */
+.why{margin:0 0 14px;padding:0;list-style:none;font-size:13px;line-height:1.45;color:var(--s-ink2)}
+.why li{position:relative;padding-left:14px}
+.why li+li{margin-top:5px}
+.why li::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--s-faint)}
+.act-ctx+.why{margin-top:-4px}
+.why-h{margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--s-ink2)}
+.why:last-child{margin-bottom:0}
+/* an action that takes effect at once asks once more before it goes through, and can be revoked afterwards */
+.confirm{padding:12px 13px 13px;border-radius:10px;background:var(--r-crit-soft);box-shadow:inset 0 0 0 1px #f5cdc9}
+.sec .confirm p{margin:0 0 11px;font-size:13.5px;line-height:1.45;font-weight:500;color:var(--s-ink)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cta.danger{background:var(--r-crit);box-shadow:none}
+.cta.danger:hover{background:#9a1c13}
+.cta.danger[disabled],.cta.danger[disabled]:hover{background:#cf6d64}
+.ghost{min-height:38px;padding:8px 15px;border:1px solid var(--s-line2);border-radius:10px;background:var(--s-white);color:var(--s-ink2);font-size:14px;font-weight:600;line-height:1.3;cursor:pointer}
+.ghost:hover{border-color:#b9cdfa;color:var(--s-blue)}
+.undo{font-size:13px}
+.cta-note{padding:10px 13px;margin-bottom:14px;border-radius:10px;background:var(--r-black-soft);color:var(--s-ink2);font-size:13.5px;font-weight:600;line-height:1.35}
+.frow.done .tile{background:var(--r-low-soft);color:var(--r-low)}
+.frow.done .ft{color:var(--s-ink2)}
+.fgrp{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.fgrp::after{content:"";flex:1;height:1px;background:var(--s-line)}
+.fgrp.crit{color:var(--r-crit)} .fgrp.med{color:var(--r-med)}
+.fgrp b{font-weight:600;color:var(--s-faint);letter-spacing:0;font-variant-numeric:tabular-nums}
+.frow{position:relative;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;cursor:pointer;
+  padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:12px;font-size:14px;font-weight:600;letter-spacing:-.005em;transition:background .15s}
+.frow+.frow::before{content:"";position:absolute;left:58px;right:8px;top:0;height:1px;background:var(--s-line)}
+.frow.on::before,.frow.on+.frow::before,.frow:hover::before,.frow:hover+.frow::before{display:none}
+.frow:hover{background:rgba(37,99,235,.06)}
+.frow.on{background:var(--s-soft);box-shadow:inset 0 0 0 1px #cfdcfb}
+.frow .ft{flex:1;min-width:0}
+.frow small{display:block;font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--s-muted);margin-top:1px}
+.frow .tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.frow .tile svg.i{width:18px;height:18px}
+.frow.crit .tile{background:var(--r-crit-soft);color:var(--r-crit)}
+.frow.med .tile{background:var(--r-med-soft);color:var(--r-med)}
+.frow .go{color:#b6c0d2;transition:transform .2s var(--ease-out),color .15s}
+.frow:hover .go,.frow.on .go{color:var(--s-blue);transform:translateX(2px)}
+/* findings stay on this page and light up the graph, so they carry a locate mark, not a chevron */
+.frow .loc{color:#b6c0d2;transition:color .15s}
+.frow:hover .loc,.frow.on .loc{color:var(--s-blue)}
+
+/* graph canvas */
+.graph{position:relative;min-width:0;min-height:0;overflow:hidden;
+  background:radial-gradient(circle,#b9c5dd .75px,transparent 1.05px) 0 0/22px 22px var(--s-canvas)}
+#gsvg{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#gsvg:active{cursor:grabbing}
+.lnk{stroke:#d2dae9;stroke-width:1.25;stroke-linecap:round;transition:opacity .2s,stroke .2s}
+.lnk.lit{stroke:var(--s-blue);stroke-width:1.8}
+.lnk.dim{opacity:.18}
+.nd{cursor:pointer;transition:opacity .2s;outline:none}
+.nd.dim{opacity:.2}
+.nd .ring{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:11;stroke-linejoin:round;transition:stroke-opacity .2s}
+.nd.sel .ring,.nd:focus-visible .ring{stroke-opacity:.45}
+.nd.hl .ring{stroke-opacity:.3}
+/* a light pulse on whatever is selected (one node, or every node of a selected finding or risk level) */
+.nd .pulse{fill:none;stroke:var(--s-blue);stroke-opacity:0;stroke-width:9;stroke-linejoin:round;pointer-events:none}
+.nd.sel .pulse{animation:ndpulse 1.7s cubic-bezier(.2,.6,.3,1) infinite}
+.nd.hl .pulse{animation:ndpulse-soft 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes ndpulse{0%{stroke-opacity:.5;stroke-width:9}80%,100%{stroke-opacity:0;stroke-width:34}}
+@keyframes ndpulse-soft{0%{stroke-opacity:.32;stroke-width:9}80%,100%{stroke-opacity:0;stroke-width:26}}
+@media (prefers-reduced-motion:reduce){.nd .pulse{animation:none!important}}
+.nd .halo{fill:none;stroke-width:6;stroke-opacity:.14}
+.nd .disc{fill:var(--s-white);stroke:var(--node-line);stroke-width:1.5}
+.nd .ic{fill:none;stroke:var(--s-ink2);stroke-linecap:round;stroke-linejoin:round}
+.nd text{font:11px var(--font);fill:var(--s-muted);text-anchor:middle;paint-order:stroke;stroke:var(--s-canvas);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.nd text .l1{fill:var(--s-ink2);font-weight:500;letter-spacing:.005em}
+.nd text .l2{display:none}
+.nd.ent text .l2,.nd.foc text .l2,.nd:hover text .l2{display:inline}
+.nd.ent text .l1{fill:var(--s-ink);font-weight:600}
+.nd.ent text{font-size:11.5px}
+.nd.t-low.ent .disc{fill:var(--r-low-soft);stroke:var(--r-low-ring)}       .nd.t-low.ent .ic{stroke:var(--r-low)}
+.nd.t-medium .disc{fill:var(--r-med-soft);stroke:var(--r-med-ring)}         .nd.t-medium .ic{stroke:var(--r-med)}
+.nd.t-high .disc{fill:var(--r-high-soft);stroke:var(--r-high-ring)}         .nd.t-high .ic{stroke:var(--r-high)}
+.nd.t-critical .disc{fill:var(--r-crit-soft);stroke:var(--r-crit-ring);stroke-width:2} .nd.t-critical .ic{stroke:var(--r-crit)}
+.nd.t-critical .halo{stroke:var(--r-crit-ring)}
+.nd.t-blacklisted .disc{fill:var(--r-black);stroke:var(--r-black)}          .nd.t-blacklisted .ic{stroke:#fff}
+.nd.t-blacklisted.ent .halo{stroke:var(--r-black)}
+/* small nodes: soft-cornered white body, hairline edge, quiet shadow, blue icon; risk is the status dot */
+.nd .edge{fill:#b2bfda;stroke:#b2bfda;stroke-width:8;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(15,27,61,.12))}
+.nd.nd:not(.ent) .disc.disc{fill:var(--s-white);stroke:var(--s-white);stroke-width:5.4;stroke-linejoin:round}
+.nd:not(.ent) .ring{stroke-width:19}
+/* the body's background colour carries the risk: white when clean, a soft tint as risk rises, solid dark when blacklisted */
+.nd.nd.t-medium:not(.ent) .disc.disc{fill:var(--r-med-soft);stroke:var(--r-med-soft)}        .nd.t-medium .edge{fill:var(--r-med-ring);stroke:var(--r-med-ring)}
+.nd.nd.t-high:not(.ent) .disc.disc{fill:var(--r-high-soft);stroke:var(--r-high-soft)}        .nd.t-high .edge{fill:var(--r-high-ring);stroke:var(--r-high-ring)}
+.nd.nd.t-critical:not(.ent) .disc.disc{fill:var(--r-crit-soft);stroke:var(--r-crit-soft)}    .nd.t-critical .edge{fill:var(--r-crit-ring);stroke:var(--r-crit-ring)}
+.nd.nd.t-blacklisted:not(.ent) .disc.disc{fill:var(--r-black);stroke:var(--r-black)}         .nd.t-blacklisted .edge{fill:var(--r-black);stroke:var(--r-black)}
+.nd.t-medium .ic.ic.ic{stroke:var(--r-med)} .nd.t-high .ic.ic.ic{stroke:var(--r-high)}
+.nd.t-critical .ic.ic.ic{stroke:var(--r-crit)} .nd.t-blacklisted .ic.ic.ic{stroke:#fff}
+.nd.t-low:hover .edge{fill:#93a7d6;stroke:#93a7d6}
+/* every type keeps one look: white body in its own shape, dark icon. Risk only changes the outline colour. */
+.nd.nd .disc.disc{fill:var(--s-white);stroke-linejoin:round}
+.nd:not(.t-low) .disc.disc{stroke-width:2}
+.nd .ic.ic{stroke:#3156c8}
+.ty .tg{width:27px;height:23px;flex:none}
+.ty .tg .b{fill:var(--s-white);stroke:#9fb0cf;stroke-width:2.6;stroke-linejoin:round}
+.ty .tg .g{fill:none;stroke:var(--s-blue);stroke-linecap:round;stroke-linejoin:round}
+.ty[aria-pressed="false"] .tg{opacity:.4}
+/* enterprises: the disc holds the logo (a monogram until a logo file is supplied); risk shows as the ring and a dot beside the name */
+.nd.ent.ent .disc.disc{stroke-width:3.5;filter:drop-shadow(0 7px 9px rgba(15,27,61,.20))}
+.nd.ent text.lab{font-size:13px}
+.nd.ent text.lab .l2{font-size:11.5px}
+.nd.ent text.mono{font:700 19px var(--font);fill:var(--s-ink);stroke:none;letter-spacing:.03em;dominant-baseline:central}
+.nd .rdot{fill:var(--r-low-ring)}
+.nd.t-medium .rdot{fill:var(--r-med-ring)} .nd.t-high .rdot{fill:var(--r-high-ring)}
+.nd.t-critical .rdot{fill:var(--r-crit-ring)} .nd.t-blacklisted .rdot{fill:var(--r-black)}
+.nd.nd.lt .disc.disc{fill:var(--s-blue)}
+.nd.ent.lt text.mono{fill:#fff}
+.nd .logo{pointer-events:none}
+.tile .mono{font-weight:700;font-size:14px;letter-spacing:.03em}
+.dh .tile.lt-t{background:var(--s-blue);color:#fff}
+.dh .tile.lg-t{background:var(--s-white);box-shadow:inset 0 0 0 1px var(--s-line2)}
+
+/* frosted bands along the top and bottom of the canvas: the graph blurs and fades as it passes behind the
+   logo, page name, controls and highlight chips instead of colliding with them */
+.graph::before,.graph::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.graph::before{top:0;height:88px;background:linear-gradient(180deg,rgba(246,248,252,.88) 45%,rgba(246,248,252,0));
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.graph::after{bottom:0;height:76px;background:linear-gradient(0deg,rgba(246,248,252,.88) 45%,rgba(246,248,252,0));
+  -webkit-mask-image:linear-gradient(0deg,#000 62%,transparent);mask-image:linear-gradient(0deg,#000 62%,transparent)}
+
+/* canvas controls */
+.tools{position:absolute;right:16px;top:16px;display:flex;gap:8px;z-index:3}
+.tbtn,.zg{background:var(--s-white);border:1px solid var(--s-line2);border-radius:10px;box-shadow:0 6px 18px -12px rgba(15,27,61,.3)}
+.tbtn{height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--s-ink2);cursor:pointer}
+.tbtn:hover,.tbtn[aria-expanded="true"]{color:var(--s-blue);border-color:#b9cdfa}
+.tbtn .cnt{font-weight:500;color:var(--s-faint);font-variant-numeric:tabular-nums}
+.tbtn.part .cnt{color:var(--s-blue);font-weight:600}
+.zg{display:flex;overflow:hidden}
+.zg button{width:36px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--s-ink2)}
+.zg button+button{border-left:1px solid var(--s-line)}
+.zg button:hover{background:var(--s-soft);color:var(--s-blue)}
+.pop{position:absolute;right:0;top:44px;width:356px;max-width:calc(100vw - 32px);background:var(--s-white);border:1px solid var(--s-line2);
+  border-radius:14px;box-shadow:var(--shadow);padding:12px}
+.pop-h{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
+.pop-h h6{margin:0}
+.pop-h button{border:0;background:none;padding:0;color:var(--s-blue);font-size:12.5px;font-weight:600;cursor:pointer}
+.pop-g{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ty{white-space:nowrap;display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;cursor:pointer;padding:7px 8px;border-radius:8px;font-size:13px;color:var(--s-ink)}
+.ty:hover{background:var(--s-canvas)}
+.ty svg.i{color:var(--s-blue)}
+.ty .n{margin-left:auto;font-size:12px;color:var(--s-faint);font-variant-numeric:tabular-nums}
+.ty[aria-pressed="false"]{color:var(--s-faint)}
+.ty[aria-pressed="false"] svg.i{color:#b6c0d2}
+.ty[aria-pressed="false"] span:first-of-type{text-decoration:line-through}
+
+.risk{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;z-index:2;pointer-events:none}
+.risk>*{pointer-events:auto}
+.risk .lab{font-size:12px;color:var(--s-muted);margin-right:4px}
+.rp{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--s-line2);
+  background:var(--s-white);font-size:12.5px;color:var(--s-ink2);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.rp i{width:9px;height:9px;border-radius:50%;flex:none}
+.rp .n{color:var(--s-faint);font-variant-numeric:tabular-nums}
+.rp:hover{border-color:#b9cdfa}
+.rp.on{background:var(--s-soft);border-color:var(--s-blue);color:var(--s-blue);font-weight:600}
+.rp.on .n{color:inherit}
+
+#tip{position:absolute;z-index:5;pointer-events:none;opacity:0;transition:opacity .12s;max-width:220px;
+  background:var(--s-white);border:1px solid var(--s-line2);border-radius:10px;padding:9px 11px;font-size:12.5px;box-shadow:var(--shadow)}
+#tip.on{opacity:1}
+#tip b{display:block;font-weight:600;margin-bottom:5px}
+#tip small{color:var(--s-muted);font-size:12px;margin-left:6px}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.3;padding:3px 10px;
+  border-radius:999px;white-space:nowrap;background:var(--r-black-soft);color:var(--s-ink2)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.t-low{background:var(--r-low-soft);color:var(--r-low)}
+.chip.t-medium{background:var(--r-med-soft);color:var(--r-med)}
+.chip.t-high{background:var(--r-high-soft);color:var(--r-high)}
+.chip.t-critical{background:var(--r-crit-soft);color:var(--r-crit)}
+.chip.t-blacklisted{background:var(--r-black);color:#fff}
+/* blocked by the regulator from this page: an outlined chip with a "no entry" mark, and the same mark on the corner of the node */
+.chip.t-blocked{background:var(--s-white);color:var(--s-ink);box-shadow:inset 0 0 0 1.5px var(--s-ink)}
+.chip.t-blocked::before{width:10px;height:10px;border:1.5px solid currentColor;background:linear-gradient(45deg,transparent 42%,currentColor 42%,currentColor 58%,transparent 58%)}
+.nd .bbadge{display:none;pointer-events:none}
+.nd.blk .bbadge{display:inline}
+.bbadge circle{fill:var(--s-ink);stroke:var(--s-canvas);stroke-width:2.5}
+.bbadge path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+
+.detail{flex:1;min-height:0;overflow:auto;padding:22px 20px 16px}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;margin:0 0 14px -4px;
+  color:var(--s-blue);font-weight:600;font-size:13px;cursor:pointer}
+.dh{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px}
+.dh .tile{width:40px;height:40px;border-radius:12px;background:var(--s-soft);color:var(--s-blue);display:grid;place-items:center;flex:none}
+.dh .tile svg.i{width:19px;height:19px}
+.dh .tx{flex:1;min-width:0}
+.dh h2{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.dh .sub{font-size:12.5px;color:var(--s-muted);margin:2px 0 8px}
+.sec{border-top:1px solid var(--s-line);padding:14px 0}
+.sec p{margin:0;font-size:13.5px;line-height:1.6;color:var(--s-ink2)}
+.sec p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{border:0;background:none;padding:0;margin-top:6px;color:var(--s-blue);font-size:13px;font-weight:600;cursor:pointer}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:13px}
+.kv dt{color:var(--s-muted)}
+.kv dd{margin:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lk{border:0;background:none;padding:0;color:var(--s-blue);font-weight:600;cursor:pointer}
+.lk:hover{text-decoration:underline;text-underline-offset:3px}
+.met{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px}
+.met+.met{margin-top:14px}
+.met{position:relative}
+.met .k{font-size:13px;color:var(--s-muted);display:inline-flex;align-items:center;gap:6px}
+/* info icon beside a score: hover, focus or tap shows what the score means */
+.info{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--s-faint);cursor:help}
+.info svg.i{width:15px;height:15px}
+.info:hover,.info:focus{color:var(--s-blue)}
+.infobox{display:none;position:absolute;left:0;right:0;top:26px;z-index:6;background:var(--s-white);border:1px solid var(--s-line2);border-radius:10px;
+  padding:10px 12px;box-shadow:var(--shadow);font-size:12.5px;line-height:1.5;color:var(--s-ink2);font-weight:400}
+.info:hover+.infobox,.info:focus+.infobox{display:block}
+.infobox b{display:block;margin-bottom:3px;font-size:13px;font-weight:600;color:var(--s-ink)}
+/* the same icon beside a section label or the Key findings title */
+h6.hi{position:relative;display:flex;align-items:center;gap:5px}
+h6.hi .infobox,.fhd .infobox{top:calc(100% + 6px);text-transform:none;letter-spacing:0}
+.fhd{position:relative}
+.met .v{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.met .v small{font-size:12px;font-weight:500;color:var(--s-faint);letter-spacing:0}
+.met .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--s-line);overflow:hidden;margin-top:4px}
+.met .bar i{display:block;height:100%;border-radius:2px}
+.met .note{grid-column:1/-1;font-size:12.5px;color:var(--s-muted);margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;cursor:pointer;
+  padding:9px 8px;margin:0 -8px;width:calc(100% + 16px);font-size:13.5px;color:var(--s-ink)}
+.row+.row{border-top:1px solid var(--s-line)}
+.row:hover{background:var(--s-canvas)}
+.row svg.i{color:#7c89a3}
+.row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .shell{display:flex;flex-direction:column;height:auto}
+  .panel{display:contents}
+  .graph{order:2;height:64vh;min-height:400px;border-bottom:1px solid var(--s-line)}
+  .detail{order:3;flex:none;padding:18px 16px 28px;background:var(--s-white)}
+  .graph::before{height:128px}
+  .graph::after{height:112px}
+  .tools{left:16px;right:auto;top:62px}
+  .pop{left:0;right:auto}
+  .brand{left:16px;gap:10px}
+  .brand img{height:21px}
+  .brand h1{padding-left:10px;font-size:15.5px}
+  .stat{padding:0 10px}
+  .risk .lab{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <main class="graph" id="gwrap">
+    <svg id="gsvg" role="img" aria-label="Network graph of enterprises and the identity, content and traffic signals that connect them"></svg>
+    <div class="brand"><img src="data:image/webp;base64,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" alt="DigiConsent" width="600" height="88" /><h1>Ring of Spammers</h1></div>
+    <div class="tools">
+      <div style="position:relative">
+        <button class="tbtn" id="tyBtn" aria-expanded="false" aria-controls="tyPop">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Node types <span class="cnt" id="tyCnt"></span>
+        </button>
+        <div class="pop" id="tyPop" hidden>
+          <div class="pop-h"><h6>Show on graph</h6><button id="tyAll">Show all</button></div>
+          <div class="pop-g" id="typeList"></div>
+        </div>
+      </div>
+      <div class="zg">
+        <button id="zin" title="Zoom in" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zout" title="Zoom out" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="zfit" title="Fit to screen" aria-label="Fit to screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="risk" id="riskList"></div>
+    <div id="tip"></div>
+  </main>
+
+  <aside class="panel">
+    <div class="detail" id="det" aria-live="polite"></div>
+  </aside>
+</div>
+
+<script>
+// ───────────────────────────── DATA (as shared by the AA team) ─────────────────────────────
+const NODES = [
+  { id:"e1", name:"HRIDAY FINCORP\nPRIVATE LIMITED", type:"enterprise", risk:"low", shell:15, trust:78, peId:"1201159306713479620", dlt:"jio.com",
+    desc:"Clean enterprise. All identity checks pass. Single director, unique address, clean header and complaint profile. No direct connections to high-risk entities. One indirect link to the ring: its director Priya Sharma also sits on DIGITAL PAYMENT SOLUTIONS (medium)." },
+  { id:"e2", name:"DIGITAL PAYMENT\nSOLUTIONS", type:"enterprise", risk:"medium", shell:42, trust:45, peId:"1201168858152523285", dlt:"jio.com",
+    desc:"Shares director Rajesh Kumar with HIGH and CRITICAL risk entities. Participates in address farm at Andheri East. Template content similarity with QUICK LOAN & FINANCE (high) and Money Grow (critical) detected." },
+  { id:"e3", name:"QUICK LOAN\n& FINANCE", type:"enterprise", risk:"high", shell:68, trust:28, peId:"1701165028439887925", dlt:"vmipl.com",
+    desc:"Address farm participant. Shares PAN with DIGITAL PAYMENT SOLUTIONS. Template similarity across network. YONO/SBI brand impersonation embedded in DLT templates. Blacklisted CTA domain (yono8.com) found in active templates." },
+  { id:"e4", name:"Money Grow", type:"enterprise", risk:"critical", shell:87, trust:12, peId:"1201160274861378691", dlt:"jio.com",
+    desc:"CRITICAL: Central node in fraud network. Address farm + shared PAN + shared director + blacklisted phishing CTA + 67% header blacklist rate + 11.8 complaints per header + zero DLT volume over the last 12 months. Linked to blacklisted entity via director Amit Verma." },
+  { id:"e5", name:"THE FUTURE TECH", type:"enterprise", risk:"blacklisted", shell:95, trust:5, peId:"1201160415305950883", dlt:"jio.com",
+    desc:"BLACKLISTED. Operates illegal gambling platform. Lotus365 brand impersonation confirmed. Blacklisted CTA (lotus365.cc) embedded in DLT templates. Shares director and PAN cluster with CRITICAL entity Money Grow." },
+
+  { id:"d1", name:"Rajesh Kumar\nDIN: 08123456", type:"director", risk:"flagged",
+    desc:"Director concentration risk. Appears as director in 3 enterprises: DIGITAL PAYMENT SOLUTIONS (MEDIUM), QUICK LOAN & FINANCE (HIGH), Money Grow (CRITICAL). Any new entity with this director should be treated as elevated risk." },
+  { id:"d2", name:"Priya Sharma\nDIN: 07654321", type:"director", risk:"clean",
+    desc:"Director of 2 enterprises: HRIDAY FINCORP PRIVATE LIMITED (low) and DIGITAL PAYMENT SOLUTIONS (medium). The shared-director risk at DIGITAL PAYMENT SOLUTIONS comes from its other director, Rajesh Kumar. No independent risk signals." },
+  { id:"d3", name:"Amit Verma\nDIN: 09876543", type:"director", risk:"flagged",
+    desc:"HIGH-RISK director. Appears as director in Money Grow (CRITICAL) and THE FUTURE TECH (BLACKLISTED). Any new entity registration by this director should be immediately escalated." },
+
+  { id:"a1", name:"404, Business Hub\nAndheri East, Mumbai", type:"address", risk:"farm", cluster:3,
+    desc:"ADDRESS FARM: 3 distinct DLT entities registered at this address — DIGITAL PAYMENT SOLUTIONS, QUICK LOAN & FINANCE, and Money Grow. Classic shell company registration pattern. +5 risk points per F8 scoring." },
+  { id:"a2", name:"12, Corporate Park\nBKC, Mumbai", type:"address", risk:"clean", cluster:1,
+    desc:"Unique address. Single entity registered here. No farm signal. Address verified against GST and MCA records." },
+
+  { id:"p1", name:"PAN: AAACF1234M", type:"pan", risk:"suspicious", entityCount:2,
+    desc:"2 DLT entities operating under this PAN: DIGITAL PAYMENT SOLUTIONS (MEDIUM) and QUICK LOAN & FINANCE (HIGH). +5 risk points per F9 PAN clustering signal." },
+  { id:"p2", name:"PAN: BBACG5678K", type:"pan", risk:"flagged", entityCount:2,
+    desc:"2 DLT entities: Money Grow (CRITICAL) and THE FUTURE TECH (BLACKLISTED). Maximum-risk PAN cluster — one entity is blacklisted. Any new registration under this PAN should be blocked." },
+
+  { id:"cta1", name:"lotus365.cc", type:"cta", risk:"blacklisted",
+    desc:"Blacklisted. Illegal online gambling platform. .cc TLD associated with high spam rates. Found embedded in THE FUTURE TECH active DLT templates. CTA engine arrested this domain." },
+  { id:"cta2", name:"yono8.com", type:"cta", risk:"blacklisted",
+    desc:"Blacklisted. SBI YONO brand impersonation. Part of a sequential generation campaign (yono8–yono10). Found in QUICK LOAN & FINANCE templates." },
+  { id:"cta3", name:"quickfinance.icu", type:"cta", risk:"blacklisted",
+    desc:"Blacklisted. Phishing domain targeting loan applicants. .icu TLD — globally among the highest spam rates. Found in Money Grow active templates." },
+
+  { id:"h1", name:"12 headers\n8 blacklisted (67%)", type:"header", risk:"blacklisted",
+    desc:"CRITICAL: 67% header blacklist rate. 8 of 12 registered headers have been blacklisted by telecom operators for spam. Only 4 headers remain usable. F2 signal maxed." },
+  { id:"h2", name:"45 headers\n0 blacklisted", type:"header", risk:"clean",
+    desc:"Clean header profile. All 45 registered headers are active and compliant. Zero blacklist rate. F2 signal clear." },
+
+  { id:"c1", name:"142 complaints\n11.8 per header", type:"complaint", risk:"high",
+    desc:"HIGH: 142 total consumer complaints across 12 headers. 11.8 complaints per header — above the 10/header elevated risk threshold. Systematic consumer harm pattern consistent with mass spam operations." },
+  { id:"c2", name:"3 complaints\nUnder 0.1 per header", type:"complaint", risk:"clean",
+    desc:"Normal complaint rate. 3 complaints across 45 headers (under 0.1 per header). Well within acceptable range. F6 signal clear." },
+
+  { id:"t1", name:"Similar templates\n3 entities", type:"template", risk:"suspicious",
+    desc:"SUSPICIOUS: Near-identical template content detected across DIGITAL PAYMENT SOLUTIONS, QUICK LOAN & FINANCE, and Money Grow — three nominally independent enterprises. Indicates coordinated messaging campaign run through multiple entities to evade per-entity complaint thresholds." },
+
+  { id:"b1", name:"LOTUS365\nImpersonation", type:"brand", risk:"blacklisted",
+    desc:"Brand impersonation confirmed. THE FUTURE TECH registered the Lotus365 name on DLT and uses it to front its illegal gambling platform. CTA domains (lotus365.cc, lotus365.club) confirmed blacklisted." },
+  { id:"b2", name:"YONO\nSBI brand hijack", type:"brand", risk:"blacklisted",
+    desc:"SBI YONO brand hijacking. Confirmed impersonation domains arrested by CTA engine (yono8–yono10, yono-777.vip). QUICK LOAN & FINANCE using YONO-branded CTAs in templates to impersonate SBI." },
+
+  { id:"tr1", name:"0 messages\nLast 12 months", type:"traffic", risk:"suspicious",
+    desc:"ANOMALY: Zero DLT message volume over the last 12 months despite having 12 registered headers (8 of which are now blacklisted). Dormant-registration shell indicator. F4 maximum risk signal triggered." },
+  { id:"tr2", name:"2.3M messages a month\nNormal pattern", type:"traffic", risk:"clean",
+    desc:"Normal volume pattern. 2.3M messages/month. Operator distribution (Airtel 42%, Jio 38%, VIL 14%, BSNL 6%) consistent with declared business activity. F4 signal clear." },
+
+  // Registered DLT (the platform each enterprise is registered on)
+  { id:"r1", name:"jio.com\nRegistered DLT", type:"dlt", risk:"clean",
+    desc:"Registered DLT for 4 of the 5 enterprises: HRIDAY FINCORP PRIVATE LIMITED, DIGITAL PAYMENT SOLUTIONS, Money Grow and THE FUTURE TECH." },
+  { id:"r2", name:"vmipl.com\nRegistered DLT", type:"dlt", risk:"clean",
+    desc:"Registered DLT for 1 enterprise: QUICK LOAN & FINANCE." },
+];
+
+const LINKS = [
+  ["e1","d2"],["e2","d1"],["e2","d2"],["e3","d1"],["e4","d1"],["e4","d3"],["e5","d3"],
+  ["e1","a2"],["e2","a1"],["e3","a1"],["e4","a1"],
+  ["e2","p1"],["e3","p1"],["e4","p2"],["e5","p2"],
+  ["e5","cta1"],["e3","cta2"],["e4","cta3"],
+  ["e4","h1"],["e1","h2"],
+  ["e4","c1"],["e1","c2"],
+  ["e2","t1"],["e3","t1"],["e4","t1"],
+  ["e5","b1"],["e3","b2"],["b2","cta2"],
+  ["e4","tr1"],["e1","tr2"],
+  ["e1","r1"],["e2","r1"],["e4","r1"],["e5","r1"],["e3","r2"],
+];
+
+// Recommended actions per node. g = its group in the home list (act | review | monitor), t = its name there,
+// ctx = the sentence of context, btn = the button (the action itself), done = what the panel says once it has gone through,
+// note = the line under "done". No btn means text only: there is nothing to carry out.
+// A block or a suspension is the regulator's own decision: there is no approval step, it takes effect at once and the telcos are told why.
+// So it asks once more before it goes through, and it can be revoked afterwards:
+// why = the reasons sent out, ask / yes = the confirmation question and its button, busy = the button label while it goes through,
+// sets = the status the node shows afterwards, undo / undoAsk / undoBusy / undone = the way back.
+const WATCH_DONE = "Flagged for monitoring. You'll be notified of any new activity.";
+const TOLD = "All telcos notified with the reasons below.";
+const suspend = (domain, why) => ({ g:"act", t:"Suspend templates", ctx:"Templates carrying this domain are suspended immediately and all telcos are notified with these reasons.",
+  btn:"Suspend templates", busy:"Suspending…", ask:`Suspend every template carrying ${domain}? This applies across all telcos at once.`, yes:"Confirm suspension",
+  done:"Templates suspended", note:TOLD, why,
+  undo:"Lift suspension", undoAsk:`Lift the suspension on templates carrying ${domain}? All telcos are notified.`, undoBusy:"Lifting…", undone:"Suspension lifted. All telcos notified." });
+const ACTIONS = {
+  // blacklisted means it is already stopped from sending, so there is nothing left to block
+  e5:[{ t:"No action", ctx:"No action needed. This enterprise is blacklisted, so it is already stopped from sending." }],
+  e4:[{ g:"act", t:"Block", ctx:"The enterprise is blocked immediately. All telcos and the enterprise itself are notified with these reasons.",
+    btn:"Block", busy:"Blocking…", ask:"Block Money Grow? It is stopped from sending across all telcos at once.", yes:"Confirm block",
+    done:"Blocked", note:"All telcos and the enterprise notified with the reasons below.", sets:"Blocked", why:[
+      "Shell risk score 87 of 100, in the critical band",
+      "Phishing domain quickfinance.icu in active templates",
+      "8 of 12 headers blacklisted (67%)",
+      "142 consumer complaints in total, 11.8 per header",
+      "No DLT traffic in the last 12 months",
+      "Shares a director and a PAN with THE FUTURE TECH (blacklisted)",
+      "Shares an address, a director and near-identical templates with 2 other enterprises" ],
+    undo:"Revoke block", undoAsk:"Revoke the block on Money Grow? It can send again, and all telcos and the enterprise are notified.", undoBusy:"Revoking…", undone:"Block revoked. All telcos and the enterprise notified." }],
+  e3:[{ g:"review", t:"Send for re-verification", ctx:"Shell risk score is in the high band. Its registered DLT, vmipl.com, re-verifies the enterprise and reports back. The yono8.com templates can be suspended now, from that domain.",
+    btn:"Send to vmipl.com", done:"Sent to vmipl.com", note:"vmipl.com re-verifies this enterprise and reports back." }],
+  e2:[{ g:"monitor", t:"Add to watchlist", ctx:"It's linked to the others through a shared director, address, PAN and near-identical templates. No traffic action for now.", btn:"Add to watchlist", done:WATCH_DONE }],
+  e1:[{ t:"No action", ctx:"No action needed. Shell risk score is low and all identity checks pass. Its only link to the ring is indirect, through director Priya Sharma." }],
+  d1:[{ g:"monitor", t:"Add to watchlist", ctx:"This director sits on three enterprises, from medium to critical. Any new entity registered with them will be flagged for attention.", btn:"Add to watchlist", done:WATCH_DONE }],
+  d3:[{ g:"monitor", t:"Add to watchlist", ctx:"This director sits on a critical and a blacklisted enterprise. A director can also sit on unrelated companies, so they are watched, not blocked: any new entity registered with them will be flagged for attention.", btn:"Add to watchlist", done:WATCH_DONE }],
+  p2:[{ g:"act", t:"Block new registrations", ctx:"New registrations under this PAN are blocked immediately and all telcos are notified with these reasons.",
+    btn:"Block PAN", busy:"Blocking…", ask:"Block new registrations under PAN BBACG5678K? This applies across all telcos at once.", yes:"Confirm block",
+    done:"PAN blocked", note:"No new registrations under this PAN. " + TOLD, sets:"Blocked", why:[
+      "THE FUTURE TECH, registered under this PAN, is blacklisted",
+      "Money Grow, the other enterprise under it, is critical" ],
+    undo:"Revoke block", undoAsk:"Revoke the block on PAN BBACG5678K? New registrations are allowed again and all telcos are notified.", undoBusy:"Revoking…", undone:"Block revoked. All telcos notified." }],
+  cta1:[suspend("lotus365.cc", ["Blacklisted: illegal online gambling platform", "Carried in active templates of THE FUTURE TECH"])],
+  cta2:[suspend("yono8.com", ["Blacklisted: impersonates SBI YONO", "Carried in active templates of QUICK LOAN & FINANCE", "Part of a sequential campaign, yono8 to yono10"])],
+  cta3:[suspend("quickfinance.icu", ["Blacklisted: phishing domain targeting loan applicants", "Carried in active templates of Money Grow"])],
+};
+
+const FINDINGS = [
+  { sev:"critical", ic:"director", t:"Coordinated shell network", s:"Director Rajesh Kumar sits on 3 enterprises: 1 critical, 1 high risk, 1 medium", ids:["d1","e2","e3","e4"], pri:["d1"] },
+  { sev:"critical", ic:"address", t:"Address farm", s:"3 enterprises registered at one Andheri East address", ids:["a1","e2","e3","e4"], pri:["a1"] },
+  { sev:"critical", ic:"cta", t:"Blacklisted CTA domains", s:"3 flagged domains still live in active templates", ids:["cta1","cta2","cta3","e3","e4","e5"], pri:["cta1","cta2","cta3"] },
+  { sev:"critical", ic:"brand", t:"Brand impersonation confirmed", s:"YONO and Lotus365 brands misused by 2 enterprises", ids:["b1","b2","cta2","e3","e5"], pri:["b1","b2"] },
+  { sev:"critical", ic:"pan", t:"Tied to a blacklisted enterprise", s:"Money Grow shares a PAN and a director with THE FUTURE TECH", ids:["p2","d3","e4","e5"], pri:["p2","d3"] },
+  { sev:"medium",   ic:"template", t:"Template similarity", s:"Same messaging across 3 supposedly independent enterprises", ids:["t1","e2","e3","e4"], pri:["t1"] },
+];
+
+// ───────────────────────────── CONFIG ─────────────────────────────
+const TYPES = {
+  enterprise:{ label:"Enterprise",  r:33, d:"M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7.5h4M8 11.5h4M8 15.5h4" },
+  director:  { label:"Director",    r:17, d:"M20 21a8 8 0 0 0-16 0M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" },
+  address:   { label:"Address",     r:17, d:"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" },
+  pan:       { label:"PAN",         r:17, d:"M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM6.5 15.5c.6-1.3 1.6-2 2.5-2s1.9.7 2.5 2M10.5 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM15 10h3M15 14h3" },
+  cta:       { label:"CTA domain",  r:17, d:"M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.2 1.2M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2" },
+  header:    { label:"DLT header",  r:17, d:"M12 13v8M12 11h.01M8.5 14.5a5 5 0 0 1 0-7M15.5 7.5a5 5 0 0 1 0 7M5.6 17.4a9 9 0 0 1 0-12.8M18.4 4.6a9 9 0 0 1 0 12.8" },
+  template:  { label:"Template",    r:17, d:"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" },
+  brand:     { label:"Brand",       r:17, d:"M4.5 11.5V20h15v-8.5M3 9l1.8-5h14.4L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-4.5h4V20" },
+  complaint: { label:"Complaints",  r:17, d:"M12 4 2.5 20h19zM12 10v4M12 17h.01" },
+  traffic:   { label:"DLT traffic", r:17, d:"M12 2.5h8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3.5L14 12.8v-2.3h-2a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM14 5.6h4.2M14 7.8h2.6M3 11.5c0 5.2 4.3 9.5 9.5 9.5l1.3-3-2.8-1.7-1.3 1.2c-1.5-.8-2.6-1.9-3.4-3.4l1.2-1.3L5.9 10z" },
+  dlt:       { label:"Registered DLT", r:17, d:"M5 4h14a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 13h14a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4" },
+};
+const TIER_OF = { blacklisted:"blacklisted", critical:"critical", high:"high", flagged:"high", farm:"high",
+                  medium:"medium", suspicious:"medium", low:"low", clean:"low" };
+const STATUS = { blacklisted:"Blacklisted", critical:"Critical", high:"High risk", medium:"Medium", low:"Low",
+                 clean:"Clean", suspicious:"Suspicious", flagged:"Flagged", farm:"Address farm" };
+const TIERS = [
+  { k:"blacklisted", label:"Blacklisted", c:"var(--r-black)" },
+  { k:"critical",    label:"Critical",    c:"var(--r-crit-ring)" },
+  { k:"high",        label:"High risk",   c:"var(--r-high-ring)" },
+  { k:"medium",      label:"Medium",      c:"var(--r-med-ring)" },
+  { k:"low",         label:"Low or clean",c:"var(--r-low-ring)" },
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const icon = t => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TYPES[t].d}"/></svg>`;
+const tier = d => TIER_OF[d.risk] || "low";
+// a node the regulator has blocked from this page shows that in place of its risk status (prototype: it resets on reload)
+const stateOf = d => (ACTIONS[d.id] || []).find((a, i) => a.sets && HELD.includes(actioned.get(d.id + ":" + i)))?.sets;
+const chip = d => stateOf(d) ? `<span class="chip t-blocked">${stateOf(d)}</span>` : `<span class="chip t-${tier(d)}">${STATUS[d.risk] || d.risk}</span>`;
+const flat = d => d.name.replace(/\n/g, " · ");
+const R = d => TYPES[d.type].r;
+
+// One body shape per node type, so nodes of a type always look alike and types look different from each other.
+// The shape says what the thing is; colour (the outline) still says how risky it is.
+const circ = r => `M${-r},0a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`;
+const rrect = (w, h, q) => `M${-w / 2 + q},${-h / 2}h${w - 2 * q}a${q},${q} 0 0 1 ${q},${q}v${h - 2 * q}a${q},${q} 0 0 1 ${-q},${q}h${-(w - 2 * q)}a${q},${q} 0 0 1 ${-q},${-q}v${-(h - 2 * q)}a${q},${q} 0 0 1 ${q},${-q}Z`;
+const poly = pts => "M" + pts.map(p => p.join(",")).join("L") + "Z";
+// Small nodes are drawn 4px larger than these outlines with every corner rounded (see the .edge/.disc layers).
+const SHAPE = {
+  enterprise: circ(33),                                                   // organisation: large circle with its logo
+  director:   circ(14),                                                   // person: circle
+  address:    "M0,17C-4,11 -12,5 -12,-3A12,12 0 1 1 12,-3C12,5 4,11 0,17Z",   // place: map pin
+  pan:        rrect(38, 22, 3),                                           // ID card: landscape card
+  dlt:        rrect(28, 28, 3),                                           // platform: square
+  cta:        rrect(40, 20, 10),                                          // link: pill
+  template:   poly([[-10, -15], [4, -15], [10, -9], [10, 15], [-10, 15]]),   // document: page with a cut corner
+  brand:      poly([[-16, 0], [-8, -14], [8, -14], [16, 0], [8, 14], [-8, 14]]),   // brand: hexagon
+  header:     poly([[0, -17], [17, 0], [0, 17], [-17, 0]]),               // sender header: diamond
+  complaint:  poly([[0, -15], [17, 12], [-17, 12]]),                      // complaints: warning triangle
+  traffic:    "M-13,14V-2A13,13 0 0 1 13,-2V14Z",                         // traffic: arch
+};
+const shapeOf = d => SHAPE[d.type] || circ(R(d));
+const IC = .6;                                                            // icon scale inside a shape (24px icon grid)
+const ICDY = { complaint: 3.5, address: -3, traffic: 1 };                                          // sits lower inside the triangle
+const GLYPH = { complaint: "M12 7.5v6M12 17h.01", address: "M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z" };                       // the triangle is the shape, so only the mark goes inside
+const typeGlyph = k => `<svg class="tg" viewBox="-25 -21 50 42" aria-hidden="true"><path class="b" d="${k === "enterprise" ? circ(19) : SHAPE[k]}"/><path class="g" stroke-width="${1.9 / .62}" transform="translate(${-12 * .62},${-12 * .62 + (ICDY[k] || 0)}) scale(.62)" d="${GLYPH[k] || TYPES[k].d}"/></svg>`;
+// Made-up placeholder logos (drawn in a -16..16 box) for some enterprises, until the real logo files arrive.
+// Enterprises without one get their initials on the brand blue.
+const LOGOS = {
+  // HRIDAY FINCORP: the checker mark supplied for it, redrawn as vector so it stays sharp
+  e1: `<rect x="-15.6" y="-13.4" width="10.4" height="9" fill="#c7392b"/><rect x="5.2" y="-13.4" width="10.4" height="9" fill="#c7392b"/><rect x="-5.2" y="-4.5" width="10.4" height="9" fill="#c7392b"/><rect x="-15.6" y="4.4" width="10.4" height="9" fill="#c7392b"/><rect x="5.2" y="4.4" width="10.4" height="9" fill="#c7392b"/>`,
+  e2: `<path d="M-9,-13H-1A13,13 0 0 1 -1,13H-9Z" fill="#6d4aff"/><circle cx="0" cy="0" r="4" fill="#fff"/>`,
+  e3: `<path d="M3.5,-15 -9,2.5H-1.5L-3.5,15 9,-2.5H1.5Z" fill="#f97316" stroke="#f97316" stroke-width="1.5" stroke-linejoin="round"/>`,
+  // THE FUTURE TECH: the logo image supplied for it, cropped to the mark (the cut-off text under it is left out)
+  e5: `<clipPath id="lg-e5"><circle r="24"/></clipPath><image href="data:image/webp;base64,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" x="-21" y="-21" width="42" height="42" preserveAspectRatio="xMidYMid meet" clip-path="url(#lg-e5)"/>`,
+  // Money Grow: the logo image supplied for it, cropped to the circle
+  e4: `<clipPath id="lg-e4"><circle r="24"/></clipPath><image href="data:image/webp;base64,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" x="-24" y="-24" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#lg-e4)"/>`,
+};
+const entMark = d => LOGOS[d.id]
+  ? `<div class="tile lg-t"><svg viewBox="-20 -20 40 40" width="26" height="26" aria-hidden="true">${LOGOS[d.id]}</svg></div>`
+  : `<div class="tile lt-t"><b class="mono">${mono(d)}</b></div>`;
+const mono = d => d.name.replace(/\n/g, " ").split(/\s+/).filter(w => !/^(the|and|&|of)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+const nodes = NODES.map(n => ({ ...n }));
+const byId = new Map(nodes.map(n => [n.id, n]));
+const links = LINKS.map(([s, t]) => ({ source:s, target:t }));
+const adj = new Map(nodes.map(n => [n.id, []]));
+LINKS.forEach(([s, t]) => { adj.get(s).push(t); adj.get(t).push(s); });
+
+// ───────────────────────────── CHROME ─────────────────────────────
+const ents = nodes.filter(n => n.type === "enterprise");
+$("typeList").innerHTML = Object.entries(TYPES).map(([k, t]) =>
+  `<button class="ty" data-type="${k}" aria-pressed="true">${typeGlyph(k)}<span>${t.label}</span><span class="n">${nodes.filter(n => n.type === k).length}</span></button>`).join("");
+$("riskList").innerHTML = `<span class="lab">Highlight</span>` + TIERS.map(t =>
+  `<button class="rp" data-tier="${t.k}" aria-pressed="false"><i style="background:${t.c}"></i>${t.label}<span class="n">${nodes.filter(n => tier(n) === t.k).length}</span></button>`).join("");
+
+// ───────────────────────────── GRAPH ─────────────────────────────
+const wrap = $("gwrap"), svg = d3.select("#gsvg"), tip = $("tip"), det = $("det");
+const g = svg.append("g");
+const zoom = d3.zoom().scaleExtent([.3, 3]).on("zoom", e => {
+  g.attr("transform", e.transform);
+  // the dot grid pans and zooms with the graph; spacing doubles when zoomed far out so it never gets dense
+  let s = 22 * e.transform.k; while (s < 14) s *= 2;
+  wrap.style.backgroundSize = `${s}px ${s}px`;
+  wrap.style.backgroundPosition = `${e.transform.x}px ${e.transform.y}px`;
+});
+svg.call(zoom).on("dblclick.zoom", null);
+
+const sim = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d => d.id)
+    .distance(l => l.target.type === "dlt" ? 190 : l.target.type === "director" || l.target.type === "address" ? 140 : 105)
+    // a shared DLT platform is a weak tie: it should not pull unrelated enterprises together
+    .strength(l => l.target.type === "dlt" ? .06 : .4))
+  .force("charge", d3.forceManyBody().strength(-680))
+  .force("collide", d3.forceCollide().radius(d => R(d) + (d.type === "enterprise" ? 36 : 30)))
+  .force("x", d3.forceX(0).strength(.075))
+  .force("y", d3.forceY(0).strength(.05))
+  .stop();
+for (let i = 0; i < 320; i++) sim.tick();
+
+const linkSel = g.append("g").selectAll("line").data(links).join("line").attr("class", "lnk");
+
+const nodeSel = g.append("g").selectAll("g").data(nodes).join("g")
+  .attr("class", d => `nd t-${tier(d)}${d.type === "enterprise" ? " ent" : ""}`)
+  .attr("tabindex", 0).attr("role", "button")
+  .attr("aria-label", d => `${TYPES[d.type].label}: ${flat(d)}, ${STATUS[d.risk]}`)
+  .on("click", (e, d) => { e.stopPropagation(); selectNode(d.id); })
+  .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(d.id); } })
+  .on("pointerenter", (e, d) => { if (e.pointerType === "mouse") showTip(e, d); })
+  .on("pointermove", (e) => { if (e.pointerType === "mouse") moveTip(e); })
+  .on("pointerleave", () => tip.classList.remove("on"))
+  .call(d3.drag()
+    .on("start", (e, d) => { if (!e.active) sim.alphaTarget(.25).restart(); d.fx = d.x; d.fy = d.y; tip.classList.remove("on"); })
+    .on("drag",  (e, d) => { d.fx = e.x; d.fy = e.y; })
+    .on("end",   (e)    => { if (!e.active) sim.alphaTarget(0); }));
+
+nodeSel.filter(d => d.type === "enterprise" && ["critical", "blacklisted"].includes(tier(d)))
+  .append("circle").attr("class", "halo").attr("r", d => R(d) + 5);
+nodeSel.append("path").attr("class", "pulse").attr("d", shapeOf);
+nodeSel.append("path").attr("class", "ring").attr("d", shapeOf);
+nodeSel.append("path").attr("class", "disc").attr("d", shapeOf);
+// small nodes: a wide round-jointed stroke under the body gives every shape soft corners and a hairline edge
+const smallSel = nodeSel.filter(d => d.type !== "enterprise");
+smallSel.insert("path", ".disc").attr("class", "edge").attr("d", shapeOf);
+nodeSel.filter(d => d.type !== "enterprise").append("path").attr("class", "ic").attr("d", d => GLYPH[d.type] || TYPES[d.type].d)
+  .attr("stroke-width", 1.6 / IC).attr("transform", d => `translate(${-12 * IC},${-12 * IC + (ICDY[d.type] || 0)}) scale(${IC})`);
+const entSel = nodeSel.filter(d => d.type === "enterprise");
+entSel.classed("lt", d => !LOGOS[d.id]);                 // "lt" = letters on the blue ground, for enterprises with no logo yet
+entSel.filter(d => LOGOS[d.id]).append("g").attr("class", "logo").attr("transform", "scale(1.3)").html(d => LOGOS[d.id]);
+entSel.filter(d => !LOGOS[d.id]).append("text").attr("class", "mono").text(mono);
+nodeSel.append("text").attr("class", "lab").attr("y", d => R(d) + 15).each(function (d) {
+  d.name.split("\n").forEach((line, i) =>
+    d3.select(this).append("tspan").attr("class", i ? "l2" : "l1").attr("x", d.type === "enterprise" ? 5 : 0).attr("dy", i ? "1.25em" : 0).text(line));
+});
+// a "no entry" mark on the corner of a node, shown once the regulator has blocked it from this page
+nodeSel.filter(d => (ACTIONS[d.id] || []).some(a => a.sets)).append("g").attr("class", "bbadge")
+  .attr("transform", d => d.type === "enterprise" ? `translate(${R(d) * .72},${-R(d) * .72})` : "translate(21,-13)")
+  .html(`<circle r="9.5"/><path d="M-4.6,0a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0M-3.25,-3.25L3.25,3.25"/>`);
+// risk colour as a dot just left of the enterprise name
+entSel.append("circle").attr("class", "rdot").attr("r", 4.5).attr("cy", d => R(d) + 10.5);
+function placeDots() {
+  entSel.each(function () {
+    const w = d3.select(this).select("text.lab .l1").node().getComputedTextLength();
+    d3.select(this).select(".rdot").attr("cx", 5 - w / 2 - 9);
+  });
+}
+placeDots();
+document.fonts?.ready.then(placeDots);
+
+function draw() {
+  linkSel.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+  nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
+}
+sim.on("tick", draw); draw();
+
+// ───────────────────────────── STATE ─────────────────────────────
+const hidden = new Set();          // hidden node types
+const actioned = new Map();       // prototype only: action key -> "confirm" | "pending" | "done" | "unconfirm" | "unpending" | "revoked"; nothing is sent anywhere, and it resets on reload
+const HELD = ["done", "unconfirm", "unpending"];   // the states in which an action is in force
+function setAct(k, st) {
+  st ? actioned.set(k, st) : actioned.delete(k);
+  const y = det.scrollTop; apply(); det.scrollTop = y;          // apply() also puts the "blocked" mark on the graph, or takes it off
+  if (st === "confirm" || st === "unconfirm") { det.querySelector(".confirm")?.scrollIntoView({ block:"nearest" }); det.querySelector("[data-focus]")?.focus({ preventScroll:true }); }
+}
+const later = (k, from, to) => setTimeout(() => { if (actioned.get(k) === from) setAct(k, to); }, 1400);
+// one step of an action. One that takes effect at once (it has an "ask") is confirmed first; the others go straight through.
+function actStep(k, go) {
+  const [id, i] = k.split(":"), a = ACTIONS[id][+i], st = actioned.get(k);
+  if (go === "start" && (!st || st === "revoked")) { setAct(k, a.ask ? "confirm" : "pending"); if (!a.ask) later(k, "pending", "done"); }
+  else if (go === "yes" && st === "confirm") { setAct(k, "pending"); later(k, "pending", "done"); }
+  else if (go === "no" && st === "confirm") setAct(k, null);
+  else if (go === "undo" && st === "done") setAct(k, "unconfirm");
+  else if (go === "undo-yes" && st === "unconfirm") { setAct(k, "unpending"); later(k, "unpending", "revoked"); }
+  else if (go === "undo-no" && st === "unconfirm") setAct(k, "done");
+}
+// the home list holds every action there is to carry out, on any node, grouped by how soon it is needed
+const GROUPS = [["act", "Act now", "crit"], ["review", "Review", "med"], ["monitor", "Monitor", "med"]];
+const MAIN_ACTIONS = nodes.flatMap(n => (ACTIONS[n.id] || []).map((a, i) => [n, a, n.id + ":" + i])).filter(([, a]) => a.btn);
+let mode = null;                   // null | {kind:"node",id} | {kind:"tier",k} | {kind:"finding",i}
+
+function apply() {
+  // a confirmation question left open is dropped once its node is no longer the one on show
+  actioned.forEach((st, k) => { if (mode?.kind === "node" && k.startsWith(mode.id + ":")) return; if (st === "confirm") actioned.delete(k); else if (st === "unconfirm") actioned.set(k, "done"); });
+  let ids = null, lit = () => false;
+  if (mode?.kind === "node") {
+    ids = new Set([mode.id, ...adj.get(mode.id)]);
+    lit = l => l.source.id === mode.id || l.target.id === mode.id;
+  } else if (mode?.kind === "tier") {
+    ids = new Set(nodes.filter(n => tier(n) === mode.k).map(n => n.id));
+    lit = l => ids.has(l.source.id) && ids.has(l.target.id);
+  } else if (mode?.kind === "finding") {
+    // a finding is about its primary node(s); the related nodes stay visible but only the primary and its links are highlighted
+    const pri = new Set(FINDINGS[mode.i].pri);
+    ids = new Set(FINDINGS[mode.i].ids);
+    lit = l => ids.has(l.source.id) && ids.has(l.target.id) && (pri.has(l.source.id) || pri.has(l.target.id));
+  }
+  const vis = d => !hidden.has(d.type);
+  nodeSel.style("display", d => vis(d) ? null : "none")
+    .classed("dim", d => ids && !ids.has(d.id))
+    .classed("foc", d => ids && ids.has(d.id))
+    .classed("sel", d => mode?.kind === "node" && mode.id === d.id)
+    .classed("hl", d => ids && mode.kind !== "node" && ids.has(d.id) && (mode.kind !== "finding" || FINDINGS[mode.i].pri.includes(d.id)))
+    .classed("blk", d => !!stateOf(d))
+    .attr("aria-label", d => `${TYPES[d.type].label}: ${flat(d)}, ${stateOf(d) || STATUS[d.risk]}`);
+  linkSel.style("display", l => vis(l.source) && vis(l.target) ? null : "none")
+    .classed("lit", l => ids && lit(l))
+    .classed("dim", l => ids && !lit(l));
+  document.querySelectorAll(".rp").forEach(b => {
+    const on = mode?.kind === "tier" && mode.k === b.dataset.tier;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  const shown = Object.keys(TYPES).length - hidden.size;
+  $("tyCnt").textContent = hidden.size ? `${shown} of ${Object.keys(TYPES).length}` : "";
+  $("tyBtn").classList.toggle("part", hidden.size > 0);
+  $("tyAll").hidden = !hidden.size;
+  renderDetail();
+}
+
+function selectNode(id) { mode = { kind:"node", id }; apply(); }
+function clearMode() { mode = null; apply(); }
+
+svg.on("click", () => { if (mode) clearMode(); });
+$("typeList").addEventListener("click", e => {
+  const b = e.target.closest(".ty"); if (!b) return;
+  const t = b.dataset.type;
+  hidden.has(t) ? hidden.delete(t) : hidden.add(t);
+  b.setAttribute("aria-pressed", !hidden.has(t));
+  if (mode?.kind === "node" && hidden.has(byId.get(mode.id).type)) mode = null;
+  apply();
+});
+$("tyAll").onclick = () => { hidden.clear(); document.querySelectorAll(".ty").forEach(b => b.setAttribute("aria-pressed", true)); apply(); };
+function pop(open) { $("tyPop").hidden = !open; $("tyBtn").setAttribute("aria-expanded", open); }
+$("tyBtn").onclick = e => { e.stopPropagation(); pop($("tyPop").hidden); };
+$("tyPop").addEventListener("click", e => e.stopPropagation());
+document.addEventListener("click", () => pop(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("tyPop").hidden) pop(false); else if (mode) clearMode(); } });
+$("riskList").addEventListener("click", e => {
+  const b = e.target.closest(".rp"); if (!b) return;
+  mode = mode?.kind === "tier" && mode.k === b.dataset.tier ? null : { kind:"tier", k:b.dataset.tier };
+  apply();
+});
+det.addEventListener("click", e => {
+  const b = e.target.closest("[data-node],[data-close],[data-more],[data-finding],[data-act]"); if (!b) return;
+  if (b.dataset.node) selectNode(b.dataset.node);
+  else if (b.dataset.act) actStep(b.dataset.act, b.dataset.do);
+  else if (b.dataset.finding !== undefined) {
+    const i = +b.dataset.finding;
+    mode = mode?.kind === "finding" && mode.i === i ? null : { kind:"finding", i };
+    apply();
+  }
+  else if (b.dataset.more) { const p = b.previousElementSibling, c = p.classList.toggle("clamp"); b.textContent = c ? "Read more" : "Show less"; }
+  else clearMode();
+});
+
+// ───────────────────────────── DETAIL PANEL ─────────────────────────────
+// small "i" beside a label: hover, focus or tap opens a short explanation
+const infoTip = (title, text) => `<button class="info" type="button" aria-label="About: ${esc(title)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></button><span class="infobox" role="tooltip"><b>${esc(title)}</b>${esc(text)}</span>`;
+const FINDINGS_INFO = ["Key signals", "Signals that lower an enterprise's trust score when its linked entities, domains, addresses or messages point to suspicious networks."];
+// explanations beside "Analysis", by node type. Address and director nodes have none: their analysis text already explains the pattern.
+const ANALYSIS_INFO = {
+  cta:      ["Blacklisted CTA", "Malicious or phishing links caught by our anti-phishing platform and threat-intelligence feeds such as Google Web Risk. A platform flag, not a regulatory blacklisting."],
+  brand:    ["Impersonation", "Posing as a legitimate entity is a strong negative signal. It lowers trust and points to phishing, scams or spam."],
+  template: ["Template similarity", "AI spots templates with the same meaning even when worded differently, revealing repeated messages and possible misuse campaigns."],
+};
+const SCORE_INFO = {
+  "Shell risk score": "How likely this enterprise is a shell company, from 0 to 100. Higher is worse. It adds up signals such as a shared address, a shared PAN, blacklisted headers, complaints and message volume. 75 and above is critical, 50 to 74 high, 30 to 49 medium, below 30 low.",
+  "Enterprise trust score": "How much this enterprise can be trusted, from 0 to 100. Higher is better. 70 and above is trusted, 50 to 69 moderate, 30 to 49 low, below 30 very low.",
+};
+function metric(label, v, color, note) {
+  const info = SCORE_INFO[label] ? `<button class="info" type="button" aria-label="About the ${label.toLowerCase()}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></button><span class="infobox" role="tooltip">${SCORE_INFO[label]}</span>` : "";
+  return `<div class="met"><span class="k">${label}${info}</span><span class="v" style="color:${color}">${v}<small> / 100</small></span>
+    <div class="bar"><i style="width:${v}%;background:${color}"></i></div><span class="note">${note}</span></div>`;
+}
+// the status chip already says it, so drop the shouted status the notes open with
+const tidy = s => { const t = s.replace(/^(critical|blacklisted|high|suspicious|anomaly|address farm|high-risk director)[:.]\s*/i, ""); return t[0].toUpperCase() + t.slice(1); };
+
+// one recommended action in a node's profile, in whichever state it is in
+const TICK = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const busyBtn = (label, cls) => `<button class="cta${cls}" disabled aria-busy="true"><span class="spin"></span>${esc(label)}</button>`;
+const askBox = (k, text, yes, y, n) => `<div class="confirm" role="group" aria-label="Confirm"><p>${esc(text)}</p><div class="cbtns"><button class="cta danger" data-act="${k}" data-do="${y}">${esc(yes)}</button><button class="ghost" data-act="${k}" data-do="${n}" data-focus>Cancel</button></div></div>`;
+function actionHtml(k, a) {
+  const st = actioned.get(k);
+  const why = a.why ? `<ul class="why">${a.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : "";
+  if (HELD.includes(st)) {
+    const undo = !a.undo ? "" : st === "done" ? `<button class="lk undo" data-act="${k}" data-do="undo">${esc(a.undo)}</button>`
+      : st === "unconfirm" ? askBox(k, a.undoAsk, a.undo, "undo-yes", "undo-no") : busyBtn(a.undoBusy, " danger");
+    return `<div class="cta-done" role="status">${TICK}<span>${esc(a.done || "Submitted")}${a.note ? `<small>${esc(a.note)}</small>` : ""}</span></div>${why ? `<div class="why-h">Reasons sent</div>${why}` : ""}${undo}`;
+  }
+  const ctx = (st === "revoked" ? `<div class="cta-note" role="status">${esc(a.undone)}</div>` : "") + `<p class="act-ctx${a.btn ? "" : " only"}">${esc(a.ctx)}</p>${why}`;
+  if (!a.btn) return ctx;
+  if (st === "pending") return ctx + busyBtn(a.busy || "Submitting…", a.ask ? " danger" : "");
+  if (st === "confirm") return ctx + askBox(k, a.ask, a.yes, "yes", "no");
+  return ctx + `<button class="cta" data-act="${k}" data-do="start">${esc(a.btn)}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+}
+
+function renderDetail() {
+  if (mode?.kind !== "node") {
+    const frow = (f, i) => { const on = mode?.kind === "finding" && mode.i === i, c = f.sev === "critical" ? "crit" : "med";
+      return `<button class="frow ${c}${on ? " on" : ""}" data-finding="${i}" aria-pressed="${on}"><span class="tile">${icon(f.ic)}</span><span class="ft">${esc(f.t)}<small>${esc(f.s)}</small></span><svg class="i loc" viewBox="0 0 24 24" aria-hidden="true"><title>${on ? "Shown on the graph" : "Show on the graph"}</title><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/>${on ? `<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>` : ""}</svg></button>`; };
+    const grp = (sev, label, c) => { const rows = FINDINGS.map((f, i) => f.sev === sev ? frow(f, i) : "").filter(Boolean);
+      return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
+    const who = n => esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0]);
+    const arow = c => ([n, a, k]) => { const done = HELD.includes(actioned.get(k));
+      return `<button class="frow ${done ? "done" : c}" data-node="${n.id}"><span class="tile">${done ? TICK : icon(n.type)}</span><span class="ft">${esc(a.t)}<small>${done ? esc(a.done.split(". ")[0]) + " · " + who(n) : who(n)}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; };
+    const agrp = ([g, label, c]) => { const rows = MAIN_ACTIONS.filter(([, a]) => a.g === g).map(arow(c));
+      return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
+    const head = (t, n, cls, info) => `<div class="fhd ${cls}"><h2 class="dtitle">${t}</h2><span class="fcount">${n}</span>${info ? infoTip(...info) : ""}</div>`;
+    det.innerHTML = head("Key findings", FINDINGS.length, "", FINDINGS_INFO) + grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
+      + head("Recommended actions", MAIN_ACTIONS.length, "next") + GROUPS.map(agrp).join("");
+    return;
+  }
+  const d = byId.get(mode.id), [l1, ...rest] = d.name.split("\n"), ent = d.type === "enterprise";
+  let h = `<button class="back" data-close="1"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
+    <div class="dh">${ent ? entMark(d) : `<div class="tile">${icon(d.type)}</div>`}
+      <div class="tx"><h2>${esc(l1)}${rest.length && ent ? " " + esc(rest.join(" ")) : ""}</h2>
+      <div class="sub">${TYPES[d.type].label}${rest.length && !ent && rest.join(" ") !== TYPES[d.type].label ? " · " + esc(rest.join(" ")) : ""}</div>${chip(d)}</div></div>`;
+
+  if (ent) {
+    h += `<div class="sec"><dl class="kv"><dt>PE ID</dt><dd>${d.peId}</dd><dt>Registered DLT</dt><dd><button class="lk" data-node="${nodes.find(n => n.type === "dlt" && n.name.startsWith(d.dlt + "\n")).id}">${esc(d.dlt)}</button></dd></dl></div>`;
+    const sc = d.shell >= 75 ? "var(--r-crit)" : d.shell >= 50 ? "var(--r-high)" : d.shell >= 30 ? "var(--r-med)" : "var(--r-low)";
+    const tc = d.trust >= 70 ? "var(--r-low)" : d.trust >= 50 ? "var(--r-med)" : d.trust >= 30 ? "var(--r-high)" : "var(--r-crit)";
+    const st = d.shell >= 75 ? "Critical" : d.shell >= 50 ? "High" : d.shell >= 30 ? "Medium" : "Low";
+    const tt = d.trust >= 70 ? "Trusted" : d.trust >= 50 ? "Moderate trust" : d.trust >= 30 ? "Low trust" : "Very low trust";
+    h += `<div class="sec">${metric("Shell risk score", d.shell, sc, st)}${metric("Enterprise trust score", d.trust, tc, tt)}</div>`;
+  }
+  if (d.type === "address" && d.cluster) {
+    const pts = d.cluster >= 10 ? "+15 risk points" : d.cluster >= 5 ? "+10 risk points" : d.cluster >= 3 ? "+5 risk points" : "No risk points";
+    h += `<div class="sec"><div class="met"><span class="k">Entities at this address</span><span class="v">${d.cluster}</span><span class="note">${pts} · signal F8</span></div></div>`;
+  }
+  if (d.type === "pan" && d.entityCount) {
+    h += `<div class="sec"><div class="met"><span class="k">Entities under this PAN</span><span class="v">${d.entityCount}</span><span class="note">${d.entityCount >= 3 ? "+10" : "+5"} risk points · signal F9</span></div></div>`;
+  }
+  const text = tidy(d.desc), long = text.length > 170;
+  h += `<div class="sec"><h6 class="hi">Analysis${ANALYSIS_INFO[d.type] ? infoTip(...ANALYSIS_INFO[d.type]) : ""}</h6><p class="${long ? "clamp" : ""}">${esc(text)}</p>${long ? `<button class="more" data-more="1">Read more</button>` : ""}</div>`;
+  if (ACTIONS[d.id]) h += `<div class="sec"><h6>Recommended action${ACTIONS[d.id].length > 1 ? "s" : ""}</h6>${ACTIONS[d.id].map((a, i) => actionHtml(d.id + ":" + i, a)).join("")}</div>`;
+
+  const conns = adj.get(d.id).map(id => byId.get(id));
+  h += `<div class="sec"><h6>Connected to ${conns.length}</h6><div>${conns.map(n =>
+    `<button class="row" data-node="${n.id}" title="${TYPES[n.type].label}">${icon(n.type)}<span class="nm">${esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0])}</span>${chip(n)}</button>`).join("")}</div></div>`;
+  det.innerHTML = h;
+  det.scrollTop = 0;
+}
+
+// ───────────────────────────── TOOLTIP ─────────────────────────────
+function showTip(e, d) {
+  tip.innerHTML = `<b>${esc(flat(d))}</b>${chip(d)}<small>${TYPES[d.type].label}</small>`;
+  tip.classList.add("on"); moveTip(e);
+}
+function moveTip(e) {
+  const r = wrap.getBoundingClientRect();
+  let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+  if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > r.height - 8) y = e.clientY - r.top - tip.offsetHeight - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+
+// ───────────────────────────── ZOOM ─────────────────────────────
+function fit(animate) {
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  const vis = nodes.filter(n => !hidden.has(n.type)); if (!vis.length || !W || !H) return;
+  // keep clear of the controls (top) and the risk pills (bottom)
+  const tl = document.querySelector(".tools"), L = 20, B = 60, Rt = 20, T = tl.offsetTop + tl.offsetHeight + 14;
+  const x0 = d3.min(vis, d => d.x - 60), x1 = d3.max(vis, d => d.x + 60);
+  const y0 = d3.min(vis, d => d.y - R(d) - 8), y1 = d3.max(vis, d => d.y + R(d) + 36);
+  const k = Math.min(1.25, (W - L - Rt) / (x1 - x0), (H - T - B) / (y1 - y0));
+  const t = d3.zoomIdentity.translate(L + (W - L - Rt) / 2, T + (H - T - B) / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  (animate ? svg.transition().duration(450) : svg).call(zoom.transform, t);
+}
+$("zin").onclick  = () => svg.transition().duration(200).call(zoom.scaleBy, 1.35);
+$("zout").onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.35);
+$("zfit").onclick = () => fit(true);
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => fit(false), 120); });
+
+apply();
+fit(false);
+</script>
+</body>
+</html>
