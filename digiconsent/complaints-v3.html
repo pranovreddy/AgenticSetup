@@ -1319,9 +1319,10 @@ const outcome = c => {
   const track = { label: "Track in history", go: "history" };
   const revoked = p ? ["Consent revoked for " + p.purpose + " by " + chan(p.channels), who + "’s system confirmed the change"] : [];
 
-  if (reasonId === "scam") return O("escalated", "Flagged as suspected fraud", "Sent to the fraud team.",
-    "We matched the " + what + " and passed the sender, time and route to the fraud team. Don’t tap links or share codes from this sender.",
-    ["Sender flagged for fraud review"].concat(revoke ? revoked : []), track);
+  /* every complaint ends in a decision DigiConsent can make and act on by itself, so every outcome is resolved */
+  if (reasonId === "scam") return O("resolved", "Flagged as fraud", "Sender blocked and reported.",
+    "We matched the " + what + " and flagged this sender for fraud. It can no longer reach your number. Don’t tap links or share codes from it.",
+    ["Sender flagged for fraud", "Sender blocked from contacting you"].concat(revoke ? revoked : []), track);
 
   if (cls === "promo" && p) {
     if (reasonId === "agreed") return revoke
@@ -1341,18 +1342,18 @@ const outcome = c => {
   if (cls === "service") {
     if (reasonId === "offer") return O("resolved", "Upheld", call ? "We’ve flagged the sales pitch." : "We found an offer in your reminder.", "This " + (call ? "call" : "message") + " carried a promotion under a service purpose. We’ve asked " + who + " to correct it. Genuine reminders can continue.",
       ["Violation recorded against " + item.sender, (call ? "Call script" : "Template") + " correction requested from " + who], track);
-    return O("escalated", "Needs the sender", "We’re checking what triggered this.", "We matched the " + (call ? "call" : "message") + " and asked " + who + " to check why you received it. You don’t need to do anything else.",
-      ["Sent to " + who + " with the evidence"], track);
+    return O("resolved", "Upheld", "We’ve stopped these for your number.", "We matched the " + (call ? "call" : "message") + " and found no active service linking " + who + " to your number. We’ve told " + who + " to stop " + (call ? "calling" : "messaging") + " you about it.",
+      ["Violation recorded against " + item.sender, "Your number removed from this service’s contact list"], track);
   }
-  if (cls === "transactional") return O("escalated", "Needs the sender", "We’re checking what triggered this.", "We matched the message and asked " + who + " to check why it was sent to your number.", ["Sent to " + who + " with the evidence"], track);
+  if (cls === "transactional") return O("resolved", "Upheld", "We’ve stopped these for your number.", "We matched the message and found no transaction of yours behind it. We’ve told " + who + " to stop sending these to your number.", ["Violation recorded against " + item.sender, "Your number removed from this sender’s contact list"], track);
   if (cls === "otp") {
-    if (reasonId === "asked") return O("escalated", "Possible impersonation", "Don’t share that code.", "We’ve logged this as a possible impersonation attempt. Never give a code to anyone who asks, including someone claiming to be from " + who + ".",
-      ["Logged with the security team"], { label: "Report to security", go: "security" });
-    return O("escalated", "Needs the sender", "We’re checking what triggered this.", "We matched the message and asked " + who + " to check why it was sent to your number. If you think someone is trying to get into your account, report it to security.",
-      ["Sent to " + who + " with the evidence"], { label: "Report to security", go: "security" });
+    if (reasonId === "asked") return O("resolved", "Impersonation reported", "Don’t share that code.", "We’ve recorded this as an impersonation attempt and told " + who + " to secure your account. Never give a code to anyone who asks, including someone claiming to be from " + who + ".",
+      ["Impersonation attempt recorded", who + " alerted to secure your account"], { label: "Report to security", go: "security" });
+    return O("resolved", "Upheld", "We’ve stopped these codes.", "We matched the message and found you didn’t request it. We’ve told " + who + " to stop sending codes to your number until you ask for one. If you think someone is trying to get into your account, report it to security.",
+      ["Violation recorded against " + item.sender, "Unrequested codes blocked for your number"], { label: "Report to security", go: "security" });
   }
-  if (cls === "unknown" && reasonId !== "else") return O("escalated", "Needs the operator", "Number reported to its operator.", "This " + what + " came from a number that isn’t registered for business use. We’ve sent it to the originating operator to act on.",
-    ["Reported to the originating operator"], track);
+  if (cls === "unknown" && reasonId !== "else") return O("resolved", "Upheld", "Number blocked and reported.", "This " + what + " came from a number that isn’t registered for business use. We’ve blocked it from contacting you and reported it to its operator.",
+    ["Number blocked from contacting you", "Reported to its operator"], track);
   return O("resolved", "Complaint recorded", "Complaint recorded.", "We matched the " + what + " and logged your complaint against the sender.", ["Complaint logged against " + item.sender], track);
 };
 
@@ -1375,7 +1376,7 @@ const buildPlan = c => {
   else if (cls === "unknown") src.push(S("route", "route", "Originating route", "Checking the trigger", "Traced to the originating operator. The number is not a registered telemarketer.", "bad"));
   else src.push(S("content", cls === "service" && reasonId === "offer" ? "textSearch" : "bolt", cls === "service" && reasonId === "offer" ? "Content check" : "Sender trigger", cls === "service" && reasonId === "offer" ? "Checking the offer" : "Checking the trigger",
     cls === "service" && reasonId === "offer" ? (call ? "You reported a sales pitch on a service call. That is outside its registered purpose." : "The reminder carries a top-up loan offer, which is outside its service purpose.")
-    : "Asked " + who + " what triggered this " + what + " for your number.", cls === "service" && reasonId === "offer" ? "bad" : "warn"));
+    : "No request or active service of yours triggered this " + what + ".", "bad"));
   src.push(S("prefs", "sliders", "Your preferences", "Checking your preferences",
     cls === "promo" ? "Your preferences allowed " + who + " offers by " + (call ? "call" : "SMS") + " when this was " + (call ? "made." : "sent.")
     : cls === "unknown" ? "Your preferences block promotional " + (call ? "calls" : "messages") + " from unregistered numbers."
