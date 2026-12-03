@@ -50,6 +50,15 @@ h6{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase
 .dtitle{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
 .fcount{font-size:12px;font-weight:600;color:var(--s-blue);background:var(--s-white);border:1px solid #cfdcfb;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
 .fhd.next{margin-top:30px;padding-top:22px;border-top:1px solid var(--s-line)}
+/* To do / Completed switch under the Recommended actions heading */
+.seg{display:flex;gap:3px;margin-top:14px;padding:3px;border-radius:11px;background:var(--s-canvas);border:1px solid var(--s-line)}
+.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:30px;border:0;border-radius:8px;background:none;
+  font-size:13px;font-weight:600;color:var(--s-muted);cursor:pointer;transition:background .15s,color .15s}
+.seg button b{font-weight:600;font-size:12px;color:var(--s-faint);font-variant-numeric:tabular-nums}
+.seg button:hover{color:var(--s-ink)}
+.seg button.on{background:var(--s-white);color:var(--s-ink);box-shadow:0 1px 2px rgba(15,27,61,.10),0 0 0 1px var(--s-line)}
+.seg button.on b{color:var(--s-blue)}
+.empty{margin:16px 0 0;font-size:13px;line-height:1.5;color:var(--s-muted)}
 /* the recommended action in a node's profile: the one primary button on the panel */
 .sec p.act-ctx{margin:0 0 12px;color:var(--s-ink)}
 .sec p.act-ctx.only{margin:0}
@@ -651,7 +660,8 @@ sim.on("tick", draw); draw();
 // ───────────────────────────── STATE ─────────────────────────────
 const hidden = new Set();          // hidden node types
 const actioned = new Map();       // prototype only: action key -> "confirm" | "pending" | "done" | "unconfirm" | "unpending" | "revoked"; nothing is sent anywhere, and it resets on reload
-const HELD = ["done", "unconfirm", "unpending"];   // the states in which an action is in force
+const HELD = ["done", "unconfirm", "unpending"];
+let actTab = "todo";              // the home list of recommended actions: "todo" or "done"   // the states in which an action is in force
 function setAct(k, st) {
   st ? actioned.set(k, st) : actioned.delete(k);
   const y = det.scrollTop; apply(); det.scrollTop = y;          // apply() also puts the "blocked" mark on the graph, or takes it off
@@ -735,6 +745,7 @@ $("riskList").addEventListener("click", e => {
   apply();
 });
 det.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) { actTab = t.dataset.tab; renderDetail(); return; }
   const b = e.target.closest("[data-node],[data-close],[data-more],[data-finding],[data-act]"); if (!b) return;
   if (b.dataset.node) selectNode(b.dataset.node);
   else if (b.dataset.act) actStep(b.dataset.act, b.dataset.do);
@@ -797,11 +808,18 @@ function renderDetail() {
     const who = n => esc(n.type === "enterprise" ? n.name.replace(/\n/g, " ") : n.name.split("\n")[0]);
     const arow = c => ([n, a, k]) => { const done = HELD.includes(actioned.get(k));
       return `<button class="frow ${done ? "done" : c}" data-node="${n.id}"><span class="tile">${done ? TICK : icon(n.type)}</span><span class="ft">${esc(a.t)}<small>${done ? esc(a.done.split(". ")[0]) + " · " + who(n) : who(n)}</small></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`; };
-    const agrp = ([g, label, c]) => { const rows = MAIN_ACTIONS.filter(([, a]) => a.g === g).map(arow(c));
+    // "To do" holds what is still open; "Completed" holds what has gone through (and not been revoked)
+    const isDone = ([, , k]) => HELD.includes(actioned.get(k));
+    const todo = MAIN_ACTIONS.filter(x => !isDone(x)), completed = MAIN_ACTIONS.filter(isDone);
+    const shown = actTab === "done" ? completed : todo;
+    const agrp = ([g, label, c]) => { const rows = shown.filter(([, a]) => a.g === g).map(arow(c));
       return rows.length ? `<div class="fgrp ${c}">${label}<b>${rows.length}</b></div>${rows.join("")}` : ""; };
     const head = (t, n, cls, info) => `<div class="fhd ${cls}"><h2 class="dtitle">${t}</h2><span class="fcount">${n}</span>${info ? infoTip(...info) : ""}</div>`;
     det.innerHTML = head("Key Signals", FINDINGS.length, "", FINDINGS_INFO) + grp("critical", "Critical", "crit") + grp("medium", "Needs attention", "med")
-      + head("Recommended actions", MAIN_ACTIONS.length, "next") + GROUPS.map(agrp).join("");
+      + head("Recommended actions", MAIN_ACTIONS.length, "next")
+      + `<div class="seg" role="tablist" aria-label="Recommended actions">${[["todo", "To do", todo.length], ["done", "Completed", completed.length]].map(([k, l, n]) =>
+          `<button role="tab" data-tab="${k}" aria-selected="${actTab === k}" class="${actTab === k ? "on" : ""}">${l}<b>${n}</b></button>`).join("")}</div>`
+      + (shown.length ? GROUPS.map(agrp).join("") : `<p class="empty">${actTab === "done" ? "No completed actions yet. Actions you carry out from a node move here." : "All recommended actions are done."}</p>`);
     return;
   }
   const d = byId.get(mode.id), [l1, ...rest] = d.name.split("\n"), ent = d.type === "enterprise";
