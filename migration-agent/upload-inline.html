@@ -1833,6 +1833,16 @@ html{color-scheme:only light!important}
 /* declaration: no box, just the checkbox and its text */
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 /* ===== right sidebar only ===== */
+/* validation breakdown: four compact tiles, label directly above its number, read top to bottom */
+.vb-tiles{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vb-tiles li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px 11px;border:1px solid #e6ebf3;border-radius:12px;background:#fbfcfe}
+.vt-l{display:flex;align-items:center;gap:6px;font:600 11.5px var(--font);color:#5d6b8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-l i{flex:0 0 8px;width:8px;height:8px;border-radius:2px}
+.vt-v{display:flex;align-items:baseline;gap:6px}
+.vt-v b{font:650 17px var(--font);letter-spacing:-.01em;color:#0f1a33;font-variant-numeric:tabular-nums}
+.vt-v em{font-style:normal;font-size:12px;font-weight:600;color:#5d6b8e;font-variant-numeric:tabular-nums}
+.vb-tiles small{font-size:11px;color:#8a95ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:520px){.vb-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.rsb .sb4-ai .ux-steps{padding-top:20px!important}
 body.rsb:not([data-pos="bottom"]) .sb4-ai .ux-foot .s4-dec{margin:0 0 4px!important}
 body.rsb:not([data-pos="bottom"]) .sb4-ai .ux-step .s4-auto{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0!important;padding:0!important;border:0!important;font-size:12.5px;color:#33415f}
@@ -3353,7 +3363,7 @@ span.r-pick{cursor:default}
       <div class="vb-h"><span class="auth-lbl">Validation summary</span><button type="button" class="link-btn vb-dl" data-do="download-errors"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button></div>
       <div class="vb-big"><b>${pc(j.valid)}</b> valid <span>of ${num(j.total)} records</span></div>
       <div class="vb-bar">${rows.map(([l, , v, c]) => `<i style="flex-grow:${v};background:${c}" title="${l} ${num(v)}"></i>`).join('')}</div>
-      <ul class="mix vb-rows">${rows.map(([l, sub, v, c]) => `<li><i style="background:${c}"></i><span>${l} <small>· ${sub}</small></span><b>${num(v)}</b><em>${pc(v)}</em></li>`).join('')}</ul>
+      <ul class="vb-tiles">${rows.map(([l, sub, v, c]) => `<li><span class="vt-l"><i style="background:${c}"></i>${l}</span><span class="vt-v"><b>${num(v)}</b><em>${pc(v)}</em></span><small>${sub}</small></li>`).join('')}</ul>
     </div>`;
   }
   function vSummaryCompact(j) {
