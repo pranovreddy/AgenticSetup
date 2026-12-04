@@ -1889,6 +1889,13 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 /* hero size: big enough to lead, smaller than the page title */
 .vb-card .vb-big>b{font-size:26px!important;letter-spacing:-.02em!important}
 .vb-card .vb-big{gap:9px!important}
+/* single line headline: number, label and context share one baseline */
+.vb-card .vb-big{align-items:baseline!important;flex-wrap:wrap;row-gap:2px}
+.vb-card .vb-big>span{display:inline!important;padding:0!important;font:600 14px var(--font)!important;color:#0f1a33!important;white-space:nowrap}
+.vb-card .vb-big small{display:inline!important;margin-left:6px;font:500 13px var(--font)!important;color:#5d6b8e!important}
+.vb-card .vb-big small::before{content:"·";margin-right:6px;color:#a3adc0}
+.vb-card .vb-hero{align-items:center!important}
+.vb-card .rd-cost{flex-direction:row!important;align-items:baseline!important;gap:6px!important}
 /* an open card already carries its actions, so the row button steps aside */
 .file-row2.open .tile-row>.btn{display:none!important}
 .vb-card .vb-tiles:not(.rd-tiles) li:nth-child(3){border-color:#efd9a8;background:#fffaf0;box-shadow:0 0 0 3px rgba(217,165,74,.1)}
