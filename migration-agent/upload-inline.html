@@ -1871,6 +1871,11 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .x-right .x-side .x-check{padding:12px 14px;border:1px solid #e3e8f1;border-radius:12px;background:#fbfcfe}
 .x-right .x-side .x-check:has(input:checked){border-color:#bcd0fb;background:#f7faff}
 .x-right>.auth-lbl{display:none}
+/* the appeal block as the card's own footer: a divider, then the amber note and its actions */
+.rd-card>.x-gate,.rd-card>.xa,.rd-card>[class*="x-ap"]{margin:4px -16px -14px;padding:14px 16px 16px;border:0;border-top:1px solid #f0e2c4;border-radius:0 0 16px 16px;background:#fffaf0}
+.rd-card>.x-gate.x-hold{background:#f7f9fc;border-top-color:#e6ebf3}
+.rd-card>.x-gate .gate-ic{background:#fff}
+.rd-card .x-gate .x-btns{margin-top:2px}
 .x-side:has(.vb-card){padding:0!important;background:none!important;border:0!important;border-radius:0!important;gap:12px!important}
 .x-side:has(.vb-card) .vb-card{margin-bottom:0}
 .x-next{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -3522,8 +3527,8 @@ span.r-pick{cursor:default}
           <div class="vb-hero"><div class="vb-big"><b>${num(j.verified)}</b><span>ready for migration<small>of ${num(j.total)} records uploaded</small></span></div><span class="rd-amt">Est. cost <b>${inr2(total)}</b></span></div>
           <div class="vb-bar" role="img" aria-label="${num(j.verified)} ready for migration, ${num(excluded)} with errors"><i style="flex-grow:${j.verified};background:#2563eb"></i>${excluded ? `<i style="flex-grow:${excluded};background:#d9a54a"></i>` : ''}</div>
           <ul class="vb-tiles rd-tiles"><li style="--c:#2563eb"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Ready</span><span class="vt-v"><b>${num(j.verified)}</b><em>${(j.verified / (j.total || 1) * 100).toFixed(1)}%</em></span><small>included in this submission</small></li><li style="--c:#d9a54a"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>Errors</span><span class="vt-v"><b>${num(excluded)}</b><em>${(excluded / (j.total || 1) * 100).toFixed(1)}%</em></span><small>left out, in the error report</small></li></ul>
-        </div>
         ${isGated(j) ? xGate(j) : isPending(j) ? xHold(j) : j.appealed && j.appealDone ? xAppeal(j) : ''}
+        </div>
         ${j.failed && j.skipAppeal ? `<p class="x-note">You chose not to appeal ${num(j.failed)} failed records. <button type="button" class="link-btn" data-do="appeal">Appeal instead</button></p>` : ''}
         <div class="x-side"${isGated(j) || isPending(j) ? ' hidden' : ''}>
           <label class="declare x-check"><input type="checkbox" class="authz"${j.authz ? ' checked' : ''}><span>I confirm <b>${num(j.verified)} records</b> for migration. Records with errors are not included.</span></label>
