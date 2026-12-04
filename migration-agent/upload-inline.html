@@ -3496,7 +3496,7 @@ span.r-pick{cursor:default}
     return FAIL_REASONS.map(([l, w], i) => { const v = i === FAIL_REASONS.length - 1 ? left : Math.round(j.failed * w); left -= v; return [l, v]; });
   }
   const DLI2 = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-  const failReasonsHTML = j => `<button type="button" class="link-btn fr-dl" data-do="download-failed">${DLI2}Download failed records (CSV)</button>`;
+  const failReasonsHTML = j => `<button type="button" class="link-btn fr-dl" data-do="download-failed">${DLI2}Download error records (CSV)</button>`;
   /* appeals: the registrar's answer arrives on its own, in one of three outcomes */
   const APPEAL_OUT = { approved: 'Approved', partial: 'Partly approved', rejected: 'Rejected' };
   function decideAppeal(j) {
@@ -3527,7 +3527,7 @@ span.r-pick{cursor:default}
   /* failed records are decided before the payment step, so the authorization stays out of reach until then */
   function xGate(j) {
     const f = j.failed;
-    return `<div class="x-gate"><div class="gate-top"><span class="gate-ic"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>${num(f)} records failed checks</b><p>Appeal once, before you submit. The ${num(j.verified)} verified consents are unaffected.</p></div></div>${failReasonsHTML(j)}
+    return `<div class="x-gate"><div class="gate-top"><span class="gate-ic"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>${num(f)} records have errors</b><p>All of them can be appealed, once, before you submit. The ${num(j.verified)} ready records are unaffected.</p></div></div>${failReasonsHTML(j)}
       <div class="x-btns"><button type="button" class="btn" data-do="appeal">Appeal ${num(f)} records</button><button type="button" class="btn btn-pri" data-do="appeal-skip">Continue without appealing</button></div></div>`;
   }
   const isPending = j => j.appealed && !j.appealDone;
@@ -3550,9 +3550,9 @@ span.r-pick{cursor:default}
         </div>
         <div class="x-right">
           <div class="vb vb-card rd-card rd2">
-          <div class="rd-top"><div class="rd-big"><b>${num(j.verified)}</b><span>of ${num(j.total)} records ready to submit</span></div><div class="rd-cost"><small>Est. cost</small><b>${inr2(total)}</b></div></div>
-          <div class="rd-bar" role="img" aria-label="${num(j.verified)} ready, ${num(excluded)} left out"><i class="r" style="flex-grow:${j.verified}"></i>${excluded - (j.failed || 0) > 0 ? `<i class="e" style="flex-grow:${excluded - (j.failed || 0)}"></i>` : ''}${j.failed ? `<i class="f" style="flex-grow:${j.failed}"></i>` : ''}</div>
-          <div class="rd-stats"><div><small><i class="r"></i>Ready</small><b>${num(j.verified)}</b></div>${excluded - (j.failed || 0) > 0 ? `<div><small><i class="e"></i>Validation errors</small><b>${num(excluded - (j.failed || 0))}</b></div>` : ''}${j.failed ? `<div><small><i class="f"></i>Failed checks</small><b>${num(j.failed)}</b></div>` : ''}${excluded ? `<button type="button" class="rd-dl" data-do="download-errors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button>` : ''}</div>
+          <div class="rd-top"><div class="rd-big"><b>${num(j.verified)}</b><span>of ${num(j.verified + (j.failed || 0))} records ready to submit</span></div><div class="rd-cost"><small>Est. cost</small><b>${inr2(total)}</b></div></div>
+          <div class="rd-bar" role="img" aria-label="${num(j.verified)} ready, ${num(j.failed || 0)} with errors"><i class="r" style="flex-grow:${j.verified}"></i>${j.failed ? `<i class="f" style="flex-grow:${j.failed}"></i>` : ''}</div>
+          <div class="rd-stats"><div><small><i class="r"></i>Ready</small><b>${num(j.verified)}</b></div>${j.failed ? `<div><small><i class="f"></i>Errors</small><b>${num(j.failed)}</b></div>` : ''}${j.failed ? `<button type="button" class="rd-dl" data-do="download-errors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button>` : ''}</div>
         ${isGated(j) ? xGate(j) : isPending(j) ? xHold(j) : j.appealed && j.appealDone ? xAppeal(j) : ''}
         </div>
         ${j.failed && j.skipAppeal ? `<p class="x-note">You chose not to appeal ${num(j.failed)} failed records. <button type="button" class="link-btn" data-do="appeal">Appeal instead</button></p>` : ''}
