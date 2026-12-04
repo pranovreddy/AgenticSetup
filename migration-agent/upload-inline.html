@@ -1875,7 +1875,11 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd-card>.x-gate,.rd-card>.xa,.rd-card>[class*="x-ap"]{margin:4px -16px -14px;padding:14px 16px 16px;border:0;border-top:1px solid #f0e2c4;border-radius:0 0 16px 16px;background:#fffaf0}
 .rd-card>.x-gate.x-hold{background:#f7f9fc;border-top-color:#e6ebf3}
 .rd-card>.x-gate .gate-ic{background:#fff}
-.rd-card .x-gate .x-btns{margin-top:2px}
+/* gate side by side: message and download link on the left, the two buttons on the right */
+.rd-card>.x-gate:not(.x-hold){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:6px;align-items:center}
+.rd-card>.x-gate:not(.x-hold)>*{grid-column:1}
+.rd-card>.x-gate:not(.x-hold)>.x-btns{grid-column:2;grid-row:1/span 9;align-self:center;margin:0!important;flex-wrap:nowrap}
+.rd-card>.x-gate:not(.x-hold) .x-btns .btn{white-space:nowrap}
 .x-side:has(.vb-card){padding:0!important;background:none!important;border:0!important;border-radius:0!important;gap:12px!important}
 .x-side:has(.vb-card) .vb-card{margin-bottom:0}
 .x-next{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
