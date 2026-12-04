@@ -1838,6 +1838,33 @@ body.rsb,body.rsb .main,body.rsb #agentView,body.rsb .agent{background:#fff!impo
 body.rsb .ag-bg{display:none!important}
 body.rsb .pg-hd{background:rgba(255,255,255,.92)!important}
 body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59,.04)!important}
+/* validation summary, enhanced: white card, hero number with an attention chip, thicker segmented bar, the tile the action fixes is highlighted, next steps as an icon list */
+.vb-card{padding:16px 16px 14px;border:1px solid #e3e8f1;border-radius:16px;background:#fff;gap:12px!important;box-shadow:0 1px 2px rgba(16,33,59,.04)}
+.vb-card .vb-dl{height:30px;padding:0 11px;border:1px solid #dfe6f2;border-radius:9px;background:#fff;font-weight:600;color:#33415f!important}
+.vb-card .vb-dl:hover{border-color:#9db8f5;color:#154ace!important}
+.vb-card .vb-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vb-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.vb-card .vb-big{display:flex;align-items:flex-end;gap:10px}
+.vb-card .vb-big>b{font:700 34px/1 var(--font);letter-spacing:-.025em;color:#0f1a33}
+.vb-card .vb-big>span{display:flex;flex-direction:column;gap:2px;padding-bottom:2px;font:600 13px var(--font);color:#0f1a33}
+.vb-card .vb-big small{font:500 12px var(--font);color:#5d6b8e}
+.vb-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:99px;background:#fff6e5;color:#8a5a00;font:600 12px var(--font);box-shadow:inset 0 0 0 1px #f3dfb4;white-space:nowrap}
+.vb-chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.vb-card .vb-bar{height:10px!important;gap:3px!important;border-radius:6px!important;overflow:visible!important}
+.vb-card .vb-bar i{min-width:6px;border-radius:3px;transition:filter .15s}
+.vb-card .vb-bar i:first-child{border-radius:6px 3px 3px 6px}
+.vb-card .vb-bar i:last-child{border-radius:3px 6px 6px 3px}
+.vb-card .vb-bar i:hover{filter:brightness(.92)}
+.vb-card .vb-tiles{margin-top:2px}
+.vb-card .vb-tiles li{background:#fff;transition:border-color .15s,box-shadow .15s}
+.vb-card .vb-tiles li:nth-child(2){border-color:#bcd0fb;background:#f7faff;box-shadow:0 0 0 3px rgba(37,96,246,.07)}
+.x-next{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+.x-next li{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.5;color:#33415f}
+.x-next b{color:#0f1a33}
+.xn-ic{flex:0 0 22px;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#eef1f6;color:#5d6b8e}
+.xn-ic.xn-fix{background:#e6eeff;color:#2560f6}
+.xn-ic.xn-man{background:#fbf1dd;color:#b07a18}
+.xn-ic svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 /* validation breakdown: four compact tiles, label directly above its number, read top to bottom */
 .vb-tiles{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .vb-tiles li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px 11px;border:1px solid #e6ebf3;border-radius:12px;background:#fbfcfe}
@@ -3399,9 +3426,9 @@ span.r-pick{cursor:default}
   function vBreakdown(j) {
     const t = j.total || 1, pc = v => `${(v / t * 100).toFixed(1)}%`;
     const rows = [['Valid', 'ready as-is', j.valid, '#93bdfa'], ['Fixable errors', 'autofix can repair', j.fixed, '#2563eb'], ['Manual edits', 'left out of this run', j.manual, '#d9a54a'], ['Duplicates', 'removed automatically', j.dup, '#1e3a8a']];
-    return `<div class="vb">
+    return `<div class="vb vb-card">
       <div class="vb-h"><span class="auth-lbl">Validation summary</span><button type="button" class="link-btn vb-dl" data-do="download-errors"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button></div>
-      <div class="vb-big"><b>${pc(j.valid)}</b> valid <span>of ${num(j.total)} records</span></div>
+      <div class="vb-hero"><div class="vb-big"><b>${pc(j.valid)}</b><span>valid<small>${num(j.valid)} of ${num(j.total)} records ready</small></span></div>${(j.fixed + j.manual) ? `<span class="vb-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>${num(j.fixed + j.manual)} need attention</span>` : ''}</div>
       <div class="vb-bar">${rows.map(([l, , v, c]) => `<i style="flex-grow:${v};background:${c}" title="${l} ${num(v)}"></i>`).join('')}</div>
       <ul class="vb-tiles">${rows.map(([l, sub, v, c]) => `<li style="--c:${c}"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${({'Valid':'<path d="M20 6L9 17l-5-5"/>','Fixable errors':'<path d="M14.7 6.3a4 4 0 00-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 005.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>','Manual edits':'<path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M13.5 7.5l3 3"/>','Duplicates':'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>'})[l]}</svg></span>${l}</span><span class="vt-v"><b>${num(v)}</b><em>${pc(v)}</em></span><small>${sub}</small></li>`).join('')}</ul>
     </div>`;
@@ -3493,7 +3520,7 @@ span.r-pick{cursor:default}
       body = `<div class="x-cols even">
         <div class="x-main"><div class="auth-lbl">Stages</div>${xStageList(j)}</div>
         <div class="x-side">${vBreakdown(j)}
-          <p class="x-lead">Autofix adds the <b>${num(j.fixed)}</b> fixable rows. Skip to continue with clean rows only. Manual-edit rows stay out: fix them from the error report and upload again. Originals are always kept.</p>
+          <ul class="x-next"><li><span class="xn-ic xn-fix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 005.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span><b>Autofix</b> repairs and adds the ${num(j.fixed)} fixable rows.</span></li><li><span class="xn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>Skip</b> continues with clean rows only.</span></li><li><span class="xn-ic xn-man"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-3-3L5 17v3z"/></svg></span><span>Manual-edit rows stay out. Fix them from the error report and upload again. Originals are always kept.</span></li></ul>
           ${j.fixing ? `<div class="x-fixing" role="status"><span class="x-spin" aria-hidden="true"></span><b>Autofixing ${num(j.fixed)} errors</b></div>` : `<div class="x-btns"><button type="button" class="btn" data-do="skip">Skip</button><button type="button" class="btn btn-pri" data-do="apply">Autofix ${num(j.fixed)} errors</button></div>`}
         </div>
       </div>`;
