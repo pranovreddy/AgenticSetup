@@ -1833,6 +1833,11 @@ html{color-scheme:only light!important}
 /* declaration: no box, just the checkbox and its text */
 body.upx.sb4 .sb4-ai .s4-dec,body.upx.sb4 .sb4-ai .s4-dec:hover,body.upx.sb4 .sb4-ai .s4-dec:has(input:checked){padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 /* ===== right sidebar only ===== */
+/* white page: no gradient or grid behind the content */
+body.rsb,body.rsb .main,body.rsb #agentView,body.rsb .agent{background:#fff!important}
+body.rsb .ag-bg{display:none!important}
+body.rsb .pg-hd{background:rgba(255,255,255,.92)!important}
+body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59,.04)!important}
 /* validation breakdown: four compact tiles, label directly above its number, read top to bottom */
 .vb-tiles{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .vb-tiles li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px 11px;border:1px solid #e6ebf3;border-radius:12px;background:#fbfcfe}
