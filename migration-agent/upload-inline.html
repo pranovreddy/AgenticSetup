@@ -2020,6 +2020,22 @@ body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-none .agent{grid-template-rows:auto
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .agent{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hd" "metrics" "sh" "bulk" "list"!important;padding-left:26px!important}
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed.s4-none .agent{grid-template-areas:"hd" "list"!important}
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .sb4-ai{display:none!important}
+/* Right: the same pattern mirrored. Open by default; collapsing removes the tray and shows Upload file top-right; the tray slides in from the right */
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"] .pg-hd{grid-area:hd;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-railed .pg-up{display:inline-flex!important;animation:pg-in .25s cubic-bezier(.22,1,.36,1)}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-railed .pg-hd{position:sticky;top:0;z-index:30;margin:-18px -26px 0;padding:14px 26px;background:rgba(246,248,252,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"] .agent,body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-none .agent{padding-top:18px!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"] .agent{grid-template-rows:auto auto auto auto 1fr!important;grid-template-areas:"hd ai" "metrics ai" "sh ai" "bulk ai" "list ai"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-none .agent{grid-template-rows:auto 1fr!important;grid-template-areas:"hd ai" "list ai"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-railed .agent{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hd" "metrics" "sh" "bulk" "list"!important;padding-right:26px!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-railed.s4-none .agent{grid-template-areas:"hd" "list"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"].s4-railed .sb4-ai{display:none!important}
+/* trays slide in from their own edge when reopened */
+body.rsb.rsb.rsb.upx.sb4[data-pos="right"]:not(.s4-railed) .sb4-ai.tray-in{animation:tray-r .32s cubic-bezier(.22,1,.36,1)}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"]:not(.s4-railed) .sb4-ai.tray-in{animation:tray-l .32s cubic-bezier(.22,1,.36,1)}
+@keyframes tray-r{0%{transform:translateX(100%);box-shadow:none}100%{transform:none}}
+@keyframes tray-l{0%{transform:translateX(-100%);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sb4-ai.tray-in{animation:none!important}}
 /* declaration wording: full in the side bars, short with a link in the bottom bar */
 body.rsb:not([data-pos="bottom"]) .s4-dec .dec-s{display:none!important}
 .dec-more{font:inherit;font-weight:600;color:#154ace;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
@@ -5584,7 +5600,7 @@ span.r-pick{cursor:default}
   /* Left: a page header whose Upload file button appears when the panel is collapsed, in the same top-right spot as other pages' actions */
   const hd = document.createElement('header'); hd.className = 'pg-hd'; hd.innerHTML = '<div><h1>Migration</h1><p>Consent files, from upload to submission</p></div><button type="button" class="btn btn-pri pg-up" id="pgUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>';
   $('#agentView').insertBefore(hd, $('#agentView').firstChild);
-  $('#pgUp').onclick = () => { if (B.classList.contains('s4-railed')) $('#s4Col').click(); setTimeout(() => { $('#s4Lob').focus({ preventScroll: true }); }, 80); };
+  $('#pgUp').onclick = () => { if (B.classList.contains('s4-railed')) { $('#s4Col').click(); const ai = $('#sb4Ai'); ai.classList.remove('tray-in'); void ai.offsetWidth; ai.classList.add('tray-in'); ai.addEventListener('animationend', () => ai.classList.remove('tray-in'), { once: true }); } setTimeout(() => { $('#s4Lob').focus({ preventScroll: true }); }, 80); };
   /* side bars: the declaration sits in the footer above the button, auto-fix takes its old place at the foot of the form. The bottom bar keeps its own order */
   const decL = $('.s4-dec'), auto = $('.s4-auto'), slot = $('.ux-step[data-ux="2"] .ux-b'), foot = $('.ux-foot');
   const swapSide = () => { if (B.dataset.pos === 'bottom') { slot.appendChild(decL); foot.insertBefore(auto, $('#s4Go')); } else { slot.appendChild(auto); foot.insertBefore(decL, $('#s4Go')); } };
