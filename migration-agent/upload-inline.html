@@ -2001,6 +2001,22 @@ body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-none .agent{grid-template-areas:"ai
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"] .sb4-ai{left:var(--sidebar)!important;right:auto!important;border-left:0!important;border-right:1px solid #e3e8f1!important}
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"] .sb4-ai .s4-col svg{transform:none!important}
 body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .sb4-ai .s4-col svg{transform:scaleX(-1)!important}
+/* Left: page header; collapsing removes the panel entirely and the header button takes over */
+.pg-hd{display:none}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"] .pg-hd{grid-area:hd;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px}
+.pg-hd h1{margin:0;font:650 22px/1.2 var(--font);letter-spacing:-.015em;color:#0f1a33}
+.pg-hd p{margin:2px 0 0;font-size:13px;color:#5d6b8e}
+.pg-up{display:none!important;align-items:center;gap:8px;height:40px;padding:0 16px!important;border-radius:11px!important;font-size:13.5px!important;box-shadow:0 10px 20px -12px rgba(37,96,246,.85)}
+.pg-up svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .pg-up{display:inline-flex!important;animation:pg-in .25s cubic-bezier(.22,1,.36,1)}
+@keyframes pg-in{0%{opacity:0;transform:translateX(8px)}100%{opacity:1;transform:none}}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .pg-hd{position:sticky;top:0;z-index:30;margin:-18px -26px 0;padding:14px 26px;background:rgba(246,248,252,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"] .agent,body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-none .agent{padding-top:18px!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"] .agent{grid-template-rows:auto auto auto auto 1fr!important;grid-template-areas:"ai hd" "ai metrics" "ai sh" "ai bulk" "ai list"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-none .agent{grid-template-rows:auto 1fr!important;grid-template-areas:"ai hd" "ai list"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .agent{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hd" "metrics" "sh" "bulk" "list"!important;padding-left:26px!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed.s4-none .agent{grid-template-areas:"hd" "list"!important}
+body.rsb.rsb.rsb.upx.sb4[data-pos="left"].s4-railed .sb4-ai{display:none!important}
 /* declaration wording: full in the side bars, short with a link in the bottom bar */
 body.rsb:not([data-pos="bottom"]) .s4-dec .dec-s{display:none!important}
 .dec-more{font:inherit;font-weight:600;color:#154ace;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
@@ -5562,6 +5578,10 @@ span.r-pick{cursor:default}
   const B = document.body;
   B.classList.add('rsb'); B.dataset.pos = 'right';
   const $ = s => document.querySelector(s);
+  /* Left: a page header whose Upload file button appears when the panel is collapsed, in the same top-right spot as other pages' actions */
+  const hd = document.createElement('header'); hd.className = 'pg-hd'; hd.innerHTML = '<div><h1>Migration</h1><p>Consent files, from upload to submission</p></div><button type="button" class="btn btn-pri pg-up" id="pgUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>';
+  $('#agentView').insertBefore(hd, $('#agentView').firstChild);
+  $('#pgUp').onclick = () => { if (B.classList.contains('s4-railed')) $('#s4Col').click(); setTimeout(() => { $('#s4Lob').focus({ preventScroll: true }); }, 80); };
   /* side bars: the declaration sits in the footer above the button, auto-fix takes its old place at the foot of the form. The bottom bar keeps its own order */
   const decL = $('.s4-dec'), auto = $('.s4-auto'), slot = $('.ux-step[data-ux="2"] .ux-b'), foot = $('.ux-foot');
   const swapSide = () => { if (B.dataset.pos === 'bottom') { slot.appendChild(decL); foot.insertBefore(auto, $('#s4Go')); } else { slot.appendChild(auto); foot.insertBefore(decL, $('#s4Go')); } };
