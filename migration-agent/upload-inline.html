@@ -5698,7 +5698,7 @@ span.r-pick{cursor:default}
   document.querySelectorAll('button[data-sum]').forEach(x => x.onclick = () => { B.dataset.sum = x.dataset.sum; document.querySelectorAll('button[data-sum]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const $ = s => document.querySelector(s);
   /* Left: a page header whose Upload file button appears when the panel is collapsed, in the same top-right spot as other pages' actions */
-  const hd = document.createElement('header'); hd.className = 'pg-hd'; hd.innerHTML = '<div><h1>Migration</h1><p>Consent files, from upload to submission</p></div><button type="button" class="btn btn-pri pg-up" id="pgUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>';
+  const hd = document.createElement('header'); hd.className = 'pg-hd'; hd.innerHTML = '<div><h1>Migration</h1></div><button type="button" class="btn btn-pri pg-up" id="pgUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>';
   $('#agentView').insertBefore(hd, $('#agentView').firstChild);
   $('#pgUp').onclick = () => { if (B.classList.contains('s4-railed')) { $('#s4Col').click(); const ai = $('#sb4Ai'); ai.classList.remove('tray-in'); void ai.offsetWidth; ai.classList.add('tray-in'); ai.addEventListener('animationend', () => ai.classList.remove('tray-in'), { once: true }); } setTimeout(() => { $('#s4Lob').focus({ preventScroll: true }); }, 80); };
   /* side bars: the declaration sits in the footer above the button, auto-fix takes its old place at the foot of the form. The bottom bar keeps its own order */
