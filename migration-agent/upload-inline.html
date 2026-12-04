@@ -1861,6 +1861,29 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .x-next{display:none!important}
 /* ready to submit: same card language as the validation summary */
 .rd-card{margin-bottom:12px!important}
+/* ready card, second cut: one headline, one bar, one quiet stat line; no tiles, no repeated numbers */
+.rd2{gap:14px!important;padding:18px 18px 16px!important}
+.rd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.rd-big{display:flex;align-items:baseline;gap:10px;min-width:0}
+.rd-big b{font:700 32px/1 var(--font);letter-spacing:-.025em;color:#0f1a33}
+.rd-big span{font:500 13.5px var(--font);color:#33415f}
+.rd-cost{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
+.rd-cost small{font:500 11.5px var(--font);color:#7a869f}
+.rd-cost b{font:650 15px var(--font);color:#0f1a33;font-variant-numeric:tabular-nums}
+.rd-bar{display:flex;gap:3px;height:8px}
+.rd-bar i{min-width:6px;border-radius:2px}
+.rd-bar i:first-child{border-radius:4px 2px 2px 4px}.rd-bar i:last-child{border-radius:2px 4px 4px 2px}.rd-bar i:only-child{border-radius:4px}
+.rd-bar .r,.rd-stats .r{background:#2563eb}.rd-bar .e,.rd-stats .e{background:#e8c27a}.rd-bar .f,.rd-stats .f{background:#c9851a}
+.rd-stats{display:flex;align-items:flex-end;gap:0}
+.rd-stats>div{display:flex;flex-direction:column;gap:3px;padding:0 22px;border-left:1px solid #e6ebf3}
+.rd-stats>div:first-child{padding-left:0;border-left:0}
+.rd-stats small{display:flex;align-items:center;gap:6px;font:500 12px var(--font);color:#5d6b8e;white-space:nowrap}
+.rd-stats small i{width:8px;height:8px;border-radius:2px}
+.rd-stats b{font:650 16px var(--font);color:#0f1a33;font-variant-numeric:tabular-nums}
+.rd-dl{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid #dfe6f2;border-radius:9px;background:#fff;font:600 12px var(--font);color:#33415f}
+.rd-dl:hover{border-color:#9db8f5;color:#154ace}
+.rd-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 .rd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .vb-card .rd-tiles li:nth-child(2){border-color:#e6ebf3!important;background:#fff!important;box-shadow:none!important}
 .rd-tiles li:nth-child(1) .vt-ic{color:#2560f6;background:#e6eeff}
@@ -3526,11 +3549,10 @@ span.r-pick{cursor:default}
           ${xStageList(j)}
         </div>
         <div class="x-right">
-          <div class="vb vb-card rd-card">
-          <div class="vb-h"><span class="auth-lbl">Ready to submit</span>${excluded ? `<button type="button" class="link-btn vb-dl" data-do="download-errors"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button>` : ''}</div>
-          <div class="vb-hero"><div class="vb-big"><b>${num(j.verified)}</b><span>ready for migration<small>of ${num(j.total)} records uploaded</small></span></div><span class="rd-amt">Est. cost <b>${inr2(total)}</b></span></div>
-          <div class="vb-bar" role="img" aria-label="${num(j.verified)} ready for migration, ${num(excluded)} with errors"><i style="flex-grow:${j.verified};background:#2563eb"></i>${excluded ? `<i style="flex-grow:${excluded};background:#d9a54a"></i>` : ''}</div>
-          <ul class="vb-tiles rd-tiles"><li style="--c:#2563eb"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Ready</span><span class="vt-v"><b>${num(j.verified)}</b><em>${(j.verified / (j.total || 1) * 100).toFixed(1)}%</em></span><small>included in this submission</small></li><li style="--c:#d9a54a"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>Errors</span><span class="vt-v"><b>${num(excluded)}</b><em>${(excluded / (j.total || 1) * 100).toFixed(1)}%</em></span><small>left out, in the error report</small></li></ul>
+          <div class="vb vb-card rd-card rd2">
+          <div class="rd-top"><div class="rd-big"><b>${num(j.verified)}</b><span>of ${num(j.total)} records ready to submit</span></div><div class="rd-cost"><small>Est. cost</small><b>${inr2(total)}</b></div></div>
+          <div class="rd-bar" role="img" aria-label="${num(j.verified)} ready, ${num(excluded)} left out"><i class="r" style="flex-grow:${j.verified}"></i>${excluded - (j.failed || 0) > 0 ? `<i class="e" style="flex-grow:${excluded - (j.failed || 0)}"></i>` : ''}${j.failed ? `<i class="f" style="flex-grow:${j.failed}"></i>` : ''}</div>
+          <div class="rd-stats"><div><small><i class="r"></i>Ready</small><b>${num(j.verified)}</b></div>${excluded - (j.failed || 0) > 0 ? `<div><small><i class="e"></i>Validation errors</small><b>${num(excluded - (j.failed || 0))}</b></div>` : ''}${j.failed ? `<div><small><i class="f"></i>Failed checks</small><b>${num(j.failed)}</b></div>` : ''}${excluded ? `<button type="button" class="rd-dl" data-do="download-errors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button>` : ''}</div>
         ${isGated(j) ? xGate(j) : isPending(j) ? xHold(j) : j.appealed && j.appealDone ? xAppeal(j) : ''}
         </div>
         ${j.failed && j.skipAppeal ? `<p class="x-note">You chose not to appeal ${num(j.failed)} failed records. <button type="button" class="link-btn" data-do="appeal">Appeal instead</button></p>` : ''}
