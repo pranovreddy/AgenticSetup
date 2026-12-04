@@ -1884,6 +1884,12 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd-dl:hover{border-color:#9db8f5;color:#154ace}
 .rd-dl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
+/* footer as a simple action row: one line of text, the two actions in focus */
+.gate-line{display:none}
+.rd2>.x-gate:not(.x-hold){background:#f7f9fc!important;border-top-color:#e6ebf3!important;padding:12px 18px!important;row-gap:0!important}
+.rd2>.x-gate:not(.x-hold) .gate-ic,.rd2>.x-gate:not(.x-hold) .gate-top b,.rd2>.x-gate:not(.x-hold) .gate-top p:not(.gate-line),.rd2>.x-gate:not(.x-hold) .fr-dl{display:none!important}
+.rd2>.x-gate:not(.x-hold) .gate-top{display:block!important}
+.rd2>.x-gate:not(.x-hold) .gate-line{display:block;margin:0!important;font-size:13px!important;line-height:1.5;color:#33415f!important}
 .rd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .vb-card .rd-tiles li:nth-child(2){border-color:#e6ebf3!important;background:#fff!important;box-shadow:none!important}
 .rd-tiles li:nth-child(1) .vt-ic{color:#2560f6;background:#e6eeff}
@@ -3527,7 +3533,7 @@ span.r-pick{cursor:default}
   /* failed records are decided before the payment step, so the authorization stays out of reach until then */
   function xGate(j) {
     const f = j.failed;
-    return `<div class="x-gate"><div class="gate-top"><span class="gate-ic"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>${num(f)} records have errors</b><p>All of them can be appealed, once, before you submit. The ${num(j.verified)} ready records are unaffected.</p></div></div>${failReasonsHTML(j)}
+    return `<div class="x-gate"><div class="gate-top"><span class="gate-ic"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>${num(f)} records have errors</b><p>All of them can be appealed, once, before you submit. The ${num(j.verified)} ready records are unaffected.</p><p class="gate-line">Appeal the ${num(f)} errors before you submit, or continue with ${num(j.verified)} ready records.</p></div></div>${failReasonsHTML(j)}
       <div class="x-btns"><button type="button" class="btn" data-do="appeal">Appeal ${num(f)} records</button><button type="button" class="btn btn-pri" data-do="appeal-skip">Continue without appealing</button></div></div>`;
   }
   const isPending = j => j.appealed && !j.appealDone;
