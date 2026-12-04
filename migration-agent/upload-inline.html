@@ -1886,13 +1886,37 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+/* step guide on the empty page */
+.coach{display:none;position:fixed;inset:0;z-index:7;pointer-events:none}
+body.coach-on .coach{display:block}
+.coach svg{position:absolute;inset:0;overflow:visible}
+.coach path{fill:none;stroke:#2560f6;stroke-opacity:.75;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:coach-draw .7s cubic-bezier(.4,0,.2,1) var(--d,0ms) forwards}
+.coach circle{fill:#fff;stroke:#2560f6;stroke-width:1.5}
+@keyframes coach-draw{to{stroke-dashoffset:0}}
+.coach-card{position:absolute;display:flex;align-items:flex-start;gap:10px;width:236px;padding:11px 14px 12px 11px;border:1px solid #e3e9f6;border-radius:14px;background:rgba(255,255,255,.96);box-shadow:0 1px 2px rgba(16,33,59,.05),0 14px 30px -22px rgba(37,96,246,.55);opacity:0;transform:translateY(4px);animation:coach-in .45s cubic-bezier(.22,1,.36,1) var(--d,0ms) forwards}
+.coach[data-pos="bottom"] .coach-card{width:196px}
+@keyframes coach-in{to{opacity:1;transform:none}}
+.coach-card[hidden],.coach-pin[hidden]{display:none}
+.coach-card>i{flex:0 0 22px;width:22px;height:22px;margin-top:1px;display:grid;place-items:center;border-radius:7px;background:#eef3ff;color:#2560f6;font:700 12px var(--font);font-style:normal;box-shadow:inset 0 0 0 1px #d5e1fb}
+.coach-card span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.coach-card b{font:650 13px/1.3 var(--font);color:#0f1a33}
+.coach-card small{font:500 11.5px/1.45 var(--font);color:#5d6b8e}
+.coach-pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;display:grid;place-items:center;border-radius:50%;background:#2560f6;color:#fff;font:700 11px var(--font);font-style:normal;box-shadow:0 0 0 3px #fff,0 4px 10px -3px rgba(37,96,246,.75);opacity:0;animation:coach-pin .4s cubic-bezier(.3,1.5,.5,1) var(--d,0ms) forwards}
+.coach-pin::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,96,246,.35);animation:coach-ring 2.4s ease-out calc(var(--d,0ms) + .6s) infinite}
+@keyframes coach-pin{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes coach-ring{0%{opacity:.9;transform:scale(.8)}80%,100%{opacity:0;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.coach path,.coach-card,.coach-pin,.coach-pin::after{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+body.coach-on[data-pos="right"] .s4-empty{margin-left:0!important;margin-right:auto!important;align-items:flex-start!important;text-align:left!important}
+body.coach-on[data-pos="left"] .s4-empty{margin-right:0!important;margin-left:auto!important;align-items:flex-end!important;text-align:right!important}
+body.coach-on[data-pos="bottom"] .s4-empty{padding-top:20px!important}
+body.coach-on .es-hint{display:none!important}
 /* left navigation from the design file: grouped sections with icons, logo header, user block */
 :root{--sidebar:240px!important}
 .sidebar{width:240px!important;background:#fff!important;border-right:1px solid #e8ebf0!important}
 .dn-head{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 12px 0 14px;border-bottom:1px solid #eef0f4;flex:0 0 auto}
 .dn-logo{display:inline-flex;align-items:center;gap:8px}
-.dn-logo svg{width:22px;height:22px;fill:#3b5bfd}
-.dn-logo b{font:700 19px var(--font);letter-spacing:-.02em;color:#0f1a33}
+.dn-logo svg{width:26px;height:26px}
+.dn-logo b{font:700 19px var(--font);letter-spacing:-.025em;color:#101632}
 .dn-col{width:24px;height:24px;display:grid;place-items:center;border:1px solid #e1e5ec;border-radius:6px;background:#f6f7f9;color:#5d6b8e}
 .dn-col svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dn-nav{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:10px 0 8px}
@@ -1909,7 +1933,7 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .dn-proto summary{cursor:pointer;padding:6px 6px;font:600 11px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;list-style:none}
 .dn-proto summary::-webkit-details-marker{display:none}
 .dn-proto summary::after{content:"+";float:right;font-weight:600}
-.dn-proto[open] summary::after{content:"3"}
+.dn-proto[open] summary::after{content:"−"}
 .dn-proto .view-sw{border:0!important;padding:4px 0!important;margin:0!important}
 .dn-user{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:67px;padding:0 12px;border-top:1px solid #eef0f4}
 .dn-av{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#2560f6;color:#fff;font:650 12.5px var(--font)}
@@ -2767,7 +2791,7 @@ span.r-pick{cursor:default}
 </style>
 <div class="app">
   <aside class="sidebar">
-    <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.7 6.1 6.1-1.6-4.4 4.6 4.4 4.6-6.1-1.6L12 20.7l-1.7-6.1-6.1 1.6 4.4-4.6-4.4-4.6 6.1 1.6z"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
+    <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3.5v13.2l9-8.6z" fill="#4766ff"/><path d="M32 11.8l-9.6 8.4 12.4 3.6z" fill="#5b79ff"/><path d="M34.6 27.2l-12.2-3.9 0 12.3z" fill="#6f8bff"/><path d="M19 36.5V23.3l-9 8.6z" fill="#4766ff"/><path d="M8 28.2l9.6-8.4-12.4-3.6z" fill="#5b79ff"/><path d="M5.4 12.8l12.2 3.9 0-12.3z" fill="#6f8bff"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
     <details class="dn-proto"><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="Bar position"><span>Bar position</span><div class="seg2"><button type="button" class="chip-btn is-on" data-pos="right" aria-pressed="true">Right</button><button type="button" class="chip-btn" data-pos="left" aria-pressed="false">Left</button><button type="button" class="chip-btn" data-pos="bottom" aria-pressed="false">Bottom</button></div></div><div class="view-sw" role="group" aria-label="Summary style"><span>Summary style</span><div class="seg2"><button type="button" class="chip-btn is-on" data-sum="card" aria-pressed="true">Card</button><button type="button" class="chip-btn" data-sum="flush" aria-pressed="false">Flush</button></div></div>
     </details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
   </aside>
@@ -5773,6 +5797,47 @@ span.r-pick{cursor:default}
   document.addEventListener('click', e => { if (!dp.hidden && !dp.contains(e.target) && e.target !== more) showD(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { showD(false); more.focus(); } });
   $('.ux-step[data-ux="1"] .ux-b').addEventListener('click', e => { if (B.dataset.pos !== 'bottom' || e.target.closest('button,u,.s4-drop,input') || $('#s4Drop').classList.contains('has')) return; $('#s4File').click(); });
+
+  /* empty page: five numbered steps with curved arrows into the upload pane, all visible at once */
+  (() => {
+    const STEPS = [['#s4Lob', 'Choose the line of business', 'Where these consents belong'], ['#s4Drop', 'Add your CSV', 'Drop or browse. It is sealed on your device'], ['.s4-auto', 'Keep auto-fix on', 'Safe errors are fixed for you. Turn off to review first'], ['.s4-dec', 'Confirm the declaration', 'Tick to confirm the consents comply'], ['#s4Go', 'Upload securely', 'Your file then appears on this page']];
+    const NS = 'http://www.w3.org/2000/svg', layer = document.createElement('div'); layer.className = 'coach'; layer.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS(NS, 'svg');
+    svg.innerHTML = '<defs><linearGradient id="coachG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9db8f5"/><stop offset="1" stop-color="#2560f6"/></linearGradient><marker id="coachHead" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5 1.8L8 5 1.5 8.2z" fill="#2560f6"/></marker></defs>';
+    layer.appendChild(svg);
+    const cards = STEPS.map(([, t, d], i) => { const c = document.createElement('div'); c.className = 'coach-card'; c.style.setProperty('--d', i * 90 + 'ms'); c.innerHTML = `<i>${i + 1}</i><span><b>${t}</b><small>${d}</small></span>`; layer.appendChild(c); return c; });
+    const pins = STEPS.map((_, i) => { const n = document.createElement('i'); n.className = 'coach-pin'; n.style.setProperty('--d', 300 + i * 90 + 'ms'); n.textContent = i + 1; layer.appendChild(n); return n; });
+    document.body.appendChild(layer);
+    const paths = STEPS.map((_, i) => { const g = document.createElementNS(NS, 'g'), q = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle'); q.setAttribute('pathLength', '1'); q.setAttribute('marker-end', 'url(#coachHead)'); q.style.setProperty('--d', 150 + i * 90 + 'ms'); dot.setAttribute('r', '3'); g.append(q, dot); svg.appendChild(g); return { q, dot }; });
+    const on = () => B.classList.contains('s4-none') && !B.classList.contains('s4-railed');
+    const draw = () => {
+      const show = on(); B.classList.toggle('coach-on', show); if (!show) return;
+      const pos = B.dataset.pos, ai = $('#sb4Ai').getBoundingClientRect(), cv = $('#canvas').getBoundingClientRect();
+      svg.setAttribute('width', innerWidth); svg.setAttribute('height', innerHeight); layer.dataset.pos = pos;
+      const vis = STEPS.map(([sel], i) => { const el = $(sel), ok = el && el.offsetParent; cards[i].hidden = pins[i].hidden = !ok; if (!ok) { paths[i].q.setAttribute('d', ''); paths[i].dot.setAttribute('r', 0); } return ok ? { i, r: el.getBoundingClientRect() } : null; }).filter(Boolean);
+      /* number the steps in the order they are seen: top to bottom in a side pane, left to right in the bottom bar */
+      vis.sort((x, y) => pos === 'bottom' ? x.r.left - y.r.left : x.r.top - y.r.top).forEach((o, k) => { cards[o.i].firstChild.textContent = pins[o.i].textContent = k + 1; });
+      const curve = (o, sx, sy, tx, ty, h) => { paths[o.i].q.setAttribute('d', h ? `M${sx},${sy} C${sx + (tx - sx) * .5},${sy} ${sx + (tx - sx) * .5},${ty} ${tx},${ty}` : `M${sx},${sy} C${sx},${sy + (ty - sy) * .55} ${tx},${ty - (ty - sy) * .55} ${tx},${ty}`); paths[o.i].dot.setAttribute('cx', sx); paths[o.i].dot.setAttribute('cy', sy); paths[o.i].dot.setAttribute('r', 3); };
+      if (pos === 'bottom') {
+        const n = vis.length, slot = (cv.width - 16) / n;
+        vis.forEach((o, k) => { const c = cards[o.i], cw = c.offsetWidth, ch = c.offsetHeight, cx = cv.left + 8 + slot * k + (slot - cw) / 2, cy = ai.top - 150;
+          c.style.left = cx + 'px'; c.style.top = cy + 'px';
+          const px = o.r.left + Math.min(16, o.r.width / 2), py = ai.top - 1;
+          pins[o.i].style.left = px + 'px'; pins[o.i].style.top = py + 'px';
+          curve(o, cx + cw / 2, cy + ch + 5, px, py - 15, false); });
+        return;
+      }
+      const right = pos !== 'left', lay = vis.map(o => { const c = cards[o.i], cw = c.offsetWidth, ch = c.offsetHeight, ty = o.r.top + Math.min(o.r.height / 2, 21);
+        return { ...o, c, cw, ch, ty, cx: right ? ai.left - 76 - cw : ai.right + 76, cy: ty - ch / 2 }; });
+      let y = 76; lay.forEach(o => { o.cy = Math.max(o.cy, y); y = o.cy + o.ch + 12; });
+      let lim = innerHeight - 16; for (let k = lay.length - 1; k >= 0; k--) { const o = lay[k]; o.cy = Math.min(o.cy, lim - o.ch); lim = o.cy - 12; }
+      lay.forEach(o => { const px = right ? ai.left : ai.right, sx = right ? o.cx + o.cw + 5 : o.cx - 5;
+        o.c.style.left = o.cx + 'px'; o.c.style.top = o.cy + 'px';
+        pins[o.i].style.left = px + 'px'; pins[o.i].style.top = o.ty + 'px';
+        curve(o, sx, o.cy + o.ch / 2, right ? px - 15 : px + 15, o.ty, true); });
+    };
+    addEventListener('resize', draw); addEventListener('scroll', draw, { passive: true }); setInterval(draw, 250); draw();
+  })();
   /* a file dragged anywhere on the page: one clear target */
   const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; B.appendChild(ov);
 })();
