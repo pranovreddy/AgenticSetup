@@ -1886,6 +1886,24 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+/* empty state: a hint with an arrow toward the upload, pointing at wherever it currently is */
+.es-hint{display:inline-flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px 9px 16px;border-radius:99px;background:#eef3ff;color:#154ace;font:600 13px var(--font)}
+.es-hint span{display:none}
+.es-hint i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2560f6;color:#fff;animation:es-nudge 1.4s ease-in-out infinite}
+.es-hint svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body[data-pos="right"]:not(.s4-railed) .es-hint .h-r,body[data-pos="left"]:not(.s4-railed) .es-hint .h-l,body[data-pos="bottom"] .es-hint .h-b,body:not([data-pos="bottom"]).s4-railed .es-hint .h-c{display:inline}
+body[data-pos="left"]:not(.s4-railed) .es-hint{flex-direction:row-reverse;padding:9px 16px 9px 12px}
+body[data-pos="left"]:not(.s4-railed) .es-hint i svg{transform:scaleX(-1)}
+body[data-pos="left"]:not(.s4-railed) .es-hint i{animation-name:es-nudge-l}
+body[data-pos="bottom"] .es-hint i svg{transform:rotate(90deg)}
+body[data-pos="bottom"] .es-hint i{animation-name:es-nudge-d}
+body:not([data-pos="bottom"]).s4-railed .es-hint i svg{transform:rotate(-45deg)}
+body:not([data-pos="bottom"]).s4-railed .es-hint i{animation-name:es-nudge-u}
+@keyframes es-nudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
+@keyframes es-nudge-l{0%,100%{transform:none}50%{transform:translateX(-4px)}}
+@keyframes es-nudge-d{0%,100%{transform:none}50%{transform:translateY(4px)}}
+@keyframes es-nudge-u{0%,100%{transform:none}50%{transform:translate(3px,-3px)}}
+@media (prefers-reduced-motion:reduce){.es-hint i{animation:none!important}}
 /* hero size: big enough to lead, smaller than the page title */
 .vb-card .vb-big>b{font-size:26px!important;letter-spacing:-.02em!important}
 .vb-card .vb-big{gap:9px!important}
@@ -3907,7 +3925,7 @@ span.r-pick{cursor:default}
     const canvas = $('#canvas');
 
     if (!jobs.length) {
-      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Choose a line of business and add a CSV in the upload bar. Each file you upload appears here with its status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button></div>`);
+      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Choose a line of business and add a CSV in the upload bar. Each file you upload appears here with its status, and anything that needs your decision is flagged.</p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button><p class="es-hint"><span class="h-r">Upload your CSV in the panel on the right</span><span class="h-l">Upload your CSV in the panel on the left</span><span class="h-b">Upload your CSV in the bar below</span><span class="h-c">Use Upload file at the top right</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></p></div>`);
       return;
     }
 
