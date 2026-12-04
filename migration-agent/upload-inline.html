@@ -1886,6 +1886,9 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+/* one step at a time: only the step to do next shows, its arrow draws in as it appears */
+.coach-card:not(.cur),.coach-pin:not(.cur),.coach g:not(.cur){display:none!important}
+.coach-card.cur small{display:block!important}
 /* step guide on the empty page */
 .coach{display:none;position:fixed;inset:0;z-index:7;pointer-events:none}
 body.coach-on .coach{display:block}
@@ -3995,7 +3998,7 @@ span.r-pick{cursor:default}
     const canvas = $('#canvas');
 
     if (!jobs.length) {
-      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Your uploads will appear here with their status. Follow the steps to add your first file.<span class="es-steps"><span class="es-bar"><i></i></span><small></small></span></p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button><p class="es-hint"><span class="h-r">Upload your CSV in the panel on the right</span><span class="h-l">Upload your CSV in the panel on the left</span><span class="h-b">Upload your CSV in the bar below</span><span class="h-c">Use Upload file at the top right</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></p></div>`);
+      patch(canvas, `<div class="s4-empty"><span class="s4-ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>No files yet</h3><p>Get started by selecting a line of business in the upload panel. Your files will appear here.<span class="es-steps"><span class="es-bar"><i></i></span><small></small></span></p><button type="button" class="btn btn-sm" data-empty="sample">Load a sample queue</button><p class="es-hint"><span class="h-r">Upload your CSV in the panel on the right</span><span class="h-l">Upload your CSV in the panel on the left</span><span class="h-b">Upload your CSV in the bar below</span><span class="h-c">Use Upload file at the top right</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></p></div>`);
       return;
     }
 
@@ -5824,7 +5827,7 @@ span.r-pick{cursor:default}
 
   /* empty page: five numbered steps with curved arrows into the upload pane, all visible at once */
   (() => {
-    const STEPS = [['#s4Lob', 'Choose the line of business', 'Where these consents belong'], ['#s4Drop', 'Add your CSV', 'Drop or browse. It is sealed on your device'], ['.s4-auto', 'Keep auto-fix on', 'Safe errors are fixed for you. Turn off to review first'], ['.s4-dec', 'Confirm the declaration', 'Tick to confirm the consents comply'], ['#s4Go', 'Upload securely', 'Your file then appears on this page']];
+    const STEPS = [['#s4Lob', 'Start here: select a line of business', 'Pick where these consents belong'], ['#s4Drop', 'Add your CSV', 'Drop or browse. It is sealed on your device'], ['.s4-auto', 'Keep auto-fix on', 'Safe errors are fixed for you. Leave it on, then tick the declaration'], ['.s4-dec', 'Confirm the declaration', 'Tick to confirm the consents comply'], ['#s4Go', 'Upload securely', 'Your file then appears on this page']];
     const NS = 'http://www.w3.org/2000/svg', layer = document.createElement('div'); layer.className = 'coach'; layer.setAttribute('aria-hidden', 'true');
     const svg = document.createElementNS(NS, 'svg');
     svg.innerHTML = '<defs><linearGradient id="coachG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9db8f5"/><stop offset="1" stop-color="#2560f6"/></linearGradient><marker id="coachHead" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5 1.8L8 5 1.5 8.2z" fill="#2560f6"/></marker></defs>';
@@ -5851,7 +5854,7 @@ span.r-pick{cursor:default}
       const curve = (o, sx, sy, tx, ty, h) => { paths[o.i].q.setAttribute('d', h ? `M${sx},${sy} C${sx + (tx - sx) * .5},${sy} ${sx + (tx - sx) * .5},${ty} ${tx},${ty}` : `M${sx},${sy} C${sx},${sy + (ty - sy) * .55} ${tx},${ty - (ty - sy) * .55} ${tx},${ty}`); paths[o.i].dot.setAttribute('cx', sx); paths[o.i].dot.setAttribute('cy', sy); paths[o.i].dot.setAttribute('r', 3); };
       if (pos === 'bottom') {
         const n = vis.length, slot = (cv.width - 16) / n;
-        vis.forEach((o, k) => { const c = cards[o.i], cw = c.offsetWidth, ch = c.offsetHeight, cx = cv.left + 8 + slot * k + (slot - cw) / 2, cy = ai.top - 150;
+        vis.forEach((o, k) => { const c = cards[o.i], cw = c.offsetWidth, ch = c.offsetHeight, cx = Math.max(cv.left + 8, Math.min(o.r.left + Math.min(16, o.r.width / 2) - cw / 2, cv.right - cw - 8)), cy = ai.top - 132;
           c.style.left = cx + 'px'; c.style.top = cy + 'px';
           const px = o.r.left + Math.min(16, o.r.width / 2), py = ai.top - 1;
           pins[o.i].style.left = px + 'px'; pins[o.i].style.top = py + 'px';
@@ -5860,8 +5863,7 @@ span.r-pick{cursor:default}
       }
       const right = pos !== 'left', lay = vis.map(o => { const c = cards[o.i], cw = c.offsetWidth, ch = c.offsetHeight, ty = o.r.top + Math.min(o.r.height / 2, 21);
         return { ...o, c, cw, ch, ty, cx: right ? ai.left - 64 - cw : ai.right + 64, cy: ty - ch / 2 }; });
-      let y = 76; lay.forEach(o => { o.cy = Math.max(o.cy, y); y = o.cy + o.ch + 12; });
-      let lim = innerHeight - 16; for (let k = lay.length - 1; k >= 0; k--) { const o = lay[k]; o.cy = Math.min(o.cy, lim - o.ch); lim = o.cy - 12; }
+      lay.forEach(o => { o.cy = Math.max(76, Math.min(o.cy, innerHeight - o.ch - 16)); });
       lay.forEach(o => { const px = right ? ai.left : ai.right, sx = right ? o.cx + o.cw + 5 : o.cx - 5;
         o.c.style.left = o.cx + 'px'; o.c.style.top = o.cy + 'px';
         pins[o.i].style.left = px + 'px'; pins[o.i].style.top = o.ty + 'px';
