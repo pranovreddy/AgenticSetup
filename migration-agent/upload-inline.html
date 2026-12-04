@@ -1886,6 +1886,8 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+.vb-card .vb-tiles:not(.rd-tiles) li:nth-child(3){border-color:#efd9a8;background:#fffaf0;box-shadow:0 0 0 3px rgba(217,165,74,.1)}
+body[data-sum="flush"] .vb-card .vb-tiles:not(.rd-tiles) li:nth-child(3){background:none!important;box-shadow:none!important}
 /* autofix actions attached to the summary, like the ready card */
 .vb-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:20px;margin:2px -16px -14px;padding:12px 16px;border-top:1px solid #e6ebf3;border-radius:0 0 16px 16px;background:#f7f9fc}
 .vb-foot .vb-line{margin:0;font-size:13px;line-height:1.5;color:#33415f}
@@ -3497,12 +3499,12 @@ span.r-pick{cursor:default}
   /* validation breakdown: headline % valid, one stacked bar, then each bucket as a row */
   function vBreakdown(j, foot = '') {
     const t = j.total || 1, pc = v => `${(v / t * 100).toFixed(1)}%`;
-    const rows = [['Valid', 'ready as-is', j.valid, '#93bdfa'], ['Fixable errors', 'autofix can repair', j.fixed, '#2563eb'], ['Manual edits', 'left out of this run', j.manual, '#d9a54a'], ['Duplicates', 'removed automatically', j.dup, '#1e3a8a']];
+    const rows = [['Valid', 'ready as-is', j.valid, '#93bdfa'], ['Fixable errors', 'autofix can repair', j.fixed, '#2563eb'], ['Needs manual fix', 'fix from the error report', j.manual, '#d9a54a'], ['Duplicates', 'removed automatically', j.dup, '#1e3a8a']];
     return `<div class="vb vb-card">
       <div class="vb-h"><span class="auth-lbl">Validation summary</span><button type="button" class="link-btn vb-dl" data-do="download-errors"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button></div>
       <div class="vb-hero"><div class="vb-big"><b>${pc(j.valid)}</b><span>valid<small>${num(j.valid)} of ${num(j.total)} records ready</small></span></div>${(j.fixed + j.manual) ? `<span class="vb-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>${num(j.fixed + j.manual)} need attention</span>` : ''}</div>
       <div class="vb-bar">${rows.map(([l, , v, c]) => `<i style="flex-grow:${v};background:${c}" title="${l} ${num(v)}"></i>`).join('')}</div>
-      <ul class="vb-tiles">${rows.map(([l, sub, v, c]) => `<li style="--c:${c}"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${({'Valid':'<path d="M20 6L9 17l-5-5"/>','Fixable errors':'<path d="M14.7 6.3a4 4 0 00-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 005.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>','Manual edits':'<path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M13.5 7.5l3 3"/>','Duplicates':'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>'})[l]}</svg></span>${l}</span><span class="vt-v"><b>${num(v)}</b><em>${pc(v)}</em></span><small>${sub}</small></li>`).join('')}</ul>${foot}
+      <ul class="vb-tiles">${rows.map(([l, sub, v, c]) => `<li style="--c:${c}"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${({'Valid':'<path d="M20 6L9 17l-5-5"/>','Fixable errors':'<path d="M14.7 6.3a4 4 0 00-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 005.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>','Needs manual fix':'<path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-3-3L5 17v3z"/><path d="M13.5 7.5l3 3"/>','Duplicates':'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>'})[l]}</svg></span>${l}</span><span class="vt-v"><b>${num(v)}</b><em>${pc(v)}</em></span><small>${sub}</small></li>`).join('')}</ul>${foot}
     </div>`;
   }
   function vSummaryCompact(j) {
