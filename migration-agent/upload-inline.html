@@ -1886,6 +1886,14 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+/* summary style: flush. No card frame; the numbers sit straight on the file card, tiles become plain columns with dividers */
+body[data-sum="flush"] .vb-card{padding:4px 2px 0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+body[data-sum="flush"] .vb-card .vb-tiles{gap:0!important}
+body[data-sum="flush"] .vb-card .vb-tiles li,body[data-sum="flush"] .vb-card .vb-tiles li:nth-child(2){padding:2px 18px!important;border:0!important;border-left:1px solid rgba(16,33,59,.1)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body[data-sum="flush"] .vb-card .vb-tiles li:first-child{padding-left:0!important;border-left:0!important}
+body[data-sum="flush"] .vb-card .vb-dl,body[data-sum="flush"] .rd-dl{background:transparent!important}
+body[data-sum="flush"] .rd2>.x-gate:not(.x-hold){margin:6px 0 0!important;padding:14px 0 0!important;background:none!important;border-top:1px solid rgba(16,33,59,.1)!important;border-radius:0!important}
+body[data-sum="flush"] .rd2>.x-gate.x-hold,body[data-sum="flush"] .rd2>[class*="x-ap"]{margin:6px 0 0!important;border-radius:12px!important}
 .rd2>.x-gate:not(.x-hold){background:#f7f9fc!important;border-top-color:#e6ebf3!important;padding:12px 18px!important;row-gap:0!important}
 .rd2>.x-gate:not(.x-hold) .gate-ic,.rd2>.x-gate:not(.x-hold) .gate-top b,.rd2>.x-gate:not(.x-hold) .gate-top p:not(.gate-line),.rd2>.x-gate:not(.x-hold) .fr-dl{display:none!important}
 .rd2>.x-gate:not(.x-hold) .gate-top{display:block!important}
@@ -2695,7 +2703,7 @@ span.r-pick{cursor:default}
       <a class="nav-item is-muted" href="#">Integrations</a>
       <a class="nav-item is-muted" href="#">Consent Acquisition</a>
     </nav>
-    <div class="view-sw" role="group" aria-label="Bar position"><span>Bar position</span><div class="seg2"><button type="button" class="chip-btn is-on" data-pos="right" aria-pressed="true">Right</button><button type="button" class="chip-btn" data-pos="left" aria-pressed="false">Left</button><button type="button" class="chip-btn" data-pos="bottom" aria-pressed="false">Bottom</button></div></div>
+    <div class="view-sw" role="group" aria-label="Bar position"><span>Bar position</span><div class="seg2"><button type="button" class="chip-btn is-on" data-pos="right" aria-pressed="true">Right</button><button type="button" class="chip-btn" data-pos="left" aria-pressed="false">Left</button><button type="button" class="chip-btn" data-pos="bottom" aria-pressed="false">Bottom</button></div></div><div class="view-sw" role="group" aria-label="Summary style"><span>Summary style</span><div class="seg2"><button type="button" class="chip-btn is-on" data-sum="card" aria-pressed="true">Card</button><button type="button" class="chip-btn" data-sum="flush" aria-pressed="false">Flush</button></div></div>
     <div class="sidebar-user"><b>Ravi Menon</b><span>Super Admin</span></div>
   </aside>
 
@@ -5681,7 +5689,8 @@ span.r-pick{cursor:default}
 <script>
 (() => {
   const B = document.body;
-  B.classList.add('rsb'); B.dataset.pos = 'right';
+  B.classList.add('rsb'); B.dataset.pos = 'right'; B.dataset.sum = 'card';
+  document.querySelectorAll('button[data-sum]').forEach(x => x.onclick = () => { B.dataset.sum = x.dataset.sum; document.querySelectorAll('button[data-sum]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const $ = s => document.querySelector(s);
   /* Left: a page header whose Upload file button appears when the panel is collapsed, in the same top-right spot as other pages' actions */
   const hd = document.createElement('header'); hd.className = 'pg-hd'; hd.innerHTML = '<div><h1>Migration</h1><p>Consent files, from upload to submission</p></div><button type="button" class="btn btn-pri pg-up" id="pgUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>Upload file</button>';
