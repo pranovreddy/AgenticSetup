@@ -1859,6 +1859,18 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .vb-card .vb-tiles li{background:#fff;transition:border-color .15s,box-shadow .15s}
 .vb-card .vb-tiles li:nth-child(2){border-color:#bcd0fb;background:#f7faff;box-shadow:0 0 0 3px rgba(37,96,246,.07)}
 .x-next{display:none!important}
+/* ready to submit: same card language as the validation summary */
+.rd-card{margin-bottom:12px!important}
+.rd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.vb-card .rd-tiles li:nth-child(2){border-color:#e6ebf3!important;background:#fff!important;box-shadow:none!important}
+.rd-tiles li:nth-child(1) .vt-ic{color:#2560f6;background:#e6eeff}
+.rd-tiles li:nth-child(2) .vt-ic{color:#b07a18;background:#fbf1dd}
+.rd-amt{display:inline-flex;align-items:baseline;gap:6px;padding:5px 11px;border-radius:99px;background:#f1f5fb;box-shadow:inset 0 0 0 1px #e1e8f3;font:500 12px var(--font);color:#5d6b8e;white-space:nowrap}
+.rd-amt b{font:650 13px var(--font);color:#0f1a33}
+.x-right .x-side{padding:0!important;background:none!important;border:0!important;gap:12px!important}
+.x-right .x-side .x-check{padding:12px 14px;border:1px solid #e3e8f1;border-radius:12px;background:#fbfcfe}
+.x-right .x-side .x-check:has(input:checked){border-color:#bcd0fb;background:#f7faff}
+.x-right>.auth-lbl{display:none}
 .x-side:has(.vb-card){padding:0!important;background:none!important;border:0!important;border-radius:0!important;gap:12px!important}
 .x-side:has(.vb-card) .vb-card{margin-bottom:0}
 .x-next{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -3505,10 +3517,12 @@ span.r-pick{cursor:default}
           ${xStageList(j)}
         </div>
         <div class="x-right">
-          <div class="auth-lbl">Records · ${num(j.total)} uploaded</div>
-          <div class="x-store"><div class="xs-head"><div class="xs-big"><b>${num(j.verified)}</b><span>ready for migration</span></div><span class="xs-amt xs-est">Est. <b>${inr2(total)}</b></span></div>
-          <div class="xs-bar" role="img" aria-label="${num(j.verified)} ready for migration, ${num(excluded)} with errors"><i class="ok" style="flex:${j.verified}"></i><i class="err" style="flex:${excluded}"></i></div>
-          <div class="xs-leg"><span><i class="ok"></i>Ready <b>${num(j.verified)}</b></span><span><i class="err"></i>Errors <b>${num(excluded)}</b></span>${excluded ? `<button type="button" class="link-btn xs-dl" data-do="download-errors">${DLI}Download errors (CSV)</button>` : ''}</div></div>
+          <div class="vb vb-card rd-card">
+          <div class="vb-h"><span class="auth-lbl">Ready to submit</span>${excluded ? `<button type="button" class="link-btn vb-dl" data-do="download-errors"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Error report</button>` : ''}</div>
+          <div class="vb-hero"><div class="vb-big"><b>${num(j.verified)}</b><span>ready for migration<small>of ${num(j.total)} records uploaded</small></span></div><span class="rd-amt">Est. cost <b>${inr2(total)}</b></span></div>
+          <div class="vb-bar" role="img" aria-label="${num(j.verified)} ready for migration, ${num(excluded)} with errors"><i style="flex-grow:${j.verified};background:#2563eb"></i>${excluded ? `<i style="flex-grow:${excluded};background:#d9a54a"></i>` : ''}</div>
+          <ul class="vb-tiles rd-tiles"><li style="--c:#2563eb"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Ready</span><span class="vt-v"><b>${num(j.verified)}</b><em>${(j.verified / (j.total || 1) * 100).toFixed(1)}%</em></span><small>included in this submission</small></li><li style="--c:#d9a54a"><span class="vt-l"><span class="vt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>Errors</span><span class="vt-v"><b>${num(excluded)}</b><em>${(excluded / (j.total || 1) * 100).toFixed(1)}%</em></span><small>left out, in the error report</small></li></ul>
+        </div>
         ${isGated(j) ? xGate(j) : isPending(j) ? xHold(j) : j.appealed && j.appealDone ? xAppeal(j) : ''}
         ${j.failed && j.skipAppeal ? `<p class="x-note">You chose not to appeal ${num(j.failed)} failed records. <button type="button" class="link-btn" data-do="appeal">Appeal instead</button></p>` : ''}
         <div class="x-side"${isGated(j) || isPending(j) ? ' hidden' : ''}>
