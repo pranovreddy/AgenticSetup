@@ -36,7 +36,7 @@
 /* acquisition: status + LOB chart */
 .xa-top{display:grid;grid-template-columns:360px 1fr;gap:16px;margin-bottom:16px}
 .xa-stat{padding:24px 24px 20px}
-.xa-stat .tot{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:14px}
+.xa-stat .tot{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--ink-3);margin-top:14px}.xa-stat .tot b{margin-left:auto}
 .xa-stat .tot b{color:var(--ink);font-size:15px;font-weight:650}
 .xa-gauge{position:relative;width:200px;height:112px;margin:14px auto 10px}
 .xa-gauge svg{width:200px;height:112px;overflow:visible}
@@ -51,8 +51,9 @@
 .xa-leg .lab{display:flex;align-items:center;gap:6px}
 .xa-plus{width:16px;height:16px;border-radius:4px;border:1px solid var(--blue-xl);background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0}
 .xa-plus svg{width:10px;height:10px;stroke-width:2.6}
-.xa-brk{margin:2px 0 6px 22px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:12px;display:grid;gap:4px}
-.xa-brk div{display:flex;justify-content:space-between;color:var(--ink-3)}.xa-brk div b{color:var(--ink);font-weight:600}
+.xa-brk{margin:-2px 0 4px 24px;padding:8px 0 2px 12px;border-left:1px solid #dbe5f1;font-size:11px;display:grid;gap:7px;animation:xTree .22s ease}
+.xa-brk div{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#64748b}.xa-brk span{display:flex;align-items:center;gap:8px;font-weight:700}.xa-brk i{width:7px;height:7px;border-radius:2px;flex:none}.xa-brk b{font-size:11.5px;font-weight:800;color:#334155}.xa-brk em{font-style:normal;font-size:10.5px;color:#94a3b8;font-weight:400}
+.xa-stat .tot small{font-size:11px;color:#94a3b8;margin-left:6px}
 .xa-lob{padding:18px 22px 14px;display:flex;flex-direction:column}
 .xa-lob .hd{display:flex;align-items:center;justify-content:space-between}
 .xa-lob .hd .x-sec{letter-spacing:.06em}
@@ -120,9 +121,9 @@
 .x-menu button:hover{background:var(--bg)}
 .x-menu button svg{color:var(--ink-3)}
 /* overlay, modal, drawer */
-.x-backdrop{position:fixed;inset:0;z-index:200;background:rgba(11,26,51,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .18s}
+.x-backdrop{position:fixed;inset:0;z-index:200;background:rgba(11,26,51,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .2s}
 .x-backdrop.open{opacity:1}
-.x-modal{position:relative;background:#fff;border:1px solid #e4e8f0;border-radius:16px;box-shadow:var(--sh-3);width:min(460px,100%);max-height:calc(100vh - 48px);overflow:auto;transform:translateY(8px) scale(.98);transition:transform .2s var(--ease)}
+.x-modal{position:relative;background:#fff;border:1px solid #e4e8f0;border-radius:16px;box-shadow:var(--sh-3);width:min(460px,100%);max-height:calc(100vh - 48px);overflow:auto;transform:translateY(10px) scale(.97);transition:transform .25s var(--ease)}
 .x-backdrop.open .x-modal{transform:none}
 .x-modal .x-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#f6f7fb;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;z-index:2}
 .x-conf{padding:44px 34px 30px;text-align:center}
@@ -352,6 +353,34 @@ select.x-in{appearance:auto}
 /* acquisition upload: one step */
 #aqSteps{display:none!important}
 @media (max-width:1100px){.xa-top{grid-template-columns:1fr}.xi-ovc,.xi-docs{grid-template-columns:1fr 1fr}.xi-tiles{grid-template-columns:1fr 1fr}}
+
+/* ===== transitions copied from the reference page (Aquisition-Intergations_3_1) ===== */
+@keyframes xFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes xTree{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xPop{0%{opacity:0;transform:scale(.86)}100%{opacity:1;transform:scale(1)}}
+@keyframes xStepPulse{0%,100%{box-shadow:0 0 0 4px rgba(37,99,235,.12)}50%{box-shadow:0 0 0 7px rgba(37,99,235,.2)}}
+/* each page block fades up 14px when the page opens, one after another (.06s, .08s, .14s, .18s, .26s) */
+.x-enter{animation:xFadeUp .55s var(--ease) both}
+/* filter drawer opens in place, without sliding; the backdrop fades */
+.x-drawer{transform:none!important;transition:none!important}
+/* API day rows: child LOB rows drop in */
+.x-tbl tr.ch td{animation:xTree .22s ease}
+/* cards lift 1px on hover; doc arrows nudge right */
+.xi-ov,.xi-doc{transition:border-color .15s,box-shadow .15s,transform .15s}
+.xi-ov:hover{border-color:#bfdbfe;box-shadow:0 10px 24px -16px rgba(37,99,235,.4);transform:translateY(-1px)}
+.xi-doc:hover{background:#fff;border-color:#c8d3e6;box-shadow:var(--sh-1);transform:translateY(-1px)}
+.xi-doc .go,.xi-ov .lnk svg{transition:transform .15s,opacity .15s}
+.xi-doc:hover .go,.xi-ov:hover .lnk svg{transform:translateX(2px)}
+/* switches, choice cards and wizard steps */
+.xi-sw,.xi-sw:after{transition-duration:.18s;transition-timing-function:var(--ease)}
+.xs .mode,.xi-drop,.x-chk{transition:border-color .15s,box-shadow .15s,background .15s}
+.xw .ws .s,.xw .ws .s i{transition:background .25s,border-color .25s,color .25s,box-shadow .25s,transform .25s}
+.xw .ws .s.now i{border-color:var(--blue);color:var(--blue);animation:xStepPulse 1.1s ease-in-out infinite}
+.xw .ws .s.done i{background:var(--green-bg);border-color:#bfe8cf}
+/* new things on a page pop in: status lines, file chips, confirmations */
+.x-status,.xi-chip,.x-conf .bub,.x-conf .aid{animation:xPop .3s var(--ease)}
+.x-tbl tr.new td{animation:xNew 2.4s ease,xTree .22s ease}
+@media (prefers-reduced-motion:reduce){.x-enter,.x-tbl tr.ch td,.x-status,.xi-chip,.x-conf .bub,.xw .ws .s.now i{animation:none!important}}
 </style>
 <script id="x2js">
 (function(){
@@ -386,11 +415,13 @@ function hideMine(){Object.keys(V).forEach(function(k){$(V[k]).classList.add('hi
 var NAVK={dash:'navMigration',wiz:'navMigration',acq:'navAcquisition',acqwiz:'navAcquisition',acqhist:'navAcquisition',intov:'navIntOverview',intapi:'navIntApi',intwh:'navIntWebhook',intsftp:'navIntSftp'};
 var ALIAS={intconn:'intov',apiwiz:'intapi',apihub:'intapi',sftpwiz:'intsftp',sftphub:'intsftp'};
 var R={};
+var DLY=[0,.06,.08,.14,.18,.26],GRID=/(^| )(xa-top|o-top|o-cards|o-grid2|o-up|o-board|xi-ovc|xi-docs|xi-tiles|xi-pair)( |$)/;
+function enter(el){if(!el)return;var i=0;[].forEach.call(el.children,function(c){var kids=GRID.test(c.className)?[].slice.call(c.children):[c];kids.forEach(function(k){k.classList.remove('x-enter');void k.offsetWidth;k.style.animationDelay=DLY[Math.min(i,DLY.length-1)]+'s';k.classList.add('x-enter');i++})})}
 var _show=show;
 show=function(v){
   v=ALIAS[v]||v; closeAll();
   hideMine();
-  if(V[v]){_show('x2none'); S.view=v; $(V[v]).classList.remove('hide'); R[v](); if(NAVK[v]) post('nav:'+NAVK[v]); window.scrollTo({top:0}); return}
+  if(V[v]){_show('x2none'); S.view=v; $(V[v]).classList.remove('hide'); R[v](); enter($(V[v])); if(NAVK[v]) post('nav:'+NAVK[v]); window.scrollTo({top:0}); return}
   var r=_show.apply(this,[v]); if(NAVK[v]) post('nav:'+NAVK[v]); return r;
 };
 var _enter=enterAcqWizard;
@@ -418,14 +449,14 @@ var A={tab:'file',q:'',page:1,per:5,f:{lob:[],st:[]},open:{},ban:true,brk:{},his
   {id:'A-66034102',d:'5 Sept 2026',t:'10:01',src:['sftp'],st:'done',sub:920,ok:920,bad:0},
   {id:'A-55112807',d:'29 Aug 2026',t:'10:01',src:['file'],st:'fail',sub:410,ok:0,bad:410}]};
 A.files=[
-  {id:'ACQ-F-48219',name:'acq_credit_aug05.csv',lob:'Credit Card',st:'done',d:'05 Aug 2026',t:'15:46:12',up:18400,ai:1100,fv:2280,ver:180},
+  {id:'ACQ-F-48219',name:'acq_credit_aug05.csv',lob:'Credit Card',st:'done',d:'05 Aug 2026',t:'15:46:12',up:18400,ai:1100,fv:2280,ver:180,dup:120,wf:60},
   {id:'ACQ-F-47102',name:'acq_home_jul28.csv',lob:'Home Loan',st:'fail',d:'28 Jul 2026',t:'10:19:04',up:9200,ai:420,fv:500,ver:0},
   {id:'ACQ-F-49388',name:'acq_debit_aug12.csv',lob:'Debit Card',st:'prog',d:'12 Aug 2026',t:'13:05:33',up:6400,ai:null,fv:null,ver:0,base:true},
   {id:'ACQ-F-46550',name:'acq_pl_aug09.csv',lob:'Personal Loan',st:'fail',d:'09 Aug 2026',t:'08:22:50',up:5100,ai:0,fv:5100,ver:0},
   {id:'ACQ-F-45831',name:'acq_cc_aug03.csv',lob:'Credit Card',st:'appeal',d:'03 Aug 2026',t:'17:58:01',up:2800,ai:null,fv:null,ver:2800,ap:'A-88210431'}];
 A.sftp=[
-  {id:'s1',name:'sftp_inbound_aug11.csv',lob:'Credit Card',st:'fail',d:'11 Aug 2026',t:'09:14:22',up:18400,ai:920,fv:410,ver:220},
-  {id:'s2',name:'sftp_inbound_aug08.csv',lob:'Personal Loan',st:'fail',d:'08 Aug 2026',t:'18:02:47',up:12600,ai:640,fv:260,ver:0},
+  {id:'s1',name:'sftp_inbound_aug11.csv',lob:'Credit Card',st:'fail',d:'11 Aug 2026',t:'09:14:22',up:18400,ai:920,fv:410,ver:220,wf:30},
+  {id:'s2',name:'sftp_inbound_aug08.csv',lob:'Personal Loan',st:'fail',d:'08 Aug 2026',t:'18:02:47',up:12600,ai:640,fv:260,ver:0,dup:80},
   {id:'s3',name:'sftp_inbound_aug05.csv',lob:'Home Loan',st:'done',d:'05 Aug 2026',t:'07:41:03',up:2400,ai:0,fv:0,ver:0}];
 A.api=[
   {id:'d12',d:'12 Aug 2026',ver:36,ch:[['Credit Card','crm-ingest',1,0,2400,80,40,1680,660,2320],['Personal Loan','partner-gateway',1,0,640,20,10,420,190,600]]},
@@ -435,9 +466,26 @@ A.api=[
 A.open.d12=true;
 var STL={done:['Completed','g'],fail:['Failed','r'],prog:['In progress','b'],appeal:['Appeal in progress','b'],apdone:['Appeal completed','a']};
 var pill=function(k){var s=STL[k]||['—','n'];return '<span class="x-pill '+s[1]+'"><i></i>'+s[0]+'</span>'};
-function stats(){var L={};LOBS.forEach(function(l){L[l]=BASE[l].slice()});
-  A.files.concat(A.sftp).forEach(function(f){if(!f.sess)return;if(!L[f.lob])L[f.lob]=[0,0,0];if(f.st==='prog')L[f.lob][1]+=f.up;else{L[f.lob][0]+=f.up-(f.fv||0);L[f.lob][2]+=(f.fv||0)}});
-  var t=[0,0,0];Object.keys(L).forEach(function(k){t[0]+=L[k][0];t[1]+=L[k][1];t[2]+=L[k][2]});return{L:L,t:t}}
+/* Acquisition status wheel, counted record by record from every file, SFTP and API batch:
+   Acquired (incl. appeals that succeeded) · In progress (processing, appeal in progress) · Failed (duplicates, validation, veracity, DLT write, appeal failed) */
+var FAILK=[['dup','Duplicates','#BFDBFE'],['val','Failed validation','#93C5FD'],['ver','Failed veracity','#60A5FA'],['wf','Failed writing to DLT','#3B82F6'],['apf','Appeal failed','#2563EB']];
+function apOf(id){return A.hist.filter(function(h){return h.id===id})[0]}
+function rowParts(r){var p={acq:0,proc:0,apin:0,dup:0,val:0,ver:0,wf:0,apf:0};
+  if(r.st==='prog'){p.proc=r.up||0;return p}
+  var up=r.up||0,ver=r.ver||0;p.val=r.fv||0;p.dup=r.dup||0;p.wf=r.wf||0;
+  if(r.ap){var h=apOf(r.ap);if(!h||h.st==='prog')p.apin=ver;else if(h.st==='fail')p.apf=ver;else{var ok=Math.round(ver*(h.ok||0)/Math.max(1,h.sub||ver));p.acq+=ok;p.apf=ver-ok}}
+  else p.ver=ver;
+  p.acq+=Math.max(0,up-p.val-p.dup-p.wf-ver);return p}
+function apiParts(d){return d.ch.map(function(c,i){var up=c[4],val=c[6],wf=Math.max(0,c[7]+c[8]-c[9]),ver=i===0?Math.min(d.ver||0,c[9]):0;
+  var p={acq:0,proc:0,apin:0,dup:Math.max(0,up-val-c[7]-c[8]),val:val,ver:0,wf:wf,apf:0};
+  if(d.ap){var h=apOf(d.ap);if(!h||h.st==='prog')p.apin=ver;else if(h.st==='fail')p.apf=ver;else{var ok=Math.round(ver*(h.ok||0)/Math.max(1,h.sub||ver));p.acq+=ok;p.apf=ver-ok}}else p.ver=ver;
+  p.acq+=c[9]-ver;return {lob:c[0],p:p}})}
+function stats(){var L={},B={acq:0,proc:0,apin:0,dup:0,val:0,ver:0,wf:0,apf:0},n=0;
+  var add=function(lob,p){if(!L[lob])L[lob]=[0,0,0];Object.keys(B).forEach(function(k){B[k]+=p[k]});L[lob][0]+=p.acq;L[lob][1]+=p.proc+p.apin;L[lob][2]+=p.dup+p.val+p.ver+p.wf+p.apf};
+  A.files.concat(A.sftp).forEach(function(r){n++;add(r.lob,rowParts(r))});
+  A.api.forEach(function(d){n++;apiParts(d).forEach(function(x){add(x.lob,x.p)})});
+  var t=[B.acq,B.proc+B.apin,B.dup+B.val+B.ver+B.wf+B.apf];
+  return{L:L,t:t,B:B,batches:n}}
 function verPending(){var n=0;A.files.concat(A.sftp).forEach(function(f){if(f.ver&&!f.ap)n+=f.ver});A.api.forEach(function(d){if(d.ver&&!d.ap)n+=d.ver});return n}
 function gauge(t){var tot=t[0]+t[1]+t[2]||1,r=80,cx=100,cy=100,len=Math.PI*r;var cols=['#1e3a8a','#60a5fa','#93c5fd'],acc=0,segs='';
   t.forEach(function(v,i){var l=len*v/tot;segs+='<path d="M'+(cx-r)+' '+cy+' A'+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="'+cols[i]+'" stroke-width="34" stroke-dasharray="'+Math.max(0,l-2)+' '+(len*2)+'" stroke-dashoffset="'+(-acc)+'"/>';acc+=l});
@@ -469,11 +517,11 @@ function footHTML(){var rows=rowsFor();if(A.tab==='api')return '<div class="x-ca
   var n=rows.length,pages=Math.max(1,Math.ceil(n/A.per));if(A.page>pages)A.page=pages;var a=n?(A.page-1)*A.per+1:0,b=Math.min(n,A.page*A.per);
   return '<div class="x-card xa-foot"><span>Rows per page</span><select data-x="per">'+[5,10,20].map(function(v){return '<option'+(v===A.per?' selected':'')+'>'+v+'</option>'}).join('')+'</select><span class="vr"></span><span>Showing <b>'+a+'–'+b+'</b> of <b>'+n+'</b> matches</span><span class="sp"></span><button class="x-btn sm" data-x="pg" data-d="-1"'+(A.page<=1?' disabled':'')+'>'+I('cr','','transform:rotate(180deg);width:13px')+'Previous</button><span class="pg">'+A.page+'</span><button class="x-btn sm" data-x="pg" data-d="1"'+(A.page>=pages?' disabled':'')+'>Next'+I('cr','','width:13px')+'</button></div>'}
 function fcount(){return A.f.lob.length+A.f.st.length}
-R.acq=function(){var st=stats(),t=st.t,tot=t[0]+t[1]+t[2],pct=function(v){return (v/tot*100).toFixed(1)+'%'},vp=verPending();
-  var brk=function(k){if(!A.brk[k])return '';var rows=k==='prog'?[['Data validation',Math.round(t[1]*.48)],['Veracity check',Math.round(t[1]*.37)],['Writing to DLT',t[1]-Math.round(t[1]*.48)-Math.round(t[1]*.37)]]:[['Failed validation',Math.round(t[2]*.88)],['Failed veracity',Math.round(t[2]*.06)],['DLT write failed',t[2]-Math.round(t[2]*.88)-Math.round(t[2]*.06)]];return '<div class="xa-brk">'+rows.map(function(r){return '<div>'+r[0]+'<b>'+nf(r[1])+'</b></div>'}).join('')+'</div>'};
+R.acq=function(){var st=stats(),t=st.t,tot=Math.max(1,t[0]+t[1]+t[2]),pct=function(v){return (v/tot*100).toFixed(1)+'%'},vp=verPending();
+  var brk=function(k){if(!A.brk[k])return '';var rows=k==='prog'?[['Processing in progress',st.B.proc,'#60A5FA'],['Appeal in progress',st.B.apin,'#818CF8']]:FAILK.map(function(f){return [f[1],st.B[f[0]],f[2]]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});return '<div class="xa-brk">'+rows.map(function(r){return '<div><span><i style="background:'+r[2]+'"></i>'+r[0]+'</span><span><b>'+nf(r[1])+'</b><em>'+pct(r[1])+'</em></span></div>'}).join('')+'</div>'};
   var leg=function(c,l,v,k){return '<div class="row"><i class="sw" style="background:'+c+'"></i><span class="lab">'+l+(k?'<button class="xa-plus" data-x="brk" data-k="'+k+'" title="Show breakdown">'+I(A.brk[k]?'minus':'plus')+'</button>':'')+'</span><b>'+nf(v)+'</b><em>'+pct(v)+'</em></div>'+(k?brk(k):'')};
   $('xAcq').innerHTML='<div class="x-head"><div><h1>Consent Acquisition</h1><div class="x-sub">Track new consents by status and LOB — same chart language as Migration.</div></div><button class="x-btn pri lg" data-x="upload">'+I('upload')+'Upload Consents</button></div>'+
-  '<div class="xa-top"><div class="x-card xa-stat"><div class="x-sec">Acquisition status</div><div class="tot"><span>Total records</span><b>'+nf(tot)+'</b></div><div class="xa-gauge">'+gauge(t)+'<div class="c"><b>'+nf(t[0])+'</b><small>Acquired</small></div></div><div class="xa-leg">'+leg('#1e3a8a','Acquired',t[0])+leg('#60a5fa','In progress',t[1],'prog')+leg('#93c5fd','Failed',t[2],'fail')+'</div></div>'+
+  '<div class="xa-top"><div class="x-card xa-stat"><div class="x-sec">Acquisition status</div><div class="tot"><span>Total records</span><b>'+nf(t[0]+t[1]+t[2])+'</b><small>'+st.batches+' batches</small></div><div class="xa-gauge">'+gauge(t)+'<div class="c"><b>'+nf(t[0])+'</b><small>Acquired</small></div></div><div class="xa-leg">'+leg('#1e3a8a','Acquired',t[0])+leg('#60a5fa','In progress',t[1],'prog')+leg('#93c5fd','Failed',t[2],'fail')+'</div></div>'+
   '<div class="x-card xa-lob"><div class="hd"><span class="x-sec">LOB wise comparison</span><span class="xa-keys"><span><i style="background:#1e3a8a"></i>Acquired</span><span><i style="background:#60a5fa"></i>In progress</span><span><i style="background:#93c5fd"></i>Failed</span></span></div>'+lobChart(st.L)+'</div></div>'+
   (vp&&A.ban?'<div class="xa-ban"><span class="ic">'+I('warn')+'</span><div><h4>'+nf(vp)+' records failed the veracity check</h4><p>They\'re opted out for now. You can challenge them with an appeal.</p></div><span class="sp"></span><button class="x-btn" data-x="tray">Review and appeal</button><button class="xx" data-x="banx" title="Dismiss">'+I('x')+'</button></div>':'')+
   '<div class="x-card xa-list"><div class="xa-tool"><div class="x-seg">'+[['file','file','File uploads'],['sftp','server','SFTP'],['api','code','API']].map(function(b){return '<button data-x="tab" data-t="'+b[0]+'" class="'+(A.tab===b[0]?'on':'')+'">'+I(b[1])+b[2]+'</button>'}).join('')+'</div><span class="sp"></span><label class="x-search">'+I('search')+'<input id="xaQ" placeholder="'+(A.tab==='file'?'Search files…':A.tab==='sftp'?'Search transfers…':'Search API logs…')+'" value="'+esc(A.q)+'"></label><button class="x-btn" data-x="filters">'+I('filter')+'Filters'+(fcount()?'<span class="x-badge">'+fcount()+'</span>':'')+'</button><button class="x-btn" data-menu data-x="appealmenu">'+I('file')+'Appeal'+I('cd','','width:14px')+'</button></div><div id="xaList">'+listHTML()+'</div></div><div id="xaFoot">'+footHTML()+'</div>'};
@@ -684,7 +732,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
   if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0],n=Math.min(h.sub,3000),L=acqFailedVeracity(n).trim().split('\n');L[0]=DG.HEAD.concat(['Appeal Status','Reason']).join(',');for(var k=1;k<L.length;k++){var c=L[k].split(','),v=h.st==='prog'?['Under Review','']:(h.ok&&k-1<h.ok?['Appeal Accepted','']:['Appeal Rejected','The appeal was reviewed and the consent could not be verified.']);L[k]=c.slice(0,5).concat(v).map(function(x){return /,/.test(x)?'"'+x+'"':x}).join(',')}dl('SBI_Appeal_'+id+'_'+stamp()+'.csv',L.join('\n')+'\n');return}
   if(x==='doctab'){X.doc=b.dataset.t;R.intov();return}
   if(x==='doc'){toast({title:b.dataset.t,message:'The guide opens in the DigiConsent developer docs.'});return}
-  if(x==='itab'){(b.dataset.k==='api'?X.api:X.sftp).tab=b.dataset.t;R['int'+b.dataset.k]();return}
+  if(x==='itab'){(b.dataset.k==='api'?X.api:X.sftp).tab=b.dataset.t;R['int'+b.dataset.k]();var pg=$(V['int'+b.dataset.k]);enter(pg);[].forEach.call(pg.querySelectorAll('.x-enter'),function(n){if(n.querySelector('.xi-tabs')||n.classList.contains('xi-tabs')||n.classList.contains('x-head')){n.classList.remove('x-enter')}});return}
   if(x==='genkey'){X.api.key=newKey();wizard(1);return}
   if(x==='resetkey'){resetKey();return}
   if(x==='ratelimit'){rateLimit();return}
