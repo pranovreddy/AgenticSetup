@@ -58,6 +58,8 @@ b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 # onboarding app
 af = af_head + '\u0000CM\u0000' + af_tail
 af = outside_data(af, ft)
+assert af.count('var UPN=null, UPSECS=5;') == 1
+af = af.replace('var UPN=null, UPSECS=5;', 'var UPN=null, UPSECS=8;')  # Up next waits 8 seconds before it moves on
 af = re.sub(r'HDFC_LOGO="data:[^"]+"', 'HDFC_LOGO="' + TFT_LOGO + '"', af, count=1)
 af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>Agentic onboarding plus score</title>', 1)
 # prototype menu: a group for the trust score
