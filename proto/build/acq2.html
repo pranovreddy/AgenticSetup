@@ -1,0 +1,738 @@
+<style id="x2css">
+/* ===== Consent Acquisition home + Integrations (Overview, API, Webhook, SFTP) ===== */
+.x2{max-width:1180px!important;font-family:var(--font);color:var(--ink)}
+.x2 *{box-sizing:border-box}
+.x2 h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:650;margin:0}
+.x2 .x-sub{font-size:13.5px;color:var(--ink-3);margin-top:6px}
+.x-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.x-crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-bottom:14px}
+.x-crumb a{color:var(--ink-3);text-decoration:none;cursor:pointer}.x-crumb a:hover{color:var(--blue)}
+.x-crumb b{color:var(--ink);font-weight:550}
+.x-crumb svg{width:12px;height:12px;stroke:var(--ink-4)}
+.x-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:550 13.5px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,opacity .15s}
+.x-btn:hover{border-color:#cfd6e4;background:#fafbfd}
+.x-btn.pri{background:linear-gradient(180deg,#2f6bf0,#1f56e0);border-color:#1d4ed8;color:#fff;box-shadow:var(--sh-blue)}
+.x-btn.pri:hover{background:linear-gradient(180deg,#2a63e6,#1c4fd3)}
+.x-btn.red{background:#ef4444;border-color:#dc2626;color:#fff}
+.x-btn.lg{height:44px;padding:0 20px;font-size:14px;border-radius:11px}
+.x-btn.sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:8px}
+.x-btn.ghost{border-color:transparent;background:transparent;color:var(--blue)}
+.x-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.x-btn.ic{width:38px;padding:0}
+.x-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1)}
+.x-mono{font-family:var(--mono)}
+.x-muted{color:var(--ink-3)}
+.x-pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.x-pill i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.x-pill.g{background:var(--green-bg);color:var(--green-d)}
+.x-pill.r{background:var(--red-bg);color:var(--red-d)}
+.x-pill.b{background:var(--blue-bg);color:var(--blue-d)}
+.x-pill.a{background:var(--amber-bg);color:var(--amber-d)}
+.x-pill.n{background:var(--bg-2);color:var(--ink-3)}
+.x-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.x-tag.n{background:var(--bg-2);color:var(--ink-3)}.x-tag.g{background:var(--green-bg);color:var(--green-d)}.x-tag.a{background:var(--amber-bg);color:var(--amber-d)}.x-tag.b{background:var(--blue-bg);color:var(--blue-d)}
+.x-sec{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+/* acquisition: status + LOB chart */
+.xa-top{display:grid;grid-template-columns:360px 1fr;gap:16px;margin-bottom:16px}
+.xa-stat{padding:24px 24px 20px}
+.xa-stat .tot{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:14px}
+.xa-stat .tot b{color:var(--ink);font-size:15px;font-weight:650}
+.xa-gauge{position:relative;width:200px;height:112px;margin:14px auto 10px}
+.xa-gauge svg{width:200px;height:112px;overflow:visible}
+.xa-gauge .c{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.xa-gauge .c b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.xa-gauge .c small{font:600 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+.xa-leg{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.xa-leg .row{display:grid;grid-template-columns:12px 1fr auto 46px;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.xa-leg .sw{width:12px;height:12px;border-radius:3px}
+.xa-leg .row b{font-size:14px;font-weight:650;text-align:right}
+.xa-leg .row em{font-style:normal;color:var(--ink-4);font-size:12px;text-align:right}
+.xa-leg .lab{display:flex;align-items:center;gap:6px}
+.xa-plus{width:16px;height:16px;border-radius:4px;border:1px solid var(--blue-xl);background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0}
+.xa-plus svg{width:10px;height:10px;stroke-width:2.6}
+.xa-brk{margin:2px 0 6px 22px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:12px;display:grid;gap:4px}
+.xa-brk div{display:flex;justify-content:space-between;color:var(--ink-3)}.xa-brk div b{color:var(--ink);font-weight:600}
+.xa-lob{padding:18px 22px 14px;display:flex;flex-direction:column}
+.xa-lob .hd{display:flex;align-items:center;justify-content:space-between}
+.xa-lob .hd .x-sec{letter-spacing:.06em}
+.xa-keys{display:flex;gap:14px;font-size:12px;color:var(--ink-3)}
+.xa-keys span{display:inline-flex;align-items:center;gap:6px}.xa-keys i{width:10px;height:10px;border-radius:3px}
+.xa-lob svg{width:100%;height:240px;margin-top:8px}
+.xa-lob svg text{font-family:var(--font);font-size:11px;fill:var(--ink-3)}
+.xa-lob rect.bar{transition:opacity .15s}.xa-lob g.lb:hover rect.bar{opacity:.85}
+/* veracity banner */
+.xa-ban{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid #f6d58a;background:linear-gradient(180deg,#fffcf2,#fff8e6);border-radius:14px;margin-bottom:16px}
+.xa-ban .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#dc2626}
+.xa-ban .ic svg{width:20px;height:20px}
+.xa-ban h4{margin:0;font-size:14px;font-weight:650}
+.xa-ban p{margin:4px 0 0;font-size:13px;color:var(--ink-3)}
+.xa-ban .sp{flex:1}
+.xa-ban .xx{width:30px;height:30px;border:0;background:none;color:var(--ink-4);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.xa-ban .xx:hover{background:rgba(0,0,0,.04)}
+/* list */
+.xa-list{overflow:visible}
+.xa-tool{display:flex;align-items:center;gap:10px;padding:16px 20px}
+.x-seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg-2);border:1px solid var(--line);border-radius:11px}
+.x-seg button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);font:550 13px/1 var(--font);cursor:pointer}
+.x-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,26,51,.1)}
+.x-seg.sm button{height:28px;padding:0 12px;font-size:12.5px}
+.xa-tool .sp{flex:1}
+.x-search{display:flex;align-items:center;gap:8px;height:38px;width:190px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink-4)}
+.x-search input{border:0;background:transparent;outline:0;font:13px var(--font);color:var(--ink);width:100%}
+.x-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:700}
+.x-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.x-tbl th{background:#f8f9fc;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.x-tbl td{padding:12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.x-tbl tr:last-child td{border-bottom:0}
+.x-tbl th.n,.x-tbl td.n{text-align:right}
+.x-tbl th:first-child,.x-tbl td:first-child{padding-left:20px}
+.x-tbl th:last-child,.x-tbl td:last-child{padding-right:20px}
+.x-tbl .nm{font-weight:600;color:var(--ink)}
+.x-tbl .id{font:11px/1.4 var(--mono);color:var(--ink-4);margin-top:2px}
+.x-tbl .el{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3)}
+.x-tbl .dt b{display:block;font-weight:600}.x-tbl .dt small{font:11px var(--mono);color:var(--ink-4)}
+.x-tbl .ok{color:var(--green-d);font-weight:600}.x-tbl .bad{color:var(--red-d);font-weight:600}.x-tbl .dash{color:var(--ink-4)}
+.x-tbl .bold{font-weight:650}
+.x-tbl tr.new td{animation:xNew 2.4s ease}
+@keyframes xNew{0%{background:#eaf1ff}100%{background:transparent}}
+.x-dl{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 4px;margin-right:-4px;border-radius:6px;cursor:pointer;font:inherit;color:inherit}
+.x-dl svg{width:13px;height:13px;stroke:var(--ink-4)}.x-dl:hover{background:var(--bg-2)}.x-dl:hover svg{stroke:var(--blue)}
+.x-kebab{width:30px;height:30px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--ink-3);display:inline-grid;place-items:center}
+.x-kebab:hover{background:var(--bg-2)}
+.x-tbl .exp{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-3);margin-right:10px;vertical-align:middle;padding:0}
+.x-tbl .exp.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.x-tbl .exp svg{width:11px;height:11px;stroke-width:2.6}
+.x-tbl tr.ch td{background:#f8faff}
+.x-tbl tr.ch td:first-child{padding-left:56px;position:relative}
+.x-tbl tr.ch td:first-child:before{content:"";position:absolute;left:30px;top:-1px;bottom:50%;width:16px;border-left:1.5px solid #93b4f5;border-bottom:1.5px solid #93b4f5;border-bottom-left-radius:6px}
+.x-tbl .daylink{color:var(--blue);font-weight:600}
+.x-empty{padding:34px;text-align:center;color:var(--ink-3);font-size:13px}
+.xa-foot{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--ink-3)}
+.xa-foot b{color:var(--ink)}
+.xa-foot select{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:13px var(--font);background:#fff;color:var(--ink)}
+.xa-foot .sp{flex:1}
+.xa-foot .pg{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;font-size:12.5px}
+.xa-foot .vr{width:1px;height:20px;background:var(--line)}
+/* menus */
+.x-menu{position:absolute;z-index:120;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-3);padding:6px;display:flex;flex-direction:column}
+.x-menu button{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border:0;background:none;border-radius:8px;font:550 13px/1 var(--font);color:var(--ink);cursor:pointer;text-align:left;white-space:nowrap}
+.x-menu button:hover{background:var(--bg)}
+.x-menu button svg{color:var(--ink-3)}
+/* overlay, modal, drawer */
+.x-backdrop{position:fixed;inset:0;z-index:200;background:rgba(11,26,51,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .18s}
+.x-backdrop.open{opacity:1}
+.x-modal{position:relative;background:#fff;border:1px solid #e4e8f0;border-radius:16px;box-shadow:var(--sh-3);width:min(460px,100%);max-height:calc(100vh - 48px);overflow:auto;transform:translateY(8px) scale(.98);transition:transform .2s var(--ease)}
+.x-backdrop.open .x-modal{transform:none}
+.x-modal .x-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#f6f7fb;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;z-index:2}
+.x-conf{padding:44px 34px 30px;text-align:center}
+.x-conf .bub{width:68px;height:68px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center}
+.x-conf .bub svg{width:28px;height:28px}
+.x-conf .bub.ok{background:#e3f4ea;color:#15803d}.x-conf .bub.warn{background:#fff1d6;color:#b45309}
+.x-conf h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.x-conf p{margin:10px auto 0;color:var(--ink-3);font-size:14px;line-height:1.6;max-width:340px}
+.x-conf .acts{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.x-conf .aid{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:99px;background:var(--blue-bg);color:var(--blue-d);font:700 13px var(--mono)}
+.x-conf .typed{margin:16px auto 0;text-align:left;max-width:320px}
+.x-form{padding:30px 30px 24px}
+.x-form h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.x-form .lead{margin:8px 0 18px;font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.x-lbl{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:14px 0 7px}
+.x-in{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:13.5px var(--font);color:var(--ink);background:#fff;outline:0;transition:border-color .15s,box-shadow .15s}
+.x-in:focus{border-color:#7aa2f7;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.x-in.mono{font-family:var(--mono);font-size:12.5px}
+textarea.x-in{height:84px;padding:11px 13px;resize:vertical}
+select.x-in{appearance:auto}
+.x-help{font-size:12px;color:var(--ink-4);margin-top:6px;line-height:1.5}
+.x-help.err{color:var(--red-d)}
+.x-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.x-inrow{display:flex;gap:8px;align-items:center}.x-inrow .x-in{flex:1}
+.x-sq{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink-3)}
+.x-sq:hover{border-color:#cfd6e4;color:var(--ink)}
+.x-chk{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:550;color:var(--ink-2);cursor:pointer;user-select:none}
+.x-chk input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.x-chk small{display:block;font-weight:400;color:var(--ink-4);font-size:11.5px;margin-top:3px}
+.x-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.x-mfoot{display:flex;align-items:center;gap:10px;margin-top:22px}.x-mfoot .sp{flex:1}
+.x-status{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:13px 15px;border-radius:12px;font-size:13px}
+.x-status b{display:block;font-size:13.5px;margin-bottom:2px}
+.x-status.load{background:#eef4ff;border:1px solid #cfe0ff;color:var(--ink-3)}.x-status.load b{color:var(--blue-d)}
+.x-status.ok{background:var(--green-bg);border:1px solid #bfe8cf;color:var(--ink-3)}.x-status.ok b{color:var(--green-d)}
+.x-status.bad{background:var(--red-bg);border:1px solid var(--red-border);color:var(--ink-3)}.x-status.bad b{color:var(--red-d)}
+.x-status .dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
+.x-status.load .dot{background:var(--blue)}.x-status.ok .dot{background:var(--green)}.x-status.bad .dot{background:var(--red)}
+.x-spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:xSpin .8s linear infinite}
+@keyframes xSpin{to{transform:rotate(360deg)}}
+.x-drawer{position:fixed;top:0;right:0;bottom:0;background:#fff;box-shadow:-12px 0 40px rgba(11,26,51,.18);display:flex;flex-direction:column;transform:translateX(30px);transition:transform .22s var(--ease)}
+.x-backdrop.open .x-drawer{transform:none}
+.x-drawer .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 0}
+.x-drawer .dh h3{margin:0;font-size:19px;font-weight:650}
+.x-drawer .dh p{margin:8px 0 0;font-size:13px;color:var(--ink-3);line-height:1.5;max-width:480px}
+.x-drawer .db{flex:1;overflow:auto;padding:16px 22px}
+.x-drawer .df{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#f8f9fc}
+.x-drawer .xx{width:32px;height:32px;border:0;background:none;color:var(--ink-3);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.x-drawer .xx:hover{background:var(--bg-2)}
+.xf-sec{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.xf-sec a{font-size:12px;color:var(--blue);cursor:pointer}
+.xf-opt{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;cursor:pointer}
+.xf-opt input{width:16px;height:16px;accent-color:var(--blue)}
+.xf-opt span{flex:1}.xf-opt em{font:11px var(--mono);color:var(--ink-4);font-style:normal}
+.xf-hr{height:1px;background:var(--line);margin:12px 0}
+.xt-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.xt-filters label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.xt-filters .x-in{height:36px;margin-top:6px;font-size:13px}
+.xt-sel{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;font-size:13px;color:var(--ink-3)}
+.xt-sel a{color:var(--blue);font-weight:550;cursor:pointer}
+.xt-box{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:300px}
+.xt-box .x-tbl th:first-child,.xt-box .x-tbl td:first-child{padding-left:14px;width:40px}
+.xt-box .x-tbl th{border-top:0}
+.xt-box tr.dis td{color:var(--ink-4)}
+.xt-box tr.dis .nm{color:var(--ink-3)}
+.xt-box .ap{font:600 11px var(--mono);color:var(--ink-2);display:block;margin-top:2px}
+/* integrations shared */
+.xi-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.xi-tabs button{position:relative;height:42px;border:0;background:none;padding:0;font:550 14px/1 var(--font);color:var(--ink-3);cursor:pointer}
+.xi-tabs button.on{color:var(--ink)}
+.xi-tabs button.on:after{content:"";position:absolute;left:-4px;right:-4px;bottom:-1px;height:2px;border-radius:2px;background:var(--blue)}
+.xi-hero{border:1px dashed #a9c0f3;border-radius:16px;background:linear-gradient(180deg,#fff,#f3f7ff);padding:34px 24px 32px;text-align:center}
+.xi-hero .bub{width:68px;height:68px;border-radius:18px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;margin:0 auto 14px}
+.xi-hero .bub svg{width:26px;height:26px}
+.xi-hero h3{margin:0;font-size:19px;font-weight:650}
+.xi-hero p{margin:9px auto 18px;max-width:460px;font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.xi-h2{font-size:15px;font-weight:650;margin:26px 0 12px;color:var(--ink-2)}
+.xi-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.xi-doc{position:relative;padding:16px 16px 34px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;text-align:left;font-family:var(--font);transition:border-color .15s,box-shadow .15s}
+.xi-doc:hover{border-color:#bcd0f7;box-shadow:var(--sh-2)}
+.xi-doc .di{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;margin-bottom:12px}
+.xi-doc .di svg{width:16px;height:16px}
+.xi-doc b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
+.xi-doc span{display:block;font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.xi-doc .go{position:absolute;right:14px;bottom:12px;color:var(--ink-4)}
+.xi-doc .go svg{width:13px;height:13px}
+.di.b{background:var(--blue-bg);color:var(--blue)}.di.v{background:var(--violet-bg);color:var(--violet-d)}.di.g{background:var(--green-bg);color:var(--green-d)}.di.a{background:var(--amber-bg);color:var(--amber-d)}.di.s{background:var(--bg-2);color:var(--ink-3)}
+.xi-ovc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.xi-ov{position:relative;display:flex;flex-direction:column;padding:22px 22px 20px;min-height:290px;text-align:left;font-family:var(--font);border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.xi-ov.live{border-color:#b7e3c6;background:linear-gradient(180deg,#fff 40%,#effaf3)}
+.xi-ov.wait{border-color:#f6d58a;background:linear-gradient(180deg,#fff 40%,#fff7e6)}
+.xi-ov .oi{width:40px;height:40px;border-radius:11px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center}
+.xi-ov.live .oi{background:var(--green-bg);color:var(--green-d)}
+.xi-ov .x-tag{position:absolute;top:22px;right:22px}
+.xi-ov h3{margin:16px 0 6px;font-size:19px;font-weight:650}
+.xi-ov p{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.xi-ov .meta{margin-top:16px;font-size:13.5px;color:var(--ink-3)}
+.xi-ov .meta b{color:var(--ink);font-weight:600}
+.xi-ov .lnk{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:15px;font-weight:550;cursor:pointer;background:none;border:0;font-family:var(--font);padding-left:0;align-self:flex-start}
+.xi-ov .lnk svg{width:15px;height:15px}
+.xi-sw{position:relative;width:42px;height:24px;border-radius:99px;background:#cdd5e2;border:0;cursor:pointer;flex:none;transition:background .2s}
+.xi-sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.xi-sw.on{background:var(--blue)}.xi-sw.on:after{transform:translateX(18px)}
+.xi-scard{padding:22px 24px;margin-bottom:14px}
+.xi-scard .top{display:flex;gap:14px;align-items:flex-start}
+.xi-scard .top .si{width:36px;height:36px;border-radius:10px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;flex:none}
+.xi-scard .top h4{margin:3px 0 0;font-size:16px;font-weight:650}
+.xi-scard .top p{margin:5px 0 0;font-size:13px;color:var(--ink-3);max-width:520px;line-height:1.55}
+.xi-scard .top .sp{flex:1}
+.xi-scard .top .st{display:flex;align-items:center;gap:10px}
+.xi-off{margin-top:18px;padding:14px 16px;border-radius:10px;background:#eef1f7;font-size:13px;color:var(--ink-3)}
+.xi-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.xi-pane{border:1px solid var(--line);border-radius:14px;padding:18px}
+.xi-pane h5{margin:0;font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:8px}
+.xi-pane .pd{font-size:12.5px;color:var(--ink-3);margin-top:5px;line-height:1.5}
+.xi-chip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#f1f4fa}
+.xi-chip .ci{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);flex:none}
+.xi-chip .cm{flex:1;min-width:0}
+.xi-chip .cm b{display:block;font:600 12.5px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xi-chip .cm small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.xi-chip .cm small.warn{color:var(--amber-d);font-weight:600}
+.xi-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-top:14px;padding:18px;border:1.5px dashed #a9c0f3;border-radius:12px;background:#f7faff;cursor:pointer;color:var(--blue);font-size:13.5px;font-weight:600;text-align:center}
+.xi-drop small{font-weight:400;color:var(--ink-3);font-size:12px}
+.xi-drop:hover{background:#eef4ff}
+.xi-notice{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;margin-top:14px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.xi-notice b{display:block;font-size:13px;margin-bottom:2px}
+.xi-notice.b{background:#eef4ff;border:1px solid #cfe0ff}.xi-notice.b b{color:var(--blue-d)}
+.xi-notice.a{background:#fffaeb;border:1px solid #f6d58a}.xi-notice.a b{color:var(--amber-d)}
+.xi-notice .sp{flex:1}
+.xi-ipadd{margin-top:18px}
+.xi-ipcount{font-size:12px;color:var(--ink-3);margin-top:7px}.xi-ipcount b{color:var(--ink)}
+.xi-iptbl{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.xi-iptbl .x-tbl td{padding:10px 14px}.xi-iptbl .x-tbl th{border-top:0;padding:10px 14px}
+.xi-rm{border:0;background:none;color:var(--red-d);font:550 12.5px var(--font);cursor:pointer}
+.xi-keyrow{display:grid;grid-template-columns:90px 1fr 150px auto;align-items:center;gap:12px;padding:0}
+.xi-kh{display:grid;grid-template-columns:90px 1fr 150px auto;gap:12px;padding:12px 18px;background:#f8f9fc;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.xi-kb{display:grid;grid-template-columns:90px 1fr 150px auto;gap:12px;align-items:center;padding:14px 18px;font-size:13.5px}
+.xi-kb .cid{font:12.5px var(--mono);color:var(--ink-2);display:flex;align-items:center;gap:14px}
+.xi-kb .cid a{color:var(--blue);font:550 13px var(--font);cursor:pointer}
+.xi-kb .acts{display:flex;gap:10px}
+.xi-rl{display:flex;align-items:center;justify-content:space-between;padding:18px;margin-top:14px}
+.xi-rl small{font-size:12.5px;color:var(--ink-3)}
+.xi-rl b{display:block;font-size:20px;font-weight:650;margin:4px 0}
+.xi-ushead{display:flex;align-items:flex-end;justify-content:space-between;margin:26px 0 12px}
+.xi-ushead h4{margin:0;font-size:16px;font-weight:650}.xi-ushead small{font-size:12.5px;color:var(--ink-3)}
+.xi-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.xi-tile{padding:14px 16px}
+.xi-tile small{font-size:12px;color:var(--ink-3);font-weight:550}
+.xi-tile b{display:block;font-size:28px;font-weight:650;letter-spacing:-.02em;margin:6px 0 4px}
+.xi-tile em{font-style:normal;font-size:11.5px;color:var(--ink-4)}
+.xi-chart{padding:16px 18px 12px;margin-top:12px}
+.xi-chart small{font-size:12px;color:var(--ink-3);font-weight:550}
+.xi-chart b{display:block;font-size:28px;font-weight:650;margin:4px 0 6px}
+.xi-chart svg{width:100%;height:200px}
+.xi-chart .ax{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-4);margin-top:4px}
+.xi-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.xi-two .x-card{padding:16px 18px}
+.xi-two h5{margin:0 0 10px;font-size:14px;font-weight:650}
+.xi-two .x-tbl th{background:none;border-top:0;padding:10px 0 8px}.xi-two .x-tbl td{padding:10px 0}
+.xi-two .x-tbl th:first-child,.xi-two .x-tbl td:first-child{padding-left:0}.xi-two .x-tbl th:last-child,.xi-two .x-tbl td:last-child{padding-right:0}
+.xi-cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.xi-pending{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 9px;border-radius:99px;background:var(--amber-bg);color:var(--amber-d);font-size:11.5px;font-weight:600;vertical-align:middle}
+/* wizard modal */
+.xw{width:min(720px,100%)}
+.xw .wh{display:flex;align-items:center;gap:14px;padding:24px 26px 20px;background:linear-gradient(180deg,#f5f8ff,#fff)}
+.xw .wh .wi{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#3b7cf6,#1f56e0);color:#fff;display:grid;place-items:center}
+.xw .wh h3{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+.xw .ws{display:flex;align-items:center;gap:10px;padding:12px 26px;background:#f4f6fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.xw .ws .s{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-4);white-space:nowrap}
+.xw .ws .s i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-style:normal;font-size:11.5px}
+.xw .ws .s.now{color:var(--ink)}.xw .ws .s.now i{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.xw .ws .s.done{color:var(--green-d)}.xw .ws .s.done i{background:#e8f7ee;border-color:#a7dfbd;color:var(--green-d)}
+.xw .ws .s.done i svg{width:12px;height:12px;stroke-width:3}
+.xw .ws .ln{flex:1;height:2px;background:var(--line);min-width:20px}.xw .ws .ln.done{background:var(--green)}
+.xw .wb{padding:20px 26px 22px}
+.xw .note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.xw .cred{border:1px solid var(--line);border-radius:14px;background:#fafbfe}
+.xw .cred>div{padding:16px 18px}.xw .cred>div+div{border-top:1px solid var(--line)}
+.xw .cred label{display:block;font:600 11px var(--mono);letter-spacing:.08em;color:var(--ink-3);margin-bottom:9px}
+.xw .warnbox{display:flex;gap:10px;align-items:center;margin-top:14px;padding:11px 14px;border-radius:10px;border:1px solid #f6d58a;background:#fffaeb;font-size:12.5px;color:var(--amber-d)}
+.xw .tag2{display:inline-flex;height:20px;padding:0 7px;border-radius:5px;align-items:center;font:700 10px/1 var(--mono);letter-spacing:.06em;margin-right:6px}
+.xw .tag2.p{background:var(--blue-bg);color:var(--blue-d)}.xw .tag2.y{background:var(--bg-2);color:var(--ink-3)}
+/* sftp dialog */
+.xs{width:min(700px,100%)}
+.xs .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 26px 0}
+.xs .mode{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 13.5px var(--font);color:var(--ink);cursor:pointer}
+.xs .mode.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.xs .mode .mi{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3)}
+.xs .mode .x-tag{margin-left:auto}
+.xs .blk{margin:14px 26px 0;padding:18px;border:1px solid var(--line);border-radius:14px}
+.xs .blk h6{margin:0;font-size:13.5px;font-weight:650}
+.xs .blk .pd{font-size:12px;color:var(--ink-3);margin-top:4px}
+.xs .kv{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line-2);font-size:13px;font-weight:600}
+.xs .kv:first-of-type{border-top:0}
+.xs .ops{display:flex;gap:20px;font-weight:500}
+.xs .mb{display:flex;align-items:center;gap:8px}.xs .mb .x-in{width:80px;text-align:right;height:36px;background:#f1f4fa;border-color:transparent;font-family:var(--mono)}
+.xs .hint{margin-top:10px;padding:12px 14px;border-radius:10px;background:#eef1f7;font:12.5px var(--mono);color:var(--ink-2)}
+.xs .ob{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--line-2)}
+.xs .ob b{font-size:13.5px}.xs .ob p{margin:5px 0 0;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.xs .auth{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xs .auth button{text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-family:var(--font)}
+.xs .auth button b{display:block;font-size:13.5px;color:var(--ink)}.xs .auth button small{font-size:12px;color:var(--ink-3)}
+.xs .auth button.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.xs .fm{margin-top:12px;border:1px solid var(--line);border-radius:10px}
+.xs .fm>button{display:flex;width:100%;justify-content:space-between;align-items:center;height:42px;padding:0 14px;border:0;background:none;font:650 13.5px var(--font);color:var(--ink);cursor:pointer}
+.xs .fm .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:0 14px 14px}
+.xs .fm .grid .x-lbl{margin-top:8px}
+.xs .radio{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2)}
+.xs .radio label{display:flex;align-items:center;gap:8px;cursor:pointer}.xs .radio input{accent-color:var(--blue)}
+.xs .ips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.xs .ips span{padding:5px 10px;border:1px solid var(--line);border-radius:8px;font:12px var(--mono)}
+.xs .foot{display:flex;gap:10px;padding:18px 26px 22px;margin-top:14px;border-top:1px solid var(--line)}.xs .foot .sp{flex:1}
+.xi-layout{margin-top:8px;padding:12px 14px;border-radius:12px;background:#eef1f7;font:12px var(--mono)}
+.xi-layout .root{color:var(--blue-d);font-weight:700;padding-bottom:8px;border-bottom:1px solid #dde3ee;margin-bottom:8px}
+.xi-layout .ln{display:grid;grid-template-columns:90px 1fr;align-items:center;padding:3px 0;font-weight:700}
+.xi-layout .ln div{display:flex;gap:5px;flex-wrap:wrap;font-weight:400}
+.xi-layout .ln span{padding:2px 7px;background:#fff;border:1px solid #dde3ee;border-radius:5px;color:var(--ink-3)}
+.xi-conn{padding:20px 22px}
+.xi-conn .ch{display:flex;align-items:flex-start;justify-content:space-between}
+.xi-conn .ch h4{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:10px}
+.xi-conn .ch small{display:block;margin-top:5px;font-size:12.5px;color:var(--ink-3)}
+.xi-conn h6{margin:18px 0 8px;font-size:14.5px;font-weight:650}
+.xi-flds{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:6px}
+.xi-flds .full{grid-column:1/-1}
+.xi-act{width:100%;margin-top:8px}
+.xi-whst{display:grid;grid-template-columns:1fr 130px 150px 60px;align-items:center}
+/* acquisition upload: one step */
+#aqSteps{display:none!important}
+@media (max-width:1100px){.xa-top{grid-template-columns:1fr}.xi-ovc,.xi-docs{grid-template-columns:1fr 1fr}.xi-tiles{grid-template-columns:1fr 1fr}}
+</style>
+<script id="x2js">
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var nf=function(n){return Number(n||0).toLocaleString('en-IN')};
+var post=function(m){try{parent.postMessage({afcm:m},'*')}catch(e){}};
+var P={upload:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12',dl:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',file:'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6',server:'M4 4h16a2 2 0 012 2v3a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM4 13h16a2 2 0 012 2v3a2 2 0 01-2 2H4a2 2 0 01-2-2v-3a2 2 0 012-2z',code:'M16 18l6-6-6-6M8 6l-6 6 6 6',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-4.35-4.35',filter:'M22 3H2l8 9.46V19l4 2v-8.54z',dots:'M12 6h.01M12 12h.01M12 18h.01',cd:'M6 9l6 6 6-6',cr:'M9 6l6 6-6 6',x:'M18 6L6 18M6 6l12 12',check:'M20 6L9 17l-5-5',warn:'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01',key:'M15.5 7.5l3 3L22 7l-3-3M21 2l-9.6 9.6M7.5 21a5.5 5.5 0 100-11 5.5 5.5 0 000 11z',lock:'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',globe:'M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z',bell:'M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0',hook:'M6 19a3 3 0 100-6 3 3 0 000 6zM18 19a3 3 0 100-6 3 3 0 000 6zM12 10a3 3 0 100-6 3 3 0 000 6zM9 16h6M7.5 13.5L10.5 9M16.5 13.5L13.5 9',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z',copy:'M9 9h11v11H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1',refresh:'M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15',book:'M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15zM20 17v5H6.5A2.5 2.5 0 014 19.5',flask:'M9 3h6M10 3v6L4 20a1 1 0 00.9 1.5h14.2A1 1 0 0020 20l-6-11V3',alert:'M12 22a10 10 0 100-20 10 10 0 000 20zM12 8v4M12 16h.01',info:'M12 22a10 10 0 100-20 10 10 0 000 20zM12 16v-4M12 8h.01',clock:'M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2',ur:'M7 17L17 7M7 7h10v10',ar:'M5 12h14M13 6l6 6-6 6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',signal:'M12 13a1 1 0 100-2 1 1 0 000 2zM16.24 7.76a6 6 0 010 8.49M7.76 16.24a6 6 0 010-8.49M19.07 4.93a10 10 0 010 14.14M4.93 19.07a10 10 0 010-14.14',act:'M22 12h-4l-3 9L9 3l-3 9H2',grid:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',hist:'M3 3v5h5M3.05 13A9 9 0 106 5.3L3 8M12 7v5l4 2',fkey:'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M10 16a2 2 0 100-4 2 2 0 000 4zM12 14h4'};
+var I=function(n,c,st){return '<svg class="x-ic'+(c?' '+c:'')+'" viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'><path d="'+P[n]+'"/></svg>'};
+var DOCS={
+  api:[['book','b','API reference','Authenticate requests and inspect endpoints.'],['flask','g','Testing guide','Sandbox calls, sample files, and verification.'],['alert','a','Error codes & retries','Status codes and when to retry.']],
+  apisec:[['lock','b','mTLS setup','Exchange certificates for mutual TLS.'],['fkey','v','Payload encryption','Encrypt request bodies with X.509.'],['globe','g','Network allowlist guide','Restrict which IPs can connect.']],
+  wh:[['signal','v','Webhook payload schema','Event fields, signatures, and sample payloads.'],['shield','s','Signature verification','HMAC and the X-Signature header.'],['clock','a','Retries & timeouts','When we retry a delivery, and for how long.']],
+  sftp:[['server','g','SFTP integration guide','Hosting, directories, and how files land.'],['key','s','SSH key setup','Generate, upload, and rotate keys.'],['grid','b','CSV acquisition schema','Columns, encoding, and required fields.']],
+  sftpsec:[['lock','g','PGP encryption','Encrypt files before they move over SFTP.'],['globe','g','Network allowlist guide','Restrict which IPs can connect.'],['server','g','SFTP integration guide','Hosting, directories, and how files land.']]
+};
+function docs(k,title){return '<div class="xi-h2">'+(title||'Documentation')+'</div><div class="xi-docs">'+DOCS[k].map(function(d){return '<button type="button" class="xi-doc" data-x="doc" data-t="'+esc(d[2])+'"><div class="di '+d[1]+'">'+I(d[0])+'</div><b>'+d[2]+'</b><span>'+d[3]+'</span><i class="go">'+I('ur')+'</i></button>'}).join('')+'</div>'}
+function dl(name,text){var b=new Blob([text],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast({title:'Download started',message:name})}
+function csvRows(n,extra){var h='Customer_Mobile_Number,Consent_Collection_Date,LOB'+(extra?','+extra[0]:'');var o=[h];for(var i=0;i<n;i++){var m=String(9000000000+((i*7919+12345)%999999999));o.push(m+',2026-08-'+String(1+i%28).padStart(2,'0')+',Credit Card'+(extra?','+extra[1](i):''))}return o.join('\n')}
+
+/* ---------- views ---------- */
+var host=$('vAcq').parentNode;
+var V={acq:'xAcq',acqhist:'xAcqHist',intov:'xIntOv',intapi:'xIntApi',intwh:'xIntWh',intsftp:'xIntSftp'};
+Object.keys(V).forEach(function(k){var d=document.createElement('div');d.className='content hide x2';d.id=V[k];host.insertBefore(d,$('vAcq'))});
+function hideMine(){Object.keys(V).forEach(function(k){$(V[k]).classList.add('hide')})}
+var NAVK={dash:'navMigration',wiz:'navMigration',acq:'navAcquisition',acqwiz:'navAcquisition',acqhist:'navAcquisition',intov:'navIntOverview',intapi:'navIntApi',intwh:'navIntWebhook',intsftp:'navIntSftp'};
+var ALIAS={intconn:'intov',apiwiz:'intapi',apihub:'intapi',sftpwiz:'intsftp',sftphub:'intsftp'};
+var R={};
+var _show=show;
+show=function(v){
+  v=ALIAS[v]||v; closeAll();
+  hideMine();
+  if(V[v]){_show('x2none'); S.view=v; $(V[v]).classList.remove('hide'); R[v](); if(NAVK[v]) post('nav:'+NAVK[v]); window.scrollTo({top:0}); return}
+  var r=_show.apply(this,[v]); if(NAVK[v]) post('nav:'+NAVK[v]); return r;
+};
+var _enter=enterAcqWizard;
+enterAcqWizard=function(){hideMine(); closeAll(); _enter.apply(this,arguments); post('nav:navAcquisition'); var g=$('aqGo'); if(g) g.innerHTML=I('shield')+'Start Secure Validation'};
+
+/* ---------- overlay helpers ---------- */
+var OV=null, MENU=null;
+function closeMenu(){if(MENU){MENU.remove();MENU=null}}
+function closeAll(){closeMenu(); if(OV){var o=OV;OV=null;o.classList.remove('open');setTimeout(function(){o.remove()},180)}}
+function overlay(inner,onClose){closeAll();var o=document.createElement('div');o.className='x-backdrop';o.innerHTML=inner;document.body.appendChild(o);OV=o;o._onClose=onClose;requestAnimationFrame(function(){o.classList.add('open')});o.addEventListener('mousedown',function(e){if(e.target===o){closeAll()}});return o}
+function modal(inner,cls){return overlay('<div class="x-modal '+(cls||'')+'">'+inner+'</div>')}
+function drawer(inner,w){var o=overlay('<div class="x-drawer" style="width:min('+w+'px,100vw)">'+inner+'</div>');o.style.display='block';o.style.padding='0';return o}
+function menu(btn,items){closeMenu();var m=document.createElement('div');m.className='x-menu';m.innerHTML=items.map(function(it,i){return '<button type="button" data-mi="'+i+'">'+I(it[0])+it[1]+'</button>'}).join('');document.body.appendChild(m);var r=btn.getBoundingClientRect();var left=Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8);m.style.left=Math.max(8,left)+'px';var top=r.bottom+6+scrollY;if(r.bottom+6+m.offsetHeight>innerHeight)top=r.top-6-m.offsetHeight+scrollY;m.style.top=top+'px';m.addEventListener('click',function(e){var b=e.target.closest('[data-mi]');if(!b)return;var f=items[+b.dataset.mi][2];closeMenu();f()});MENU=m}
+document.addEventListener('mousedown',function(e){if(MENU&&!e.target.closest('.x-menu')&&!e.target.closest('[data-menu]'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();if(OV)closeAll()}});
+function conf(o){return modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-conf"><div class="bub '+(o.ok?'ok':'warn')+'">'+I(o.ok?'check':'warn')+'</div><h3>'+o.title+'</h3><p>'+o.text+'</p>'+(o.extra||'')+'<div class="acts">'+(o.cancel?'<button class="x-btn" data-x="close">'+o.cancel+'</button>':'')+'<button class="x-btn '+(o.red?'red':'pri')+'" id="xConfGo"'+(o.dis?' disabled':'')+'>'+o.go+'</button></div></div>')}
+function onGo(o,f){o.querySelector('#xConfGo').addEventListener('click',f)}
+
+/* ================= ACQUISITION ================= */
+var LOBS=['Credit Card','Personal Loan','Home Loan','Debit Card'];
+var BASE={'Credit Card':[35600,1400,1320],'Personal Loan':[12700,0,6100],'Home Loan':[8800,1400,1862],'Debit Card':[1490,6400,0]};
+var A={tab:'file',q:'',page:1,per:5,f:{lob:[],st:[]},open:{},ban:true,brk:{},hist:[
+  {id:'A-88210431',d:'9 Sept 2026',t:'08:01',src:['file'],st:'prog',sub:2800,ok:null,bad:null},
+  {id:'A-77120918',d:'10 Sept 2026',t:'02:01',src:['file','sftp','api'],st:'part',sub:180,ok:118,bad:62},
+  {id:'A-66034102',d:'5 Sept 2026',t:'10:01',src:['sftp'],st:'done',sub:920,ok:920,bad:0},
+  {id:'A-55112807',d:'29 Aug 2026',t:'10:01',src:['file'],st:'fail',sub:410,ok:0,bad:410}]};
+A.files=[
+  {id:'ACQ-F-48219',name:'acq_credit_aug05.csv',lob:'Credit Card',st:'done',d:'05 Aug 2026',t:'15:46:12',up:18400,ai:1100,fv:2280,ver:180},
+  {id:'ACQ-F-47102',name:'acq_home_jul28.csv',lob:'Home Loan',st:'fail',d:'28 Jul 2026',t:'10:19:04',up:9200,ai:420,fv:500,ver:0},
+  {id:'ACQ-F-49388',name:'acq_debit_aug12.csv',lob:'Debit Card',st:'prog',d:'12 Aug 2026',t:'13:05:33',up:6400,ai:null,fv:null,ver:0,base:true},
+  {id:'ACQ-F-46550',name:'acq_pl_aug09.csv',lob:'Personal Loan',st:'fail',d:'09 Aug 2026',t:'08:22:50',up:5100,ai:0,fv:5100,ver:0},
+  {id:'ACQ-F-45831',name:'acq_cc_aug03.csv',lob:'Credit Card',st:'appeal',d:'03 Aug 2026',t:'17:58:01',up:2800,ai:null,fv:null,ver:2800,ap:'A-88210431'}];
+A.sftp=[
+  {id:'s1',name:'sftp_inbound_aug11.csv',lob:'Credit Card',st:'fail',d:'11 Aug 2026',t:'09:14:22',up:18400,ai:920,fv:410,ver:220},
+  {id:'s2',name:'sftp_inbound_aug08.csv',lob:'Personal Loan',st:'fail',d:'08 Aug 2026',t:'18:02:47',up:12600,ai:640,fv:260,ver:0},
+  {id:'s3',name:'sftp_inbound_aug05.csv',lob:'Home Loan',st:'done',d:'05 Aug 2026',t:'07:41:03',up:2400,ai:0,fv:0,ver:0}];
+A.api=[
+  {id:'d12',d:'12 Aug 2026',ver:36,ch:[['Credit Card','crm-ingest',1,0,2400,80,40,1680,660,2320],['Personal Loan','partner-gateway',1,0,640,20,10,420,190,600]]},
+  {id:'d10',d:'10 Aug 2026',ver:0,ch:[['Credit Card','crm-ingest',1,0,1800,60,30,1260,490,1740]]},
+  {id:'d09',d:'09 Aug 2026',ver:0,ch:[['Home Loan','partner-gateway',0,1,860,0,0,0,0,0]]},
+  {id:'d08',d:'08 Aug 2026',ver:125,ch:[['Credit Card','crm-ingest',0,2,600,12,9,350,140,480],['Debit Card','partner-gateway',0,1,320,8,6,190,80,260]]}];
+A.open.d12=true;
+var STL={done:['Completed','g'],fail:['Failed','r'],prog:['In progress','b'],appeal:['Appeal in progress','b'],apdone:['Appeal completed','a']};
+var pill=function(k){var s=STL[k]||['—','n'];return '<span class="x-pill '+s[1]+'"><i></i>'+s[0]+'</span>'};
+function stats(){var L={};LOBS.forEach(function(l){L[l]=BASE[l].slice()});
+  A.files.concat(A.sftp).forEach(function(f){if(!f.sess)return;if(!L[f.lob])L[f.lob]=[0,0,0];if(f.st==='prog')L[f.lob][1]+=f.up;else{L[f.lob][0]+=f.up-(f.fv||0);L[f.lob][2]+=(f.fv||0)}});
+  var t=[0,0,0];Object.keys(L).forEach(function(k){t[0]+=L[k][0];t[1]+=L[k][1];t[2]+=L[k][2]});return{L:L,t:t}}
+function verPending(){var n=0;A.files.concat(A.sftp).forEach(function(f){if(f.ver&&!f.ap)n+=f.ver});A.api.forEach(function(d){if(d.ver&&!d.ap)n+=d.ver});return n}
+function gauge(t){var tot=t[0]+t[1]+t[2]||1,r=80,cx=100,cy=100,len=Math.PI*r;var cols=['#1e3a8a','#60a5fa','#93c5fd'],acc=0,segs='';
+  t.forEach(function(v,i){var l=len*v/tot;segs+='<path d="M'+(cx-r)+' '+cy+' A'+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="'+cols[i]+'" stroke-width="34" stroke-dasharray="'+Math.max(0,l-2)+' '+(len*2)+'" stroke-dashoffset="'+(-acc)+'"/>';acc+=l});
+  return '<svg viewBox="0 0 200 112"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#eef1f7" stroke-width="34"/>'+segs+'</svg>'}
+function lobChart(L){var keys=Object.keys(L),W=640,H=240,pl=40,pb=26,pt=10,ch=H-pb-pt;var mx=0;keys.forEach(function(k){mx=Math.max(mx,L[k][0]+L[k][1]+L[k][2])});var top=Math.max(40000,Math.ceil(mx/10000)*10000),g='';
+  for(var v=0;v<=top;v+=10000){var y=pt+ch-ch*v/top;g+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e3e8f1" stroke-dasharray="'+(v?'4 4':'0')+'"/><text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end">'+(v?v/1000+'k':'0')+'</text>'}
+  var bw=48,step=(W-pl)/keys.length;keys.forEach(function(k,i){var x=pl+step*i+step/2-bw/2,y=pt+ch,cols=['#1e3a8a','#60a5fa','#93c5fd'],s='';L[k].forEach(function(v,j){var h=ch*v/top;if(h<=0)return;y-=h;s+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+cols[j]+'"'+(j===0?'':'')+'/>'});
+    g+='<g class="lb"><title>'+k+' — acquired '+nf(L[k][0])+', in progress '+nf(L[k][1])+', failed '+nf(L[k][2])+'</title>'+s+'<text x="'+(x+bw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+k+'</text></g>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+g+'</svg>'}
+function rowsFor(){var list=A.tab==='file'?A.files:A.tab==='sftp'?A.sftp:A.api;var q=A.q.toLowerCase();
+  return list.filter(function(r){if(A.tab==='api'){if(q&&r.d.toLowerCase().indexOf(q)<0&&!r.ch.some(function(c){return c[0].toLowerCase().indexOf(q)>=0}))return false;if(A.f.lob.length&&!r.ch.some(function(c){return A.f.lob.indexOf(c[0])>=0}))return false;return true}
+    if(q&&(r.name+' '+r.id+' '+r.lob).toLowerCase().indexOf(q)<0)return false;if(A.f.lob.length&&A.f.lob.indexOf(r.lob)<0)return false;if(A.f.st.length&&A.f.st.indexOf(r.st)<0)return false;return true})}
+function failCell(v,kind,id){if(v==null)return '<span class="dash">—</span>';if(!v)return '<span>0</span>';return '<button class="x-dl bad" data-x="dlfail" data-k="'+kind+'" data-id="'+id+'">'+nf(v)+I('dl')+'</button>'}
+function fileRow(r,kind){var menuBtn=(r.st==='prog')?'':'<button class="x-kebab" data-menu data-x="rowmenu" data-k="'+kind+'" data-id="'+r.id+'">'+I('dots','','stroke-width:3')+'</button>';
+  return '<tr'+(r.fresh?' class="new"':'')+'><td><div class="nm">'+esc(r.name)+'</div><div class="id">'+esc(r.id)+'</div></td><td><div class="el">'+r.lob+' · SBI</div></td><td>'+pill(r.st)+'</td><td class="dt"><b>'+r.d+'</b><small>'+r.t+'</small></td><td class="n bold">'+nf(r.up)+'</td><td class="n">'+(r.ai==null?'<span class="dash">—</span>':r.ai?'<span class="ok">'+nf(r.ai)+'</span>':'0')+'</td><td class="n">'+failCell(r.fv,kind,r.id)+'</td><td class="n">'+menuBtn+'</td></tr>'}
+function apiSum(d){var s=[0,0,0,0,0,0,0,0];d.ch.forEach(function(c){for(var i=0;i<8;i++)s[i]+=c[i+2]});return s}
+function apiCells(s,id,child){var g=function(v){return v?'<span class="ok">'+nf(v)+'</span>':'0'};return '<td class="n">'+(s[0]?'<span class="ok">'+s[0]+'</span>':'0')+'</td><td class="n">'+(s[1]?'<span class="bad">'+s[1]+'</span>':'0')+'</td><td class="n bold">'+nf(s[2])+'</td><td class="n">'+g(s[3])+'</td><td class="n">'+(s[4]?'<button class="x-dl bad" data-x="dlfail" data-k="api" data-id="'+id+'">'+nf(s[4])+I('dl')+'</button>':'0')+'</td><td class="n">'+g(s[5])+'</td><td class="n">'+(s[6]?'<button class="x-dl" data-x="dlout" data-id="'+id+'">'+nf(s[6])+I('dl')+'</button>':'0')+'</td><td class="n">'+g(s[7])+'</td><td class="n"><button class="x-kebab" data-menu data-x="apimenu" data-id="'+id+'">'+I('dots','','stroke-width:3')+'</button></td>'}
+function listHTML(){var rows=rowsFor(),h='';
+  if(A.tab==='api'){h='<table class="x-tbl"><thead><tr><th>Date</th><th class="n">Successful</th><th class="n">Failures</th><th class="n">Uploaded</th><th class="n">AI fixed</th><th class="n">Failed validation</th><th class="n">Opted-in</th><th class="n">Opted-out</th><th class="n">Written to DLT</th><th class="n">Actions</th></tr></thead><tbody>';
+    rows.forEach(function(d){var o=!!A.open[d.id];h+='<tr><td style="white-space:nowrap"><button class="exp'+(o?' on':'')+'" data-x="exp" data-id="'+d.id+'">'+I(o?'minus':'plus')+'</button><span style="display:inline-block;vertical-align:middle"><span class="'+(o?'daylink':'nm')+'">'+d.d+'</span><div class="id">'+d.ch.length+' LOB'+(d.ch.length>1?'s':'')+'</div></span></td>'+apiCells(apiSum(d),d.id)+'</tr>';
+      if(o)d.ch.forEach(function(c,i){h+='<tr class="ch"><td><div class="nm" style="font-size:12.5px">'+c[0]+'</div><div class="id">'+c[1]+'</div></td>'+apiCells(c.slice(2),d.id+'-'+i,true)+'</tr>'})});
+    if(!rows.length)h+='<tr><td colspan="10"><div class="x-empty">No API days match these filters.</div></td></tr>';
+    return h+'</tbody></table>'}
+  var start=(A.page-1)*A.per,pg=rows.slice(start,start+A.per);
+  h='<table class="x-tbl"><thead><tr><th>'+(A.tab==='file'?'Filename':'Batch')+'</th><th>LOB</th><th>Processing status</th><th>Date &amp; time</th><th class="n">Uploaded</th><th class="n">AI fixed</th><th class="n">Failed validation</th><th class="n">Actions</th></tr></thead><tbody>'+pg.map(function(r){return fileRow(r,A.tab)}).join('');
+  if(!pg.length)h+='<tr><td colspan="8"><div class="x-empty">No '+(A.tab==='file'?'files':'transfers')+' match these filters.</div></td></tr>';
+  return h+'</tbody></table>'}
+function footHTML(){var rows=rowsFor();if(A.tab==='api')return '<div class="x-card xa-foot"><span>Showing <b>'+rows.length+'</b> of <b>'+A.api.length+'</b> days</span><span class="sp"></span><span>Newest day first</span></div>';
+  var n=rows.length,pages=Math.max(1,Math.ceil(n/A.per));if(A.page>pages)A.page=pages;var a=n?(A.page-1)*A.per+1:0,b=Math.min(n,A.page*A.per);
+  return '<div class="x-card xa-foot"><span>Rows per page</span><select data-x="per">'+[5,10,20].map(function(v){return '<option'+(v===A.per?' selected':'')+'>'+v+'</option>'}).join('')+'</select><span class="vr"></span><span>Showing <b>'+a+'–'+b+'</b> of <b>'+n+'</b> matches</span><span class="sp"></span><button class="x-btn sm" data-x="pg" data-d="-1"'+(A.page<=1?' disabled':'')+'>'+I('cr','','transform:rotate(180deg);width:13px')+'Previous</button><span class="pg">'+A.page+'</span><button class="x-btn sm" data-x="pg" data-d="1"'+(A.page>=pages?' disabled':'')+'>Next'+I('cr','','width:13px')+'</button></div>'}
+function fcount(){return A.f.lob.length+A.f.st.length}
+R.acq=function(){var st=stats(),t=st.t,tot=t[0]+t[1]+t[2],pct=function(v){return (v/tot*100).toFixed(1)+'%'},vp=verPending();
+  var brk=function(k){if(!A.brk[k])return '';var rows=k==='prog'?[['Data validation',Math.round(t[1]*.48)],['Veracity check',Math.round(t[1]*.37)],['Writing to DLT',t[1]-Math.round(t[1]*.48)-Math.round(t[1]*.37)]]:[['Failed validation',Math.round(t[2]*.88)],['Failed veracity',Math.round(t[2]*.06)],['DLT write failed',t[2]-Math.round(t[2]*.88)-Math.round(t[2]*.06)]];return '<div class="xa-brk">'+rows.map(function(r){return '<div>'+r[0]+'<b>'+nf(r[1])+'</b></div>'}).join('')+'</div>'};
+  var leg=function(c,l,v,k){return '<div class="row"><i class="sw" style="background:'+c+'"></i><span class="lab">'+l+(k?'<button class="xa-plus" data-x="brk" data-k="'+k+'" title="Show breakdown">'+I(A.brk[k]?'minus':'plus')+'</button>':'')+'</span><b>'+nf(v)+'</b><em>'+pct(v)+'</em></div>'+(k?brk(k):'')};
+  $('xAcq').innerHTML='<div class="x-head"><div><h1>Consent Acquisition</h1><div class="x-sub">Track new consents by status and LOB — same chart language as Migration.</div></div><button class="x-btn pri lg" data-x="upload">'+I('upload')+'Upload Consents</button></div>'+
+  '<div class="xa-top"><div class="x-card xa-stat"><div class="x-sec">Acquisition status</div><div class="tot"><span>Total records</span><b>'+nf(tot)+'</b></div><div class="xa-gauge">'+gauge(t)+'<div class="c"><b>'+nf(t[0])+'</b><small>Acquired</small></div></div><div class="xa-leg">'+leg('#1e3a8a','Acquired',t[0])+leg('#60a5fa','In progress',t[1],'prog')+leg('#93c5fd','Failed',t[2],'fail')+'</div></div>'+
+  '<div class="x-card xa-lob"><div class="hd"><span class="x-sec">LOB wise comparison</span><span class="xa-keys"><span><i style="background:#1e3a8a"></i>Acquired</span><span><i style="background:#60a5fa"></i>In progress</span><span><i style="background:#93c5fd"></i>Failed</span></span></div>'+lobChart(st.L)+'</div></div>'+
+  (vp&&A.ban?'<div class="xa-ban"><span class="ic">'+I('warn')+'</span><div><h4>'+nf(vp)+' records failed the veracity check</h4><p>They\'re opted out for now. You can challenge them with an appeal.</p></div><span class="sp"></span><button class="x-btn" data-x="tray">Review and appeal</button><button class="xx" data-x="banx" title="Dismiss">'+I('x')+'</button></div>':'')+
+  '<div class="x-card xa-list"><div class="xa-tool"><div class="x-seg">'+[['file','file','File uploads'],['sftp','server','SFTP'],['api','code','API']].map(function(b){return '<button data-x="tab" data-t="'+b[0]+'" class="'+(A.tab===b[0]?'on':'')+'">'+I(b[1])+b[2]+'</button>'}).join('')+'</div><span class="sp"></span><label class="x-search">'+I('search')+'<input id="xaQ" placeholder="'+(A.tab==='file'?'Search files…':A.tab==='sftp'?'Search transfers…':'Search API logs…')+'" value="'+esc(A.q)+'"></label><button class="x-btn" data-x="filters">'+I('filter')+'Filters'+(fcount()?'<span class="x-badge">'+fcount()+'</span>':'')+'</button><button class="x-btn" data-menu data-x="appealmenu">'+I('file')+'Appeal'+I('cd','','width:14px')+'</button></div><div id="xaList">'+listHTML()+'</div></div><div id="xaFoot">'+footHTML()+'</div>'};
+function relist(){var l=$('xaList');if(!l)return R.acq();l.innerHTML=listHTML();$('xaFoot').innerHTML=footHTML()}
+document.addEventListener('input',function(e){if(e.target.id==='xaQ'){A.q=e.target.value;A.page=1;relist()}});
+
+/* filters drawer */
+function openFilters(){var list=A.tab==='file'?A.files:A.tab==='sftp'?A.sftp:null;var cnt=function(k,v){if(!list){return A.api.filter(function(d){return d.ch.some(function(c){return c[0]===v})}).length}return list.filter(function(r){return r[k]===v}).length};
+  var f={lob:A.f.lob.slice(),st:A.f.st.slice()};
+  var opts=function(k,vals){return vals.map(function(v){var val=v[0],lab=v[1];return '<label class="xf-opt"><input type="checkbox" data-fk="'+k+'" value="'+val+'"'+(f[k].indexOf(val)>=0?' checked':'')+'><span>'+lab+'</span><em>'+cnt(k,val)+'</em></label>'}).join('')};
+  var o=drawer('<div class="dh"><h3>Filters</h3><button class="xx" data-x="close">'+I('x')+'</button></div><div class="db"><div class="xf-sec"><span class="x-sec">LOB</span><a data-fc="lob">Clear</a></div>'+opts('lob',LOBS.map(function(l){return[l,l]}))+(list?'<div class="xf-hr"></div><div class="xf-sec"><span class="x-sec">Processing status</span><a data-fc="st">Clear</a></div>'+opts('st',[['done','Complete'],['prog','In progress'],['fail','Failed'],['appeal','Appeal in progress'],['apdone','Appeal completed']]):'')+'</div><div class="df"><button class="x-btn lg" style="width:130px" data-fc="all">Clear</button><button class="x-btn pri lg" style="width:130px" id="xfApply">Apply</button></div>',492);
+  o.addEventListener('click',function(e){var c=e.target.closest('[data-fc]');if(c){o.querySelectorAll('input[data-fk]').forEach(function(i){if(c.dataset.fc==='all'||i.dataset.fk===c.dataset.fc)i.checked=false})}});
+  o.querySelector('#xfApply').addEventListener('click',function(){A.f={lob:[],st:[]};o.querySelectorAll('input[data-fk]:checked').forEach(function(i){A.f[i.dataset.fk].push(i.value)});A.page=1;closeAll();R.acq()})}
+
+/* appeal tray */
+function trayEntries(){var e=[];A.files.forEach(function(f){if(f.ver)e.push({k:'file',src:'File upload',id:f.id,name:f.name,sub:f.id,lob:f.lob,d:f.d,n:f.ver,ap:f.ap})});A.sftp.forEach(function(f){if(f.ver)e.push({k:'sftp',src:'SFTP',id:f.id,name:f.name,sub:f.id,lob:f.lob,d:f.d,n:f.ver,ap:f.ap})});A.api.forEach(function(d){if(d.ver)e.push({k:'api',src:'API',id:d.id,name:d.d,sub:d.ch.length+' LOB'+(d.ch.length>1?'s':''),lob:'—',lobs:d.ch.map(function(c){return c[0]}),d:d.d,n:d.ver,ap:d.ap,ch:d.ch})});return e}
+function openTray(pre){var T={src:'all',lob:'all',from:'',to:'',sel:{},exp:{}};var ents=trayEntries();ents.forEach(function(e){if(!e.ap&&(!pre||pre===e.id))T.sel[e.id]=true});
+  var o=drawer('<div class="dh"><div><h3>Appeal veracity failures</h3><p>Select a source, date range, and LOB. Download the failed records, or appeal them together.</p></div><button class="xx" data-x="close">'+I('x')+'</button></div><div class="db"><div class="xt-filters"><label>Source<select class="x-in" data-tf="src"><option value="all">All sources</option><option value="file">File upload</option><option value="sftp">SFTP</option><option value="api">API</option></select></label><label>From<input class="x-in" type="date" data-tf="from"></label><label>To<input class="x-in" type="date" data-tf="to"></label><label>LOB<select class="x-in" data-tf="lob"><option value="all">All LOBs</option>'+LOBS.map(function(l){return '<option>'+l+'</option>'}).join('')+'</select></label></div><div class="xt-sel"><span id="xtCount"></span><a id="xtAll">Select all</a></div><div class="xt-box" id="xtBox"></div></div><div class="df"><button class="x-btn lg" id="xtDl">'+I('dl')+'Download Failed records</button><button class="x-btn pri lg" id="xtGo">Appeal Selected</button></div>',732);
+  var dt=function(s){var m={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Sept:8,Oct:9,Nov:10,Dec:11};var p=s.split(' ');return new Date(+p[2],m[p[1]],+p[0])};
+  var vis=function(){return ents.filter(function(e){if(T.src!=='all'&&e.k!==T.src)return false;if(T.lob!=='all'&&e.lob!==T.lob&&!(e.lobs&&e.lobs.indexOf(T.lob)>=0))return false;if(T.from&&dt(e.d)<new Date(T.from))return false;if(T.to&&dt(e.d)>new Date(T.to))return false;return true})};
+  var draw=function(){var v=vis(),n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});
+    o.querySelector('#xtCount').textContent=nf(n)+' records selected';
+    o.querySelector('#xtGo').disabled=!n;o.querySelector('#xtDl').disabled=!n;
+    var h='<table class="x-tbl"><thead><tr><th></th><th>Source</th><th>Entry</th><th>LOB</th><th>Date</th><th class="n">Failed</th></tr></thead><tbody>';
+    v.forEach(function(e){var dis=!!e.ap;h+='<tr class="'+(dis?'dis':'')+'"><td><input type="checkbox" data-ts="'+e.id+'"'+(T.sel[e.id]?' checked':'')+(dis?' disabled title="Already under appeal"':'')+' style="width:16px;height:16px;accent-color:var(--blue)"></td><td style="font-weight:550">'+e.src+'</td><td>'+(e.k==='api'?'<span style="display:flex;align-items:center;gap:8px"><button class="exp'+(T.exp[e.id]?' on':'')+'" data-te="'+e.id+'" style="margin:0">'+I(T.exp[e.id]?'minus':'plus')+'</button><span><span class="nm">'+e.name+'</span><div class="id">'+e.sub+'</div></span></span>':'<div class="nm">'+esc(e.name)+'</div><div class="id">'+e.sub+'</div>')+(e.ap?'<span class="ap">'+e.ap+'</span>':'')+'</td><td>'+e.lob+'</td><td>'+e.d+'</td><td class="n bold">'+nf(e.n)+'</td></tr>';
+      if(e.k==='api'&&T.exp[e.id]){var tot=0;e.ch.forEach(function(c){tot+=c[6]});var left=e.n;e.ch.forEach(function(c,i){var share=i===e.ch.length-1?left:Math.round(e.n*(c[6]/(tot||1)));left-=share;h+='<tr class="ch"><td></td><td></td><td><div class="nm" style="font-size:12.5px">'+c[0]+'</div><div class="id">'+c[1]+'</div></td><td>'+c[0]+'</td><td>'+e.d+'</td><td class="n">'+nf(share)+'</td></tr>'})}});
+    if(!v.length)h+='<tr><td colspan="6"><div class="x-empty">Nothing matches these filters.</div></td></tr>';
+    o.querySelector('#xtBox').innerHTML=h+'</tbody></table>'};
+  o.addEventListener('change',function(e){var t=e.target;if(t.dataset.tf){T[t.dataset.tf]=t.value;draw()}if(t.dataset.ts){T.sel[t.dataset.ts]=t.checked;draw()}});
+  o.addEventListener('click',function(e){var x=e.target.closest('[data-te]');if(x){T.exp[x.dataset.te]=!T.exp[x.dataset.te];draw()}});
+  o.querySelector('#xtAll').addEventListener('click',function(){vis().forEach(function(e){if(!e.ap)T.sel[e.id]=true});draw()});
+  o.querySelector('#xtDl').addEventListener('click',function(){var n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});dl('SBI_Veracity_Failed_Records_'+stamp()+'.csv',csvRows(n,['Failure_Reason',function(i){return ['Number not reachable','Consent date after event','Duplicate consent'][i%3]}]))});
+  o.querySelector('#xtGo').addEventListener('click',function(){var id='A-'+String(Math.floor(10000000+Math.random()*89999999)),n=0,src={};ents.forEach(function(e){if(T.sel[e.id]){n+=e.n;src[e.k]=1;setAppeal(e.k,e.id,id)}});
+    A.hist.unshift({id:id,d:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).replace('Sep ','Sept '),t:new Date().toTimeString().slice(0,5),src:Object.keys(src),st:'prog',sub:n,ok:null,bad:null});
+    var m=conf({ok:1,title:'Submitted successfully',text:'Your appeal has been submitted to the registrar.',extra:'<div class="aid">Appeal ID:#'+id.slice(2,7)+'</div>',go:'Done'});onGo(m,function(){closeAll();R.acq()})});
+  draw()}
+function setAppeal(k,id,ap){var list=k==='file'?A.files:k==='sftp'?A.sftp:A.api;list.forEach(function(r){if(r.id===id){r.ap=ap;if(k!=='api')r.st='appeal'}})}
+function stamp(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+
+/* appeal history */
+R.acqhist=function(){var st={prog:['Appeal in progress','b'],part:['Appeal completed','a'],done:['Appeal completed','g'],fail:['Appeal failed','r']};var sic={file:['file','#2563eb'],sftp:['upload','#15803d'],api:['code','#7c3aed']};
+  $('xAcqHist').innerHTML='<div class="x-crumb"><a data-x="go" data-v="acq">Acquisition</a>'+I('cr')+'<b>Appeal history</b></div><h1>Appeal history</h1><div class="x-sub" style="margin-bottom:20px">Appeals filed for records that failed the veracity check.</div><div class="x-card" style="overflow:hidden"><table class="x-tbl"><thead><tr><th>Appeal ID</th><th>Date</th><th>Selected entries</th><th>Status</th><th class="n">Submitted</th><th class="n">Success</th><th class="n">Failed</th><th class="n">Action</th></tr></thead><tbody>'+
+  A.hist.map(function(h){return '<tr><td class="x-mono" style="font-weight:700">'+h.id+'</td><td class="dt"><b>'+h.d+'</b><small>'+h.t+'</small></td><td><span style="display:inline-flex;gap:10px">'+h.src.map(function(s){return I(sic[s][0],'','color:'+sic[s][1]+';width:15px;height:15px')}).join('')+'</span></td><td><span class="x-pill '+st[h.st][1]+'"><i></i>'+st[h.st][0]+'</span></td><td class="n bold">'+nf(h.sub)+'</td><td class="n">'+(h.ok==null?'<span class="dash">—</span>':h.ok?'<span class="ok">'+nf(h.ok)+'</span>':'0')+'</td><td class="n">'+(h.bad==null?'<span class="dash">—</span>':h.bad?'<span class="bad">'+nf(h.bad)+'</span>':'0')+'</td><td class="n"><button class="x-btn ic sm" style="width:36px" data-x="dlappeal" data-id="'+h.id+'" title="Download appeal report">'+I('dl')+'</button></td></tr>'}).join('')+'</tbody></table></div>'};
+
+/* single-step upload: confirm, then the file joins the list as In progress */
+startAqProcessing=function(){var o=conf({title:'Start processing this file?',text:'Validation, veracity, and DLT write will run in the background. Track progress in Acquisition logs.',cancel:'Cancel',go:'Start processing'});
+  onGo(o,function(){var b=o.querySelector('#xConfGo');b.disabled=true;b.innerHTML='<span class="x-spin"></span>Starting…';setTimeout(function(){addUpload();var m=conf({ok:1,title:'File Uploaded Successfully',text:'Your file has been uploaded successfully. Check the status on the Acquisitions screen.',go:'Done'});onGo(m,function(){closeAll();A.tab='file';A.page=1;A.q='';A.f={lob:[],st:[]};show('acq')})},700)})};
+function addUpload(){var r=aqComputeResult(),now=new Date(),f=S.aqFile||{name:'consent_upload.csv',rows:52000};
+  var row={id:'ACQ-F-'+(49400+A.files.length*7),name:f.name,lob:S.aqLob||'Credit Card',st:'prog',d:now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),t:now.toTimeString().slice(0,8),up:r.total,ai:null,fv:null,ver:0,sess:true,fresh:true,res:r};
+  A.files.unshift(row);
+  setTimeout(function(){row.st=r.failed>r.total*.5?'fail':'done';row.ai=r.aiFixed;row.fv=r.failed;row.ver=Math.round((r.total-r.failed)*.004);row.fresh=true;if(S.view==='acq')R.acq();toast({title:'Processing finished',message:row.name+': '+nf(r.total-r.failed)+' acquired, '+nf(r.failed)+' failed validation.'});setTimeout(function(){row.fresh=false},2500)},9000);
+  setTimeout(function(){row.fresh=false},2500)}
+
+/* ================= INTEGRATIONS ================= */
+var X={doc:'api',api:{key:null,tab:'api',range:'24h',mtls:false,enc:false,ip:false,ips:[],mFile:null,eFile:null,rl:null,eye:false},wh:{list:[]},sftp:{conn:null,tab:'sftp',range:'24h',enc:false,ip:true,same:true,ips:[]}};
+function rid(n){var s='',c='0123456789abcdef';for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*16)];return s}
+function newKey(){return{id:'wc_pk_'+rid(12),secret:'wc_sk_'+rid(32),created:new Date()}}
+function maskId(id){return id.slice(0,12)+'••••••••••••'+id.slice(-4)}
+R.intov=function(){var k=X.api.key,w=X.wh.list.length,s=X.sftp.conn;
+  var card=function(o){return '<div class="xi-ov '+(o.cls||'')+'"><span class="oi">'+I(o.ic)+'</span><span class="x-tag '+o.tc+'">'+o.tag+'</span><h3>'+o.t+'</h3><p>'+o.p+'</p><div class="meta">'+o.meta+'</div><button class="lnk" data-x="go" data-v="'+o.v+'">'+o.lnk+I('ar')+'</button></div>'};
+  $('xIntOv').innerHTML='<h1 style="margin-bottom:20px">Integrations</h1><div class="xi-ovc">'+
+   card({ic:'code',t:'API',tag:k?'API: live':'API: not active',tc:k?'g':'n',cls:k?'live':'',p:'Real-time register, revoke, and update over REST. Generate a Client ID and secret. mTLS, payload encryption, and IP allowlist stay optional under Security.',meta:k?'Last event · <b>Today 09:41</b> · Consent.updated':'No events yet',v:'intapi',lnk:k?'Open setup':'Start setup'})+
+   card({ic:'hook',t:'Webhook',tag:w?'Webhook: active':(k||s)?'Webhook: waiting for setup':'Webhook: not active',tc:w?'g':(k||s)?'a':'n',cls:w?'live':(k||s)?'wait':'',p:'Signed HTTPS callbacks for API and SFTP outcomes. Choose events, verify HMAC signatures, and retry failed deliveries.',meta:w?'Last delivery · <b>Today 09:44</b> · 200 OK':'No deliveries yet',v:'intwh',lnk:w?'Open setup':'Start setup'})+
+   card({ic:'server',t:'SFTP',tag:s?'SFTP: active':'SFTP: not active',tc:s?'g':'n',cls:s?'live':'',p:'Batch files for the same operations. Host with us, or let us poll your server.',meta:s?'Last transfer · <b>Today 04:02</b> · Batch inbound':'No transfers yet',v:'intsftp',lnk:s?'Open setup':'Start setup'})+
+   '</div><div class="xi-h2" style="margin-top:30px">Documentation</div><div class="xi-tabs" style="margin-bottom:16px">'+[['api','API'],['wh','Webhook'],['sftp','SFTP']].map(function(t){return '<button data-x="doctab" data-t="'+t[0]+'" class="'+(X.doc===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+docs(X.doc,' ').replace('<div class="xi-h2"> </div>','')};
+/* --- API --- */
+function series(n,seed,base,amp){var o=[];for(var i=0;i<n;i++){o.push(base+amp*Math.sin(i/n*Math.PI*1.1+seed)+amp*.35*Math.sin(i*1.7+seed*3))}return o}
+function area(pts){var W=840,H=200,mx=Math.max.apply(null,pts)*1.12,mn=0,st=W/(pts.length-1);var xy=pts.map(function(v,i){return[i*st,H-(v-mn)/(mx-mn)*(H-8)]});var d='M'+xy.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L');return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+d+' L'+W+' '+H+' L0 '+H+'Z" fill="#eef3ff"/><path d="'+d+'" fill="none" stroke="#2563eb" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'}
+var AX={'24h':['24h ago','18h','12h','6h','Now'],'7d':['7d ago','5d','3d','1d','Now'],'30d':['30d ago','22d','15d','7d','Now']};
+var RNG=function(r,k){return '<div class="x-seg sm">'+['24h','7d','30d'].map(function(v){return '<button data-x="range" data-k="'+k+'" data-r="'+v+'" class="'+(r===v?'on':'')+'">'+v+'</button>'}).join('')+'</div>'};
+var RLAB={'24h':'Last 24 hours','7d':'Last 7 days','30d':'Last 30 days'};
+function tabs(k,cur){return '<div class="xi-tabs">'+[[k,k==='api'?'API':'SFTP'],['sec','Security']].map(function(t){return '<button data-x="itab" data-k="'+k+'" data-t="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'}
+R.intapi=function(){var a=X.api,h=tabs('api',a.tab==='sec'?'sec':'api');
+  if(a.tab==='sec'){h+=secCard('mtls','lock','mTLS','Optional. Exchange CA certificate chain PEM files so both sides can verify the TLS handshake.',a.mtls,'mTLS is off. Requests authenticate with Client ID and secret only.',a.mtls?certPair('mFile','CA certificate chain','Our CA certificate chain','Install this chain in your trust store.','wisely-consent-sandbox-ca-chain.pem','CA chain PEM','Your CA certificate chain','Upload only a CA certificate chain PEM. Leaf or public keys are not accepted.','Upload CA chain PEM','CA certificate chain only · .pem'):'',a.mtls&&!a.mFile)+
+     secCard('enc','fkey','Payload encryption','Optional. Exchange X.509 certificate PEM files to encrypt request and callback bodies.',a.enc,'Payload encryption is off. Requests stay plain JSON over HTTPS. Turn it on only if you need encrypted bodies.',a.enc?certPair('eFile','X.509 certificate','Our X.509 certificate','Download the PEM to encrypt payloads you send us.','wisely-consent-sandbox-encrypt.pem','X.509 PEM','Your X.509 certificate','PEM certificate used to encrypt callbacks sent back to you.','Upload X.509 PEM','.pem only'):'',a.enc&&!a.eFile)+
+     secCard('ip','globe','IP allowlist',a.ip?'Only listed source IPs can call the API. Up to 20 IPs or CIDRs.':'Optional. Restrict which source IPs may call the API. Up to 20 IPs or CIDRs.',a.ip,'IP allowlist is off. Requests are accepted from any source IP. Turn it on to restrict callers.',a.ip?ipBlock('api',a.ips,true):'',a.ip&&!a.ips.length)+docs('apisec');
+   $('xIntApi').innerHTML=h;return}
+  if(!a.key){h+='<div class="xi-hero"><div class="bub">'+I('key')+'</div><h3>Create your API key</h3><p>Issue a Client ID and secret. The secret is shown once — copy it before you close the dialog. Security controls are optional.</p><button class="x-btn pri" data-x="genkey">'+I('key')+'Generate key</button></div>'+docs('api');$('xIntApi').innerHTML=h;return}
+  var U={'24h':[12480,'99.4%',18,'86ms',24,20],'7d':[84310,'99.3%',131,'91ms',28,140],'30d':[352960,'99.2%',602,'94ms',30,580]}[a.range];
+  var codes=[['#2563eb','200',Math.round(U[0]*.82)],['#16a34a','201',Math.round(U[0]*.18)-U[2]],['#f59e0b','429',Math.round(U[2]*.45)],['#ef4444','5xx',U[2]-Math.round(U[2]*.45)]];
+  var eps=[['POST','/v1/consents',.62],['GET','/v1/consents',.24],['POST','/v1/consents/revoke',.14]];
+  h+='<div class="x-card" style="overflow:hidden"><div class="xi-kh"><span>Name</span><span>Client ID</span><span>Status</span><span></span></div><div class="xi-kb"><span>API</span><span class="cid">'+(a.eye?a.key.id:maskId(a.key.id))+'<a data-x="copy" data-v="'+a.key.id+'">Copy</a></span><span><span class="x-pill g">Active</span></span><span class="acts"><button class="x-btn ic" data-x="eye" title="'+(a.eye?'Hide':'Show')+' Client ID">'+I('eye')+'</button><button class="x-btn pri" data-x="resetkey">'+I('refresh')+'Reset</button></span></div></div>'+
+   '<div class="x-card xi-rl"><div><small>Rate limit</small><b>120 req/min'+(a.rl?'<span class="xi-pending">Pending review · '+a.rl+' req/min requested</span>':'')+'</b><small>Burst above this is throttled with HTTP 429.</small></div><button class="x-btn" data-x="ratelimit"'+(a.rl?' disabled':'')+'>Request more</button></div>'+
+   '<div class="xi-ushead"><div><h4>Usage</h4><small>'+RLAB[a.range]+'</small></div>'+RNG(a.range,'api')+'</div><div class="xi-tiles">'+[['Requests',nf(U[0]),RLAB[a.range]],['Success',U[1],'2xx responses'],['Errors',nf(U[2]),'4xx / 5xx'],['p95 latency',U[3],'Consent.updated']].map(function(t){return '<div class="x-card xi-tile"><small>'+t[0]+'</small><b>'+t[1]+'</b><em>'+t[2]+'</em></div>'}).join('')+'</div>'+
+   '<div class="x-card xi-chart"><small>Total requests</small><b>'+nf(U[0])+'</b>'+area(series(U[4],a.range.length,100,50))+'<div class="ax">'+AX[a.range].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'+
+   '<div class="xi-two"><div class="x-card"><h5>Response codes</h5><table class="x-tbl"><thead><tr><th>Code</th><th class="n">Count</th></tr></thead><tbody>'+codes.map(function(c){return '<tr><td><i class="xi-cdot" style="background:'+c[0]+'"></i>'+c[1]+'</td><td class="n bold">'+nf(c[2])+'</td></tr>'}).join('')+'</tbody></table></div><div class="x-card"><h5>Top endpoints</h5><table class="x-tbl"><thead><tr><th>Path</th><th class="n">Count</th></tr></thead><tbody>'+eps.map(function(e){return '<tr><td class="x-mono" style="font-size:12.5px">'+e[0]+'&nbsp;&nbsp;'+e[1]+'</td><td class="n bold">'+nf(Math.round(U[0]*e[2]))+'</td></tr>'}).join('')+'</tbody></table></div></div>'+docs('api');
+  $('xIntApi').innerHTML=h};
+function secCard(k,ic,t,p,on,offTxt,body,inc){var st=on?(inc?'<span class="x-tag a">Incomplete</span>':'<span class="x-tag g">Active</span>'):'<span class="x-tag n">Off</span>';
+  return '<div class="x-card xi-scard"><div class="top"><span class="si">'+I(ic)+'</span><div><h4>'+t+'</h4><p>'+p+'</p></div><span class="sp"></span><span class="st">'+st+'<button class="xi-sw'+(on?' on':'')+'" data-x="sw" data-k="'+k+'" aria-label="'+t+'"></button></span></div>'+(on?body:'<div class="xi-off">'+offTxt+'</div>')+'</div>'}
+function certPair(fk,kind,ot,od,ofile,ofmt,yt,yd,up,upsub){var f=(fk.charAt(0)==='s'?X.sftp:X.api)[fk];return '<div class="xi-pair"><div class="xi-pane"><h5>'+ot+'</h5><div class="pd">'+od+'</div><div class="xi-chip"><span class="ci">'+I('shield')+'</span><span class="cm"><b>'+ofile+'</b><small>'+ofmt+' · Valid to Jan 14, 2030</small></span><button class="x-btn ic sm" style="width:34px" data-x="dlpem" data-f="'+ofile+'">'+I('dl')+'</button></div></div><div class="xi-pane"><h5>'+yt+'</h5><div class="pd">'+yd+'</div>'+(f?'<div class="xi-chip"><span class="ci">'+I('file')+'</span><span class="cm"><b>'+esc(f)+'</b><small>'+kind+' · PEM · uploaded today</small></span><button class="x-btn sm" data-x="pick" data-f="'+fk+'">Replace</button></div>':'<div class="xi-drop" data-x="pick" data-f="'+fk+'">'+I('upload')+up+'<small>'+upsub+'</small></div>')+'</div></div>'}
+function ipBlock(k,ips,actions){return '<div class="xi-ipadd"><label class="x-lbl" style="margin-top:0">IP address or CIDR</label><div class="x-inrow"><input class="x-in" id="xIp_'+k+'" placeholder="103.21.244.0/22"><button class="x-btn pri" data-x="ipadd" data-k="'+k+'" style="height:42px">Add</button></div><div class="x-help err hide" id="xIpErr_'+k+'">Enter a valid IPv4 address or CIDR, e.g. 103.21.244.0/22.</div><div class="xi-ipcount"><b>'+ips.length+'</b> of 20 used · '+(20-ips.length)+' remaining</div><div class="xi-iptbl"><table class="x-tbl"><thead><tr><th>IP</th>'+(actions?'<th class="n">Actions</th>':'<th></th>')+'</tr></thead><tbody>'+(ips.length?ips.map(function(ip,i){return '<tr><td class="x-mono">'+esc(ip)+'</td><td class="n"><button class="xi-rm" data-x="iprm" data-k="'+k+'" data-i="'+i+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="2" class="n x-muted" style="font-size:12.5px">No IPs added yet.</td></tr>')+'</tbody></table></div></div>'}
+var IPRE=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}(\/([0-9]|[12]\d|3[0-2]))?$/;
+function ipAdd(k){var inp=$('xIp_'+k),v=(inp&&inp.value||'').trim(),list=k==='api'||k==='wz'?X.api.ips:X.sftp.ips,err=$('xIpErr_'+k);if(!IPRE.test(v)){err&&err.classList.remove('hide');return false}if(list.indexOf(v)<0&&list.length<20)list.push(v);return true}
+/* API key wizard */
+function wizard(step,only){var a=X.api,W={step:step||1,m:null,e:null,ips:[]};
+  var heads=[['key','Your API credentials'],['lock','Set up mTLS'],['fkey','Set up payload encryption'],['globe','Set up IP allowlist']];
+  var o=modal('<div id="xwIn"></div>','xw');var box=o.querySelector('#xwIn');
+  var draw=function(){var s=W.step,hd=heads[s-1];var steps=only?'':'<div class="ws">'+['Credentials','mTLS','Encryption','IP allowlist'].map(function(l,i){var n=i+1,c=n<s?'done':n===s?'now':'';return (i?'<span class="ln'+(n<=s?' done':'')+'"></span>':'')+'<span class="s '+c+'"><i>'+(n<s?I('check'):n)+'</i>'+l+'</span>'}).join('')+'</div>';var b='';
+    if(s===1)b='<div class="cred"><div><label>CLIENT ID</label><div class="x-inrow"><input class="x-in mono" readonly value="'+a.key.id+'"><button class="x-sq" data-w="copy" data-v="'+a.key.id+'">'+I('copy')+'</button></div></div><div><label>CLIENT SECRET</label><div class="x-inrow"><input class="x-in mono" readonly id="xwSec" type="password" value="'+a.key.secret+'"><button class="x-sq" data-w="eye">'+I('eye')+'</button><button class="x-sq" data-w="copy" data-v="'+a.key.secret+'">'+I('copy')+'</button></div></div></div><div class="warnbox">'+I('warn')+'Make sure to copy or download and store these safely. You will not be able to see this after you continue.</div><div class="x-mfoot"><button class="x-btn" data-w="dlcred">'+I('dl')+'Download credentials</button><span class="sp"></span><button class="x-btn pri" data-w="next" style="width:130px">'+(only?'Done':'Continue')+'</button></div>';
+    if(s===2||s===3){var mt=s===2,f=mt?W.m:W.e;b='<div class="xi-pair" style="margin-top:0"><div class="xi-pane" style="background:#fafbfe"><h5><span class="tag2 p">PLATFORM</span>'+(mt?'Our CA chain':'Our X.509 certificate')+'</h5><div class="pd">'+(mt?'Install this chain on your client to trust our endpoint.':'Download PEM to encrypt payloads')+'</div><div class="xi-chip" style="background:#eef1f7"><span class="ci">'+I('shield')+'</span><span class="cm"><b>'+(mt?'wisely-consent-sandbox-mtls-ca.pem':'wisely-consent-sandbox-encrypt.pem')+'</b><small>'+(mt?'CA chain PEM':'X.509 PEM')+' · Valid to 2030</small></span></div><button class="x-btn xi-act" data-w="dlpem" data-f="'+(mt?'wisely-consent-sandbox-mtls-ca.pem':'wisely-consent-sandbox-encrypt.pem')+'">Download PEM</button></div><div class="xi-pane" style="background:#fafbfe"><h5><span class="tag2 y">YOURS</span>'+(mt?'Your CA chain':'Your X.509 certificate')+'</h5><div class="pd">'+(mt?'Upload the chain we should trust when you connect.':'X.509 certificate PEM only')+'</div>'+(f?'<div class="xi-chip"><span class="ci">'+I('file')+'</span><span class="cm"><b>'+esc(f)+'</b><small>PEM · ready to save</small></span><button class="x-btn sm" data-w="pick">Replace</button></div>':'<div class="xi-drop" data-w="pick">'+I('upload')+(mt?'Upload CA chain PEM':'Upload X.509 PEM')+'<small>'+(mt?'CA certificate chain only · .pem':'.pem only')+'</small></div>')+'</div></div><div class="note">You can also configure this later on the Security tab.</div><div class="x-mfoot"><button class="x-btn" data-w="back" style="width:130px">Back</button><span class="sp"></span><button class="x-btn" data-w="skip" style="width:130px">Skip</button><button class="x-btn pri" data-w="save"'+(f?'':' disabled')+'>Save &amp; continue</button></div>'}
+    if(s===4)b='<label class="x-lbl" style="margin-top:0">IP address or CIDR</label><div class="x-inrow"><input class="x-in" id="xIp_wz" placeholder="103.21.244.0/22"><button class="x-btn pri" data-w="ipadd" style="height:42px">Add</button></div><div class="x-help err hide" id="xIpErr_wz">Enter a valid IPv4 address or CIDR, e.g. 103.21.244.0/22.</div><div class="xi-ipcount"><b>'+W.ips.length+'</b> of 20 used · '+(20-W.ips.length)+' remaining</div><div class="xi-iptbl"><table class="x-tbl"><thead><tr><th>IP</th><th></th></tr></thead><tbody>'+(W.ips.length?W.ips.map(function(ip,i){return '<tr><td class="x-mono">'+ip+'</td><td class="n"><button class="xi-rm" data-w="iprm" data-i="'+i+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="2" class="n x-muted" style="font-size:12.5px">No IPs added yet.</td></tr>')+'</tbody></table></div><div class="note">You can also configure this later on the Security tab.</div><div class="x-mfoot"><button class="x-btn" data-w="back" style="width:130px">Back</button><span class="sp"></span><button class="x-btn" data-w="finish" data-skip="1" style="width:130px">Skip</button><button class="x-btn pri" data-w="finish" style="width:130px">Finish</button></div>';
+    box.innerHTML='<button class="x-close" data-x="close">'+I('x')+'</button><div class="wh"><span class="wi">'+I(hd[0])+'</span><h3>'+hd[1]+'</h3></div>'+steps+'<div class="wb">'+b+'</div>'};
+  var finish=function(skip){if(W.m){a.mtls=true;a.mFile=W.m}if(W.e){a.enc=true;a.eFile=W.e}if(!skip&&W.ips.length){a.ip=true;a.ips=W.ips.slice()}closeAll();R.intapi();toast({title:'API key is live',message:'Client ID '+maskId(a.key.id)+' can call the API now.'})};
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b||b.disabled)return;var w=b.dataset.w;
+    if(w==='copy')copy(b.dataset.v);if(w==='eye'){var s=$('xwSec');s.type=s.type==='password'?'text':'password'}
+    if(w==='dlcred')dlText('api_credentials.txt','client_id='+a.key.id+'\nclient_secret='+a.key.secret+'\n');
+    if(w==='dlpem')dlText(b.dataset.f,'-----BEGIN CERTIFICATE-----\nMIID'+rid(56)+'\n-----END CERTIFICATE-----\n');
+    if(w==='next'){if(only){closeAll();R.intapi();toast({title:'New key is active',message:'Callers must use the new secret.'})}else{W.step=2;draw()}}
+    if(w==='back'){W.step--;draw()}if(w==='skip'){if(W.step===2)W.m=null;else W.e=null;W.step++;draw()}if(w==='save'){W.step++;draw()}
+    if(w==='pick')pickFile('.pem',function(n){if(W.step===2)W.m=n;else W.e=n;draw()});
+    if(w==='ipadd'){var v=$('xIp_wz').value.trim();if(!IPRE.test(v)){$('xIpErr_wz').classList.remove('hide');return}if(W.ips.indexOf(v)<0&&W.ips.length<20)W.ips.push(v);draw()}
+    if(w==='iprm'){W.ips.splice(+b.dataset.i,1);draw()}
+    if(w==='finish')finish(!!b.dataset.skip)});
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='xIp_wz'){e.preventDefault();box.querySelector('[data-w=ipadd]').click()}});
+  draw()}
+function dlText(n,t){var b=new Blob([t],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},300);toast({title:'Download started',message:n})}
+function copy(v){try{navigator.clipboard.writeText(v)}catch(e){}toast({title:'Copied',message:'Copied to clipboard.'})}
+function pickFile(acc,cb){var i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=function(){if(i.files[0])cb(i.files[0].name)};i.click()}
+function resetKey(){var o=conf({title:'Reset API key?',text:'The current Client ID and secret stop working immediately. Callers must use the new secret.',cancel:'Cancel',go:'Reset key',red:1,dis:1,extra:'<div class="typed"><label class="x-lbl">Type <span class="x-mono" style="background:#eef1f7;padding:2px 6px;border-radius:5px">Reset</span> to confirm</label><input class="x-in" id="xRst" placeholder="Reset" autocomplete="off"></div>'});
+  var b=o.querySelector('#xConfGo');o.querySelector('#xRst').addEventListener('input',function(e){b.disabled=e.target.value.trim()!=='Reset'});o.querySelector('#xRst').focus();
+  onGo(o,function(){X.api.key=newKey();X.api.eye=false;wizard(1,true)})}
+function rateLimit(){var o=modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-form"><h3>Request a higher rate limit</h3><div class="lead">Tell us the window, the rate you need, and why. The current cap stays in effect until this is approved.</div><span class="x-pill n" style="height:28px;padding:0 12px;font-size:12.5px;color:var(--ink-2)">Current cap:&nbsp;<b>120 req/min</b></span><label class="x-lbl">When do you need this?</label><div class="x-row"><div><label class="x-help" style="margin:0 0 6px;display:block;color:var(--ink-2);font-weight:600">Start</label><input class="x-in" type="date" id="xRlS"></div><div><label class="x-help" style="margin:0 0 6px;display:block;color:var(--ink-2);font-weight:600">End</label><input class="x-in" type="date" id="xRlE"></div></div><label class="x-lbl">Requested rate</label><div class="x-inrow"><input class="x-in" id="xRlR" type="number" value="400"><span class="x-pill n" style="height:42px;border-radius:10px;padding:0 14px">req/min</span></div><div class="x-help" id="xRlH">Must be higher than 120 req/min.</div><label class="x-lbl">Why do you need this?</label><textarea class="x-in" id="xRlW" placeholder="Campaign launch, seasonal traffic, a new partner integration…"></textarea><div class="x-mfoot"><span class="sp"></span><button class="x-btn" data-x="close">Cancel</button><button class="x-btn pri" id="xRlGo" disabled>Submit request</button></div></div>','');
+  var m=o.querySelector('.x-modal');m.style.width='min(520px,100%)';var chk=function(){var s=$('xRlS').value,e=$('xRlE').value,r=+$('xRlR').value,w=$('xRlW').value.trim();var ok=s&&e&&e>=s&&r>120&&w.length>3;$('xRlH').classList.toggle('err',!(r>120));$('xRlGo').disabled=!ok};
+  o.addEventListener('input',chk);o.addEventListener('change',chk);$('xRlGo').addEventListener('click',function(){X.api.rl=nf(+$('xRlR').value);closeAll();R.intapi();toast({title:'Request submitted',message:'We\'ll review the higher rate limit and email you.'})})}
+/* --- Webhook --- */
+R.intwh=function(){var l=X.wh.list,h='<h1>Webhook</h1><div class="x-sub" style="margin-bottom:20px">Acquisition only. Signed HTTPS callbacks for API and SFTP outcomes.</div>';
+  if(!l.length)h+='<div class="xi-hero"><div class="bub">'+I('bell')+'</div><h3>Create your first webhook</h3><p>Add endpoints for callbacks you want to consume from DigiConsent. Configure use cases and webhook authentication. Test the connection before saving.</p><button class="x-btn pri" data-x="whnew">'+I('plus')+'Set up webhook</button></div>';
+  else{h+='<div class="x-head" style="margin:0 0 14px;align-items:flex-end"><div><div style="font-size:16px;font-weight:650">Endpoints</div><div class="x-sub" style="margin-top:4px">HMAC-signed deliveries to your HTTPS URL.</div></div><button class="x-btn pri" data-x="whnew">Add webhook</button></div><div class="x-card" style="overflow:hidden"><table class="x-tbl"><thead><tr><th>Endpoint</th><th>Use cases</th><th>Status</th><th>Created</th><th class="n"></th></tr></thead><tbody>'+l.map(function(w,i){return '<tr><td class="x-mono" style="font-size:12.5px">'+esc(w.url)+'</td><td class="x-muted" style="font-size:12.5px">'+w.uc.join(', ')+'</td><td><span class="x-tag g">Verified</span></td><td>'+w.c+'</td><td class="n"><button class="x-btn ghost sm" data-x="whedit" data-i="'+i+'">Edit</button></td></tr>'}).join('')+'</tbody></table></div>'+
+    '<div class="x-sec" style="margin:24px 0 12px">Delivery · last 24 hours</div><div class="xi-tiles">'+[['Deliveries',nf(1840*l.length),'Last 24 hours'],['Success','99.1%','HTTP 200'],['Retries',nf(14*l.length),'Automatic'],['Failed',nf(3*l.length),'After 3 attempts']].map(function(t){return '<div class="x-card xi-tile"><small>'+t[0]+'</small><b style="font-size:24px">'+t[1]+'</b><em>'+t[2]+'</em></div>'}).join('')+'</div>'}
+  $('xIntWh').innerHTML=h+docs('wh')};
+var UCS=['Template creation','Template mapping','Brand creation','LOB creation'];
+function whDialog(i){var w=i!=null?X.wh.list[i]:null,T={ok:!!w};
+  var o=modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-form"><h3>'+(w?'Edit webhook':'Create webhook')+'</h3><div class="lead" style="margin-bottom:6px">Add an HTTPS endpoint. Paste your signing secret or generate one to verify callbacks.</div><label class="x-lbl">Endpoint URL</label><input class="x-in" id="xwU" placeholder="https://api.example.com/webhooks" value="'+esc(w?w.url:'')+'"><div class="x-help" id="xwUH">Must use HTTPS. Events are posted to this URL.</div><label class="x-lbl">Signing secret</label><div class="x-inrow"><input class="x-in mono" id="xwS" type="password" placeholder="Paste your secret or generate one" value="'+esc(w?w.sec:'')+'"><button class="x-sq" data-h="eye" title="Show">'+I('eye')+'</button><button class="x-sq" data-h="gen" title="Generate">'+I('refresh')+'</button><button class="x-sq" data-h="copy" title="Copy">'+I('copy')+'</button></div><div class="x-help">Use a secret you already have, or generate one. Both sides must share the same value.</div><label class="x-lbl">Use case</label><div class="x-help" style="margin:-2px 0 10px">Select which actions should trigger this webhook.</div><div class="x-checks">'+UCS.map(function(u){return '<label class="x-chk"><input type="checkbox" value="'+u+'"'+(w&&w.uc.indexOf(u)>=0?' checked':'')+'>'+u+'</label>'}).join('')+'</div><div id="xwSt"></div><div class="x-mfoot"><button class="x-btn" data-h="test">'+I('act')+'Test connection</button><span class="sp"></span><button class="x-btn" data-x="close">Cancel</button><button class="x-btn pri" data-h="save">Save webhook</button></div></div>');
+  o.querySelector('.x-modal').style.width='min(540px,100%)';
+  var val=function(){var u=$('xwU').value.trim(),s=$('xwS').value.trim(),uc=[].slice.call(o.querySelectorAll('.x-checks input:checked')).map(function(x){return x.value});return{u:u,s:s,uc:uc,urlOk:/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(u)}};
+  var stx=function(c,b,t){$('xwSt').innerHTML='<div class="x-status '+c+'"><span class="dot">'+(c==='load'?'<span class="x-spin"></span>':I(c==='ok'?'check':'x','','width:13px;height:13px;stroke-width:3'))+'</span><div><b>'+b+'</b>'+t+'</div></div>'};
+  o.addEventListener('input',function(e){if(e.target.id==='xwU'||e.target.id==='xwS'){T.ok=false;$('xwSt').innerHTML='';$('xwUH').classList.remove('err');$('xwUH').textContent='Must use HTTPS. Events are posted to this URL.'}});
+  o.addEventListener('click',function(e){var b=e.target.closest('[data-h]');if(!b)return;var h=b.dataset.h,s=$('xwS');
+    if(h==='eye')s.type=s.type==='password'?'text':'password';if(h==='gen'){s.value='whsec_'+rid(32);s.type='text';T.ok=false}if(h==='copy'){if(s.value)copy(s.value)}
+    if(h==='test'||h==='save'){var v=val();
+      if(!v.urlOk){$('xwUH').classList.add('err');$('xwUH').textContent='Enter a full HTTPS URL, e.g. https://api.example.com/webhooks.';return}
+      if(!v.s){stx('bad','Add a signing secret','Paste your secret or generate one, then test again.');return}
+      if(h==='save'&&!v.uc.length){stx('bad','Pick at least one use case','Choose the actions that should trigger this webhook.');return}
+      if(h==='save'&&T.ok){var rec={url:v.u,sec:v.s,uc:v.uc,c:w?w.c:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};if(w)X.wh.list[i]=rec;else X.wh.list.push(rec);closeAll();R.intwh();toast({title:w?'Webhook updated':'Webhook saved',message:v.u});return}
+      stx('load','Checking the endpoint and key…','Checking the URL and signing secret.');b.disabled=true;
+      setTimeout(function(){b.disabled=false;T.ok=true;stx('ok','Connection verified','Your endpoint answered 200 OK in 182 ms and the signature matched.');if(h==='save')o.querySelector('[data-h=save]').click()},1300)}})}
+/* --- SFTP --- */
+var SF={host:'sftp.consent.wiselyxt.com',port:'22',user:'peid_754dd18',path:'/inbound/sbi-daily/',fp:'SHA256:AbCdEfGhIjKlMnOpQrStUvWxYz0123456789ab'};
+function layoutHTML(){return '<div class="xi-layout"><div class="root">/prod/1002233/</div>'+[['inbound/',['register','revoke','update_channels']],['outbound/',['ack','success','failed','summary']],['error/',['invalid_file']]].map(function(r){return '<div class="ln">'+r[0]+'<div>'+r[1].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'}).join('')+'</div>'}
+function fld(l,v,full){return '<div class="'+(full?'full':'')+'"><label class="x-lbl">'+l+'</label><div class="x-inrow"><input class="x-in mono" readonly value="'+esc(v)+'"><button class="x-sq" data-x="copy" data-v="'+esc(v)+'">'+I('copy')+'</button></div></div>'}
+R.intsftp=function(){var s=X.sftp,h=tabs('sftp',s.tab==='sec'?'sec':'sftp');
+  if(s.tab==='sec'){h+=secCard('senc','fkey','File encryption','Optional. Exchange PGP public keys to encrypt inbound and outbound SFTP files.',s.enc,'File encryption is off. Files stay plain over SFTP. Turn it on only if you need encrypted files.',s.enc?certPair('sFile','PGP public key','Our PGP public key','Encrypt files you send us with this key.','consentos-sftp-pgp.asc','PGP public key','Your PGP public key','We encrypt outbound result files with this key.','Upload PGP public key','.asc or .gpg'):'',s.enc&&!s.sFile)+
+     secCard('sip','globe','IP allowlist',s.same?'Mirroring API Security. Enforcement follows the API allowlist.':'Add IPs or CIDRs, then save to enforce.',s.ip,'IP allowlist is off. SFTP accepts connections from any source IP.',s.ip?'<div style="margin-top:18px"><label class="x-chk"><input type="checkbox" data-x="same"'+(s.same?' checked':'')+'><span>Same as API<small>Use the IP allowlist from API Security instead of SFTP-only IPs.</small></span></label></div>'+(s.same?'':ipBlock('sftp',s.ips,false)+'<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px"><button class="x-btn pri" data-x="ipsave"'+(s.ips.length?'':' disabled')+'>Save allowlist</button><div class="x-help">'+(s.saved?'Allowlist saved and enforced.':'Add at least one IP and save to enforce the allowlist.')+'</div></div>'):'',s.ip&&!s.same&&!(s.ips.length&&s.saved))+docs('sftpsec');
+   $('xIntSftp').innerHTML=h;return}
+  if(!s.conn){h+='<div class="xi-hero"><div class="bub">'+I('server')+'</div><h3>Create your first SFTP source</h3><p>Issue an SFTP connection, then complete the 2-step setup wizard.</p><button class="x-btn pri" data-x="sftpnew">'+I('server')+'Set up connection</button></div>'+docs('sftp');$('xIntSftp').innerHTML=h;return}
+  var c=s.conn,U={'24h':[28,'184,220','99.2%',1,12],'7d':[196,'1,28,940','99.1%',4,14],'30d':[842,'5,52,310','99.0%',11,30]}[s.range];
+  h+='<div class="x-card xi-conn"><div class="ch"><div><h4>Connection details <span class="x-pill g">Active</span></h4><small>Inbound · '+(c.mode==='plat'?'ConsentOS SFTP':'Your SFTP · '+esc(c.host))+'</small></div><button class="x-btn" data-x="sftpedit">Edit configuration</button></div>'+
+   (c.mode==='plat'?'<div class="xi-flds">'+fld('Host',SF.host)+fld('Port',SF.port)+fld('Username',SF.user)+fld('Dedicated path',SF.path)+fld('Host key fingerprint',SF.fp,1)+'</div>':'<h6>Our SSH public key</h6><div class="x-inrow"><input class="x-in mono" readonly value="ssh-•••••••••form"><button class="x-sq" data-x="copy" data-v="ssh-ed25519 AAAAC3Nza'+rid(20)+' consentos">'+I('copy')+'</button></div><h6>Our egress IPs</h6><div class="xs"><div class="ips"><span>203.0.113.40/32</span><span>203.0.113.41/32</span></div></div><h6>Folder layout</h6>'+layoutHTML())+'</div>'+
+   '<div class="xi-ushead"><div><h4>Usage</h4><small>'+RLAB[s.range]+'</small></div>'+RNG(s.range,'sftp')+'</div><div class="xi-tiles">'+[['Files',nf(U[0]),'Inbound + outbound'],['Records',U[1],RLAB[s.range]],['Success',U[2],'Accepted files'],['Failed files',U[3],'Moved to /error']].map(function(t){return '<div class="x-card xi-tile"><small>'+t[0]+'</small><b>'+t[1]+'</b><em>'+t[2]+'</em></div>'}).join('')+'</div>'+
+   '<div class="x-card xi-chart"><small>Files transferred</small><b>'+nf(U[0])+'</b>'+area(series(U[4],s.range.length+2,60,25))+'<div class="ax">'+AX[s.range].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'+
+   '<div class="x-card" style="margin-top:12px;overflow:hidden"><div style="padding:18px 20px 12px"><div style="font-size:16px;font-weight:650">Recent SFTP activity</div><div class="x-sub" style="margin-top:4px">Inbound files and outbound result batches.</div></div><table class="x-tbl"><thead><tr><th>Time</th><th>Source</th><th>Event</th><th>Result</th></tr></thead><tbody>'+[['Today 04:02','Batch inbound','OK'],['Today 03:18','Outbound ack','OK'],['Yesterday 03:11','Batch inbound','Failed'],['Yesterday 02:58','Partial write','OK']].map(function(r){return '<tr><td class="x-muted">'+r[0]+'</td><td>SFTP</td><td class="x-mono" style="font-size:12.5px">'+r[1]+'</td><td>'+(r[2]==='OK'?'<span class="x-pill g">OK</span>':'<span class="x-pill r">Failed</span>')+'</td></tr>'}).join('')+'</tbody></table></div>'+docs('sftp');
+  $('xIntSftp').innerHTML=h};
+function sftpDialog(){var c=X.sftp.conn||{},D={mode:c.mode||'plat',ops:c.ops||['Register','Revoke','Update channels'],max:c.max||100,out:!!c.out,host:c.host||'',port:c.port||'22',user:c.user||'consentos_prod',fp:c.fp||'',base:c.base||'/consentos/prod/1002233/inbound',poll:c.poll||'',after:c.after||'archive',auth:c.auth||'key',key:c.key||null,pw:c.pw||'',fm:false,tried:false};
+  var o=modal('<div id="xsIn"></div>','xs');var box=o.querySelector('#xsIn');
+  var outBlk=function(){return '<div class="ob"><div><b>Outbound result files</b><p>Ack means we received the file. Success/Failed means each row finished processing.</p><p>'+(D.out?'Outbound result files are on: ack, success, failed and summary files land in /outbound.':'Outbound result files are disabled.')+'</p></div><button class="xi-sw'+(D.out?' on':'')+'" data-s="out"></button></div><div class="ob" style="display:block"><b>File name hint</b><p>Use this pattern for inbound files.</p><div class="hint">{operation}_{yyyymmdd}_{hhmmss}_{yourFileId}.csv</div></div>'};
+  var maxBlk=function(){return '<div class="kv"><span>Max file size</span><span class="mb"><input class="x-in" data-s="max" value="'+D.max+'"><span class="x-tag n">MB</span></span></div>'};
+  var err=function(k){return D.tried&&!D[k]?' style="border-color:#fca5a5"':''};
+  var draw=function(){var b='';
+    if(D.mode==='plat')b='<div class="blk"><h6>Authentication</h6><div class="xi-chip" style="background:#fff;border:1px solid var(--line)"><span class="ci">'+I('key')+'</span><span class="cm"><b style="font-family:var(--font);font-size:13.5px">Our SSH public key</b><small>Trust this key in your SFTP client.</small><small class="x-mono" style="color:var(--ink-4)">OpenSSH PEM · 15 Jan 2025 · No expiry</small></span><button class="x-btn sm" data-s="dlkey">'+I('dl')+'Download</button></div><div class="kv" style="margin-top:12px;border-top:1px solid var(--line-2)"><span>Operations</span><span class="ops">'+['Register','Revoke','Update channels'].map(function(op){return '<label class="x-chk"><input type="checkbox" data-op="'+op+'"'+(D.ops.indexOf(op)>=0?' checked':'')+'>'+op+'</label>'}).join('')+'</span></div>'+maxBlk()+outBlk()+'</div>'+
+      '<div class="blk"><div style="display:flex;justify-content:space-between"><div><h6>Connection details</h6><div class="pd">Use these in your SFTP client to push files to our platform.</div></div><button class="x-sq" data-s="dlconn" title="Download connection details">'+I('dl')+'</button></div><div class="xi-flds">'+fld('Host',SF.host)+fld('Port',SF.port)+fld('Username',SF.user)+fld('Dedicated path',SF.path)+fld('Host key fingerprint',SF.fp,1)+'</div></div>';
+    else b='<div class="blk"><div class="x-row"><div><label class="x-lbl" style="margin-top:0">Host</label><input class="x-in" data-s="host" placeholder="sftp.acme.internal" value="'+esc(D.host)+'"'+err('host')+'></div><div><label class="x-lbl" style="margin-top:0">Port</label><input class="x-in" data-s="port" value="'+esc(D.port)+'"></div></div><label class="x-lbl">Username</label><input class="x-in" data-s="user" value="'+esc(D.user)+'"'+err('user')+'><label class="x-lbl">Host key fingerprint</label><input class="x-in mono" data-s="fp" placeholder="Paste the host key fingerprint here" value="'+esc(D.fp)+'"'+err('fp')+'><div class="x-help'+(D.tried&&!D.fp?' err':'')+'">Required — we will not connect without it</div><label class="x-lbl">Inbound base path</label><input class="x-in" data-s="base" value="'+esc(D.base)+'"><div class="x-help">Folder on your server where files will be read from</div>'+
+      '<div class="x-row" style="margin-top:4px"><div><label class="x-lbl">Poll interval</label><select class="x-in" data-s="poll"'+err('poll')+'><option value="">Select interval</option>'+['Every 5 minutes','Every 15 minutes','Every hour','Daily at 02:00'].map(function(p){return '<option'+(D.poll===p?' selected':'')+'>'+p+'</option>'}).join('')+'</select></div><div><label class="x-lbl">After pickup</label><div class="radio"><label><input type="radio" name="xsAfter" data-s="after" value="archive"'+(D.after==='archive'?' checked':'')+'>Move to archive</label><label><input type="radio" name="xsAfter" data-s="after" value="delete"'+(D.after==='delete'?' checked':'')+'>Delete from inbound</label></div></div></div>'+
+      '<label class="x-lbl">Authentication</label><div class="auth"><button data-s="auth" data-v="key" class="'+(D.auth==='key'?'on':'')+'"><b>SSH public key</b><small>Upload a PEM or .pub file.</small></button><button data-s="auth" data-v="pw" class="'+(D.auth==='pw'?'on':'')+'"><b>Password</b><small>Paste or generate a password.</small></button></div>'+
+      (D.auth==='key'?(D.key?'<div class="xi-chip"><span class="ci">'+I('key')+'</span><span class="cm"><b>'+esc(D.key)+'</b><small>Public key · ready</small></span><button class="x-btn sm" data-s="pick">Replace</button></div>':'<div class="xi-drop" data-s="pick"'+(D.tried?' style="border-color:#fca5a5"':'')+'>'+I('upload')+'Upload PEM or .pub file<small>OpenSSH or PEM format. We never ask for your private key.</small></div>'):'<div class="x-inrow" style="margin-top:12px"><input class="x-in mono" data-s="pw" type="password" placeholder="Enter password" value="'+esc(D.pw)+'"'+err('pw')+'><button class="x-sq" data-s="genpw" title="Generate">'+I('refresh')+'</button></div>')+
+      '<div class="fm"><button data-s="fm">Folder mapping (optional)'+I(D.fm?'cd':'cr','','width:14px')+'</button>'+(D.fm?'<div class="grid">'+[['Register (inbound)','inbound/register'],['Revoke (inbound)','inbound/revoke'],['Update (inbound)','inbound/update_channels'],['Ack (outbound)','outbound/ack'],['Success (outbound)','outbound/success'],['Failed (outbound)','outbound/failed'],['Summary (outbound)','outbound/summary'],['Error','error/invalid_file']].map(function(f){return '<div><label class="x-lbl">'+f[0]+'</label><input class="x-in" value="/1002233/'+f[1]+'"></div>'}).join('')+'</div>':'')+'</div><div style="margin-top:6px">'+maxBlk()+'</div>'+outBlk()+'</div>'+
+      '<div class="blk"><div style="display:flex;justify-content:space-between"><div><h6>Connection details</h6><div class="pd">Allow these on your server so we can poll it.</div></div><button class="x-sq" data-s="dlconn">'+I('dl')+'</button></div><h6 style="margin-top:14px">Our SSH public key</h6><div class="x-inrow" style="margin-top:8px"><input class="x-in mono" readonly value="ssh-•••••••••form"><button class="x-sq" data-s="copykey">'+I('copy')+'</button></div><h6 style="margin-top:14px">Our egress IPs</h6><div class="ips"><span>203.0.113.40/32</span><span>203.0.113.41/32</span></div><h6 style="margin-top:14px">Folder layout</h6>'+layoutHTML()+'</div>';
+    box.innerHTML='<button class="x-close" data-x="close">'+I('x')+'</button><div class="xw"><div class="wh" style="padding-bottom:16px"><span class="wi">'+I('server')+'</span><h3>SFTP connection setup</h3></div></div><div class="modes"><button class="mode'+(D.mode==='plat'?' on':'')+'" data-s="mode" data-v="plat"><span class="mi">'+I('server','','width:12px;height:12px')+'</span>ConsentOS SFTP<span class="x-tag b">Platform</span></button><button class="mode'+(D.mode==='yours'?' on':'')+'" data-s="mode" data-v="yours"><span class="mi">'+I('ar','','width:12px;height:12px')+'</span>Your SFTP<span class="x-tag n">Yours</span></button></div>'+b+'<div class="foot"><button class="x-btn" data-x="close" style="width:120px">Cancel</button><span class="sp"></span><button class="x-btn" data-s="save" style="width:120px">Save</button><button class="x-btn pri" data-s="sec">Manage Security</button></div>'};
+  var valid=function(){if(D.mode==='plat')return D.ops.length>0;return D.host&&D.user&&D.fp&&D.poll&&(D.auth==='key'?D.key:D.pw)};
+  var save=function(toSec){if(!valid()){D.tried=true;draw();var f=box.querySelector('[style*="fca5a5"]');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});toast({title:'A few details are missing',message:D.mode==='plat'?'Pick at least one operation.':'Fill in the highlighted fields to connect.',type:'error'});return}
+    X.sftp.conn={mode:D.mode,ops:D.ops,max:D.max,out:D.out,host:D.host,port:D.port,user:D.user,fp:D.fp,base:D.base,poll:D.poll,after:D.after,auth:D.auth,key:D.key,pw:D.pw};X.sftp.tab=toSec?'sec':'sftp';closeAll();R.intsftp();toast({title:'SFTP connection saved',message:D.mode==='plat'?'Push files to '+SF.host+'.':'We\'ll poll '+D.host+' '+D.poll.toLowerCase()+'.'})};
+  box.addEventListener('input',function(e){var k=e.target.dataset.s;if(k&&k!=='after'&&k!=='poll')D[k]=e.target.value});
+  box.addEventListener('change',function(e){var t=e.target;if(t.dataset.op){D.ops=[].slice.call(box.querySelectorAll('[data-op]:checked')).map(function(x){return x.dataset.op})}if(t.dataset.s==='after')D.after=t.value;if(t.dataset.s==='poll'){D.poll=t.value;if(D.tried)draw()}});
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b||b.tagName==='INPUT'||b.tagName==='SELECT')return;var k=b.dataset.s;
+    if(k==='mode'){D.mode=b.dataset.v;D.tried=false;draw()}if(k==='out'){D.out=!D.out;draw()}if(k==='auth'){D.auth=b.dataset.v;draw()}if(k==='fm'){D.fm=!D.fm;draw()}
+    if(k==='pick')pickFile('.pem,.pub',function(n){D.key=n;draw()});if(k==='genpw'){D.pw=rid(8)+'-'+rid(8);draw();box.querySelector('[data-s=pw]').type='text'}
+    if(k==='dlkey')dlText('consentos_sftp_id_ed25519.pub','ssh-ed25519 AAAAC3Nza'+rid(40)+' consentos\n');if(k==='copykey')copy('ssh-ed25519 AAAAC3Nza'+rid(20)+' consentos');
+    if(k==='dlconn')dlText('sftp_connection_details.txt','host='+SF.host+'\nport=22\nusername='+SF.user+'\npath='+SF.path+'\nfingerprint='+SF.fp+'\n');
+    if(k==='save')save(false);if(k==='sec')save(true)});
+  draw()}
+
+/* ---------- one click handler ---------- */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(!b||b.disabled)return;var x=b.dataset.x,id=b.dataset.id;
+  if(x==='close'){closeAll();return}
+  if(x==='upload'){enterAcqWizard();return}
+  if(x==='go'){show(b.dataset.v);return}
+  if(x==='tab'){A.tab=b.dataset.t;A.page=1;A.q='';A.f={lob:[],st:[]};R.acq();return}
+  if(x==='pg'){A.page+=+b.dataset.d;relist();return}
+  if(x==='exp'){A.open[id]=!A.open[id];relist();return}
+  if(x==='brk'){A.brk[b.dataset.k]=!A.brk[b.dataset.k];R.acq();return}
+  if(x==='banx'){A.ban=false;R.acq();return}
+  if(x==='filters'){openFilters();return}
+  if(x==='tray'){openTray();return}
+  if(x==='appealmenu'){menu(b,[['file','Submit Appeal',function(){openTray()}],['clock','History',function(){show('acqhist')}]]);return}
+  if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){dl('SBI_Acquisition_Report_'+r.id+'.csv',csvRows(Math.min(r.up||200,2000),['Status',function(i){return i%9?'Accepted':'Failed'}]))}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){openTray(r.id)}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
+  if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){dl('SBI_API_Log_'+d.d.replace(/ /g,'_')+'.csv',csvRows(200,['Status',function(i){return i%40?'200':'422'}]))}]].concat(d&&d.ver&&!d.ap?[['file','Appeal veracity failures',function(){openTray(d.id)}]]:[]));return}
+  if(x==='dlfail'){var r2=(b.dataset.k==='file'?A.files:b.dataset.k==='sftp'?A.sftp:[]).filter(function(z){return z.id===id})[0];if(r2)dlFail(r2);else dl('SBI_API_Failed_Validation_'+stamp()+'.csv',csvRows(+String(b.textContent).replace(/\D/g,'')||10,['Error',function(i){return ['Invalid mobile number','Missing consent date','Duplicate record'][i%3]}]));return}
+  if(x==='dlout'){dl('SBI_API_Opted_Out_'+stamp()+'.csv',csvRows(+String(b.textContent).replace(/\D/g,'')||10,['Verification_Status',function(){return 'Opted out'}]));return}
+  if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0];dl('SBI_Appeal_'+id+'.csv',csvRows(Math.min(h.sub,3000),['Appeal_Status',function(i){return h.st==='prog'?'Under review':(h.ok&&i<h.ok?'Accepted':'Rejected')}]));return}
+  if(x==='doctab'){X.doc=b.dataset.t;R.intov();return}
+  if(x==='doc'){toast({title:b.dataset.t,message:'The guide opens in the DigiConsent developer docs.'});return}
+  if(x==='itab'){(b.dataset.k==='api'?X.api:X.sftp).tab=b.dataset.t;R['int'+b.dataset.k]();return}
+  if(x==='genkey'){X.api.key=newKey();wizard(1);return}
+  if(x==='resetkey'){resetKey();return}
+  if(x==='ratelimit'){rateLimit();return}
+  if(x==='eye'){X.api.eye=!X.api.eye;R.intapi();return}
+  if(x==='copy'){copy(b.dataset.v);return}
+  if(x==='range'){(b.dataset.k==='api'?X.api:X.sftp).range=b.dataset.r;R['int'+b.dataset.k]();return}
+  if(x==='sw'){var k=b.dataset.k;if(k==='senc')X.sftp.enc=!X.sftp.enc;else if(k==='sip')X.sftp.ip=!X.sftp.ip;else X.api[k]=!X.api[k];(k.charAt(0)==='s'?R.intsftp:R.intapi)();return}
+  if(x==='pick'){var fk=b.dataset.f;pickFile(fk==='sFile'?'.asc,.gpg':'.pem',function(n){(fk==='sFile'?X.sftp:X.api)[fk]=n;(fk==='sFile'?R.intsftp:R.intapi)();toast({title:'Uploaded',message:n})});return}
+  if(x==='dlpem'){dlText(b.dataset.f,'-----BEGIN CERTIFICATE-----\nMIID'+rid(56)+'\n-----END CERTIFICATE-----\n');return}
+  if(x==='ipadd'){if(ipAdd(b.dataset.k)){if(b.dataset.k==='sftp')X.sftp.saved=false;(b.dataset.k==='api'?R.intapi:R.intsftp)()}return}
+  if(x==='iprm'){(b.dataset.k==='api'?X.api.ips:X.sftp.ips).splice(+b.dataset.i,1);if(b.dataset.k==='sftp')X.sftp.saved=false;(b.dataset.k==='api'?R.intapi:R.intsftp)();return}
+  if(x==='ipsave'){X.sftp.saved=true;R.intsftp();toast({title:'Allowlist saved',message:X.sftp.ips.length+' IP'+(X.sftp.ips.length>1?'s':'')+' can connect over SFTP.'});return}
+  if(x==='same'){X.sftp.same=b.checked;R.intsftp();return}
+  if(x==='whnew'){whDialog();return}
+  if(x==='whedit'){whDialog(+b.dataset.i);return}
+  if(x==='sftpnew'||x==='sftpedit'){sftpDialog();return}
+});
+document.addEventListener('change',function(e){if(e.target.dataset.x==='per'){A.per=+e.target.value;A.page=1;relist()}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('xIp_')===0&&e.target.id!=='xIp_wz'){e.preventDefault();var k=e.target.id.slice(4);var b=document.querySelector('[data-x=ipadd][data-k='+k+']');b&&b.click()}});
+function dlFail(r){dl('SBI_Failed_Validation_'+r.name.replace(/\.csv$/,'')+'.csv',csvRows(r.fv,['Error',function(i){return ['Invalid mobile number','Missing consent date','Consent date in the future','Duplicate record'][i%4]}]))}
+
+/* ---------- prototype jumps ---------- */
+var _jump=window.cmJump;
+window.cmJump=function(n){closeAll();
+  var up=function(ready){enterAcqWizard();if(ready){S.aqLob='Credit Card';S.aqBrand='SBI';if($('aqLobText'))$('aqLobText').textContent='Credit Card · SBI';$('aqLobBtn')&&$('aqLobBtn').classList.add('has');S.aqFile={name:'consent_upload_may.csv',size:1840000,rows:AQ_DEMO.total,progress:100,status:'done'};S.aqUndertaking=true;$('aqUt')&&$('aqUt').classList.add('on');renderAqUpload()}};
+  var J={
+    'acq':function(){show('acq')},
+    'acq-upload':function(){up(false)},
+    'acq-ready':function(){up(true)},
+    'acq-confirm':function(){up(true);startAqProcessing()},
+    'acq-uploaded':function(){up(true);addUpload();var m=conf({ok:1,title:'File Uploaded Successfully',text:'Your file has been uploaded successfully. Check the status on the Acquisitions screen.',go:'Done'});onGo(m,function(){closeAll();show('acq')})},
+    'acq-sftp':function(){A.tab='sftp';A.page=1;show('acq')},
+    'acq-api':function(){A.tab='api';A.page=1;show('acq')},
+    'acq-filters':function(){A.tab='file';show('acq');openFilters()},
+    'acq-tray':function(){show('acq');openTray()},
+    'acq-history':function(){show('acqhist')},
+    'int-ov':function(){show('intov')},
+    'int-ov-live':function(){if(!X.api.key)X.api.key=newKey();show('intov')},
+    'api':function(){X.api.tab='api';X.api.key=null;show('intapi')},
+    'api-wizard':function(){X.api.tab='api';X.api.key=null;show('intapi');X.api.key=newKey();wizard(1)},
+    'api-live':function(){X.api.tab='api';if(!X.api.key)X.api.key=newKey();show('intapi')},
+    'api-ratelimit':function(){X.api.tab='api';if(!X.api.key)X.api.key=newKey();show('intapi');rateLimit()},
+    'api-reset':function(){X.api.tab='api';if(!X.api.key)X.api.key=newKey();show('intapi');resetKey()},
+    'api-security':function(){X.api.tab='sec';show('intapi')},
+    'wh':function(){X.wh.list=[];show('intwh')},
+    'wh-create':function(){X.wh.list=[];show('intwh');whDialog()},
+    'wh-live':function(){if(!X.wh.list.length)X.wh.list.push({url:'https://api.sbi.bank/consent/callbacks',sec:'whsec_'+rid(32),uc:['Template creation','Brand creation'],c:'Sep 7, 2026'});show('intwh')},
+    'sftp':function(){X.sftp.tab='sftp';X.sftp.conn=null;show('intsftp')},
+    'sftp-setup':function(){X.sftp.tab='sftp';X.sftp.conn=null;show('intsftp');sftpDialog()},
+    'sftp-live':function(){X.sftp.tab='sftp';if(!X.sftp.conn)X.sftp.conn={mode:'plat',ops:['Register','Revoke','Update channels'],max:100};show('intsftp')},
+    'sftp-security':function(){X.sftp.tab='sec';show('intsftp')}
+  };
+  if(J[n]){closeDemoPop&&closeDemoPop();J[n]();return}
+  return _jump.apply(this,arguments)};
+window.X2K={$:$,esc:esc,nf:nf,post:post,I:I,P:P,overlay:overlay,modal:modal,drawer:drawer,menu:menu,conf:conf,onGo:onGo,closeAll:closeAll,dl:dl,V:V,R:R,NAVK:NAVK,host:host,stamp:stamp};
+})();
+</script>

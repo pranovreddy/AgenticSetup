@@ -1,0 +1,91 @@
+.say-ln .rg{stroke: rgb(37, 99, 235); stroke-dasharray: 14, 24; transform-origin: 8px 8px; animation: 0.9s linear 0s infinite normal none running spin; transition: opacity 0.3s, stroke 0.3s;}
+.say-ln[data-age="1"] .rg{opacity: 0; animation: auto ease 0s 1 normal none running none;}
+.say-ln[data-age="1"] .ck{stroke-dashoffset: 0;}
+.say-ln[data-age="0"] .tx{background: linear-gradient(90deg, rgb(15, 23, 42) 0px, rgb(15, 23, 42) 38%, rgb(91, 138, 245) 50%, rgb(15, 23, 42) 62%, rgb(15, 23, 42) 100%) 0px 0px / 260% 100% text; -webkit-text-fill-color: transparent; animation: 2.4s linear 0s infinite normal none running sayShim;}
+.say-ln[data-age="1"] .tx{color: rgb(100, 116, 139);}
+.proc-stage .stage-steps .proc-step+.proc-step::before{content: ""; position: absolute; top: 3px; right: 50%; width: 100%; height: 2px; background: rgb(228, 232, 240); transition: background 0.4s;}
+.proc-stage .stage-steps .proc-step.run{background: linear-gradient(90deg, rgb(191, 219, 254) 0%, rgb(37, 99, 235) 50%, rgb(191, 219, 254) 100%) 0% 0% / 200% 100%; animation: 1.6s linear 0s infinite normal none running procSeg;}
+.proc-stage .stage-steps .proc-step::after{content: ""; position: absolute; inset: -12px 0px;}
+.proc-stage .stage-steps .proc-step.done span:last-child::before{content: "✓ "; color: rgb(134, 239, 172);}
+.sc-reader{position: absolute; left: -2px; right: -2px; top: 50%; height: 58px; margin-top: -29px; z-index: 2; pointer-events: none; border: 1.5px solid rgba(37, 99, 235, 0.5); border-radius: 16px; background: rgba(37, 99, 235, 0.05); box-shadow: rgba(37, 99, 235, 0.06) 0px 0px 0px 6px; transition: opacity 0.5s;}
+#acProcMain[data-step="3"] .sc-track,#acProcMain[data-step="0"] .sc-track{animation-play-state: paused;}
+@media (prefers-reduced-motion:reduce){.sc-track{animation: auto ease 0s 1 normal none running none !important;}}
+#acProcMain[data-step="3"] .sc-queue::before,#acProcMain[data-step="0"] .sc-queue::before{content: ""; position: absolute; left: 12%; right: 4%; top: 50%; height: 104px; margin-top: -52px; border: 1.5px dashed rgb(207, 220, 245); border-radius: 18px;}
+.scm-bk .bk{flex-direction: column; align-items: stretch; gap: 9px; padding: 9px 10px 10px; border-radius: 13px; border-style: solid; background: linear-gradient(rgb(255, 255, 255), rgb(248, 250, 255)); box-shadow: rgba(15, 23, 42, 0.04) 0px 1px 2px;}
+.scm-bk .bi{width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(rgb(59, 130, 246), rgb(29, 78, 216)); box-shadow: rgba(255, 255, 255, 0.35) 0px 1px 0px inset, rgba(37, 99, 235, 0.7) 0px 6px 12px -6px;}
+.scm-bk .bk.no .bi{background: linear-gradient(rgb(169, 191, 239), rgb(127, 155, 214)); border: 0px; box-shadow: rgba(255, 255, 255, 0.35) 0px 1px 0px inset, rgba(127, 155, 214, 0.8) 0px 6px 12px -6px;}
+.sc-tok{position: absolute; left: 0px; top: 0px; width: 26px; height: 26px; margin: -13px 0px 0px -13px; border-radius: 9px; display: grid; place-items: center; background: rgb(255, 255, 255); border: 1.5px solid rgb(37, 99, 235); color: rgb(37, 99, 235); box-shadow: rgba(37, 99, 235, 0.7) 0px 6px 14px -6px; opacity: 0; pointer-events: none; z-index: 3; transition: transform 0.55s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.25s, background 0.3s, border-color 0.3s, color 0.3s;}
+@media (prefers-reduced-motion:reduce){.sc-one::after,.scm-cap i{animation: auto ease 0s 1 normal none running none !important;}}
+.sc-one:not([data-pos="cur"]){box-shadow: rgba(15, 23, 42, 0.05) 0px 1px 2px, rgba(37, 99, 235, 0.45) 0px 14px 26px -22px;}
+.sc-one .av::after{content: ""; position: absolute; inset: -4px; border-radius: 50%; border-width: 1.5px; border-style: solid; border-color: rgb(37, 99, 235) rgba(37, 99, 235, 0.35) transparent transparent; border-image: none; opacity: 0; transition: opacity 0.3s;}
+.sc-one .of b::after{content: ""; position: absolute; inset: 0px; border-radius: 3px; background: linear-gradient(90deg, rgb(157, 186, 246), rgb(111, 151, 240)); transform: scaleX(0); transform-origin: left center;}
+.scm-bk .bk.ok .bi{background: linear-gradient(rgb(22, 168, 119), rgb(10, 133, 92)); box-shadow: rgba(255, 255, 255, 0.35) 0px 1px 0px inset, rgba(10, 133, 92, 0.7) 0px 6px 12px -6px;}
+#acProcMain .sc-link.on i{background: rgb(37, 99, 235); border-color: rgb(37, 99, 235); color: rgb(255, 255, 255); box-shadow: rgba(37, 99, 235, 0.12) 0px 0px 0px 4px; animation: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running scLinkPop;}
+@media (prefers-reduced-motion:reduce){#acProcMain .sc-link.on i{animation: auto ease 0s 1 normal none running none;}}
+#acProcMain .stage-side.sc-queue{opacity: 1; background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 1px, transparent 1.4px) 0px 0px / 16px 16px, linear-gradient(rgb(253, 254, 255), rgb(243, 247, 255)); border: 1px solid rgba(37, 99, 235, 0.16); border-radius: 18px; box-shadow: rgb(255, 255, 255) 0px 1px 0px inset, rgba(15, 23, 42, 0.05) 0px 1px 2px, rgba(37, 99, 235, 0.45) 0px 22px 40px -24px; overflow: hidden !important;}
+#acProcMain .scm-net>.sc-queue{position: absolute; inset: 0px; z-index: 2; display: block; place-self: stretch; width: 100%; height: 100%; max-width: none; min-height: 0px; margin: 0px; contain: none; opacity: 1; background: none; border: 0px; border-radius: 0px; box-shadow: none; pointer-events: none; overflow: visible !important;}
+#acProcMain .scm-net>.sc-queue .sc-one.ent,#acProcMain .scm-net>.sc-queue .sc-link,#acProcMain .scm-net>.sc-queue .sc-one:not(.ent){top: 50%;}
+#acProcMain .sc-mini{flex: 0 0 auto; height: 72px; box-sizing: border-box; padding: 9px 7px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgb(255, 255, 255); border: 1px solid rgb(223, 232, 248); border-radius: 14px; box-shadow: rgba(15, 23, 42, 0.05) 0px 1px 2px;}
+#acProcMain .scm-net>.sc-queue .sc-link,#acProcMain .scm-net>.sc-queue .sc-link.on{height: 4px; margin-top: -2px; border-radius: 0px; background: radial-gradient(circle, rgb(157, 184, 238) 1.3px, transparent 1.7px) 0px 50% / 9px 4px repeat-x; animation: auto ease 0s 1 normal none running none;}
+@media (prefers-reduced-motion:reduce){#acProcMain .sc-roll .sc-focus::before,#acProcMain .scm-net>.sc-queue .sc-link.on{animation: auto ease 0s 1 normal none running none;}}
+#acProcMain .sc-rel{padding-left: 15px;}
+#acProcMain[data-step="3"] .sc-rel .a{display:inline-flex!important}
+#acProcMain[data-step="3"] .sc-rel .b{display:none!important}
+#acProcMain .sc-rel::after{content: ""; position: absolute; top: 0px; bottom: 0px; left: -40%; width: 40%; background: linear-gradient(100deg, transparent, rgba(37, 99, 235, 0.14), transparent); animation: 2.6s ease-in-out 0s infinite normal none running scRelSweep;}
+#acProcMain[data-step="3"] .sc-rel{display:inline-flex!important}
+.say-ln[data-age="1"],.say-ln[data-age="n"]{font-weight: 400;}
+@media (min-width:1181px){#acProcMain .stage-center .agent-say .say-ln{left: 0px; right: 0px; justify-content: center; transform-origin: 50% 50%; font-size: 12px; --y: 31px;}}
+@media (min-width:1181px){#acProcMain .stage-center .agent-say .say-ln[data-age="1"]{--y: 6px; --s: .92;}}
+@media (min-width:1181px){#acProcMain .stage-center .agent-say .say-ln[data-age="n"]{--y: 56px; --s: .92;}}
+@media (min-width:1181px){#acProcMain #acProcEta{white-space: nowrap; max-width: none; font-size: 13px;}}
+@media (min-width:1181px){#acProcMain .proc-new{height: 38px; padding: 0px 18px; font-size: 13.5px; flex: 0 0 auto;}}
+@media (min-width:1181px){#acProcMain .proc-new svg{width: 16px; height: 16px;}}
+#acProcMain .sc-rel>i{display: none !important;}
+#acProcMain .proc-new,.proc-new{background: rgb(255, 255, 255); color: rgb(29, 78, 216); border: 1.5px solid rgb(188, 208, 247); box-shadow: rgba(15, 23, 42, 0.05) 0px 1px 2px;}
+#acProcMain .proc-new:hover,.proc-new:hover{background: rgb(239, 245, 255); border-color: rgb(37, 99, 235); transform: none;}
+@media (prefers-reduced-motion:reduce){.say-ln .rg,.say-ln .ck,.say-ln{transition: none;}}
+@media (prefers-reduced-motion:reduce){.say-ln[data-age="0"] .tx,.say-ln .rg{animation: auto ease 0s 1 normal none running none;}}
+.sv-row.cmp{background: rgba(37, 99, 235, 0.08); box-shadow: rgba(37, 99, 235, 0.55) 0px 0px 0px 1.5px inset; border-radius: 8px;}
+.sv-row.draft::after{content: ""; position: absolute; inset: 0px; background: linear-gradient(100deg, transparent 20%, rgba(96, 165, 250, 0.28) 50%, transparent 80%) 0% 0% / 220% 100%; animation: 1.1s ease-in-out 0s infinite normal none running svDraft; pointer-events: none;}
+#dvProcMain .sv-table{--xl: #6b83b5; --xl-ink: #a3adbd; --xl-grid: #edf0f4; --xl-hd: #f7f8fa; --xl-hd-line: #e4e8ee; background: rgb(255, 255, 255); border: 1px solid rgb(225, 230, 238); border-radius: 8px; box-shadow: rgba(15, 23, 42, 0.04) 0px 1px 2px, rgba(37, 99, 235, 0.3) 0px 18px 32px -26px;}
+#dvProcMain .sv-table::after{content: "consents"; text-align: left; flex: 0 0 auto; height: 20px; padding-left: 34px; font: 500 9.5px / 19px Geist, system-ui, sans-serif; color: rgb(123, 135, 152); background: linear-gradient(#c3ccda,#c3ccda) 24px 100%/68px 1.5px no-repeat,linear-gradient(#fff,#fff) 24px 0/68px 100% no-repeat,var(--xl-hd); border-top: 1px solid var(--xl-hd-line);}
+#dvProcMain .sv-table .sv-row{height: calc(16.6667%); padding-right: 16px;}
+#dvProcMain .sv-table .sv-row .av::before{content: "";}
+#dvProcMain .sv-table .sv-head b:nth-of-type(1)::before{content: "A";}
+#dvProcMain .sv-table .sv-head b:nth-of-type(2)::before{content: "B";}
+#dvProcMain .sv-table .sv-head b:nth-of-type(3)::before{content: "C";}
+#dvProcMain .sv-table .sv-head b:nth-of-type(4)::before{content: "D";}
+#dvProcMain .sv-table .sv-head b:nth-of-type(5)::before{content: "E";}
+#dvProcMain .sv-table b:nth-of-type(3),#dvProcMain .sv-table b:nth-of-type(2){flex: 1.3 1 0px;}
+#dvProcMain .sv-table .sv-row.seen{background: rgba(37, 99, 235, 0.024);}
+#dvProcMain .sv-table .sv-row.cmp{background: rgba(37, 99, 235, 0.05); box-shadow: rgba(37, 99, 235, 0.38) 0px 0px 0px 1.5px inset; border-radius: 0px; z-index: 1;}
+#dvProcMain .sv-table .sv-row.draft::after{background: linear-gradient(100deg, transparent 20%, rgba(96, 165, 250, 0.16) 50%, transparent 80%) 0% 0% / 220% 100%;}
+#dvProcMain .sv-table .sv-scan{border-bottom: 0px; box-shadow: rgba(37, 99, 235, 0.45) 0px 6px 14px -8px; background: linear-gradient(270deg, rgba(37, 99, 235, 0.2), rgba(37, 99, 235, 0.05));}
+.sv-scan{position: absolute; left: 0px; right: 0px; top: 0px; height: 30px; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(rgba(37, 99, 235, 0), rgba(37, 99, 235, 0.2)); border-bottom: 2px solid rgba(37, 99, 235, 0.7); box-shadow: rgba(37, 99, 235, 0.55) 0px 8px 16px -6px;}
+.sv-lane{flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; background: linear-gradient(rgb(255, 255, 255), rgb(249, 251, 255)); border: 1px solid rgba(37, 99, 235, 0.1); border-radius: 15px; box-shadow: rgba(15, 23, 42, 0.05) 0px 1px 2px; color: rgb(148, 163, 184); transition: border-color 0.3s, color 0.3s, box-shadow 0.35s, flex 0.45s cubic-bezier(0.23, 1, 0.32, 1);}
+.lm-err .er b{height: 8px; width: 100%; background: rgb(228, 234, 244); transform-origin: left center; transform: scaleX(0.2);}
+.lm-fix .sg b{flex: 1 1 0%; height: 8px; background: rgb(228, 234, 244); transform-origin: left center; transform: scaleX(0.25);}
+@media (prefers-reduced-motion:reduce){.sv-lane.on .act i,.sv-lane.on .dm,.sv-lane.on .dc,.sv-lane.on .er b,.sv-lane.on .sp,.sv-lane.on .sg b,.sv-row.draft::after{animation: auto ease 0s 1 normal none running none !important;}}
+.ff .fv::after{content: ""; position: absolute; inset: 0px; background: linear-gradient(90deg, transparent, rgb(37, 99, 235), transparent); transform: translateX(-100%);}
+.ff-band{background-repeat:no-repeat!important}
+#dvProcMain .sv-table .tg.t3,#dvProcMain .sv-table .tg.t2,#dvProcMain .sv-table .tg.t1{border-radius: 3px; opacity: 0.85;}
+#dvProcMain .sv-table .sv-row.hd{height: 24px; background: rgb(238, 241, 246); box-shadow: rgb(207, 214, 225) 0px 1px 0px; border-bottom-color: rgb(207, 214, 225);}
+@media (min-width:1181px){#dvProcMain .stage-center .proc-progress-line,#dvProcMain .stage-center .proc-steps,#dvProcMain .stage-center .proc-title{display: none !important;}}
+@media (min-width:1181px){#dvProcMain #procEta{white-space: nowrap; max-width: none; font-size: 13px;}}
+@media (min-width:1181px){#dvProcMain .stage-center .agent-say .say-ln{left: 0px; right: 0px; justify-content: center; transform-origin: 50% 50%; font-size: 12px; --y: 31px;}}
+@media (min-width:1181px){#dvProcMain .stage-center .agent-say .say-ln[data-age="1"]{--y: 6px; --s: .92;}}
+@media (min-width:1181px){#dvProcMain .stage-center .agent-say .say-ln[data-age="n"]{--y: 56px; --s: .92;}}
+.dv-orbit .t2 u:nth-child(3n){width: 7px; height: 7px; left: -3.5px; top: -3.5px; background: rgb(37, 99, 235); box-shadow: rgba(37, 99, 235, 0.7) 0px 0px 8px;}
+@media (prefers-reduced-motion:reduce){.dv-orbit .chip b,.dv-orbit .track,.dv-orbit .sweep,.dv-orbit .r2{animation: auto ease 0s 1 normal none running none;}}
+.dv-orbit .chip b.on{background: rgb(37, 99, 235); color: rgb(255, 255, 255); border-color: rgb(37, 99, 235); scale: 1.14; box-shadow: rgba(37, 99, 235, 0.14) 0px 0px 0px 4px, rgba(37, 99, 235, 0.7) 0px 10px 18px -10px;}
+.dv-orbit[data-step="3"] .r1,.dv-orbit[data-step="4"] .r1{border-color: rgba(37, 99, 235, 0.34); box-shadow: rgba(37, 99, 235, 0.05) 0px 0px 0px 6px, rgba(37, 99, 235, 0.18) 0px 0px 30px; transition: box-shadow 0.6s, border-color 0.6s;}
+.dv-orbit .chord .ghost{position: absolute; left: 0px; top: 50%; width: 16px; height: 16px; margin: -8px 0px 0px -8px; border-radius: 5px; background: rgb(37, 99, 235); box-shadow: rgba(37, 99, 235, 0.18) 0px 0px 0px 3px, rgba(37, 99, 235, 0.7) 0px 0px 12px; opacity: 0;}
+@media (min-width:1181px){#dvProcMain .stage-side.sv-table{grid-area: 1 / 1;}}
+@media (min-width:1181px){#dvProcMain .stage-side.sv-lanes{grid-area: 1 / 3;}}
+@media (min-width:1181px){#dvProcMain .proc-new{height: 38px; padding: 0px 18px; font-size: 13.5px; flex: 0 0 auto;}}
+@media (min-width:1181px){#dvProcMain .proc-new svg{width: 16px; height: 16px;}}
+@media (prefers-reduced-motion:reduce){#dvProcMain .dv-rel .dots b,#dvProcMain .dv-rel i{animation: auto ease 0s 1 normal none running none;}}
+#dvProcMain .dv-rel>i{display: none !important;}
+#dvProcMain .dv-rel{padding-left: 15px;}
+.proc-new,#dvProcMain .proc-new{background: rgb(255, 255, 255); color: rgb(29, 78, 216); border: 1.5px solid rgb(188, 208, 247); box-shadow: rgba(15, 23, 42, 0.05) 0px 1px 2px;}
+.proc-new:hover,#dvProcMain .proc-new:hover{background: rgb(239, 245, 255); border-color: rgb(37, 99, 235); transform: none;}

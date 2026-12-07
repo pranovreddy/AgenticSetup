@@ -1,0 +1,114 @@
+<style id="afEmbedCss">
+/* embedded inside the Agentic Setup app: that app draws the sidebar, so this page shows only its main area */
+.app>.sidebar{display:none!important}
+:root{--sidebar-width:0px!important}
+#demo{display:none!important}
+html,body{background:var(--bg)}
+/* processing steps: the estimate and Upload a new file sit at the far right */
+#dvProcMain .stage-center .proc-eta-wrap,#acProcMain .stage-center .proc-eta-wrap{justify-self:end!important;align-self:flex-end;justify-content:flex-end}
+</style>
+<script id="afEmbedBridge">
+(function(){
+  /* the migration window runs from today for 30 days, the same dates the setup app shows */
+  var now=new Date(), day=864e5;
+  var end=new Date(now.getTime()+30*day); end.setHours(23,59,59,0);
+  WIN_OPEN.setTime(now.getTime()-day); WIN_OPEN_DEMO.setTime(now.getTime()-day);
+  WIN_END.setTime(end.getTime()); WIN_GRACE_END.setTime(end.getTime()+WIN_GRACE_DAYS*day);
+  var n1=new Date(end.getTime()+1000); n1.setHours(0,0,0,0); NOTIF_OPEN.setTime(n1.getTime());
+  ACQ_OPEN.setTime(n1.getTime()+63*day);
+  var fd=function(d){return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+  var smalls=[].slice.call(document.querySelectorAll('.phase small'));
+  if(smalls[0]) smalls[0].textContent='closes '+fd(end);
+  if(smalls[1]) smalls[1].textContent='Opens '+fd(n1);
+  if(smalls[2]) smalls[2].textContent='Opens '+fd(new Date(n1.getTime()+10*day));
+
+  /* a new organisation: nothing uploaded yet, only the files uploaded in this session are listed */
+  UPLOADS.length=0;
+  S.dashEmpty=true; S.dashEmptyVariant='default'; S.viewOnly=false;
+
+  var post=function(m){try{parent.postMessage({afcm:m},'*')}catch(e){}};
+  var _add=addUploadRow;
+  addUploadRow=function(entry){var r=_add(entry); S.dashEmpty=false; return r};
+  var _show=show;
+  show=function(view){
+    if(view==='dash'){
+      S.dashEmpty=!UPLOADS.length;
+      if(!UPLOADS.length){post('empty')}   /* back with nothing uploaded: the setup app shows its own empty state again */
+    }
+    return _show.apply(this,arguments);
+  };
+  /* the setup app's New Upload runs the same path as Start Migration here: secure gate, then the upload wizard */
+  window.cmStartUpload=function(){
+    closeDemoPop&&closeDemoPop();
+    if(UPLOADS.length){_show('dash'); startDashUpload(); return}
+    secureGate(function(){S.fromChecklist=true; enterWizard()});
+  };
+  window.cmShowDash=function(){show('dash')};
+  /* prototype menu: open the Migration page straight at a named step */
+  window.cmJump=function(n){
+    closeDemoPop&&closeDemoPop();
+    var b={id:'u1',lob:'Credit Card',brand:'SBI',fileName:'sbi_consents_dec.csv',mockFile:true};
+    var W=function(o){enterWizard(Object.assign({},b,o))};
+    var AC=function(k){W({step:3,ac:'result'}); S.authOverride=k; renderAc()};
+    var M={
+      'dash':function(){show('dash')},
+      'upload':function(){window.cmStartUpload()},
+      'upload-ready':function(){W({step:1})},
+      'dv-processing':function(){W({step:2,dv:'processing'})},
+      'dv-result':function(){W({step:2,dv:'review',scenario:'errors'})},
+      'dv-clean':function(){W({step:2,dv:'clean',scenario:'clean'})},
+      'ac-processing':function(){W({step:3,ac:'processing'})},
+      'ac-result':function(){W({step:3,ac:'result'})},
+      'ac-allpass':function(){AC('allpass')},
+      'ac-proofonly':function(){AC('proofonly')},
+      'ac-alloptout':function(){AC('alloptout')},
+      'ac-allfail':function(){AC('allfail')},
+      'contest':function(){AC('proofonly'); openProofForm()},
+      'summary':function(){W({step:4,ac:'result'})}
+    };
+    (M[n]||M.dash)();
+  };
+  window.cmHasUploads=function(){return UPLOADS.length>0};
+  _show('dash');
+  post('ready');
+})();
+</script>
+<script id="afEmbedGate">
+(function(){
+  /* the secure gate is a full-screen takeover: ask the setup app to give this frame the whole window while it plays */
+  var post=function(m){try{parent.postMessage({afcm:m},'*')}catch(e){}};
+  var _gate=secureGate;
+  secureGate=function(next){
+    if(secureGateOpen) return;
+    post('full');
+    var r=_gate.apply(this,arguments);
+    var mo=new MutationObserver(function(){if(!document.querySelector('.sgate3')){mo.disconnect(); post('fit')}});
+    mo.observe(document.body,{childList:true});
+    return r;
+  };
+})();
+</script>
+<script id="afEmbedDim">
+(function(){
+  /* when a pop-up's backdrop is showing in this frame, ask the setup app to dim its own sidebar too */
+  var post=function(m){try{parent.postMessage({afcm:m},'*')}catch(e){}};
+  var SEL='.scrim,.contest-tray-scrim,.dash-filter-overlay,[class*="overlay"],[class*="backdrop"]';
+  var on=false,raf=0;
+  function shown(){
+    var els=document.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++){
+      var el=els[i]; if(el.closest('.sgate3')) continue;
+      var cs=getComputedStyle(el);
+      if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden') continue;
+      if(!el.classList.contains('open')&&parseFloat(cs.opacity)<.5) continue;
+      if(cs.pointerEvents==='none') continue;
+      var r=el.getBoundingClientRect(); if(r.width<innerWidth*.9||r.height<innerHeight*.9) continue;
+      return true;
+    }
+    return false;
+  }
+  function check(){raf=0; var s=shown(); if(s!==on){on=s; post(s?'dim':'undim')}}
+  new MutationObserver(function(){if(!raf) raf=requestAnimationFrame(check)})
+    .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
+})();
+</script>
