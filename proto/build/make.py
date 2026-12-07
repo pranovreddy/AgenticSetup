@@ -10,6 +10,7 @@ br+=open(S+'build/dlgen.html',encoding='utf-8').read()+open(S+'build/acq2.html',
 import sys as _s; _s.path.insert(0,S+'build'); import sidebar as _sb
 _a=cm.index('<aside class="sidebar">'); _b=cm.index('</aside>',_a); cm=cm[:_a]+_sb.fix_nav(cm[_a:_b])+cm[_b:]
 i=cm.rfind('</body>'); cm=cm[:i]+br+cm[i:]
+cm=cm.replace('migrate them into WiselyConsent','migrate them into DigiConsent')
 open(S+'build/cm_embed.html','w',encoding='utf-8').write(cm)
 b64=base64.b64encode(gzip.compress(cm.encode('utf-8'),9)).decode()
 af=open(S+'src/af.html',encoding='utf-8').read()
@@ -24,6 +25,7 @@ for _o,_n in _j.load(open(S+'build/port_lines.json',encoding='utf-8')):  # templ
     assert af.count(_o)==1,_o[:80]
     af=af.replace(_o,_n)
 af=af.replace('Karix','VMIPL')
+af=af.replace('WISELY CONSENT','DIGICONSENT').replace('Wisely Consent','DigiConsent')  # product name in the Terms of Use and Privacy Notice
 # team selection lock must not re-enable footer buttons that are gated (checkboxes)
 _o='if(b.dataset.a==="accdoc") return; b.disabled=!!lock})}'
 assert af.count(_o)==1
