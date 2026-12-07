@@ -72,6 +72,32 @@ af = af.replace(o, 'var ORDER=["KYC details","Flow","Card animation","Agreements
 o = "XMENU.map(function(g){return '<details class=\"pmg\"><summary>'"
 assert af.count(o) == 1, 'menu template'
 af = af.replace(o, "XMENU.map(function(g){return '<details class=\"pmg\"'+(g[0]===\"KYC details\"?' open':'')+'><summary>'", 1)
+# brands and lines of business that fit The Future Tech (a digital services company with a games app),
+# instead of the bank, insurance and securities brands carried over from the SBI version
+def swap(a, b):
+    global af
+    assert af.count(a) == 1, a[:60]
+    af = af.replace(a, b, 1)
+i = af.index('var BRANDS=['); j = af.index('];', i) + 2
+af = af[:i] + 'var BRANDS=[{name:"Future Tech",hdr:"FUTTEC",logo:["TFT","TECH","#c8102e"],lobs:["Digital Services","Offers & Rewards"]},{name:"FT Play",hdr:"FTPLAY",logo:["FT","PLAY","#0b4fb3"],lobs:["Online Games"]}];' + af[j:]
+i = af.index('var TLOB_META={'); j = af.index('};', i) + 2
+af = af[:i] + 'var TLOB_META={"Digital Services":["Future Tech",5],"Offers & Rewards":["Future Tech",4],"Online Games":["FT Play",3]};' + af[j:]
+i = af.index('var TLOBS=['); j = af.index(']];', i) + 3
+af = af[:i] + 'var TLOBS=[["Digital Services",38420],["Offers & Rewards",29870],["Online Games",20466]];' + af[j:]
+i = af.index('var TPLS=['); j = af.index(']];', i) + 3
+af = af[:i] + ('var TPLS=[["APP_REQ_DONE","Your Future Tech service request #48213 is complete. Open the app for details.","Digital Services","h"],'
+  '["APP_LOGIN_ALERT","New sign-in to your Future Tech account from Chrome on Windows. Not you? Reset your password in the app.","Digital Services","m"],'
+  '["SUB_RENEW_DUE","Your Future Tech Pro plan renews on the 5th. Manage it in the app.","Digital Services","m"],'
+  '["RWD_2X_WKND","Earn 2X reward points on every recharge this weekend with Future Tech.","Offers & Rewards","h"],'
+  '["RWD_REFER","Refer a friend and get Rs 100 in your Future Tech wallet when they sign up.","Offers & Rewards","m"],'
+  '["PLAY_QUIZ_SAT","The FT Play weekend quiz starts Saturday at 7 PM. Join from the app.","Online Games","h"],'
+  '["PLAY_STREAK","You are on a 5-day streak on FT Play. Play today to keep it going.","Online Games","m"]];') + af[j:]
+swap('var PM_LOB={', 'var PM_LOB={"Digital Services":["Core app and account messaging. Service updates and security alerts keep consent opt-in steady.",["Service request updates","Account and security alerts"]],'
+  '"Offers & Rewards":["Wallet, recharge and referral offers. Reward-led messaging drives the most promotional opt-ins.",["Reward point offers","Referral bonuses"]],'
+  '"Online Games":["Casual and quiz games in FT Play. Tournament and streak reminders bring players back.",["Tournament reminders","Streak and level-up nudges"]],"Gift Cards":["Digital gift cards bought in the app.",["Gift card offers","Balance reminders"]],')
+swap('such as Credit Cards or Home Loan. Consent is asked for per line of business, so a customer can say yes to loan offers and no to card offers.',
+     'such as Digital Services or Online Games. Consent is asked for per line of business, so a customer can say yes to reward offers and no to game reminders.')
+swap('BRANDS[0].lobs.push("Gold Loan")', 'BRANDS[0].lobs.push("Gift Cards")')
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
 css = score[score.index('<style id="tsCss">'):score.index('</style>') + 8]
 js = score[score.index('<script id="tsJs">') + len('<script id="tsJs">'):score.rindex('</script>')]
