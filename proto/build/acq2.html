@@ -387,6 +387,18 @@ select.x-in{appearance:auto}
 .x-status,.xi-chip,.x-conf .bub,.x-conf .aid{animation:xPop .3s var(--ease)}
 .x-tbl tr.new td{animation:xNew 2.4s ease,xTree .22s ease}
 @media (prefers-reduced-motion:reduce){.x-enter,.x-tbl tr.ch td,.x-status,.xi-chip,.x-conf .bub,.xw .ws .s.now i{animation:none!important}}
+
+/* acquisition list: all columns, scrolls sideways; filename and actions stay pinned */
+.xa-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c7d2e3 transparent}
+.xa-wide{min-width:1720px}
+.xa-wide th,.xa-wide td{white-space:nowrap}
+.xa-wide th.st1,.xa-wide td.st1{position:sticky;left:0;z-index:2;background:#fff;box-shadow:inset -1px 0 0 var(--line-2)}
+.xa-wide th.st1{background:#f8f9fc}
+.xa-wide th.st2,.xa-wide td.st2{position:sticky;right:0;z-index:2;background:#fff;box-shadow:inset 1px 0 0 var(--line-2)}
+.xa-wide th.st2{background:#f8f9fc}
+.xa-wide .el{max-width:170px}
+.xa-wide .zero{color:var(--ink-4)}
+.x-pill.o{background:#fff1dc;color:#b45309}
 </style>
 <script id="x2js">
 (function(){
@@ -455,8 +467,8 @@ var A={tab:'file',q:'',page:1,per:5,f:{lob:[],st:[]},open:{},ban:true,brk:{},his
   {id:'A-66034102',d:'5 Sept 2026',t:'10:01',src:['sftp'],st:'done',sub:920,ok:920,bad:0},
   {id:'A-55112807',d:'29 Aug 2026',t:'10:01',src:['file'],st:'fail',sub:410,ok:0,bad:410}]};
 A.files=[
-  {id:'ACQ-F-48219',name:'acq_credit_aug05.csv',lob:'Credit Card',st:'done',d:'05 Aug 2026',t:'15:46:12',up:18400,ai:1100,fv:2280,ver:180,dup:120,wf:60},
-  {id:'ACQ-F-47102',name:'acq_home_jul28.csv',lob:'Home Loan',st:'fail',d:'28 Jul 2026',t:'10:19:04',up:9200,ai:420,fv:500,ver:0},
+  {id:'ACQ-F-48219',name:'acq_credit_aug05.csv',lob:'Credit Card',st:'done',d:'05 Aug 2026',t:'15:46:12',up:18400,ai:1100,fv:2280,ver:180,dup:120,wf:100},
+  {id:'ACQ-F-47102',name:'acq_home_jul28.csv',lob:'Home Loan',st:'fail',d:'28 Jul 2026',t:'10:19:04',up:9200,ai:420,fv:500,ver:0,wf:60},
   {id:'ACQ-F-49388',name:'acq_debit_aug12.csv',lob:'Debit Card',st:'prog',d:'12 Aug 2026',t:'13:05:33',up:6400,ai:null,fv:null,ver:0,base:true},
   {id:'ACQ-F-46550',name:'acq_pl_aug09.csv',lob:'Personal Loan',st:'fail',d:'09 Aug 2026',t:'08:22:50',up:5100,ai:0,fv:5100,ver:0},
   {id:'ACQ-F-45831',name:'acq_cc_aug03.csv',lob:'Credit Card',st:'appeal',d:'03 Aug 2026',t:'17:58:01',up:2800,ai:null,fv:null,ver:2800,ap:'A-88210431'}];
@@ -505,8 +517,18 @@ function rowsFor(){var list=A.tab==='file'?A.files:A.tab==='sftp'?A.sftp:A.api;v
   return list.filter(function(r){if(A.tab==='api'){if(q&&r.d.toLowerCase().indexOf(q)<0&&!r.ch.some(function(c){return c[0].toLowerCase().indexOf(q)>=0}))return false;if(A.f.lob.length&&!r.ch.some(function(c){return A.f.lob.indexOf(c[0])>=0}))return false;return true}
     if(q&&(r.name+' '+r.id+' '+r.lob).toLowerCase().indexOf(q)<0)return false;if(A.f.lob.length&&A.f.lob.indexOf(r.lob)<0)return false;if(A.f.st.length&&A.f.st.indexOf(r.st)<0)return false;return true})}
 function failCell(v,kind,id){if(v==null)return '<span class="dash">—</span>';if(!v)return '<span>0</span>';return '<button class="x-dl bad" data-x="dlfail" data-k="'+kind+'" data-id="'+id+'">'+nf(v)+I('dl')+'</button>'}
+/* every column, as in the Figma acquisition list (scrolls sideways) */
+function rowMetrics(r){if(r.st==='prog')return null;var up=r.up||0,fv=r.fv||0,dup=r.dup||0,ver=r.ver||0,wf=r.wf||0,chk=Math.max(0,up-fv-dup);
+  if(r.ai==null&&!fv&&!r.ap)return {skip:true};var out=Math.round(chk*0.3/10)*10,inn=chk-out;var h=r.ap?A.hist.filter(function(x){return x.id===r.ap})[0]:null;
+  var aped=r.ap?ver:0,aok=h&&h.ok!=null?Math.round(aped*(h.ok||0)/Math.max(1,h.sub||aped)):0,abad=h&&h.st!=='prog'&&h.bad!=null?aped-aok:0;
+  if(ver>=chk)return {inn:0,out:0,wr:aok,wf:wf,ver:ver,aped:aped,aok:aok,abad:abad}; /* the whole batch failed veracity: nothing written until an appeal succeeds */
+  return {inn:inn,out:out,wr:Math.max(0,chk-wf),wf:wf,ver:ver,aped:aped,aok:aok,abad:abad}}
+var ROWST=function(r){if(r.st==='prog')return '<span class="x-pill b"><i></i>In progress</span>';if(r.st==='appeal')return '<span class="x-pill b"><i></i>Appeal in progress</span>';if(r.st==='apdone')return '<span class="x-pill g"><i></i>Appeal completed</span>';
+  if(r.st==='fail'){var why=r.fv?'validation':r.wf?'DLT write':r.ver?'veracity':'processing';return '<span class="x-pill o"><i></i>Failed · '+why+'</span>'}return '<span class="x-pill g"><i></i>Completed</span>'};
 function fileRow(r,kind){var menuBtn=(r.st==='prog')?'':'<button class="x-kebab" data-menu data-x="rowmenu" data-k="'+kind+'" data-id="'+r.id+'">'+I('dots','','stroke-width:3')+'</button>';
-  return '<tr'+(r.fresh?' class="new"':'')+'><td><div class="nm">'+esc(r.name)+'</div><div class="id">'+esc(r.id)+'</div></td><td><div class="el">'+r.lob+' · SBI</div></td><td>'+pill(r.st)+'</td><td class="dt"><b>'+r.d+'</b><small>'+r.t+'</small></td><td class="n bold">'+nf(r.up)+'</td><td class="n">'+(r.ai==null?'<span class="dash">—</span>':r.ai?'<span class="ok">'+nf(r.ai)+'</span>':'0')+'</td><td class="n">'+failCell(r.fv,kind,r.id)+'</td><td class="n">'+menuBtn+'</td></tr>'}
+  var m=rowMetrics(r),D='<span class="dash">—</span>',num=function(v,cls){return v?'<span class="'+(cls||'')+'">'+nf(v)+'</span>':'<span class="zero">0</span>'},dlc=function(v,x,cls){return v?'<button class="x-dl '+(cls||'')+'" data-x="'+x+'" data-k="'+kind+'" data-id="'+r.id+'">'+nf(v)+I('dl')+'</button>':'<span class="zero">0</span>'};
+  var c=(!m||m.skip)?[D,D,D,D,D,D,D,D]:[num(m.inn,'ok'),dlc(m.out,'dlout'),num(m.wr,'ok'),dlc(m.wf,'dlwf','bad'),num(m.ver,'bad'),num(m.aped),num(m.aok,'ok'),num(m.abad,'bad')];
+  return '<tr'+(r.fresh?' class="new"':'')+'><td class="st1"><div class="nm">'+esc(r.name)+'</div><div class="id">'+esc(r.id)+'</div></td><td><div class="el">'+r.lob+' · SBI</div></td><td>'+ROWST(r)+'</td><td class="dt"><b>'+r.d+'</b><small>'+r.t+'</small></td><td class="n bold">'+nf(r.up)+'</td><td class="n">'+(r.ai==null?D:r.ai?'<span class="ok">'+nf(r.ai)+'</span>':'<span class="zero">0</span>')+'</td><td class="n">'+(r.fv==null?D:failCell(r.fv,kind,r.id))+'</td>'+c.map(function(x){return '<td class="n">'+x+'</td>'}).join('')+'<td class="n st2">'+menuBtn+'</td></tr>'}
 function apiSum(d){var s=[0,0,0,0,0,0,0,0];d.ch.forEach(function(c){for(var i=0;i<8;i++)s[i]+=c[i+2]});return s}
 function apiCells(s,id,child){var g=function(v){return v?'<span class="ok">'+nf(v)+'</span>':'0'};return '<td class="n">'+(s[0]?'<span class="ok">'+s[0]+'</span>':'0')+'</td><td class="n">'+(s[1]?'<span class="bad">'+s[1]+'</span>':'0')+'</td><td class="n bold">'+nf(s[2])+'</td><td class="n">'+g(s[3])+'</td><td class="n">'+(s[4]?'<button class="x-dl bad" data-x="dlfail" data-k="api" data-id="'+id+'">'+nf(s[4])+I('dl')+'</button>':'0')+'</td><td class="n">'+g(s[5])+'</td><td class="n">'+(s[6]?'<button class="x-dl" data-x="dlout" data-id="'+id+'">'+nf(s[6])+I('dl')+'</button>':'0')+'</td><td class="n">'+g(s[7])+'</td><td class="n"><button class="x-kebab" data-menu data-x="apimenu" data-id="'+id+'">'+I('dots','','stroke-width:3')+'</button></td>'}
 function listHTML(){var rows=rowsFor(),h='';
@@ -516,9 +538,9 @@ function listHTML(){var rows=rowsFor(),h='';
     if(!rows.length)h+='<tr><td colspan="10"><div class="x-empty">No API days match these filters.</div></td></tr>';
     return h+'</tbody></table>'}
   var start=(A.page-1)*A.per,pg=rows.slice(start,start+A.per);
-  h='<table class="x-tbl"><thead><tr><th>'+(A.tab==='file'?'Filename':'Batch')+'</th><th>LOB</th><th>Processing status</th><th>Date &amp; time</th><th class="n">Uploaded</th><th class="n">AI fixed</th><th class="n">Failed validation</th><th class="n">Actions</th></tr></thead><tbody>'+pg.map(function(r){return fileRow(r,A.tab)}).join('');
-  if(!pg.length)h+='<tr><td colspan="8"><div class="x-empty">No '+(A.tab==='file'?'files':'transfers')+' match these filters.</div></td></tr>';
-  return h+'</tbody></table>'}
+  h='<div class="xa-scroll"><table class="x-tbl xa-wide"><thead><tr><th class="st1">'+(A.tab==='file'?'Filename':'Batch')+'</th><th>LOB</th><th>Processing status</th><th>Date &amp; time</th><th class="n">Uploaded</th><th class="n">AI fixed</th><th class="n">Failed validation</th><th class="n">Opted-in</th><th class="n">Opted-out</th><th class="n">Written to DLT</th><th class="n">Failed to write</th><th class="n">Veracity failed</th><th class="n">Appealed</th><th class="n">Appeal success</th><th class="n">Appeal failed</th><th class="n st2">Actions</th></tr></thead><tbody>'+pg.map(function(r){return fileRow(r,A.tab)}).join('');
+  if(!pg.length)h+='<tr><td colspan="16"><div class="x-empty">No '+(A.tab==='file'?'files':'transfers')+' match these filters.</div></td></tr>';
+  return h+'</tbody></table></div>'}
 function footHTML(){var rows=rowsFor();if(A.tab==='api')return '<div class="x-card xa-foot"><span>Showing <b>'+rows.length+'</b> of <b>'+A.api.length+'</b> days</span><span class="sp"></span><span>Newest day first</span></div>';
   var n=rows.length,pages=Math.max(1,Math.ceil(n/A.per));if(A.page>pages)A.page=pages;var a=n?(A.page-1)*A.per+1:0,b=Math.min(n,A.page*A.per);
   return '<div class="x-card xa-foot"><span>Rows per page</span><select data-x="per">'+[5,10,20].map(function(v){return '<option'+(v===A.per?' selected':'')+'>'+v+'</option>'}).join('')+'</select><span class="vr"></span><span>Showing <b>'+a+'–'+b+'</b> of <b>'+n+'</b> matches</span><span class="sp"></span><button class="x-btn sm" data-x="pg" data-d="-1"'+(A.page<=1?' disabled':'')+'>'+I('cr','','transform:rotate(180deg);width:13px')+'Previous</button><span class="pg">'+A.page+'</span><button class="x-btn sm" data-x="pg" data-d="1"'+(A.page>=pages?' disabled':'')+'>Next'+I('cr','','width:13px')+'</button></div>'}
@@ -748,6 +770,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
   if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){acqReport(r)}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){var e=trayEntries().filter(function(z){return z.id===r.id})[0];if(e)appealDetails([e])}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
   if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){var o=gen('valid',{total:200,valid:200,seed:d.d.length}).trim().split('\n').slice(1),L=['Request ID,Received At,Customer Mobile Number,LOB,HTTP Status,Result'];o.forEach(function(l,i){var ok=i%40!==39;L.push(['REQ-'+d.id.toUpperCase()+'-'+String(i+1).padStart(5,'0'),d.d+' '+String(9+Math.floor(i/20)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),l.split(',')[0],d.ch[i%d.ch.length][0],ok?'200':'422',ok?'Accepted':'Rejected: '+DG.M.cFmt].map(function(v){return /,/.test(v)?'"'+v+'"':v}).join(','))});dl('SBI_API_Request_Log_'+stamp()+'.csv',L.join('\n')+'\n')}]].concat(d&&d.ver&&!d.ap?[['file','Appeal',function(){var e=trayEntries().filter(function(z){return z.id===d.id})[0];if(e)appealDetails([e])}]]:[]));return}
   if(x==='dlfail'){var r2=(b.dataset.k==='file'?A.files:b.dataset.k==='sftp'?A.sftp:[]).filter(function(z){return z.id===id})[0];if(r2)dlFail(r2);else dl('SBI_Validation_Errors_'+stamp()+'.csv',acqFailedValidation(+String(b.textContent).replace(/\D/g,'')||10));return}
+  if(x==='dlwf'){dl('SBI_DLT_Write_Failed_'+stamp()+'.csv',acqFailedVeracity(+String(b.textContent).replace(/\D/g,'')||10));return}
   if(x==='dlout'){dl('SBI_Opted_Out_Records_'+stamp()+'.csv',acqFailedVeracity(+String(b.textContent).replace(/\D/g,'')||10,true));return}
   if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0],n=Math.min(h.sub,3000),L=acqFailedVeracity(n).trim().split('\n');L[0]=DG.HEAD.concat(['Appeal Status','Reason']).join(',');for(var k=1;k<L.length;k++){var c=L[k].split(','),v=h.st==='prog'?['Under Review','']:(h.ok&&k-1<h.ok?['Appeal Accepted','']:['Appeal Rejected','The appeal was reviewed and the consent could not be verified.']);L[k]=c.slice(0,5).concat(v).map(function(x){return /,/.test(x)?'"'+x+'"':x}).join(',')}dl('SBI_Appeal_'+id+'_'+stamp()+'.csv',L.join('\n')+'\n');return}
   if(x==='doctab'){X.doc=b.dataset.t;R.intov();return}
