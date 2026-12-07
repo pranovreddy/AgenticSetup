@@ -11,6 +11,15 @@ import sys as _s; _s.path.insert(0,S+'build'); import sidebar as _sb
 _a=cm.index('<aside class="sidebar">'); _b=cm.index('</aside>',_a); cm=cm[:_a]+_sb.fix_nav(cm[_a:_b])+cm[_b:]
 i=cm.rfind('</body>'); cm=cm[:i]+br+cm[i:]
 cm=cm.replace('migrate them into WiselyConsent','migrate them into DigiConsent')
+
+# light theme only: device dark mode never restyles the pages, their inputs, buttons or checkboxes
+import re as _re
+LIGHT='<style id="lightOnly">:root,html{color-scheme:light!important}input,select,textarea,button{color-scheme:light}</style>'
+def light_only(t):
+    t=_re.sub(r'@media\s*\(prefers-color-scheme:\s*dark\)','@media not all',t)
+    i=t.find('</head>')
+    return t[:i]+LIGHT+t[i:] if i>=0 else t
+cm=light_only(cm)
 open(S+'build/cm_embed.html','w',encoding='utf-8').write(cm)
 b64=base64.b64encode(gzip.compress(cm.encode('utf-8'),9)).decode()
 af=open(S+'src/af.html',encoding='utf-8').read()
@@ -155,5 +164,6 @@ AXG=[("Approvals",[("appr","Approvals hub"),("appr-files","Hub: LOB expanded wit
 ax_html=''.join('<details class="pmg"><summary>%s<i>%d</i></summary>%s</details>'%(t,len(it),''.join('<button data-j="mg-%s">%s</button>'%(k,v) for k,v in it)) for t,it in AXG)
 rep("""'</details><details class="pmg"><summary>Card animation</summary>'""","""'</details><details class="pmg"><summary>Migration<i>%d</i></summary>%s</details>%s<details class="pmg"><summary>Card animation</summary>'"""%(len(MG),mg_html,ax_html.replace("'","\\'")))
 out=S+'build/Agentic_flipcards_with_consent_migration.html'
+af=light_only(af)
 open(out,'w',encoding='utf-8').write(af)
 print(len(af))
