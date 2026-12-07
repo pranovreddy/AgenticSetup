@@ -452,7 +452,7 @@ function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getE
 function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
   document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
 function bindForm(){var F2=V.form,b=$b();
-  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked){F2.sel[k]=null;F2.open=k}else{delete F2.sel[k];if(F2.open===k)F2.open=null}t.closest('.tp-pk').classList.toggle('on',t.checked);syncExp();upd()}
+  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked){F2.sel[k]=0;F2.open=k;var r0=t.closest('.tp-pk').querySelector('[data-tso]');if(r0)r0.checked=true}else{delete F2.sel[k];if(F2.open===k)F2.open=null}t.closest('.tp-pk').classList.toggle('on',t.checked);syncExp();upd()}
     else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;syncExp();upd()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
   function upd(){var im=b.querySelector('.tp-imp');if(im){var tmp=document.createElement('div');tmp.innerHTML=impact();im.replaceWith(tmp.firstChild)}foot()}
   b.oninput=function(e){var k=e.target.dataset&&e.target.dataset.ct;if(k){CT[k]=e.target.value;foot()}};
