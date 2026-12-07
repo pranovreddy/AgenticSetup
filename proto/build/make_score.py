@@ -6,7 +6,10 @@ python3 build/make_score.py
 """
 import os, re, gzip, base64, subprocess, sys
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-OUT = os.path.join(os.path.dirname(S.rstrip('/')), 'agentic-onboarding-plus-score.html')
+# python3 build/make_score.py        -> The Future Tech, score 5 with dispute
+# python3 build/make_score.py sbi    -> SBI, score 100 / 100, no dispute
+SBI = len(sys.argv) > 1 and sys.argv[1] == 'sbi'
+OUT = os.path.join(os.path.dirname(S.rstrip('/')), 'agentic-onboarding-sbi-score.html' if SBI else 'agentic-onboarding-plus-score.html')
 subprocess.run([sys.executable, S + 'build/make.py'], check=True, stdout=subprocess.DEVNULL)
 
 DATA = re.compile(r'data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]+')
@@ -51,21 +54,22 @@ af_head, af_tail = src[:a], src[b + 9:]
 
 # embedded Consent Migration app
 cm = open(S + 'build/cm_embed.html', encoding='utf-8').read()
-cm = outside_data(cm, ft)
-assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
+if not SBI:
+    cm = outside_data(cm, ft)
+    assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
 b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 
 # onboarding app
 af = af_head + '\u0000CM\u0000' + af_tail
-af = outside_data(af, ft)
+if not SBI: af = outside_data(af, ft)
 assert af.count('var UPN=null, UPSECS=5;') == 1
 af = af.replace('var UPN=null, UPSECS=5;', 'var UPN=null, UPSECS=8;')  # Up next waits 8 seconds before it moves on
-af = re.sub(r'HDFC_LOGO="data:[^"]+"', 'HDFC_LOGO="' + TFT_LOGO + '"', af, count=1)
-af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>Agentic onboarding plus score</title>', 1)
+if not SBI: af = re.sub(r'HDFC_LOGO="data:[^"]+"', 'HDFC_LOGO="' + TFT_LOGO + '"', af, count=1)
+af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>'+('Agentic onboarding SBI score' if SBI else 'Agentic onboarding plus score')+'</title>', 1)
 # prototype menu: the trust score states at the top of "KYC details", which is the first group and opens by default
 o = '["KYC details",[["Profile approved by none"'
 assert af.count(o) == 1
-af = af.replace(o, '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: dial style","ts-dial"],["Trust score: bar style (default)","ts-bar"],["Trust score: score and analysis","ts-panel"],["Trust score: dispute, step 1 empty","ts-form"],["Trust score: dispute, step 1 filled in","ts-form-filled"],["Trust score: dispute, step 2 ready to submit","ts-form-review"],["Trust score: dispute submitted","ts-submitted"],["Trust score: dispute under review","ts-review"],["Trust score: dispute upheld, score revised","ts-resolved"],["Profile approved by none"', 1)
+af = af.replace(o, '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: score and analysis","ts-panel"],["Trust score: dial style","ts-dial"],["Trust score: bar style (default)","ts-bar"],["Profile approved by none"' if SBI else '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: dial style","ts-dial"],["Trust score: bar style (default)","ts-bar"],["Trust score: score and analysis","ts-panel"],["Trust score: dispute, step 1 empty","ts-form"],["Trust score: dispute, step 1 filled in","ts-form-filled"],["Trust score: dispute, step 2 ready to submit","ts-form-review"],["Trust score: dispute submitted","ts-submitted"],["Trust score: dispute under review","ts-review"],["Trust score: dispute upheld, score revised","ts-resolved"],["Profile approved by none"', 1)
 o = 'var ORDER=["Flow","Card animation","Agreements","Agent messages","AI processing","KYC details",'
 assert af.count(o) == 1
 af = af.replace(o, 'var ORDER=["KYC details","Flow","Card animation","Agreements","Agent messages","AI processing",', 1)
@@ -78,27 +82,43 @@ def swap(a, b):
     global af
     assert af.count(a) == 1, a[:60]
     af = af.replace(a, b, 1)
-i = af.index('var BRANDS=['); j = af.index('];', i) + 2
-af = af[:i] + 'var BRANDS=[{name:"Future Tech",hdr:"FUTTEC",logo:["TFT","TECH","#c8102e"],lobs:["Digital Services","Offers & Rewards"]},{name:"FT Play",hdr:"FTPLAY",logo:["FT","PLAY","#0b4fb3"],lobs:["Online Games"]}];' + af[j:]
-i = af.index('var TLOB_META={'); j = af.index('};', i) + 2
-af = af[:i] + 'var TLOB_META={"Digital Services":["Future Tech",5],"Offers & Rewards":["Future Tech",4],"Online Games":["FT Play",3]};' + af[j:]
-i = af.index('var TLOBS=['); j = af.index(']];', i) + 3
-af = af[:i] + 'var TLOBS=[["Digital Services",38420],["Offers & Rewards",29870],["Online Games",20466]];' + af[j:]
-i = af.index('var TPLS=['); j = af.index(']];', i) + 3
-af = af[:i] + ('var TPLS=[["APP_REQ_DONE","Your Future Tech service request #48213 is complete. Open the app for details.","Digital Services","h"],'
-  '["APP_LOGIN_ALERT","New sign-in to your Future Tech account from Chrome on Windows. Not you? Reset your password in the app.","Digital Services","m"],'
-  '["SUB_RENEW_DUE","Your Future Tech Pro plan renews on the 5th. Manage it in the app.","Digital Services","m"],'
-  '["RWD_2X_WKND","Earn 2X reward points on every recharge this weekend with Future Tech.","Offers & Rewards","h"],'
-  '["RWD_REFER","Refer a friend and get Rs 100 in your Future Tech wallet when they sign up.","Offers & Rewards","m"],'
-  '["PLAY_QUIZ_SAT","The FT Play weekend quiz starts Saturday at 7 PM. Join from the app.","Online Games","h"],'
-  '["PLAY_STREAK","You are on a 5-day streak on FT Play. Play today to keep it going.","Online Games","m"]];') + af[j:]
-swap('var PM_LOB={', 'var PM_LOB={"Digital Services":["Core app and account messaging. Service updates and security alerts keep consent opt-in steady.",["Service request updates","Account and security alerts"]],'
-  '"Offers & Rewards":["Wallet, recharge and referral offers. Reward-led messaging drives the most promotional opt-ins.",["Reward point offers","Referral bonuses"]],'
-  '"Online Games":["Casual and quiz games in FT Play. Tournament and streak reminders bring players back.",["Tournament reminders","Streak and level-up nudges"]],"Gift Cards":["Digital gift cards bought in the app.",["Gift card offers","Balance reminders"]],')
-swap('such as Credit Cards or Home Loan. Consent is asked for per line of business, so a customer can say yes to loan offers and no to card offers.',
-     'such as Digital Services or Online Games. Consent is asked for per line of business, so a customer can say yes to reward offers and no to game reminders.')
-swap('BRANDS[0].lobs.push("Gold Loan")', 'BRANDS[0].lobs.push("Gift Cards")')
+if not SBI:
+    i = af.index('var BRANDS=['); j = af.index('];', i) + 2
+    af = af[:i] + 'var BRANDS=[{name:"Future Tech",hdr:"FUTTEC",logo:["TFT","TECH","#c8102e"],lobs:["Digital Services","Offers & Rewards"]},{name:"FT Play",hdr:"FTPLAY",logo:["FT","PLAY","#0b4fb3"],lobs:["Online Games"]}];' + af[j:]
+    i = af.index('var TLOB_META={'); j = af.index('};', i) + 2
+    af = af[:i] + 'var TLOB_META={"Digital Services":["Future Tech",5],"Offers & Rewards":["Future Tech",4],"Online Games":["FT Play",3]};' + af[j:]
+    i = af.index('var TLOBS=['); j = af.index(']];', i) + 3
+    af = af[:i] + 'var TLOBS=[["Digital Services",38420],["Offers & Rewards",29870],["Online Games",20466]];' + af[j:]
+    i = af.index('var TPLS=['); j = af.index(']];', i) + 3
+    af = af[:i] + ('var TPLS=[["APP_REQ_DONE","Your Future Tech service request #48213 is complete. Open the app for details.","Digital Services","h"],'
+      '["APP_LOGIN_ALERT","New sign-in to your Future Tech account from Chrome on Windows. Not you? Reset your password in the app.","Digital Services","m"],'
+      '["SUB_RENEW_DUE","Your Future Tech Pro plan renews on the 5th. Manage it in the app.","Digital Services","m"],'
+      '["RWD_2X_WKND","Earn 2X reward points on every recharge this weekend with Future Tech.","Offers & Rewards","h"],'
+      '["RWD_REFER","Refer a friend and get Rs 100 in your Future Tech wallet when they sign up.","Offers & Rewards","m"],'
+      '["PLAY_QUIZ_SAT","The FT Play weekend quiz starts Saturday at 7 PM. Join from the app.","Online Games","h"],'
+      '["PLAY_STREAK","You are on a 5-day streak on FT Play. Play today to keep it going.","Online Games","m"]];') + af[j:]
+    swap('var PM_LOB={', 'var PM_LOB={"Digital Services":["Core app and account messaging. Service updates and security alerts keep consent opt-in steady.",["Service request updates","Account and security alerts"]],'
+      '"Offers & Rewards":["Wallet, recharge and referral offers. Reward-led messaging drives the most promotional opt-ins.",["Reward point offers","Referral bonuses"]],'
+      '"Online Games":["Casual and quiz games in FT Play. Tournament and streak reminders bring players back.",["Tournament reminders","Streak and level-up nudges"]],"Gift Cards":["Digital gift cards bought in the app.",["Gift card offers","Balance reminders"]],')
+    swap('such as Credit Cards or Home Loan. Consent is asked for per line of business, so a customer can say yes to loan offers and no to card offers.',
+         'such as Digital Services or Online Games. Consent is asked for per line of business, so a customer can say yes to reward offers and no to game reminders.')
+    swap('BRANDS[0].lobs.push("Gold Loan")', 'BRANDS[0].lobs.push("Gift Cards")')
+
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
+if SBI:
+    def ssw(a, b):
+        global score
+        assert score.count(a) >= 1, a[:60]
+        score = score.replace(a, b)
+    a = score.index("var TS={"); b = score.index("\nvar D=null;", a)
+    score = score[:a] + ("var TS={ent:'STATE BANK OF INDIA',pe:'1101400000000010001',dlt:'airtel.in',status:'Verified',base:100,"
+        "analysis:'Verified scheduled commercial bank. No blacklisted links, brand impersonation, risky director or PAN links, or flagged business activity found across your DLT headers, templates and consent traffic.',reasons:[]};") + score[b:]
+    # no dispute anywhere
+    ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute score</button>')", "''")
+    ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute this score</button>')", "''")
+    ssw("<h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class=\"tp-fs\">'+TS.reasons.map(",
+        "<h6>Findings</h6><span>None</span></div><div class=\"tp-fs\">'+(TS.reasons.length?'':'<div class=\"tp-none\">'+IC.check+'<span><b>No findings lowering your score</b>Every check passed: links, brand, directors, PAN and business activity.</span></div>')+TS.reasons.map(")
+    ssw("</style>", ".tp-none{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:13.5px;color:var(--s-muted)}.tp-none .i{width:34px;height:34px;padding:9px;box-sizing:border-box;border-radius:10px;background:#e5f6ee;color:#0f8a5f;flex:none}.tp-none b{display:block;font-size:14px;color:var(--s-ink)}.tp-q{border-left-color:#0f8a5f!important}</style>")
 css = score[score.index('<style id="tsCss">'):score.index('</style>') + 8]
 js = score[score.index('<script id="tsJs">') + len('<script id="tsJs">'):score.rindex('</script>')]
 h = af.index('</head>'); af = af[:h] + css + af[h:]
@@ -106,7 +126,7 @@ h = af.index('</head>'); af = af[:h] + css + af[h:]
 e = af.index('</script>', af.index('function say(')); k = af.rindex('})()', 0, e)
 af = af[:k] + '\n/* ===== enterprise trust score ===== */\n' + js + '\n' + af[k:]
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
-left = re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
+left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]
 open(OUT, 'w', encoding='utf-8').write(af)
 print(OUT, len(af))
