@@ -215,11 +215,13 @@
 .tsx4{margin:26px auto 0;text-align:center;color:#cfe0ff;text-shadow:0 2px 20px rgba(4,24,120,.45);animation:factIn .5s var(--ease-out) .15s both}
 .tsx4 small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b9d0ff}
 .tsx4 .n{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:6px;line-height:1}
-.tsx4 .n b{font-size:56px;font-weight:700;letter-spacing:-.04em;color:#e3edff}.tsx4 .n span{font-size:18px;color:#a9c3f5}
+.tsx4 .n b{font-size:56px;font-weight:700;letter-spacing:-.04em;color:#e3edff}.tsx4 .n span{font-size:18px;font-weight:600;color:#a9c3f5}
+.tsx4.crit .n b{color:#ff9f93}.tsx4.crit .n span{color:#ffb8ae}.tsx4.warn .n b{color:#ffc978}.tsx4.warn .n span{color:#ffd9a3}.tsx4.good .n b{color:#8eebc0}.tsx4.good .n span{color:#b5f2d6}
 .tsx4 .bar{width:220px;height:6px;margin:14px auto 0;border-radius:99px;background:rgba(190,212,255,.22);overflow:hidden}.tsx4 .bar i{display:block;height:100%;border-radius:99px;background:#bcd4ff}
 .tsx4.crit .bar i{background:#ffb3a8}.tsx4.warn .bar i{background:#ffd29a}.tsx4.good .bar i{background:#a7f0cc}
-.tsx4 .bd{display:inline-block;margin-top:12px;font-size:15px;font-weight:600;color:#e3edff}
-.tsx4.crit .bd{color:#ffc9c1}
+.tsx4 .bd{display:inline-flex;align-items:center;gap:7px;margin-top:14px;height:28px;padding:0 13px;border-radius:99px;font-size:13.5px;font-weight:650;text-shadow:none;background:#dbe7ff;color:#1e3a8a}
+.tsx4 .bd:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tsx4.crit .bd{background:#ffe1dc;color:#b42318}.tsx4.warn .bd{background:#ffeccf;color:#9a4f06}.tsx4.good .bd{background:#d9f6e8;color:#0b6b48}
 .tsx4 p{margin:6px auto 0;max-width:520px;font-size:14px;line-height:1.5;color:#b9d0ff}
 .tsx4 .acts{margin-top:18px}
 </style>
@@ -344,7 +346,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]'
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
-var _say=say;say=function(o,q){if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ex=tmp.innerHTML,k=ex.lastIndexOf('<div class="acts">');o.extra=k>=0?ex.slice(0,k)+teaser()+ex.slice(k):ex+teaser()}return _say.call(this,o,q)};
+var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ex=tmp.innerHTML,k=ex.lastIndexOf('<div class="acts">');o.extra=k>=0?ex.slice(0,k)+teaser()+ex.slice(k):ex+teaser()}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){then&&then()},1400)}
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
