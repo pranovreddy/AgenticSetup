@@ -100,6 +100,116 @@
 .tsx2 .a{display:flex;flex-direction:column;gap:8px}.tsx2 .a .btn{height:38px;justify-content:center;width:100%}.tsx2 .a .btn .i{width:15px;height:15px}
 .tsx2 .a small{font-size:11.5px;line-height:1.4;opacity:.72;text-align:center}
 @media (max-width:820px){.tsx2{grid-template-columns:1fr;justify-items:center;text-align:center}.tsx2 .t,.tsx2 .why{justify-content:center}.tsx2 .a{width:100%;max-width:280px}}
+
+/* ===== pop-ups, enhanced ===== */
+#tsSheet{width:min(720px,calc(100vw - 32px));background:#f6f8fc}
+#tsSheet.wide{width:min(760px,calc(100vw - 32px))}
+#tsSheet .sh-hd{background:#fff;padding:18px 24px 14px}#tsSheet .sh-hd small{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a96ad}#tsSheet .sh-hd h3{font-size:20px;margin-top:6px}
+#tsSheet .sh-bd{padding:18px 24px 22px}
+#tsSheet .sh-ft{background:#fff;padding:14px 24px}
+#tsSheet .sh-ft .ls{flex:1;min-width:0;font-size:13px;color:var(--s-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tsSheet .sh-ft>div:first-child{flex:1;min-width:0}#tsSheet .sh-ft .ls.ok{color:#0f8a5f;font-weight:600}
+.tp-hero{background:#fff;border:1px solid var(--s-line);border-radius:18px;padding:18px;box-shadow:0 10px 30px -22px rgba(15,27,61,.35)}
+.tp-hero.crit{background:linear-gradient(180deg,#fff7f6,#fff 60%)}.tp-hero.warn{background:linear-gradient(180deg,#fffaf2,#fff 60%)}
+.tp-ent{display:flex;align-items:center;gap:12px}.tp-ent .lg{width:48px;height:48px;border-radius:12px;border:1px solid var(--s-line);background:#fff;display:grid;place-items:center;flex:none}.tp-ent .lg img{width:36px;height:36px}
+.tp-ent .nm{flex:1;min-width:0}.tp-ent h4{margin:0;font-size:17px;font-weight:700;color:var(--s-ink)}.tp-ent .meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font-size:12.5px;color:var(--s-muted)}.tp-ent .meta b{color:var(--s-ink2);font-weight:600;font-variant-numeric:tabular-nums}.tp-ent .meta .lnk{color:var(--s-blue)}
+.tp-ent .ts-chip{margin:0;flex:none}
+.tp-sc{display:grid;grid-template-columns:184px minmax(0,1fr);gap:22px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--s-line2)}
+.tp-sc .gz{position:relative;width:184px;height:104px}.tp-sc .gz svg{width:184px;height:105px;display:block}
+.tp-sc .gz .n{position:absolute;left:0;right:0;bottom:0;text-align:center;line-height:1}.tp-sc .gz .n b{font-size:46px;font-weight:750;letter-spacing:-.03em}.tp-sc .gz .n span{font-size:14px;color:var(--s-muted);margin-left:2px}
+.tp-sc .lbl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--s-ink2)}
+.tp-band{display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:28px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:650}
+.tp-band.crit{background:#fdecea;color:#b42318}.tp-band.warn{background:#fff1dc;color:#b45309}.tp-band.mid{background:#eaf1ff;color:#1d4ed8}.tp-band.good{background:#e5f6ee;color:#0f8a5f}
+.tp-was{margin-left:8px;font-size:12.5px;color:var(--s-muted)}
+.tp-scale{position:relative;margin-top:16px;padding-bottom:18px}.tp-scale .bands{display:flex;gap:3px;height:8px}.tp-scale .bands i{display:block;border-radius:99px}
+.tp-scale .b1{flex:30;background:#f3b6ae}.tp-scale .b2{flex:20;background:#f8d29c}.tp-scale .b3{flex:20;background:#bcd2fb}.tp-scale .b4{flex:30;background:#a8e3c6}
+.tp-scale .mk{position:absolute;top:-4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid #0f1b3d;box-shadow:0 2px 6px rgba(15,27,61,.25)}
+.tp-scale .lb{position:relative;height:14px;margin-top:6px;font:500 11px Inter,sans-serif;color:#8a96ad}.tp-scale .lb span{position:absolute;transform:translateX(-50%)}.tp-scale .lb span:first-child{left:0;transform:none}.tp-scale .lb span:last-child{transform:none}
+.tp-tel{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef3ff;font-size:13px;line-height:1.5;color:#1e3a8a}
+.tp-tel .logos{display:flex;flex:none}.tp-tel .logos img{width:26px;height:26px;border-radius:50%;border:2px solid #eef3ff;background:#fff;margin-left:-8px}.tp-tel .logos img:first-child{margin-left:0}
+.tp-sec{margin-top:18px;background:#fff;border:1px solid var(--s-line);border-radius:16px;padding:16px 18px}
+.tp-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.tp-h h6{margin:0;font:700 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--s-ink2)}.tp-h span{font-size:12.5px;color:var(--s-muted)}.tp-h .mono{font:600 12px ui-monospace,Menlo,monospace;color:var(--s-blue)}
+.tp-stack{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden}.tp-stack i{display:block;background:#d9483b}.tp-stack i.rest{background:#22a06b;opacity:1!important}
+.tp-stk-l{display:flex;gap:16px;margin-top:8px;font-size:12.5px;color:var(--s-muted)}.tp-stk-l i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}.tp-stk-l .d{background:#d9483b}.tp-stk-l .s{background:#22a06b}
+.tp-q{margin:0;padding:12px 14px;border-left:3px solid #d9483b;background:#fbfcfe;border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.6;color:var(--s-ink)}.tp-q.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tp-fs{display:grid;gap:8px}
+.tp-f{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--s-line);transition:border-color .15s,box-shadow .15s}
+.tp-f:hover{border-color:#cfd9ea;box-shadow:0 6px 16px -12px rgba(15,27,61,.3)}
+.tp-f .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#fdecea;color:#b42318}.tp-f .ic .i{width:17px;height:17px}
+.tp-f .tt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tp-f b{font-size:14px;color:var(--s-ink)}.tp-f p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--s-ink2)}
+.tp-f .sg{display:inline-block;margin-top:7px;font:600 11px/1 Inter,sans-serif;color:var(--s-muted);background:#f3f6fb;padding:4px 8px;border-radius:6px}
+.tp-f .pt{font:700 12.5px/1 Inter,sans-serif;color:#b42318;background:#fdecea;padding:5px 8px;border-radius:8px}
+.tp-f .tg{font:600 11px/1 Inter,sans-serif;padding:4px 7px;border-radius:6px}.tp-f .tg.dsp{background:#fff4dc;color:#8a5a06}.tp-f .tg.won{background:#e5f6ee;color:#0f8a5f}
+.tp-f.dsp{border-color:#f3c77a;background:#fffbf2}.tp-f.won{background:#f6fbf8}.tp-f.won .ic{background:#e5f6ee;color:#0f8a5f}.tp-f.won .pt{background:#e5f6ee;color:#0f8a5f}.tp-f.won b,.tp-f.won p{opacity:.75}
+.tp-tl{display:grid}.tp-tl>div{display:grid;grid-template-columns:24px 1fr;gap:12px;padding-bottom:14px;position:relative;font-size:13px;line-height:1.5;color:var(--s-ink2)}
+.tp-tl>div:before{content:"";position:absolute;left:11px;top:24px;bottom:0;border-left:2px solid var(--s-line)}.tp-tl>div:last-child{padding-bottom:0}.tp-tl>div:last-child:before{display:none}
+.tp-tl i{width:24px;height:24px;border-radius:50%;border:2px solid #c9d3e5;background:#fff;display:grid;place-items:center;color:#fff}.tp-tl i .i{width:12px;height:12px;stroke-width:3}
+.tp-tl .dn i{background:#22a06b;border-color:#22a06b}.tp-tl .dn:before{border-color:#22a06b}.tp-tl .on i{border-color:#d97706;background:#fff4dc;box-shadow:0 0 0 4px rgba(217,119,6,.12)}
+.tp-tl b{display:block;color:var(--s-ink);font-size:14px}
+/* dispute steps */
+.tp-steps{display:flex;align-items:center;gap:10px;margin-bottom:14px}.tp-steps span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#8a96ad;white-space:nowrap}
+.tp-steps span i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #c9d3e5;background:#fff;font:700 11.5px Inter,sans-serif;font-style:normal}.tp-steps span i .i{width:12px;height:12px;stroke-width:3}
+.tp-steps span.on{color:var(--s-ink)}.tp-steps span.on i{border-color:var(--s-blue);color:var(--s-blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.tp-steps span.dn{color:var(--s-ink2)}.tp-steps span.dn i{background:var(--s-blue);border-color:var(--s-blue);color:#fff}
+.tp-steps b{flex:1;height:2px;border-radius:2px;background:#dde4f0}.tp-steps b.dn{background:var(--s-blue)}
+.tp-imp{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:#e9f7ef;border:1px solid #c4ead6;font-size:13.5px;color:#0b5c3d}.tp-imp .i{width:16px;height:16px;flex:none}
+.tp-imp b{font-size:15px}.tp-imp em{font-style:normal;font-size:12px;font-weight:600;margin-left:6px;padding:2px 8px;border-radius:99px;background:#fff}.tp-imp .pl{margin-left:auto;font:700 13px Inter,sans-serif;background:#0f8a5f;color:#fff;padding:4px 9px;border-radius:8px}
+.tp-imp.none{background:#eef3ff;border-color:#d3e0fb;color:#1e3a8a}
+.tp-q1{margin:18px 0 10px;font-size:15px;font-weight:650;color:var(--s-ink)}.tp-q1 small{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--s-muted)}.tp-q1 em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--s-muted);background:#eef1f6;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+.tp-pk{background:#fff;border:1.5px solid var(--s-line);border-radius:14px;margin-top:8px;transition:border-color .15s,box-shadow .15s}
+.tp-pk:hover{border-color:#cfd9ea}.tp-pk.on{border-color:var(--s-blue);box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.tp-pk .hd{display:grid;grid-template-columns:18px 34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.tp-pk .hd input{width:17px;height:17px;margin:0;accent-color:var(--s-blue)}
+.tp-pk .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fdecea;color:#b42318}.tp-pk .ic .i{width:16px;height:16px}
+.tp-pk .tx b{display:block;font-size:14px;color:var(--s-ink)}.tp-pk .tx small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--s-muted)}
+.tp-pk .pt{font:700 12.5px/1 Inter,sans-serif;color:#b42318;background:#fdecea;padding:5px 8px;border-radius:8px}.tp-pk.on .pt{color:#0f8a5f;background:#e5f6ee}
+.tp-pk .bd{display:none;padding:0 14px 14px 78px}.tp-pk.on .bd{display:block;animation:factIn .25s var(--ease-out)}
+.tp-pk .lbx{font:700 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a96ad;margin-bottom:8px}
+.tp-pk .ops{display:flex;flex-wrap:wrap;gap:8px}
+.tp-pk .op{position:relative;cursor:pointer}.tp-pk .op input{position:absolute;opacity:0;pointer-events:none}
+.tp-pk .op span{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:99px;border:1.5px solid #d3dbe8;background:#fff;font-size:13px;color:var(--s-ink2);transition:all .15s}
+.tp-pk .op:hover span{border-color:#9db8f5}.tp-pk .op input:checked+span{border-color:var(--s-blue);background:#eef3ff;color:#1d4ed8;font-weight:600}
+.tp-pk .op input:focus-visible+span{outline:2px solid #93b4f5;outline-offset:2px}
+.tp-pk .ev{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--s-muted)}.tp-pk .ev .i{width:14px;height:14px;flex:none;margin-top:2px;color:var(--s-blue)}.tp-pk .ev b{color:var(--s-ink2)}
+.tp-ta{background:#fff;border:1.5px solid var(--s-line2);border-radius:14px;overflow:hidden}.tp-ta:focus-within{border-color:var(--s-blue);box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.tp-ta textarea{display:block;width:100%;box-sizing:border-box;min-height:140px;padding:13px 14px;border:0;outline:0;resize:vertical;font:14px/1.55 Inter,sans-serif;color:var(--s-ink)}
+.tp-ta .cnt{padding:6px 12px;text-align:right;font-size:12px;color:var(--s-muted);border-top:1px solid var(--s-line);background:#fafbfd}
+.tp-drop{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px dashed #b9c8e2;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.tp-drop:hover,.tp-drop.over{border-color:var(--s-blue);background:#f5f8ff}.tp-drop .ic{width:42px;height:42px;border-radius:12px;background:#eef3ff;color:var(--s-blue);display:grid;place-items:center;flex:none}.tp-drop .ic .i{width:20px;height:20px}
+.tp-drop b{display:block;font-size:14px;color:var(--s-ink);font-weight:600}.tp-drop u{color:var(--s-blue);text-decoration:none}.tp-drop small{display:block;margin-top:2px;font-size:12.5px;color:var(--s-muted)}
+.tp-files{display:grid;gap:8px;margin-top:10px}
+.tp-file{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fff;border:1px solid var(--s-line);border-radius:12px}
+.tp-file .ext{width:38px;height:38px;border-radius:9px;background:#fdecea;color:#b42318;display:grid;place-items:center;font:700 10.5px Inter,sans-serif;flex:none}
+.tp-file .nm{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--s-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-file .nm small{display:block;font-weight:400;font-size:12px;color:#0f8a5f}
+.tp-file button{border:0;background:#f3f6fb;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--s-muted);cursor:pointer}.tp-file button .i{width:13px;height:13px}
+.tp-ct{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--s-line);border-radius:12px}.tp-ct .av{width:36px;height:36px;border-radius:50%;background:#3b5ce0;color:#fff;display:grid;place-items:center;font:700 12.5px Inter,sans-serif}.tp-ct b{display:block;font-size:14px;color:var(--s-ink)}.tp-ct small{font-size:12.5px;color:var(--s-muted)}
+.tp-rv{display:grid;gap:8px}.tp-rv .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;background:#fff;border:1px solid var(--s-line);border-radius:12px}
+.tp-rv .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fdecea;color:#b42318}.tp-rv .ic .i{width:16px;height:16px}
+.tp-rv b{display:block;font-size:14px;color:var(--s-ink)}.tp-rv small{display:block;margin-top:2px;font-size:12.5px;color:var(--s-ink2)}
+.tp-rv .pt{font:700 12.5px/1 Inter,sans-serif;color:#0f8a5f;background:#e5f6ee;padding:5px 8px;border-radius:8px}
+.tp-rv2{margin-top:10px;padding:14px;background:#fff;border:1px solid var(--s-line);border-radius:12px}.tp-rv2 .h{display:flex;justify-content:space-between;align-items:center;font:700 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a96ad;margin:4px 0 8px}
+.tp-rv2 p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--s-ink)}.tp-rv2 p.mu{color:var(--s-muted)}.tp-rv2 .fl{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--s-ink);padding:4px 0}.tp-rv2 .fl .i{width:15px;height:15px;color:var(--s-blue)}.tp-rv2 .fl small{margin-left:auto;color:var(--s-muted)}
+.lk{border:0;background:none;padding:0;font:600 13px Inter,sans-serif;color:var(--s-blue);cursor:pointer;letter-spacing:0;text-transform:none}
+.tp-att{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;background:#fff;border:1px solid var(--s-line);border-radius:12px;font-size:13.5px;line-height:1.5;color:var(--s-ink2);cursor:pointer}.tp-att input{width:17px;height:17px;margin-top:2px;accent-color:var(--s-blue);flex:none}
+.tp-done{text-align:center;padding:18px 8px 6px}.tp-done .tsok{width:68px;height:68px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:#22a06b;color:#fff;box-shadow:0 0 0 8px #e5f6ee;animation:popIn .4s var(--ease-out)}.tp-done .tsok .i{width:30px;height:30px;stroke-width:2.8}
+.tp-done h3{margin:0;font-size:22px;color:var(--s-ink)}.tp-done p{margin:8px auto 0;max-width:460px;font-size:14.5px;line-height:1.55;color:var(--s-ink2)}
+@media (max-width:640px){.tp-sc{grid-template-columns:1fr;justify-items:center}.tp-pk .bd{padding-left:14px}}
+
+/* compact trust score on the blue field: the score first, the actions right next to it */
+.tsx3{display:flex;align-items:center;gap:18px;width:fit-content;max-width:92vw;margin:24px auto 0;padding:12px 14px 12px 12px;border-radius:999px;text-align:left;text-shadow:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px -24px rgba(2,14,80,.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:factIn .5s var(--ease-out) .15s both}
+.tsx3 .sc{position:relative;width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 24px -12px rgba(2,14,80,.6)}
+.tsx3 .sc .g{position:absolute;left:8px;right:8px;top:14px}.tsx3 .sc .g svg{width:80px;height:46px;display:block}
+.tsx3 .sc .g path:first-child{stroke:#eef1f6}
+.tsx3 .n{position:relative;margin-top:22px;line-height:1;text-align:center}.tsx3 .n b{font-size:32px;font-weight:750;letter-spacing:-.03em;color:#0f1b3d}.tsx3 .n span{display:block;font-size:11px;color:#8a96ad;margin-top:2px}
+.tsx3.crit .n b{color:#c0352a}.tsx3.warn .n b{color:#c2610c}.tsx3.good .n b{color:#0f8a5f}
+.tsx3 .c{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.tsx3 .c small{font-size:12.5px;opacity:.8}
+.tsx3 .bd{font-size:15px;font-weight:700;letter-spacing:-.01em;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.18)}
+.tsx3.crit .bd{background:#ffe1dc;color:#a3261a}.tsx3.warn .bd{background:#ffeccf;color:#8a4b06}.tsx3.good .bd{background:#d9f6e8;color:#0b6b48}
+.tsx3 .s{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;opacity:.85;white-space:nowrap}.tsx3 .s .i{width:13px;height:13px}.tsx3 .s.dsp{opacity:1;color:#ffd27a;font-weight:600}.tsx3 .s.ok2{opacity:1;color:#9ff0c8;font-weight:600}
+.tsx3 .a{display:flex;gap:8px;margin-left:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.22)}.tsx3 .a .btn{height:40px;border-radius:999px;padding:0 18px}
+@media (max-width:760px){.tsx3{flex-wrap:wrap;justify-content:center;border-radius:24px}.tsx3 .a{margin:0;padding:0;border:0}}
 </style>
 <script id="tsJs">
 (function(){
@@ -136,65 +246,91 @@ var TIP='A score from 0 to 100, where higher is better. It comes from identity c
 /* the strip on the blue field under "KYC details approved" */
 function gauge(v){var r=46,L=Math.PI*r,c=v<30?'#ff9b8f':v<50?'#ffc36b':v<70?'#9cc2ff':'#7ee2b0';
   return '<svg viewBox="0 0 112 64" aria-hidden="true"><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10" stroke-linecap="round"/><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="'+c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(L*Math.max(.03,v/100)).toFixed(1)+' '+L.toFixed(1)+'"/></svg>'}
-function teaser(){var v=score(),b=band(v),left=TS.reasons.filter(function(r){return !(D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0)});
-  var tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
-  var chips=left.slice(0,2).map(function(r){return '<span class="rc">'+IC[r.ic]+r.t.replace(/ in your DLT templates| a critical-risk enterprise/,'')+'</span>'}).join('')+(left.length>2?'<span class="rc more">+'+(left.length-2)+' more</span>':'');
-  var st=D&&D.st==='review'?'<span class="tsx-st dsp">'+IC.alert+'Dispute '+D.id+' under review · decision in about 5 working days</span>':D&&D.st==='resolved'?'<span class="tsx-st ok2">'+IC.check+'Dispute upheld · score revised from '+TS.base+' to '+v+'</span>':'<span class="tsx-st">'+IC.eye+'Airtel, Jio, Vi and BSNL see this score and its analysis</span>';
-  return '<div class="tsx2 '+tone+'" id="tsx"><div class="g">'+gauge(v)+'<div class="n"><b>'+v+'</b><span>/ 100</span></div></div>'+
-    '<div class="c"><div class="t">Enterprise trust score<span class="bd">'+b[0]+'</span></div>'+
-    (left.length?'<div class="why"><small>What lowered it</small>'+chips+'</div>':'<div class="why"><small>No findings lower your score</small></div>')+st+'</div>'+
-    '<div class="a"><button class="btn" data-ts="open">'+IC.eye+'View analysis</button>'+(D?'':'<button class="btn ghost" data-ts="dispute">Dispute score</button><small>Think this is wrong? Disputes are reviewed in about 5 working days.</small>')+'</div></div>'}
+function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
+  var st=D&&D.st==='review'?'<span class="s dsp">'+IC.alert+'Dispute '+D.id+' under review</span>':D&&D.st==='resolved'?'<span class="s ok2">'+IC.check+'Revised from '+TS.base+' after your dispute</span>':'<span class="s">'+IC.eye+'Seen by Airtel, Jio, Vi and BSNL</span>';
+  return '<div class="tsx3 '+tone+'" id="tsx"><div class="sc"><div class="g">'+gauge(v)+'</div><div class="n"><b>'+v+'</b><span>/100</span></div></div>'+
+    '<div class="c"><small>Enterprise trust score</small><span class="bd">'+b[0]+'</span>'+st+'</div>'+
+    '<div class="a"><button class="btn" data-ts="open">View analysis</button>'+(D?'':'<button class="btn ghost" data-ts="dispute">Dispute</button>')+'</div></div>'}
 /* side panel */
 var sh,scr;
 function ensure(){if(sh)return;scr=document.createElement('div');scr.className='scrim';scr.id='tsScrim';sh=document.createElement('aside');sh.className='sheet tspop';sh.id='tsSheet';sh.setAttribute('aria-modal','true');sh.setAttribute('aria-hidden','true');sh.setAttribute('role','dialog');
   sh.innerHTML='<div class="sh-hd"><div><small id="tsKick">Reputation score</small><h3 id="tsTitle">Enterprise trust score</h3></div><button class="sh-x" data-ts="close" aria-label="Close">'+IC.x+'</button></div><div class="sh-bd" id="tsBody"></div><div class="sh-ft" id="tsFoot"></div>';
   document.body.appendChild(scr);document.body.appendChild(sh);scr.addEventListener('click',close)}
-function open(view){ensure();V.view=view||'score';if(V.view==='form'&&!V.form)V.form={sel:{},why:'',files:[],att:false};render();$b().scrollTop=0;sh.classList.add('on');sh.setAttribute('aria-hidden','false');scr.classList.add('on')}
+function open(view,step){ensure();V.view=view||'score';if(V.view==='form'){if(!V.form)V.form={sel:{},why:'',files:[],att:false,step:1};if(step)V.form.step=step}render();$b().scrollTop=0;sh.classList.toggle('wide',V.view==='form');sh.classList.add('on');sh.setAttribute('aria-hidden','false');scr.classList.add('on')}
 function close(){if(!sh)return;sh.classList.remove('on');sh.setAttribute('aria-hidden','true');scr.classList.remove('on')}
 var $b=function(){return document.getElementById('tsBody')};
+var R=function(k){return TS.reasons.filter(function(r){return r.k===k})[0]};
+var TEL=['Airtel','Jio','Vi','BSNL'],tl=function(n){try{return telcoLogo(n)}catch(e){return ''}};
+function bigGauge(v,col){var r=70,L=Math.PI*r;return '<svg viewBox="0 0 168 96" aria-hidden="true"><path d="M14 88a70 70 0 0 1 140 0" fill="none" stroke="#e8edf6" stroke-width="14" stroke-linecap="round"/><path d="M14 88a70 70 0 0 1 140 0" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(L*Math.max(.02,v/100)).toFixed(1)+' '+L.toFixed(1)+'"/></svg>'}
+function scale(v){return '<div class="tp-scale"><div class="bands"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div><span class="mk" style="left:'+Math.min(98,Math.max(2,v))+'%"></span><div class="lb"><span>0</span><span style="left:30%">30</span><span style="left:50%">50</span><span style="left:70%">70</span><span style="right:0;left:auto">100</span></div></div>'}
+function gain(sel){var g=0;Object.keys(sel).forEach(function(k){g+=R(k).pts});return g}
+/* ---------- score pop-up ---------- */
+function scoreView(){var v=score(),bd=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good',left=TS.reasons.filter(function(r){return !(D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0)}),ded=100-v;
+  var h='<div class="tp-hero '+tone+'"><div class="tp-ent"><span class="lg"><img src="'+TFT_LOGO+'" alt=""></span><div class="nm"><h4>'+TS.ent+'</h4><div class="meta"><span>PE ID <b>'+TS.pe+'</b></span><span>DLT <b class="lnk">'+TS.dlt+'</b></span></div></div>'+chip()+'</div>'+
+    '<div class="tp-sc"><div class="gz">'+bigGauge(v,bd[1])+'<div class="n"><b style="color:'+bd[1]+'">'+v+'</b><span>/ 100</span></div></div>'+
+    '<div class="sx"><div class="lbl">Enterprise trust score <span class="ts-info" data-tip="'+esc(TIP)+'">i</span></div><span class="tp-band '+tone+'">'+bd[0]+'</span>'+(D&&D.st==='resolved'?'<span class="tp-was">was '+TS.base+' before your dispute</span>':'')+scale(v)+'</div></div>'+
+    '<div class="tp-tel"><span class="logos">'+TEL.map(tl).join('')+'</span><span><b>Shown to telecom operators.</b> Airtel, Jio, Vi and BSNL see this score and the analysis below when they review your headers, templates and consent traffic.</span></div></div>';
+  h+='<div class="tp-sec"><div class="tp-h"><h6>How your score adds up</h6><span>Starts at 100 · '+(ded?'−'+ded+' from '+left.length+' finding'+(left.length>1?'s':''):'no deductions')+'</span></div><div class="tp-stack">'+left.map(function(r,i){return '<i style="flex:'+r.pts+';opacity:'+(1-i*.13)+'" title="'+esc(r.t)+' −'+r.pts+'"></i>'}).join('')+'<i class="rest" style="flex:'+v+'" title="Your score: '+v+'"></i></div><div class="tp-stk-l"><span><i class="d"></i>Deducted '+ded+'</span><span><i class="s"></i>Your score '+v+'</span></div></div>';
+  h+='<div class="tp-sec"><div class="tp-h"><h6>Analysis</h6><span>Same text the operators see</span></div><blockquote class="tp-q'+(V.more?'':' clamp')+'">'+esc(TS.analysis)+'</blockquote>'+(TS.analysis.length>160?'<button class="ts-more" data-ts="more">'+(V.more?'Show less':'Read more')+'</button>':'')+'</div>';
+  h+='<div class="tp-sec"><div class="tp-h"><h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class="tp-fs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&(r.k in D.sel);
+    return '<div class="tp-f'+(ok?' won':ds?' dsp':'')+'"><span class="ic">'+(ok?IC.check:IC[r.ic])+'</span><div class="tx"><div class="tt"><b>'+r.t+'</b>'+(ds?'<span class="tg dsp">Disputed</span>':ok?'<span class="tg won">Removed</span>':'')+'</div><p>'+r.d+'</p><span class="sg">'+r.sig+'</span></div><span class="pt">'+(ok?'+':'−')+r.pts+'</span></div>'}).join('')+'</div></div>';
+  if(D)h+='<div class="tp-sec"><div class="tp-h"><h6>Your dispute</h6><span class="mono">'+D.id+'</span></div>'+timeline()+'</div>';
+  return h}
+function timeline(){var rv=D.st==='review',rs=D.st==='resolved';
+  return '<div class="tp-tl"><div class="dn"><i>'+IC.check+'</i><span><b>Submitted</b>'+D.at+' by Ravi Menon · '+Object.keys(D.sel).length+' finding'+(Object.keys(D.sel).length>1?'s':'')+' · '+D.files.length+' document'+(D.files.length===1?'':'s')+'</span></div>'+
+    '<div class="'+(rv?'on':'dn')+'"><i>'+(rv?'':IC.check)+'</i><span><b>Under review</b>A reviewer checks your evidence against the sources. Operators see your score marked as disputed.</span></div>'+
+    '<div class="'+(rs?'dn':'')+'"><i>'+(rs?IC.check:'')+'</i><span><b>Decision</b>'+(rs?'Upheld for '+D.upheld.length+' finding'+(D.upheld.length>1?'s':'')+'. Score revised from '+TS.base+' to '+score()+'.':'Usually within 5 working days. We email ravi.menon@thefuturetech.in.')+'</span></div></div>'}
+/* ---------- dispute pop-up: three steps ---------- */
+var STEPN2=['Findings','Explain','Review'];
+function steps(n){return '<div class="tp-steps">'+STEPN2.map(function(s,i){var c=i+1<n?'dn':i+1===n?'on':'';return (i?'<b class="'+(i<n?'dn':'')+'"></b>':'')+'<span class="'+c+'"><i>'+(i+1<n?IC.check:(i+1))+'</i>'+s+'</span>'}).join('')+'</div>'}
+function impact(){var F2=V.form,g=gain(F2.sel),v=score();if(!g)return '<div class="tp-imp none">'+IC.eye+'<span>Pick the findings you think are wrong. We’ll show how much your score could change.</span></div>';
+  var to=Math.min(100,v+g),b2=band(to);return '<div class="tp-imp">'+IC.check+'<span>If upheld, your score could rise from <b>'+v+'</b> to <b>'+to+'</b> <em>'+b2[0]+'</em></span><span class="pl">+'+g+'</span></div>'}
+function formView(){var F2=V.form,n=F2.step,h=steps(n)+impact();
+  if(n===1){h+='<div class="tp-q1">Which findings are wrong?<small>Pick one or more, then choose what’s wrong with each.</small></div>'+TS.reasons.map(function(r){var on=r.k in F2.sel;
+      return '<div class="tp-pk'+(on?' on':'')+'"><label class="hd"><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span class="ic">'+IC[r.ic]+'</span><span class="tx"><b>'+r.t+'</b><small>'+r.d+'</small></span><span class="pt">−'+r.pts+'</span></label>'+
+        '<div class="bd"><div class="lbx">What’s wrong?</div><div class="ops">'+r.opts.map(function(o,i){return '<label class="op"><input type="radio" name="tso_'+r.k+'" data-tso="'+r.k+'" value="'+i+'"'+(F2.sel[r.k]===i?' checked':'')+'><span>'+o+'</span></label>'}).join('')+'</div><div class="ev">'+IC.file+'<span><b>Helps your case:</b> '+r.ev+'</span></div></div></div>'}).join('')}
+  else if(n===2){h+='<div class="tp-q1">Explain why the score is wrong<small>The reviewer reads this with your documents. Be specific: dates, names, filing numbers.</small></div>'+
+      '<div class="tp-ta"><textarea id="tsWhy" maxlength="1000" placeholder="For example: Amit Verma resigned as director of Money Grow on 12 March 2026. The DIR-12 filing is attached.">'+esc(F2.why)+'</textarea><div class="cnt"><span id="tsCnt">'+F2.why.length+'</span> / 1000</div></div>'+
+      '<div class="tp-q1">Supporting documents <em>Optional</em><small>Up to 5 files · PDF, JPG, PNG or ZIP · 10 MB each</small></div>'+
+      '<div class="tp-drop" id="tsDrop" tabindex="0" role="button"><span class="ic">'+IC.up+'</span><span><b>Drop files here, or <u>browse</u></b><small>For example: '+Object.keys(F2.sel).map(function(k){return R(k).ev.split(',')[0].toLowerCase()}).slice(0,2).join('; ')+'</small></span></div><input type="file" id="tsFile" multiple accept=".pdf,.jpg,.jpeg,.png,.zip" hidden><div id="tsFErr"></div><div class="tp-files" id="tsFiles">'+files()+'</div>'+
+      '<div class="tp-q1">Contact for this dispute</div><div class="tp-ct"><span class="av">RM</span><span><b>Ravi Menon</b><small>Director, Regulatory Affairs · ravi.menon@thefuturetech.in</small></span></div>'}
+  else {h+='<div class="tp-q1">Check and submit</div><div class="tp-rv">'+Object.keys(F2.sel).map(function(k){var r=R(k);return '<div class="row"><span class="ic">'+IC[r.ic]+'</span><span><b>'+r.t+'</b><small>'+r.opts[F2.sel[k]]+'</small></span><span class="pt">+'+r.pts+'</span><button class="lk" data-ts="go1">Edit</button></div>'}).join('')+'</div>'+
+      '<div class="tp-rv2"><div class="h"><span>Your explanation</span><button class="lk" data-ts="go2">Edit</button></div><p>'+esc(F2.why)+'</p><div class="h"><span>Documents</span><button class="lk" data-ts="go2">Edit</button></div>'+(F2.files.length?F2.files.map(function(x){return '<div class="fl">'+IC.file+esc(x.name)+'<small>'+(x.size/1048576).toFixed(1)+' MB</small></div>'}).join(''):'<p class="mu">No documents attached</p>')+'</div>'+
+      '<label class="tp-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm the information and documents in this dispute are accurate. False statements may lead to the account being blocked.</span></label>'}
+  return h}
+function files(){return (V.form.files||[]).map(function(x,i){var ext=(x.name.split('.').pop()||'').toUpperCase();return '<div class="tp-file"><span class="ext">'+ext+'</span><span class="nm">'+esc(x.name)+'<small>'+(x.size/1048576).toFixed(1)+' MB · ready</small></span><button data-tsrm="'+i+'" aria-label="Remove '+esc(x.name)+'">'+IC.x+'</button></div>'}).join('')}
+function valid(){var F2=V.form,ks=Object.keys(F2.sel);
+  if(F2.step===1){if(!ks.length)return 'Pick at least one finding.';if(ks.some(function(k){return F2.sel[k]==null}))return 'Choose what’s wrong with each finding you picked.';return ''}
+  if(F2.step===2){if(F2.why.trim().length<20)return 'Add an explanation of at least 20 characters.';return ''}
+  if(!F2.att)return 'Confirm the information is accurate to submit.';return ''}
+function foot(){var F2=V.form,m=valid(),n=F2.step;
+  document.getElementById('tsFoot').innerHTML='<div class="ls'+(m?'':' ok')+'">'+(m||(n<3?'Looks good':'Ready to submit'))+'</div><div style="display:flex;gap:10px">'+(n>1?'<button class="btn ghost" data-ts="prev">'+IC.back+'Back</button>':'<button class="btn ghost" data-ts="open">Cancel</button>')+(n<3?'<button class="btn" data-ts="next"'+(m?' disabled':'')+'>Continue</button>':'<button class="btn" data-ts="submit"'+(m?' disabled':'')+'>Submit dispute</button>')+'</div>'}
+function doneView(){return '<div class="tp-done"><div class="tsok">'+IC.check+'</div><h3>Your dispute is submitted</h3><p>Operators now see your score marked as disputed. A reviewer checks your evidence, usually within 5 working days.</p><span class="ts-id">Dispute ID · '+D.id+'</span></div>'+
+  '<div class="tp-sec"><div class="tp-h"><h6>What happens next</h6></div>'+timeline()+'</div>'+
+  '<div class="tp-sec"><div class="tp-h"><h6>What you disputed</h6><span>could add +'+gain(D.sel)+'</span></div><div class="tp-rv">'+Object.keys(D.sel).map(function(k){var r=R(k);return '<div class="row"><span class="ic">'+IC[r.ic]+'</span><span><b>'+r.t+'</b><small>'+r.opts[D.sel[k]]+'</small></span><span class="pt">+'+r.pts+'</span></div>'}).join('')+'</div></div>'}
 function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getElementById('tsTitle'),k=document.getElementById('tsKick');
-  if(V.view==='score'){var v=score(),bd=band(v);k.textContent='Reputation score · shown to telecom operators';t.textContent='Enterprise trust score';
-    var h='<div class="ts-ent"><span class="lg"><img src="'+TFT_LOGO+'" alt=""></span><div><h4>'+TS.ent+'</h4><div class="sb">Enterprise</div>'+chip()+'</div></div>'+
-      '<dl class="ts-kv"><dt>PE ID</dt><dd>'+TS.pe+'</dd><dt>Registered DLT</dt><dd class="lnk">'+TS.dlt+'</dd></dl>'+
-      '<div class="ts-met"><div class="hd"><span class="k">Enterprise trust score <span class="ts-info" data-tip="'+esc(TIP)+'">i</span></span><span class="v" style="color:'+bd[1]+'">'+v+'<small> / 100</small></span></div><div class="bar"><i style="width:'+Math.max(2,v)+'%;background:'+bd[1]+'"></i></div><span class="nt">'+bd[0]+(D&&D.st==='resolved'?' · was '+TS.base+' before your dispute':'')+'</span>'+
-      '<div class="ts-tel">'+IC.eye+'<span>Airtel, Jio, Vi and BSNL see this score and the analysis below when they review your headers, templates and consent traffic. You see exactly what they see.</span></div></div>'+
-      '<div class="ts-sec"><h6>Analysis</h6><p class="'+(V.more?'':'clamp')+'">'+esc(TS.analysis)+'</p><button class="ts-more" data-ts="more">'+(V.more?'Show less':'Read more')+'</button></div>'+
-      '<div class="ts-sec"><h6>What lowered your score</h6><div class="ts-rs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&D.sel[r.k];
-        return '<div class="ts-r'+(ok?' won':ds?' dsp':'')+'"><span class="ic">'+(ok?IC.check:IC[r.ic])+'</span><div><b>'+r.t+'</b><p>'+r.d+'</p><span class="sg">'+r.sig+(ok?' · removed after your dispute':ds?' · disputed':'')+'</span></div><span class="pt">−'+r.pts+'</span></div>'}).join('')+'</div></div>';
-    if(D)h+='<div class="ts-sec"><h6>Your dispute · '+D.id+'</h6><div class="ts-tl"><div class="dn"><i></i><span><b>Submitted</b>'+D.at+' by Ravi Menon · '+Object.keys(D.sel).length+' findings · '+D.files.length+' file'+(D.files.length===1?'':'s')+'</span></div><div class="'+(D.st==='review'?'on':'dn')+'"><i></i><span><b>Under review</b>A reviewer checks your evidence against the sources. Telecom operators see that the score is disputed.</span></div><div class="'+(D.st==='resolved'?'dn':'')+'"><i></i><span><b>Decision</b>'+(D.st==='resolved'?'Upheld for '+D.upheld.length+' finding'+(D.upheld.length>1?'s':'')+'. Score revised from '+TS.base+' to '+score()+'. The other findings stay.':'Usually within 5 working days. We email you the outcome.')+'</span></div></div></div>';
-    b.innerHTML=h;f.innerHTML='<div class="ls">Last updated after KYC approval</div><div style="display:flex;gap:10px">'+(D?'<button class="btn ghost" data-ts="close">Close</button>':'<button class="btn ghost" data-ts="close">Close</button><button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
-  if(V.view==='form'){var F2=V.form;k.textContent='Enterprise trust score · '+score()+' / 100';t.textContent='Dispute your trust score';
-    var h2='<p class="ts-lead">Tell us which findings are wrong and why. A reviewer checks your evidence against the sources, and the score is updated if your dispute is upheld. Telecom operators see that the score is disputed while it is reviewed.</p>'+
-      '<div class="ts-q">Which findings are you disputing?<small>Pick one or more, then say what is wrong with each.</small></div>'+
-      TS.reasons.map(function(r){var on=r.k in F2.sel;return '<div class="ts-pick'+(on?' on':'')+'"><label><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span><b>'+r.t+'</b><small>'+r.d+'</small></span><em>−'+r.pts+'</em></label><div class="bd">'+
-        r.opts.map(function(o,i){return '<label class="opt"><input type="radio" name="tso_'+r.k+'" data-tso="'+r.k+'" value="'+i+'"'+(F2.sel[r.k]===i?' checked':'')+'>'+o+'</label>'}).join('')+'<div class="ev"><b>Helpful evidence:</b> '+r.ev+'</div></div></div>'}).join('')+
-      '<div class="ts-q">Explain why the score is wrong<small>What the reviewer should know. They see this with your evidence.</small></div><textarea class="ts-ta" id="tsWhy" maxlength="1000" placeholder="For example: Amit Verma resigned from Money Grow on 12 March 2026. The DIR-12 filing is attached.">'+esc(F2.why)+'</textarea><div class="ts-cnt"><span id="tsCnt">'+F2.why.length+'</span> / 1000</div>'+
-      '<div class="ts-q">Supporting documents <span style="font-weight:400;color:var(--s-muted)">(optional)</span><small>Up to 5 files · PDF, JPG, PNG or ZIP · 10 MB each</small></div><div class="ts-drop" id="tsDrop" tabindex="0" role="button">'+IC.up+'<span>Drop files here, or <u>browse</u></span><small>For example, a resignation filing, trademark certificate or template export</small></div><input type="file" id="tsFile" multiple accept=".pdf,.jpg,.jpeg,.png,.zip" hidden><div id="tsFErr"></div><div class="ts-files" id="tsFiles">'+files()+'</div>'+
-      '<div class="ts-q">Contact for this dispute</div><div class="ts-ct"><label>Name<input class="ts-in" value="Ravi Menon" readonly></label><label>Work email<input class="ts-in" value="ravi.menon@thefuturetech.in" readonly></label></div>'+
-      '<label class="ts-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm the information and documents in this dispute are accurate. False statements may lead to the account being blocked.</span></label>';
-    b.innerHTML=h2;foot();bindForm();return}
-  if(V.view==='done'){k.textContent='Enterprise trust score';t.textContent='Dispute submitted';
-    b.innerHTML='<div class="ts-done"><div class="tsok">'+IC.check+'</div><h3>Your dispute is submitted</h3><p>A reviewer checks your evidence, usually within 5 working days. Until then, telecom operators see your score marked as disputed. We’ll email ravi.menon@thefuturetech.in with the decision.</p><span class="ts-id">Dispute ID: '+D.id+'</span>'+
-      '<div class="ts-sum"><h6>What you disputed</h6><ul>'+Object.keys(D.sel).map(function(kk){var r=TS.reasons.filter(function(x){return x.k===kk})[0];return '<li><b>'+r.t+'</b>: '+r.opts[D.sel[kk]]+'</li>'}).join('')+'</ul>'+(D.files.length?'<h6 style="margin-top:12px">Documents</h6><ul>'+D.files.map(function(x){return '<li>'+esc(x.name)+'</li>'}).join('')+'</ul>':'')+'</div></div>';
-    f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">View score</button><button class="btn" data-ts="close">Done</button></div>'}}
-function files(){return (V.form.files||[]).map(function(x,i){return '<div class="ts-file">'+IC.file+'<span>'+esc(x.name)+'</span><small>'+(x.size/1048576).toFixed(1)+' MB</small><button data-tsrm="'+i+'" aria-label="Remove '+esc(x.name)+'">'+IC.x+'</button></div>'}).join('')}
-function valid(){var F2=V.form,ks=Object.keys(F2.sel);if(!ks.length)return 'Pick at least one finding to dispute.';if(ks.some(function(k){return F2.sel[k]==null}))return 'Say what is wrong with each finding you picked.';if(F2.why.trim().length<20)return 'Explain why the score is wrong (at least 20 characters).';if(!F2.att)return 'Confirm the information is accurate.';return ''}
-function foot(){var m=valid();document.getElementById('tsFoot').innerHTML='<div class="ls">'+(m||'Ready to submit')+'</div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">'+IC.back+'Back</button><button class="btn" data-ts="submit"'+(m?' disabled':'')+'>Submit dispute</button></div>'}
+  if(V.view==='score'){k.textContent='Reputation score';t.textContent='Enterprise trust score';b.innerHTML=scoreView();
+    f.innerHTML='<div class="ls">Updated after KYC approval</div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="close">Close</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
+  if(V.view==='form'){k.textContent='Step '+V.form.step+' of 3';t.textContent='Dispute your trust score';b.innerHTML=formView();foot();bindForm();return}
+  k.textContent='Dispute '+D.id;t.textContent='Dispute submitted';b.innerHTML=doneView();
+  f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">View score</button><button class="btn" data-ts="close">Done</button></div>'}
 function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
   document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
 function bindForm(){var F2=V.form,b=$b();
-  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked)F2.sel[k]=null;else delete F2.sel[k];var c=t.closest('.ts-pick');c.classList.toggle('on',t.checked);foot()}
-    else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;foot()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
-  var w=document.getElementById('tsWhy');w.oninput=function(){F2.why=w.value;document.getElementById('tsCnt').textContent=w.value.length;foot()};
-  var dz=document.getElementById('tsDrop'),fi=document.getElementById('tsFile');dz.onclick=function(){fi.click()};dz.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
-  dz.ondragover=function(e){e.preventDefault();dz.classList.add('over')};dz.ondragleave=function(){dz.classList.remove('over')};dz.ondrop=function(e){e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)};
+  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked)F2.sel[k]=null;else delete F2.sel[k];t.closest('.tp-pk').classList.toggle('on',t.checked);upd()}
+    else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;upd()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
+  function upd(){var im=b.querySelector('.tp-imp');if(im){var tmp=document.createElement('div');tmp.innerHTML=impact();im.replaceWith(tmp.firstChild)}foot()}
+  var w=document.getElementById('tsWhy');if(w)w.oninput=function(){F2.why=w.value;document.getElementById('tsCnt').textContent=w.value.length;foot()};
+  var dz=document.getElementById('tsDrop'),fi=document.getElementById('tsFile');if(dz){dz.onclick=function(){fi.click()};dz.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+  dz.ondragover=function(e){e.preventDefault();dz.classList.add('over')};dz.ondragleave=function(){dz.classList.remove('over')};dz.ondrop=function(e){e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)}}
   b.onclick=function(e){var r=e.target.closest('[data-tsrm]');if(r){F2.files.splice(+r.dataset.tsrm,1);document.getElementById('tsFiles').innerHTML=files()}}}
 function submit(btn){btn.disabled=true;btn.innerHTML='<span class="ts-spin"></span>Submitting…';setTimeout(function(){var F2=V.form,d=new Date();
   D={id:'DSP-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*8999)),at:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),sel:F2.sel,why:F2.why,files:F2.files.slice(),st:'review',upheld:[]};
-  V.form=null;V.view='done';render();refresh();toast('Dispute '+D.id+' submitted. Telecom operators now see your score as disputed.')},1100)}
+  V.form=null;V.view='done';sh.classList.remove('wide');render();$b().scrollTop=0;refresh();toast('Dispute '+D.id+' submitted. Telecom operators now see your score as disputed.')},1100)}
 function refresh(){var el=document.getElementById('tsx');if(el){var tmp=document.createElement('div');tmp.innerHTML=teaser();el.replaceWith(tmp.firstChild)}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]');if(!b||b.disabled)return;var a=b.dataset.ts;e.preventDefault();
-  if(a==='open')open('score');else if(a==='dispute')open('form');else if(a==='close')close();else if(a==='more'){V.more=!V.more;render()}else if(a==='submit')submit(b)});
+  if(a==='open')open('score');else if(a==='dispute')open('form',1);else if(a==='close')close();else if(a==='more'){V.more=!V.more;render()}else if(a==='submit')submit(b);
+  else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
 var _say=say;say=function(o,q){if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ex=tmp.innerHTML,k=ex.lastIndexOf('<div class="acts">');o.extra=k>=0?ex.slice(0,k)+teaser()+ex.slice(k):ex+teaser()}return _say.call(this,o,q)};
@@ -203,7 +339,8 @@ function kycDone(then){XS['done-profile']();setTimeout(function(){then&&then()},
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
 XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
 XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
-XS['ts-form-filled']=function(){D=null;kycDone(function(){V.form={sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};
+XS['ts-form-filled']=function(){D=null;kycDone(function(){V.form={step:1,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};
+XS['ts-form-review']=function(){D=null;kycDone(function(){V.form={step:3,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:false};open('form')})};
 XS['ts-submitted']=function(){kycDone(function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};refresh();V.view='done';open('done')})};
 XS['ts-review']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};kycDone(function(){open('score')})};
 XS['ts-resolved']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'resolved',upheld:['dir','pan']};kycDone(function(){open('score')})};
