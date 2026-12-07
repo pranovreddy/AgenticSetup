@@ -224,6 +224,18 @@
 .tsx4.crit .bd{background:#ffe1dc;color:#b42318}.tsx4.warn .bd{background:#ffeccf;color:#9a4f06}.tsx4.good .bd{background:#d9f6e8;color:#0b6b48}
 .tsx4 p{margin:6px auto 0;max-width:520px;font-size:14px;line-height:1.5;color:#b9d0ff}
 .tsx4 .acts{margin-top:18px}
+
+/* operators on the left, the trust score on the right, so the screen keeps its height */
+.tsrow{display:flex;align-items:center;justify-content:center;gap:34px;margin:24px auto 0;width:fit-content;max-width:94vw}
+.tsrow>.xops{margin:0!important}
+.tsrow .tsx4{margin:0;text-align:left;padding-left:34px;border-left:1px solid rgba(190,212,255,.28)}
+.tsx4 .n{justify-content:flex-start;align-items:center;gap:10px;margin-top:4px}
+.tsx4 .n b{font-size:48px}.tsx4 .n span:not(.bd){font-size:17px;margin-left:-4px;align-self:flex-end;padding-bottom:7px}
+.tsx4 .n .bd{margin:0 0 0 6px;font-size:13px;font-weight:650;letter-spacing:0;align-self:center;padding:0 12px}
+.tsx4.crit .n .bd{color:#b42318}.tsx4.warn .n .bd{color:#9a4f06}.tsx4.good .n .bd{color:#0b6b48}.tsx4.mid .n .bd{color:#1e3a8a}
+.tsx4 p{margin:4px 0 0;font-size:13.5px}
+.tsx4 .acts{margin:14px 0 0;justify-content:flex-start;width:auto}
+@media (max-width:1060px){.tsrow{flex-direction:column;gap:18px}.tsrow .tsx4{padding:0;border:0;text-align:center}.tsx4 .n,.tsx4 .acts{justify-content:center}}
 </style>
 <script id="tsJs">
 (function(){
@@ -261,8 +273,8 @@ var TIP='A score from 0 to 100, where higher is better. It comes from identity c
 function gauge(v){var r=46,L=Math.PI*r,c=v<30?'#ff9b8f':v<50?'#ffc36b':v<70?'#9cc2ff':'#7ee2b0';
   return '<svg viewBox="0 0 112 64" aria-hidden="true"><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10" stroke-linecap="round"/><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="'+c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(L*Math.max(.03,v/100)).toFixed(1)+' '+L.toFixed(1)+'"/></svg>'}
 function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
-  var st=D&&D.st==='review'?'Dispute '+D.id+' is under review. Operators see your score as disputed.':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute. Seen by Airtel, Jio, Vi and BSNL.':'Seen by Airtel, Jio, Vi and BSNL with your KYC details.';
-  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span></div><div class="bar"><i style="width:'+Math.max(2,v)+'%"></i></div><span class="bd">'+b[0]+'</span><p>'+st+'</p>'+
+  var st=D&&D.st==='review'?'Dispute '+D.id+' is under review':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute':'Seen by Airtel, Jio, Vi and BSNL';
+  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div><p>'+st+'</p>'+
     '<div class="acts">'+(D?'':'<button class="btn ghost" data-ts="dispute">Dispute score</button>')+'<button class="btn" data-ts="open">View analysis</button></div></div>'}
 /* side panel */
 var sh,scr;
@@ -346,7 +358,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]'
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
-var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ex=tmp.innerHTML,k=ex.lastIndexOf('<div class="acts">');o.extra=k>=0?ex.slice(0,k)+teaser()+ex.slice(k):ex+teaser()}return _say.call(this,o,q)};
+var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops'),row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.insertBefore(ops,row.firstChild)}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){then&&then()},1400)}
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
