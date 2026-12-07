@@ -10,3 +10,9 @@ Copy that to `../agentic-flipcards-consent-migration.html`. For `../agentic-flip
 - `build/ops.html`: Approvals, GTM Partners, Promo Template Mapping.
 - `build/sidebar.py`: the shared sidebar (`fix_nav`).
 - `build/make.py`: puts it together, plus the Prototype menu entries.
+
+## Agentic onboarding plus score (copy)
+
+`python3 build/make_score.py` builds `../agentic-onboarding-plus-score.html` from the same sources. It doesn't change the main file:
+- the enterprise is THE FUTURE TECH (from Graph Intelligence) instead of SBI, in both apps
+- `build/score.html`: the enterprise trust score shown under "KYC details approved", its analysis pop-up, and the dispute form

@@ -1,0 +1,187 @@
+<style id="tsCss">
+/* ===== Enterprise trust score after KYC, with a dispute form (from Graph Intelligence: THE FUTURE TECH) ===== */
+.tsx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;width:min(720px,92vw);margin:22px auto 0;padding:16px 20px;border-radius:20px;text-align:left;
+  background:linear-gradient(160deg,rgba(240,246,255,.20),rgba(220,232,255,.07) 60%,rgba(220,232,255,.11));border:1px solid rgba(225,236,255,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 44px -26px rgba(2,14,80,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:factIn .5s var(--ease-out) .15s both;text-shadow:none}
+.tsx small{display:block;font-size:12px;opacity:.75;letter-spacing:.02em}
+.tsx-n{display:flex;align-items:baseline;gap:4px;margin-top:2px}.tsx-n b{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}.tsx-n span{font-size:14px;opacity:.7}
+.tsx-m p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.tsx-m .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.tsx-m .bar i{display:block;height:100%;border-radius:99px;background:#ff8a80}
+.tsx-m .lv{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
+.tsx-m .lv.dsp{background:#ffd27a;color:#5a3a00}
+.tsx-r{display:flex;flex-direction:column;gap:8px}
+.tsx-r .btn{height:34px;justify-content:center}
+@media (max-width:760px){.tsx{grid-template-columns:1fr}}
+/* a centred pop-up, not a side tray */
+#tsSheet{top:50%;left:50%;right:auto;bottom:auto;width:min(680px,calc(100vw - 32px));height:auto;max-height:min(88vh,860px);border-radius:20px;
+  transform:translate(-50%,-47%) scale(.97);opacity:0;pointer-events:none;transition:transform .32s var(--ease-out),opacity .22s var(--ease-out);box-shadow:0 30px 90px rgba(4,20,100,.38)}
+#tsSheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+#tsSheet .sh-bd{flex:1 1 auto;min-height:0;overflow:auto}
+#tsScrim{z-index:40}#tsSheet{z-index:41}
+#tsSheet .sh-bd{padding:4px 28px 28px}
+.ts-ent{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--s-line)}
+.ts-ent .lg{width:56px;height:56px;border-radius:14px;border:1px solid var(--s-line);display:grid;place-items:center;flex:none;background:#fff}.ts-ent .lg img{width:42px;height:42px}
+.ts-ent h4{margin:2px 0 0;font-size:19px;font-weight:700;letter-spacing:.01em;color:var(--s-ink)}.ts-ent .sb{font-size:13.5px;color:var(--s-muted);margin-top:2px}
+.ts-chip{display:inline-flex;align-items:center;gap:7px;margin-top:8px;height:26px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:#0f1b3d;color:#fff}.ts-chip:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.ts-chip.dsp{background:#fff4dc;color:#8a5a06}.ts-chip.dsp:before{background:#d97706}
+.ts-chip.rev{background:#e5f6ee;color:#0f8a5f}.ts-chip.rev:before{background:#0f8a5f}
+.ts-kv{display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding:16px 0;border-bottom:1px solid var(--s-line);font-size:14px}.ts-kv dt{color:var(--s-muted)}.ts-kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--s-ink)}.ts-kv dd.lnk{color:var(--s-blue)}
+.ts-met{padding:18px 0 16px;border-bottom:1px solid var(--s-line)}
+.ts-met .hd{display:flex;justify-content:space-between;align-items:baseline}.ts-met .k{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--s-ink2)}
+.ts-met .v{font-size:34px;font-weight:700;letter-spacing:-.02em}.ts-met .v small{font-size:14px;color:var(--s-muted);font-weight:500}
+.ts-met .bar{height:6px;border-radius:99px;background:#e9eef6;margin:10px 0 8px;overflow:hidden}.ts-met .bar i{display:block;height:100%;border-radius:99px}
+.ts-met .nt{font-size:14px;color:var(--s-ink2)}
+.ts-info{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #8a96ad;color:#8a96ad;font:700 10px/1 Inter,sans-serif;cursor:help}
+.ts-info:hover:after{content:attr(data-tip);position:absolute;left:24px;top:-6px;width:260px;padding:9px 12px;border-radius:9px;background:#0f1b3d;color:#fff;font:500 12.5px/1.45 Inter,sans-serif;z-index:5;box-shadow:0 10px 24px -10px rgba(4,20,100,.5)}
+.ts-tel{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#eef3ff;color:#1e3a8a;font-size:13.5px;line-height:1.5}.ts-tel .i{width:17px;height:17px;flex:none;margin-top:2px;color:var(--s-blue)}
+.ts-sec{padding:18px 0 4px}.ts-sec h6{margin:0 0 10px;font:700 11.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a96ad}
+.ts-sec p{margin:0;font-size:15px;line-height:1.6;color:var(--s-ink)}.ts-sec p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ts-more{border:0;background:none;padding:0;margin-top:8px;font:600 14px Inter,sans-serif;color:var(--s-blue);cursor:pointer}
+.ts-rs{display:grid;gap:10px}
+.ts-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--s-line);border-radius:14px;background:#fff}
+.ts-r .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fdecea;color:#b42318}.ts-r .ic .i{width:17px;height:17px}
+.ts-r b{display:block;font-size:14.5px;color:var(--s-ink)}.ts-r p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--s-ink2)}
+.ts-r .sg{display:inline-block;margin-top:6px;font:600 11px/1 Inter,sans-serif;color:var(--s-muted);background:#f3f6fb;padding:4px 8px;border-radius:6px}
+.ts-r .pt{font:700 13px/1 Inter,sans-serif;color:#b42318;white-space:nowrap;padding-top:3px}
+.ts-r.won{opacity:.7}.ts-r.won .ic{background:#e5f6ee;color:#0f8a5f}.ts-r.won .pt{color:#0f8a5f;text-decoration:line-through}
+.ts-r.dsp{border-color:#f3c77a;background:#fffbf2}
+.ts-tl{display:grid;gap:0;margin-top:4px}
+.ts-tl div{display:grid;grid-template-columns:18px 1fr;gap:12px;padding-bottom:14px;position:relative;font-size:13.5px;color:var(--s-ink2)}
+.ts-tl div:before{content:"";position:absolute;left:8px;top:18px;bottom:0;border-left:1.5px solid var(--s-line)}.ts-tl div:last-child:before{display:none}
+.ts-tl i{width:18px;height:18px;border-radius:50%;border:2px solid #c3cfe3;background:#fff;margin-top:1px}.ts-tl .dn i{background:var(--s-blue);border-color:var(--s-blue)}.ts-tl .on i{border-color:#d97706;background:#fff4dc}
+.ts-tl b{display:block;color:var(--s-ink);font-size:14px}
+/* dispute form */
+.ts-lead{margin:16px 0 4px;font-size:14px;line-height:1.55;color:var(--s-ink2)}
+.ts-q{margin:20px 0 8px;font-size:14.5px;font-weight:650;color:var(--s-ink)}.ts-q small{display:block;font-weight:400;font-size:13px;color:var(--s-muted);margin-top:3px}
+.ts-pick{border:1px solid var(--s-line);border-radius:14px;margin-top:10px;overflow:hidden;background:#fff;transition:border-color .15s,box-shadow .15s}
+.ts-pick.on{border-color:#9db8f5;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.ts-pick>label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:flex-start;padding:13px 14px;cursor:pointer}
+.ts-pick>label input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--s-blue)}
+.ts-pick>label b{display:block;font-size:14px;color:var(--s-ink)}.ts-pick>label span small{display:block;font-size:12.5px;color:var(--s-muted);margin-top:2px;line-height:1.45}
+.ts-pick>label em{font-style:normal;font:700 12px/1 Inter,sans-serif;color:#b42318;padding-top:3px}
+.ts-pick .bd{display:none;padding:0 14px 14px 46px}.ts-pick.on .bd{display:block;animation:factIn .25s var(--ease-out)}
+.ts-pick .bd .opt{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--s-line);border-radius:10px;margin-top:6px;font-size:13.5px;cursor:pointer;color:var(--s-ink)}
+.ts-pick .bd .opt:has(input:checked){border-color:var(--s-blue);background:#f4f7ff}.ts-pick .bd .opt input{accent-color:var(--s-blue)}
+.ts-pick .bd .ev{margin-top:10px;font-size:12.5px;color:var(--s-muted);line-height:1.5}.ts-pick .bd .ev b{color:var(--s-ink2)}
+.ts-ta{width:100%;box-sizing:border-box;min-height:96px;padding:11px 12px;border:1px solid #d9e0ec;border-radius:10px;font:14px/1.5 Inter,sans-serif;color:var(--s-ink);resize:vertical}
+.ts-ta:focus,.ts-in:focus{outline:2px solid #bcd0fb;border-color:var(--s-blue)}
+.ts-cnt{text-align:right;font-size:12px;color:var(--s-muted);margin-top:4px}
+.ts-drop{display:grid;place-items:center;gap:5px;padding:22px;border:1.5px dashed #c3d0e6;border-radius:14px;background:#fafbfe;text-align:center;cursor:pointer;font-size:14px;color:var(--s-ink2);transition:border-color .15s,background .15s}
+.ts-drop:hover,.ts-drop.over{border-color:var(--s-blue);background:#f3f7ff}.ts-drop .i{width:22px;height:22px;color:var(--s-blue)}.ts-drop small{font-size:12.5px;color:var(--s-muted)}.ts-drop u{color:var(--s-blue);text-decoration:none;font-weight:600}
+.ts-files{display:grid;gap:8px;margin-top:10px}
+.ts-file{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--s-line);border-radius:10px;font-size:13.5px}.ts-file .i{width:16px;height:16px;color:var(--s-blue)}.ts-file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ts-file small{color:var(--s-muted)}
+.ts-file button{border:0;background:none;color:var(--s-muted);cursor:pointer;padding:2px;display:grid}.ts-file button .i{color:inherit;width:14px;height:14px}
+.ts-err{margin-top:8px;font-size:12.5px;color:#b42318}
+.ts-ct{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.ts-ct label{font-size:12.5px;color:var(--s-muted)}.ts-in{display:block;width:100%;box-sizing:border-box;height:38px;margin-top:5px;padding:0 11px;border:1px solid #d9e0ec;border-radius:9px;font:14px Inter,sans-serif;color:var(--s-ink);background:#f7f9fc}
+.ts-att{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:13.5px;line-height:1.5;color:var(--s-ink2);cursor:pointer}.ts-att input{width:17px;height:17px;margin-top:2px;accent-color:var(--s-blue);flex:none}
+.ts-done{text-align:center;padding:36px 8px 8px}.ts-done .tsok{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#e5f6ee;color:#0f8a5f;animation:popIn .4s var(--ease-out)}.ts-done .tsok .i{width:28px;height:28px;stroke-width:2.6}
+.ts-done h3{margin:0;font-size:22px;letter-spacing:-.01em;color:var(--s-ink)}.ts-done p{margin:10px auto 0;max-width:440px;font-size:14.5px;line-height:1.55;color:var(--s-ink2)}
+.ts-id{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:99px;background:#eef3ff;color:#1e40af;font:700 13px ui-monospace,Menlo,monospace}
+.ts-sum{margin:22px 0 0;text-align:left;border:1px solid var(--s-line);border-radius:14px;padding:14px 16px}
+.ts-sum h6{margin:0 0 8px;font:700 11.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a96ad}
+.ts-sum li{font-size:13.5px;color:var(--s-ink2);margin:4px 0}
+.ts-spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:tsSpin .8s linear infinite}@keyframes tsSpin{to{transform:rotate(360deg)}}
+</style>
+<script id="tsJs">
+(function(){
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var SV=function(p){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'};
+var IC={link:SV('<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>'),
+  tag:SV('<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><path d="M7 7h.01"/>'),
+  user:SV('<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  card:SV('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'),
+  alert:SV('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/>'),
+  x:SV('<path d="M18 6L6 18M6 6l12 12"/>'),up:SV('<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'),
+  file:SV('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>'),check:SV('<path d="M20 6L9 17l-5-5"/>'),
+  eye:SV('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),back:SV('<path d="M15 18l-6-6 6-6"/>')};
+/* what Graph Intelligence holds for THE FUTURE TECH; the same analysis telecom operators see */
+var TS={ent:'THE FUTURE TECH',pe:'1201160415305950883',dlt:'jio.com',status:'Blacklisted',base:5,
+  analysis:'Operates illegal gambling platform. Lotus365 brand impersonation confirmed. Blacklisted CTA (lotus365.cc) embedded in DLT templates. Shares director and PAN cluster with CRITICAL entity Money Grow.',
+  reasons:[
+   {k:'cta',ic:'link',t:'Blacklisted link in your DLT templates',d:'lotus365.cc is embedded in your active DLT templates. The domain is blacklisted as an illegal online gambling platform.',sig:'Link (CTA) check',pts:30,
+    opts:['This link is not in our templates','We have already removed it from our templates','The domain is wrongly blacklisted'],ev:'An export of your current templates, or domain ownership records'},
+   {k:'brand',ic:'tag',t:'Brand impersonation: Lotus365',d:'Lotus365 is registered under your entity on DLT and is confirmed as an illegal gambling brand.',sig:'Brand check',pts:25,
+    opts:['We are authorised to use this brand','This brand was not registered by us','This is not a gambling brand'],ev:'Trademark registration or a brand authorisation letter'},
+   {k:'dir',ic:'user',t:'Director linked to a critical-risk enterprise',d:'Amit Verma (DIN 09876543) is also a director of Money Grow, which is rated critical risk.',sig:'Director network',pts:20,
+    opts:['The director has resigned from that company','It is a different person with a similar name','The link to that company is wrong'],ev:'DIR-12 resignation filing, or MCA director records'},
+   {k:'pan',ic:'card',t:'PAN shared with a critical-risk enterprise',d:'PAN BBACG5678K is used by 2 DLT entities, including Money Grow.',sig:'PAN cluster',pts:10,
+    opts:['That entity does not use our PAN','It is a group company registered correctly','The PAN record is out of date'],ev:'PAN card and MCA records for both entities'},
+   {k:'act',ic:'alert',t:'Business activity flagged as illegal gambling',d:'Your messages and links point to an illegal online gambling platform.',sig:'Content analysis',pts:10,
+    opts:['Our business activity is described wrongly','We hold the licences our business needs','Those messages were not sent by us'],ev:'Certificate of incorporation, business licences, or samples of your real templates'}]};
+var D=null; /* the dispute: {id,at,sel:{k:opt},why,files,st:'review'|'resolved',upheld:[k]} */
+var V={view:'score',more:false,form:null};
+function score(){var s=TS.base;if(D&&D.st==='resolved')D.upheld.forEach(function(k){s+=TS.reasons.filter(function(r){return r.k===k})[0].pts});return Math.min(100,s)}
+function band(v){return v>=70?['Trusted','#0f8a5f']:v>=50?['Moderate trust','#2563eb']:v>=30?['Low trust','#c2410c']:['Very low trust','#b42318']}
+function chip(){if(D&&D.st==='review')return '<span class="ts-chip dsp">Dispute under review</span>';if(D&&D.st==='resolved')return '<span class="ts-chip rev">Score revised after dispute</span>';return '<span class="ts-chip">'+TS.status+'</span>'}
+var TIP='A score from 0 to 100, where higher is better. It comes from identity checks, links to other enterprises, your template content and links, headers, complaints and message traffic.';
+/* the strip on the blue field under "KYC details approved" */
+function teaser(){var v=score(),b=band(v),n=TS.reasons.filter(function(r){return !(D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0)}).length;
+  return '<div class="tsx" id="tsx"><div><small>Enterprise trust score</small><div class="tsx-n"><b style="color:'+(v<30?'#ffb4ab':'#fff')+'">'+v+'</b><span>/ 100</span></div></div>'+
+    '<div class="tsx-m"><p>Telecom operators see this score and its analysis with your KYC. '+n+' finding'+(n>1?'s':'')+' lowered it.</p><div class="bar"><i style="width:'+Math.max(3,v)+'%"></i></div>'+
+    (D&&D.st==='review'?'<span class="lv dsp">Dispute '+D.id+' under review</span>':D&&D.st==='resolved'?'<span class="lv">Revised after dispute · '+b[0]+'</span>':'<span class="lv">'+b[0]+'</span>')+'</div>'+
+    '<div class="tsx-r"><button class="btn" data-ts="open">'+IC.eye+'View analysis</button>'+(D?'':'<button class="btn ghost" data-ts="dispute">Dispute score</button>')+'</div></div>'}
+/* side panel */
+var sh,scr;
+function ensure(){if(sh)return;scr=document.createElement('div');scr.className='scrim';scr.id='tsScrim';sh=document.createElement('aside');sh.className='sheet tspop';sh.id='tsSheet';sh.setAttribute('aria-modal','true');sh.setAttribute('aria-hidden','true');sh.setAttribute('role','dialog');
+  sh.innerHTML='<div class="sh-hd"><div><small id="tsKick">Reputation score</small><h3 id="tsTitle">Enterprise trust score</h3></div><button class="sh-x" data-ts="close" aria-label="Close">'+IC.x+'</button></div><div class="sh-bd" id="tsBody"></div><div class="sh-ft" id="tsFoot"></div>';
+  document.body.appendChild(scr);document.body.appendChild(sh);scr.addEventListener('click',close)}
+function open(view){ensure();V.view=view||'score';if(V.view==='form'&&!V.form)V.form={sel:{},why:'',files:[],att:false};render();$b().scrollTop=0;sh.classList.add('on');sh.setAttribute('aria-hidden','false');scr.classList.add('on')}
+function close(){if(!sh)return;sh.classList.remove('on');sh.setAttribute('aria-hidden','true');scr.classList.remove('on')}
+var $b=function(){return document.getElementById('tsBody')};
+function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getElementById('tsTitle'),k=document.getElementById('tsKick');
+  if(V.view==='score'){var v=score(),bd=band(v);k.textContent='Reputation score · shown to telecom operators';t.textContent='Enterprise trust score';
+    var h='<div class="ts-ent"><span class="lg"><img src="'+TFT_LOGO+'" alt=""></span><div><h4>'+TS.ent+'</h4><div class="sb">Enterprise</div>'+chip()+'</div></div>'+
+      '<dl class="ts-kv"><dt>PE ID</dt><dd>'+TS.pe+'</dd><dt>Registered DLT</dt><dd class="lnk">'+TS.dlt+'</dd></dl>'+
+      '<div class="ts-met"><div class="hd"><span class="k">Enterprise trust score <span class="ts-info" data-tip="'+esc(TIP)+'">i</span></span><span class="v" style="color:'+bd[1]+'">'+v+'<small> / 100</small></span></div><div class="bar"><i style="width:'+Math.max(2,v)+'%;background:'+bd[1]+'"></i></div><span class="nt">'+bd[0]+(D&&D.st==='resolved'?' · was '+TS.base+' before your dispute':'')+'</span>'+
+      '<div class="ts-tel">'+IC.eye+'<span>Airtel, Jio, Vi and BSNL see this score and the analysis below when they review your headers, templates and consent traffic. You see exactly what they see.</span></div></div>'+
+      '<div class="ts-sec"><h6>Analysis</h6><p class="'+(V.more?'':'clamp')+'">'+esc(TS.analysis)+'</p><button class="ts-more" data-ts="more">'+(V.more?'Show less':'Read more')+'</button></div>'+
+      '<div class="ts-sec"><h6>What lowered your score</h6><div class="ts-rs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&D.sel[r.k];
+        return '<div class="ts-r'+(ok?' won':ds?' dsp':'')+'"><span class="ic">'+(ok?IC.check:IC[r.ic])+'</span><div><b>'+r.t+'</b><p>'+r.d+'</p><span class="sg">'+r.sig+(ok?' · removed after your dispute':ds?' · disputed':'')+'</span></div><span class="pt">−'+r.pts+'</span></div>'}).join('')+'</div></div>';
+    if(D)h+='<div class="ts-sec"><h6>Your dispute · '+D.id+'</h6><div class="ts-tl"><div class="dn"><i></i><span><b>Submitted</b>'+D.at+' by Ravi Menon · '+Object.keys(D.sel).length+' findings · '+D.files.length+' file'+(D.files.length===1?'':'s')+'</span></div><div class="'+(D.st==='review'?'on':'dn')+'"><i></i><span><b>Under review</b>A reviewer checks your evidence against the sources. Telecom operators see that the score is disputed.</span></div><div class="'+(D.st==='resolved'?'dn':'')+'"><i></i><span><b>Decision</b>'+(D.st==='resolved'?'Upheld for '+D.upheld.length+' finding'+(D.upheld.length>1?'s':'')+'. Score revised from '+TS.base+' to '+score()+'. The other findings stay.':'Usually within 5 working days. We email you the outcome.')+'</span></div></div></div>';
+    b.innerHTML=h;f.innerHTML='<div class="ls">Last updated after KYC approval</div><div style="display:flex;gap:10px">'+(D?'<button class="btn ghost" data-ts="close">Close</button>':'<button class="btn ghost" data-ts="close">Close</button><button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
+  if(V.view==='form'){var F2=V.form;k.textContent='Enterprise trust score · '+score()+' / 100';t.textContent='Dispute your trust score';
+    var h2='<p class="ts-lead">Tell us which findings are wrong and why. A reviewer checks your evidence against the sources, and the score is updated if your dispute is upheld. Telecom operators see that the score is disputed while it is reviewed.</p>'+
+      '<div class="ts-q">Which findings are you disputing?<small>Pick one or more, then say what is wrong with each.</small></div>'+
+      TS.reasons.map(function(r){var on=r.k in F2.sel;return '<div class="ts-pick'+(on?' on':'')+'"><label><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span><b>'+r.t+'</b><small>'+r.d+'</small></span><em>−'+r.pts+'</em></label><div class="bd">'+
+        r.opts.map(function(o,i){return '<label class="opt"><input type="radio" name="tso_'+r.k+'" data-tso="'+r.k+'" value="'+i+'"'+(F2.sel[r.k]===i?' checked':'')+'>'+o+'</label>'}).join('')+'<div class="ev"><b>Helpful evidence:</b> '+r.ev+'</div></div></div>'}).join('')+
+      '<div class="ts-q">Explain why the score is wrong<small>What the reviewer should know. They see this with your evidence.</small></div><textarea class="ts-ta" id="tsWhy" maxlength="1000" placeholder="For example: Amit Verma resigned from Money Grow on 12 March 2026. The DIR-12 filing is attached.">'+esc(F2.why)+'</textarea><div class="ts-cnt"><span id="tsCnt">'+F2.why.length+'</span> / 1000</div>'+
+      '<div class="ts-q">Supporting documents <span style="font-weight:400;color:var(--s-muted)">(optional)</span><small>Up to 5 files · PDF, JPG, PNG or ZIP · 10 MB each</small></div><div class="ts-drop" id="tsDrop" tabindex="0" role="button">'+IC.up+'<span>Drop files here, or <u>browse</u></span><small>For example, a resignation filing, trademark certificate or template export</small></div><input type="file" id="tsFile" multiple accept=".pdf,.jpg,.jpeg,.png,.zip" hidden><div id="tsFErr"></div><div class="ts-files" id="tsFiles">'+files()+'</div>'+
+      '<div class="ts-q">Contact for this dispute</div><div class="ts-ct"><label>Name<input class="ts-in" value="Ravi Menon" readonly></label><label>Work email<input class="ts-in" value="ravi.menon@thefuturetech.in" readonly></label></div>'+
+      '<label class="ts-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm the information and documents in this dispute are accurate. False statements may lead to the account being blocked.</span></label>';
+    b.innerHTML=h2;foot();bindForm();return}
+  if(V.view==='done'){k.textContent='Enterprise trust score';t.textContent='Dispute submitted';
+    b.innerHTML='<div class="ts-done"><div class="tsok">'+IC.check+'</div><h3>Your dispute is submitted</h3><p>A reviewer checks your evidence, usually within 5 working days. Until then, telecom operators see your score marked as disputed. We’ll email ravi.menon@thefuturetech.in with the decision.</p><span class="ts-id">Dispute ID: '+D.id+'</span>'+
+      '<div class="ts-sum"><h6>What you disputed</h6><ul>'+Object.keys(D.sel).map(function(kk){var r=TS.reasons.filter(function(x){return x.k===kk})[0];return '<li><b>'+r.t+'</b>: '+r.opts[D.sel[kk]]+'</li>'}).join('')+'</ul>'+(D.files.length?'<h6 style="margin-top:12px">Documents</h6><ul>'+D.files.map(function(x){return '<li>'+esc(x.name)+'</li>'}).join('')+'</ul>':'')+'</div></div>';
+    f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">View score</button><button class="btn" data-ts="close">Done</button></div>'}}
+function files(){return (V.form.files||[]).map(function(x,i){return '<div class="ts-file">'+IC.file+'<span>'+esc(x.name)+'</span><small>'+(x.size/1048576).toFixed(1)+' MB</small><button data-tsrm="'+i+'" aria-label="Remove '+esc(x.name)+'">'+IC.x+'</button></div>'}).join('')}
+function valid(){var F2=V.form,ks=Object.keys(F2.sel);if(!ks.length)return 'Pick at least one finding to dispute.';if(ks.some(function(k){return F2.sel[k]==null}))return 'Say what is wrong with each finding you picked.';if(F2.why.trim().length<20)return 'Explain why the score is wrong (at least 20 characters).';if(!F2.att)return 'Confirm the information is accurate.';return ''}
+function foot(){var m=valid();document.getElementById('tsFoot').innerHTML='<div class="ls">'+(m||'Ready to submit')+'</div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">'+IC.back+'Back</button><button class="btn" data-ts="submit"'+(m?' disabled':'')+'>Submit dispute</button></div>'}
+function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
+  document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
+function bindForm(){var F2=V.form,b=$b();
+  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked)F2.sel[k]=null;else delete F2.sel[k];var c=t.closest('.ts-pick');c.classList.toggle('on',t.checked);foot()}
+    else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;foot()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
+  var w=document.getElementById('tsWhy');w.oninput=function(){F2.why=w.value;document.getElementById('tsCnt').textContent=w.value.length;foot()};
+  var dz=document.getElementById('tsDrop'),fi=document.getElementById('tsFile');dz.onclick=function(){fi.click()};dz.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+  dz.ondragover=function(e){e.preventDefault();dz.classList.add('over')};dz.ondragleave=function(){dz.classList.remove('over')};dz.ondrop=function(e){e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)};
+  b.onclick=function(e){var r=e.target.closest('[data-tsrm]');if(r){F2.files.splice(+r.dataset.tsrm,1);document.getElementById('tsFiles').innerHTML=files()}}}
+function submit(btn){btn.disabled=true;btn.innerHTML='<span class="ts-spin"></span>Submitting…';setTimeout(function(){var F2=V.form,d=new Date();
+  D={id:'DSP-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*8999)),at:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),sel:F2.sel,why:F2.why,files:F2.files.slice(),st:'review',upheld:[]};
+  V.form=null;V.view='done';render();refresh();toast('Dispute '+D.id+' submitted. Telecom operators now see your score as disputed.')},1100)}
+function refresh(){var el=document.getElementById('tsx');if(el){var tmp=document.createElement('div');tmp.innerHTML=teaser();el.replaceWith(tmp.firstChild)}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]');if(!b||b.disabled)return;var a=b.dataset.ts;e.preventDefault();
+  if(a==='open')open('score');else if(a==='dispute')open('form');else if(a==='close')close();else if(a==='more'){V.more=!V.more;render()}else if(a==='submit')submit(b)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
+/* show the score under "KYC details approved", wherever that screen is drawn */
+var _say=say;say=function(o,q){if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var ex=o.extra||'',k=ex.lastIndexOf('<div class="acts">');o.extra=k>=0?ex.slice(0,k)+teaser()+ex.slice(k):ex+teaser()}return _say.call(this,o,q)};
+/* prototype jumps */
+function kycDone(then){XS['done-profile']();setTimeout(function(){then&&then()},1400)}
+XS['ts-score']=function(){D=null;V.form=null;kycDone()};
+XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
+XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
+XS['ts-form-filled']=function(){D=null;kycDone(function(){V.form={sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};
+XS['ts-submitted']=function(){kycDone(function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};refresh();V.view='done';open('done')})};
+XS['ts-review']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};kycDone(function(){open('score')})};
+XS['ts-resolved']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'resolved',upheld:['dir','pan']};kycDone(function(){open('score')})};
+})();
+</script>
