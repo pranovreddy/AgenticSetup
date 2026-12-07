@@ -335,6 +335,18 @@
 .tp-pk .tx .sm{display:none;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:600;color:#1d4ed8}.tp-pk .tx .sm i{font-style:normal;color:#b45309}.tp-pk .tx .sm u{text-decoration:none;font-weight:500;color:var(--s-muted);margin-left:6px}
 .tp-pk.on:not(.exp) .tx .sm{display:block}.tp-pk.on:not(.exp) .tx small{display:none}
 .tp-pk.on:not(.exp){background:#f8faff}.tp-pk.on .hd{cursor:pointer}
+/* dial score style */
+.tsd{display:flex;flex-direction:column;align-items:center}
+.tsd svg{width:230px;height:auto;overflow:visible;filter:drop-shadow(0 6px 18px rgba(4,24,120,.35))}
+.tsd .lb{font:600 10px Inter,sans-serif;fill:#b9d0ff}
+.tsd .nd{transform-box:view-box;transform-origin:100px 100px;transform:rotate(var(--a));animation:tsNd 1.1s var(--ease-out) .3s both}
+@keyframes tsNd{from{transform:rotate(-90deg)}to{transform:rotate(var(--a))}}
+.tsd .dn{display:flex;align-items:baseline;gap:5px;margin-top:4px;line-height:1}.tsd .dn b{font-size:44px;font-weight:700;letter-spacing:-.03em;color:#fff}.tsd .dn span{font-size:16px;font-weight:600;color:#a9c3f5}
+.tsx4.crit .tsd .dn b{color:#ff9f93}.tsx4.warn .tsd .dn b{color:#ffc978}.tsx4.good .tsd .dn b{color:#8eebc0}
+.tsd .bd{display:inline-flex;align-items:center;gap:7px;margin-top:10px;height:26px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:650;text-shadow:none;background:#dbe7ff;color:#1e3a8a}.tsd .bd:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tsx4.crit .tsd .bd{background:#ffe1dc;color:#b42318}.tsx4.warn .tsd .bd{background:#ffeccf;color:#9a4f06}.tsx4.good .tsd .bd{background:#d9f6e8;color:#0b6b48}
+.tsx4.dl small{text-align:center}.tsx4.dl .acts{justify-content:center}
+@media (max-height:960px){.tsx4.dl{display:grid;grid-template-columns:auto auto;column-gap:36px;row-gap:10px;justify-content:center;align-items:center}.tsx4.dl small{grid-column:1/-1}.tsx4.dl .acts{margin:0}.tsx4.dl{grid-template-columns:auto auto}.tsx4.dl .tsd{grid-row:2;grid-column:1;display:grid;grid-template-columns:auto auto;grid-template-areas:"svg dn" "svg bd";column-gap:14px;align-items:center}.tsx4.dl .tsd svg{grid-area:svg;width:150px}.tsx4.dl .tsd .dn{grid-area:dn;align-self:end;margin:0}.tsx4.dl .tsd .bd{grid-area:bd;align-self:start;margin-top:6px;justify-self:start}.tsx4.dl .acts{grid-row:2;grid-column:2}.tsx4.dl p{grid-row:3}}
 </style>
 <script id="tsJs">
 (function(){
@@ -374,8 +386,21 @@ function gauge(v){var r=46,L=Math.PI*r,c=v<30?'#ff9b8f':v<50?'#ffc36b':v<70?'#9c
 function gauge(v){var segs=[['Very low',30,'crit'],['Low',20,'warn'],['Moderate',20,'mid'],['Trusted',30,'good']],at=v<30?0:v<50?1:v<70?2:3;
   return '<div class="tsg" style="--v:'+Math.max(1.5,Math.min(98.5,v))+'%"><div class="trk">'+segs.map(function(g,i){return '<i class="'+g[2]+(i===at?' on':'')+'" style="flex:'+g[1]+'"></i>'}).join('')+'<em></em></div>'+
   '<div class="lb">'+segs.map(function(g,i){return '<span style="flex:'+g[1]+'"'+(i===at?' class="on"':'')+'>'+g[0]+'</span>'}).join('')+'</div></div>'}
+/* score style on the KYC approved screen: 'bar' (default) or 'dial' (speedometer), switched from the Prototype menu */
+var SSTYLE='bar';
+function dial(v,label){var cx=100,cy=100,r=78,segs=[[0,30,'#e0553f'],[30,50,'#f0a43a'],[50,70,'#c9d84f'],[70,100,'#3fae5a']];
+  function pt(val,rad){var a=Math.PI*(1-val/100);return [cx+rad*Math.cos(a),cy-rad*Math.sin(a)]}
+  function arc(a,b,c){var p=pt(a+.8,r),q=pt(b-.8,r);return '<path d="M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A'+r+' '+r+' 0 0 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" stroke="'+c+'" stroke-width="16" fill="none"/>'}
+  var ang=(Math.max(0,Math.min(100,v))*1.8-90).toFixed(1);
+  return '<div class="tsd"><svg viewBox="0 0 200 112" aria-hidden="true">'+segs.map(function(g){return arc(g[0],g[1],g[2])}).join('')+
+    '<path d="M78 100a22 22 0 0 1 44 0z" fill="rgba(255,255,255,.22)"/>'+
+    '<g class="nd" style="--a:'+ang+'deg"><path d="M97.2 100 L100 32 L102.8 100 Z" fill="#0b1640"/><circle cx="100" cy="100" r="6" fill="#0b1640"/></g>'+
+    '<text x="22" y="111" class="lb">0</text><text x="178" y="111" class="lb" text-anchor="end">100</text></svg>'+
+    '<div class="dn"><b>'+v+'</b><span>/ 100</span></div><span class="bd">'+label+'</span></div>'}
 function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
   var st=D&&D.st==='review'?'Dispute '+D.id+' is under review':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute':'';
+  if(SSTYLE==='dial')return '<div class="tsx4 dl '+tone+'" id="tsx"><small>Enterprise trust score</small>'+dial(v,b[0])+(st?'<p>'+st+'</p>':'')+
+    '<div class="acts">'+'<button class="tsv" data-ts="open">View analysis</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'</div></div>';
   return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+gauge(v)+(st?'<p>'+st+'</p>':'')+
     '<div class="acts">'+'<button class="tsv" data-ts="open">View analysis</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'</div></div>'}
 /* side panel */
@@ -480,6 +505,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.clas
 var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops'),row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops)}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved');setTimeout(function(){then&&then()},1500)},600)} /* same screen and Up next bar as the real flow; opening the pop-up pauses the bar */
+XS['ts-dial']=function(){SSTYLE='dial';XS['ts-score']()};XS['ts-bar']=function(){SSTYLE='bar';XS['ts-score']()};
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
 XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
 XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
