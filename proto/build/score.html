@@ -237,6 +237,21 @@
 .tsx4 .acts{margin:12px 0 0;justify-content:center;width:auto}
 .tsx4 .acts{display:flex;align-items:center;gap:18px}.tsv{background:none;border:0;padding:4px 2px;font:inherit;font-size:14px;font-weight:600;color:#dbe7ff;text-decoration:underline;text-decoration-color:rgba(219,231,255,.45);text-underline-offset:4px;cursor:pointer}.tsv:hover{color:#fff;text-decoration-color:#fff}
 @media (max-height:800px){.tsrow{gap:16px;margin-top:14px}.tsx4{display:grid;grid-template-columns:auto auto;column-gap:26px;align-items:center;justify-content:center}.tsx4 small{grid-column:1/-1}.tsx4 p{grid-column:1/-1;grid-row:3}.tsx4 .n b{font-size:42px}.tsx4 .acts{margin:4px 0 0}}
+
+/* spacing */
+.tsrow{gap:36px;margin-top:34px}.tsx4 .n{margin-top:12px}.tsx4 .acts{margin-top:24px;gap:26px}
+@media (max-height:800px){.tsrow{gap:30px;margin-top:28px}.tsx4{column-gap:36px;row-gap:10px}.tsx4 .n{margin-top:0}.tsx4 .acts{margin-top:0}}
+/* level gauge */
+.tsg{width:300px;margin:16px auto 0}
+.tsg .trk{position:relative;display:flex;gap:3px;height:8px}
+.tsg .trk i{display:block;height:100%;border-radius:99px;opacity:.45}
+.tsg .trk i.crit{background:#ff8f80}.tsg .trk i.warn{background:#ffc46b}.tsg .trk i.mid{background:#9ec0ff}.tsg .trk i.good{background:#7ee3b1}
+.tsg .trk i.on{opacity:1;box-shadow:0 0 12px rgba(255,255,255,.25)}
+.tsg .trk em{position:absolute;top:50%;left:var(--v);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28),0 2px 8px rgba(4,24,120,.45);animation:tsgIn .9s var(--ease-out) .3s both}
+@keyframes tsgIn{from{left:0;opacity:0}to{left:var(--v);opacity:1}}
+.tsg .lb{display:flex;gap:3px;margin-top:9px;font-size:11.5px;font-weight:550;color:rgba(200,220,255,.6);text-shadow:none}
+.tsg .lb span{text-align:center;white-space:nowrap}.tsg .lb span.on{color:#fff;font-weight:650}
+@media (max-height:800px){.tsx4{grid-template-columns:auto auto auto}.tsx4 .n{grid-row:2;grid-column:1}.tsg{grid-row:2;grid-column:2;width:230px;margin:18px 0 0}.tsx4 .acts{grid-row:2;grid-column:3}.tsx4 p{grid-row:3}}
 </style>
 <script id="tsJs">
 (function(){
@@ -273,9 +288,12 @@ var TIP='A score from 0 to 100, where higher is better. It comes from identity c
 /* the strip on the blue field under "KYC details approved" */
 function gauge(v){var r=46,L=Math.PI*r,c=v<30?'#ff9b8f':v<50?'#ffc36b':v<70?'#9cc2ff':'#7ee2b0';
   return '<svg viewBox="0 0 112 64" aria-hidden="true"><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10" stroke-linecap="round"/><path d="M10 58a46 46 0 0 1 92 0" fill="none" stroke="'+c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(L*Math.max(.03,v/100)).toFixed(1)+' '+L.toFixed(1)+'"/></svg>'}
+function gauge(v){var segs=[['Very low',30,'crit'],['Low',20,'warn'],['Moderate',20,'mid'],['Trusted',30,'good']],at=v<30?0:v<50?1:v<70?2:3;
+  return '<div class="tsg" style="--v:'+Math.max(1.5,Math.min(98.5,v))+'%"><div class="trk">'+segs.map(function(g,i){return '<i class="'+g[2]+(i===at?' on':'')+'" style="flex:'+g[1]+'"></i>'}).join('')+'<em></em></div>'+
+  '<div class="lb">'+segs.map(function(g,i){return '<span style="flex:'+g[1]+'"'+(i===at?' class="on"':'')+'>'+g[0]+'</span>'}).join('')+'</div></div>'}
 function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
   var st=D&&D.st==='review'?'Dispute '+D.id+' is under review':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute':'';
-  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+(st?'<p>'+st+'</p>':'')+
+  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+gauge(v)+(st?'<p>'+st+'</p>':'')+
     '<div class="acts">'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'<button class="tsv" data-ts="open">View analysis</button></div></div>'}
 /* side panel */
 var sh,scr;
