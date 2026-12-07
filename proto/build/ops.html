@@ -169,6 +169,86 @@ tr.drag td{opacity:.45}
 .o-opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;margin-top:8px;cursor:pointer;font-size:13.5px}
 .o-opt:has(input:checked){border-color:var(--blue);background:#f5f8ff}
 .o-opt input{accent-color:var(--blue)}
+
+/* ===== Approvals (Figma) ===== */
+.ap-top{display:grid;grid-template-columns:390px 1fr;gap:16px;margin-bottom:18px}
+.ap-sum{padding:16px;overflow:hidden;display:flex;flex-direction:column}
+.ap-hero{position:relative;padding:20px 18px 18px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#2f6bf0 0%,#1d4ed8 55%,#1e3a8a 100%);overflow:hidden}
+.ap-hero:after{content:"";position:absolute;right:-30px;top:-20px;width:160px;height:160px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0));transform:rotate(45deg)}
+.ap-hero .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ap-hero .k{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ap-hero .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.ap-hero>b{display:block;font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 0 14px}
+.ap-hero .bar{height:7px;border-radius:99px;background:#2563eb;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);overflow:hidden}.ap-hero .bar i{display:block;height:100%;background:#93c5fd;border-radius:99px}
+.ap-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+.ap-tile{text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:var(--font);transition:border-color .15s,background .15s}
+.ap-tile span{display:flex;align-items:center;gap:6px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}.ap-tile span i{width:7px;height:7px;border-radius:50%}
+.ap-tile b{display:block;font-size:15px;font-weight:650;margin:9px 0 3px;color:var(--ink)}.ap-tile small{font-size:11.5px;color:var(--ink-3);line-height:1.35;display:block}
+.ap-tile.on{background:#eef4ff;border-color:#bcd2fb}
+.ap-rej{display:flex;width:calc(100% + 32px);margin:auto -16px -16px;margin-top:auto;padding:14px 16px;border:0;border-top:1px solid var(--line);background:#f8faff;justify-content:space-between;align-items:center;font-family:var(--font);cursor:pointer;text-align:right}
+.ap-rej>span:first-child{font-size:13px;color:var(--ink-2)}.ap-rej b{display:block;font-size:14px;font-weight:650;color:var(--ink)}.ap-rej small{font-size:11.5px;color:var(--ink-3)}.ap-rej.on{background:#eef4ff}
+.ap-chart{padding:18px 18px 10px}
+.ap-chart .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ap-leg{display:flex;gap:14px;font-size:12px;color:var(--ink-3)}.ap-leg span{display:flex;align-items:center;gap:6px}.ap-leg i{width:9px;height:9px;border-radius:50%}
+.ap-svg{width:100%;height:auto;display:block}.ap-svg text{font:10px var(--mono);fill:#8a96ab}.ap-svg text.lb{font:600 11px var(--font);fill:#5b6b8c}.ap-svg text.i{font:700 6px var(--font);fill:#fff}
+.ap-list{overflow:hidden}
+.ap-tool{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}.ap-tool .sp{flex:1}
+.ap-pills{display:flex;gap:8px}.ap-pills button{height:30px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:550 12.5px var(--font);color:var(--ink-2);cursor:pointer}
+.ap-pills button.on{border-color:#93b4f5;background:#eef4ff;color:var(--blue-d)}
+.ap-search{width:200px}
+.ap-lob{display:grid;grid-template-columns:22px minmax(0,1fr) 130px 130px 130px auto;align-items:center;gap:16px;padding:20px;border-top:1px solid var(--line)}
+.ap-list #apBody>.ap-lob:first-child{border-top:0}
+.ap-lob input,.ap-file input{width:16px;height:16px;accent-color:var(--blue);margin:0}
+.ap-lob .nm .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ap-lob .nm b{font-size:15px;font-weight:650}
+.ap-lob .chip{line-height:1.5;font-size:11px;font-weight:600;color:var(--ink-3);background:var(--bg-2);padding:2px 8px;border-radius:99px}
+.ap-lob .nm small{display:block;font-size:13px;color:var(--ink-3);margin-top:5px}
+.ap-col{text-align:center}.ap-col span{display:block;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.ap-col b{display:block;font-size:14.5px;font-weight:650;margin:5px 0 2px}.ap-col b.amb{color:#b45309}.ap-col small{font-size:11px;color:var(--ink-3)}
+.ap-lob .acts{display:flex;gap:8px;align-items:center}
+.ap-exp{width:36px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.ap-files{position:relative;padding:4px 20px 16px 52px;background:#fafcff;border-top:1px solid var(--line);animation:xTree .22s ease}
+.ap-files:before{content:"";position:absolute;left:32px;top:8px;bottom:40px;border-left:1.5px dashed #c7d6ee}
+.ap-files .fh{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);padding:10px 0}
+.ap-file{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;overflow:hidden;position:relative}
+.ap-file:before{content:"";position:absolute;left:-21px;top:26px;width:20px;border-top:1.5px dashed #c7d6ee}
+.ap-file .in{display:grid;grid-template-columns:22px minmax(0,1fr) auto 150px auto;align-items:center;gap:14px;padding:12px 14px}
+.ap-file .fn b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650}.ap-file .fn small{font-size:12px;color:var(--ink-3)}
+.dli{border:0;background:none;padding:0;margin-left:6px;vertical-align:-2px;color:var(--ink-3);cursor:pointer;display:inline-grid;place-items:center}.dli svg{width:14px;height:14px}
+.ap-file .fa{text-align:right}.ap-file .fa b{display:block;font-size:14px;font-weight:650}.ap-file .fa small{font-size:11.5px;color:var(--ink-3)}
+.ap-file .es{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px;background:#fde2e2;font-size:12.5px;color:var(--ink)}
+.ap-file .es button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--blue);font:600 12.5px var(--font);cursor:pointer}.ap-file .es svg{width:13px;height:13px}
+.ap-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}.ap-pill svg{width:13px;height:13px}
+.ap-pill.a{background:#fdf0c8;color:#92400e}.ap-pill.g{background:#dcf5e5;color:#15803d}.ap-pill.r{background:#fde2e2;color:#b91c1c}
+#apBulk .sep{width:1px;height:18px;background:rgba(255,255,255,.25)}#apBulk .sp{flex:1;min-width:20px}#apBulk{min-width:min(880px,calc(100vw - 280px))}
+#apBulk .ghost-d{border-color:transparent!important}
+.ap-empty{padding:70px 30px;text-align:center;border-style:dashed}.ap-empty .ic{width:48px;height:48px;border-radius:50%;background:var(--bg-2);display:grid;place-items:center;margin:0 auto 18px;color:var(--ink-3)}
+.ap-empty h3{margin:0;font-size:19px}.ap-empty p{margin:10px auto 0;max-width:420px;color:var(--ink-3);font-size:13.5px;line-height:1.6}
+.ap-back{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 12.5px var(--font);color:var(--ink-2);cursor:pointer;margin-bottom:16px}.ap-back svg{width:13px;height:13px}
+.ap-inv{overflow:hidden}
+.ap-ih{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 22px 20px;border-bottom:1px solid var(--line)}
+.ap-ih h2{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}.ap-ih .r{display:flex;align-items:center;gap:10px}
+.ap-chips{display:flex;gap:8px;margin-top:10px}.ap-chips span{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);font:500 12px var(--mono);color:var(--ink-2)}.ap-chips svg{width:13px;height:13px}
+.ap-ib{padding:20px 22px 22px;display:grid;gap:16px}
+.ap-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ap-kpis .k{position:relative;padding:18px;border:1px solid #d9e3f5;border-radius:14px;background:linear-gradient(180deg,#fbfcff,#f4f8ff)}
+.ap-kpis .k>i{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink-2)}
+.ap-kpis .k b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;margin:22px 0 4px}.ap-kpis .k b.blue,.ap-inv .blue,.ap-mk b.blue{color:var(--blue)}.ap-kpis .k small{font-size:12.5px;color:var(--ink-3)}
+.ap-acc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f6f8fc}
+.ap-acc .ah{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 18px;border:0;background:none;cursor:pointer;text-align:left;font-family:var(--font)}
+.ap-acc .ah small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:5px}.ap-acc .ah svg{color:var(--ink-3)}
+.ap-acc .x-tbl{background:#fff}.ap-acc .x-tbl tr.tot td{background:#edf3ff}
+.ap-after{padding:16px 20px;border:1px solid #cfdcf5;border-radius:14px;background:#f3f7ff}.ap-after .x-sec{color:var(--blue)}
+.ap-after ul{margin:10px 0 0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.ap-foot{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}.ap-foot span{flex:1;font-size:13px;color:var(--ink-3)}
+.x-btn.ap-red{background:#fde8e8;border-color:#f6b8b8;color:#dc2626}.x-btn.ap-red:hover{background:#fbd9d9}
+.ap-ferr{padding:44px 20px;text-align:center}.ap-ferr .ic{width:56px;height:56px;border-radius:50%;background:#fde8e8;color:#dc2626;display:grid;place-items:center;margin:0 auto 16px}.ap-ferr h3{margin:0}.ap-ferr p{color:var(--ink-3);font-size:13.5px;margin:8px 0 18px}
+.x-modal.ap-dlg{width:min(576px,100%)}
+.ap-mk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}.ap-mk>div{padding:16px;border:1px solid #d9e3f5;border-radius:12px;background:#fbfcff}.ap-mk b{display:block;font-size:24px;font-weight:700;margin:10px 0 4px}.ap-mk small{font-size:12px;color:var(--ink-3)}
+.ap-cf{padding-top:48px}
+.ap-prog .sp-ic{width:64px;height:64px;border-radius:50%;background:#e8f0fe;color:var(--blue);display:grid;place-items:center;margin:0 auto 18px}.ap-prog .sp-ic svg{width:24px;height:24px;animation:xSpin 1.2s linear infinite}
+.ap-prog .pb{display:flex;align-items:center;gap:12px;max-width:320px;margin:18px auto 0}.ap-prog .pb>div{flex:1;height:6px;border-radius:99px;background:var(--bg-2);overflow:hidden}.ap-prog .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .15s}.ap-prog .pb b{font-size:12px;color:var(--blue)}
+.ap-errbox{display:flex;align-items:center;gap:8px;justify-content:center;margin:16px auto 0;padding:11px 14px;border-radius:10px;border:1px solid #f6b8b8;background:#fdecec;color:#dc2626;font-size:13px;max-width:460px}.ap-errbox svg{width:15px;height:15px}
+.ap-res .acts{margin-top:20px}
 </style>
 <script id="opsjs">
 (function(){
@@ -291,68 +371,119 @@ R.gtmwiz=function(){var el=$('xGtmWiz');hideBulks();var st=G.step;
   var q=$('gQ');if(q)q.addEventListener('input',function(){G.q=q.value;var p=q.selectionStart;R.gtmwiz();var n=$('gQ');n.focus();n.setSelectionRange(p,p)})};
 document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.pct)return;var ph=t.dataset.pct,a=G.same?G.alloc.all:G.alloc[ph];a[t.dataset.id]=Math.max(0,Math.min(100,parseInt(t.value,10)||0));var tt=total(ph),b=document.querySelector('[data-tot="'+ph+'"]');if(b){b.textContent=tt+'%';b.className=tt===100?'ok':'bad'}var nx=$('gNext2');if(nx)nx.disabled=!allOk()});
 
-/* =================== APPROVALS =================== */
-var ALOBS=['Credit Cards','Debit Cards','Personal Loans','Home Loans'];
-var AP={q:'',f:'all',open:{'Credit Cards':true},sel:{},queue:[],qi:0,files:[
- {id:'PI-24081',name:'sbi_cc_migration_aug01.csv',lob:'Credit Cards',n:184200,d:today(-6),st:'pending'},
- {id:'PI-24082',name:'sbi_cc_migration_aug04.csv',lob:'Credit Cards',n:96450,d:today(-3),st:'pending'},
- {id:'PI-24077',name:'sbi_cc_migration_jul26.csv',lob:'Credit Cards',n:121300,d:today(-12),st:'approved'},
- {id:'PI-24083',name:'sbi_dc_migration_aug02.csv',lob:'Debit Cards',n:64800,d:today(-5),st:'pending'},
- {id:'PI-24070',name:'sbi_dc_migration_jul20.csv',lob:'Debit Cards',n:41200,d:today(-18),st:'rejected'},
- {id:'PI-24085',name:'sbi_pl_migration_aug05.csv',lob:'Personal Loans',n:52700,d:today(-2),st:'pending'},
- {id:'PI-24072',name:'sbi_pl_migration_jul22.csv',lob:'Personal Loans',n:38900,d:today(-16),st:'approved'},
- {id:'PI-24074',name:'sbi_hl_migration_jul24.csv',lob:'Home Loans',n:27350,d:today(-14),st:'approved'},
- {id:'PI-24086',name:'sbi_hl_migration_aug06.csv',lob:'Home Loans',n:18640,d:today(-1),st:'pending'}]};
-var APST={pending:['Pending','a'],approved:['Approved','g'],rejected:['Rejected','r']};
-var apPill=function(s){return '<span class="x-pill '+APST[s][1]+'"><i></i>'+APST[s][0]+'</span>'};
-function lobSum(l){var s={pending:0,approved:0,rejected:0,files:0,pf:0};AP.files.forEach(function(f){if(f.lob===l){s[f.st]+=f.n;s.files++;if(f.st==='pending')s.pf++}});return s}
-function apVisible(f){return (AP.f==='all'||f.st===AP.f)&&(!AP.q||f.name.toLowerCase().indexOf(AP.q.toLowerCase())>=0||f.id.toLowerCase().indexOf(AP.q.toLowerCase())>=0)}
+/* =================== APPROVALS (Figma: Approvals, 10501-100996) =================== */
+P.cc='M22 11.08V12a10 10 0 11-5.93-9.14M22 4L12 14.01l-3-3';
+P.xc='M12 22a10 10 0 100-20 10 10 0 000 20zM15 9l-6 6M9 9l6 6';
+P.rupee='M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 000-10';
+P.docs='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5';
+var ALOBS=['Credit Cards','Debit Cards','Personal Loans','Home Loans'],ABR={'Credit Cards':'CC','Debit Cards':'DC','Personal Loans':'PL','Home Loans':'HL'};
+var AP={q:'',f:'all',open:{'Credit Cards':true},sel:{},queue:[],qi:0,gtmOpen:false,filesOpen:true,failNext:false,fetchErr:false,files:[
+ {id:'PI-24077',name:'cc_wave2.csv',lob:'Credit Cards',n:82100,d:today(-12),st:'approved'},
+ {id:'PI-24081',name:'cc_rewards_may.csv',lob:'Credit Cards',n:38450,d:today(-6),st:'pending'},
+ {id:'PI-24070',name:'dc_wave1.csv',lob:'Debit Cards',n:24900,d:today(-18),st:'approved'},
+ {id:'PI-24083',name:'dc_june1.csv',lob:'Debit Cards',n:51200,d:today(-5),st:'pending'},
+ {id:'PI-24085',name:'pl_may19.csv',lob:'Personal Loans',n:70000,d:today(-2),st:'pending'},
+ {id:'PI-24074',name:'hl_run3.csv',lob:'Home Loans',n:66000,d:today(-14),st:'rejected'}]};
+var APST={pending:['Pending','a','warn'],approved:['Approved','g','cc'],rejected:['Rejected','r','xc']};
+var apPill=function(s){var x=APST[s];return '<span class="ap-pill '+x[1]+'">'+I(x[2])+x[0]+'</span>'};
 function migSplit(){if(!G.linked)seedLinked();var a=allocOf('Migration');return Object.keys(a).filter(function(k){return +a[k]>0}).map(function(id){return {p:pById(id),pct:+a[id]}})}
 function invoice(files){var n=0;files.forEach(function(f){n+=f.n});var sp=migSplit(),tot=0,left=n;var rows=sp.map(function(s,i){var c=i===sp.length-1?left:Math.round(n*s.pct/100);left-=c;var amt=c*s.p.r[1];tot+=amt;return {p:s.p,pct:s.pct,c:c,rate:s.p.r[1],amt:amt}});return {n:n,rows:rows,tot:tot,avg:n?tot/n:0}}
+var amt=function(f){return invoice([f]).tot};
+function sums(fs){var s={pending:[0,0],approved:[0,0],rejected:[0,0],all:[0,0],files:0,pf:0};fs.forEach(function(f){var a=amt(f);s[f.st][0]+=a;s[f.st][1]+=f.n;s.all[0]+=a;s.all[1]+=f.n;s.files++;if(f.st==='pending')s.pf++});return s}
+function apVisible(f){return (AP.f==='all'||f.st===AP.f)&&(!AP.q||f.name.toLowerCase().indexOf(AP.q.toLowerCase())>=0||f.lob.toLowerCase().indexOf(AP.q.toLowerCase())>=0)}
+function apChart(){var W=680,H=262,pl=40,pb=30,pt=14,ch=H-pb-pt,cols={pending:'#2563eb',approved:'#93c5fd',rejected:'#c7dcfb'};var mx=1;ALOBS.forEach(function(l){mx=Math.max(mx,sums(AP.files.filter(function(f){return f.lob===l})).all[0])});
+  var step=Math.max(1000,Math.ceil(mx/7/1000)*1000),top=step*Math.ceil(mx/step),g='';
+  for(var v=0;v<=top;v+=step){var y=pt+ch-ch*v/top;g+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e3e9f3" stroke-dasharray="3 4"/><text x="'+(pl-6)+'" y="'+(y+3)+'" text-anchor="end">₹'+Math.round(v/1000)+'k</text>'}
+  var bw=44,stepX=(W-pl)/ALOBS.length;
+  ALOBS.forEach(function(l,i){var s=sums(AP.files.filter(function(f){return f.lob===l})),x=pl+stepX*i+stepX/2-bw/2,y=pt+ch;['pending','approved','rejected'].forEach(function(k){var h=ch*s[k][0]/top;if(h<=0)return;y-=h;g+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+cols[k]+'"><title>'+l+' · '+APST[k][0]+': '+rs(s[k][0])+'</title></rect>'});
+    g+='<text class="lb" x="'+(x+bw/2-4)+'" y="'+(H-10)+'" text-anchor="middle">'+ABR[l]+'</text><circle cx="'+(x+bw/2+10)+'" cy="'+(H-14)+'" r="4" fill="#8a96ab"><title>'+l+'</title></circle><text x="'+(x+bw/2+10)+'" y="'+(H-11.6)+'" text-anchor="middle" class="i">i</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="ap-svg">'+g+'</svg>'}
 R.appr=function(){var el=$('xAppr');
-  var t={pending:0,approved:0,rejected:0};AP.files.forEach(function(f){t[f.st]+=f.n});var tot=t.pending+t.approved+t.rejected;
-  var chip=function(k,l,v,c){return '<button class="o-chip '+c+(AP.f===k?' on':'')+'" data-o="apf" data-k="'+k+'" title="Filter list to '+l.toLowerCase()+' items"><span>'+l+'</span><b>'+nf(v)+'</b><em>consents</em></button>'};
-  var h=head('Approvals','Review and approve or reject proforma invoice across each LOB to finalize consents for migration.','<button class="x-btn" data-o="apdl">'+I('dl')+'Download'+I('cd')+'</button>');
-  var mx=1;ALOBS.forEach(function(l){var s=lobSum(l);mx=Math.max(mx,s.pending+s.approved+s.rejected)});
-  h+='<div class="o-top"><div class="x-card o-sum"><div class="x-sec">Pending approval</div><div class="o-big">'+nf(t.pending)+'<small>consents</small></div><div class="o-chips">'+chip('all','Total',tot,'n')+chip('approved','Approved',t.approved,'g')+chip('pending','Pending',t.pending,'a')+chip('rejected','Rejected',t.rejected,'r')+'</div></div>'+
-     '<div class="x-card o-split"><div class="o-ch"><b>LOB wise split</b><div class="o-leg"><span><i class="g"></i>Approved</span><span><i class="a"></i>Pending</span><span><i class="r"></i>Rejected</span></div></div>'+ALOBS.map(function(l){var s=lobSum(l),tt=s.pending+s.approved+s.rejected;return '<div class="o-bar"><span>'+l+'</span><div class="trk">'+[['approved','g'],['pending','a'],['rejected','r']].map(function(k){return s[k[0]]?'<i class="'+k[1]+'" style="width:'+(s[k[0]]/mx*100)+'%" title="'+APST[k[0]][0]+': '+nf(s[k[0]])+'"></i>':''}).join('')+'</div><b>'+nf(tt)+'</b></div>'}).join('')+'</div></div>';
-  var pend=AP.files.some(function(f){return f.st==='pending'});
-  h+='<div class="x-card o-list"><div class="o-lh"><div class="x-seg sm">'+[['all','All'],['pending','Pending'],['approved','Approved'],['rejected','Rejected']].map(function(x){return '<button data-o="apf" data-k="'+x[0]+'" class="'+(AP.f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><span class="sp"></span><label class="x-search" style="width:230px">'+I('search')+'<input id="apQ" placeholder="Search files..." value="'+esc(AP.q)+'"></label><button class="x-btn pri" data-o="aprevall"'+(pend?'':' disabled')+'>Review all pending</button></div><div id="apBody"></div></div>';
-  el.innerHTML=h;apBody();
-  var q=$('apQ');q.addEventListener('input',function(){AP.q=q.value;apBody()})};
-function apBody(){var b=$('apBody');if(!b)return;var rows='',any=false;
-  ALOBS.forEach(function(l){var fs=AP.files.filter(function(f){return f.lob===l&&apVisible(f)});if(!fs.length)return;any=true;var s=lobSum(l),pf=fs.filter(function(f){return f.st==='pending'}),allSel=pf.length&&pf.every(function(f){return AP.sel[f.id]}),op=AP.open[l]||AP.q;
-    rows+='<tr class="lob"><td style="width:44px"><input type="checkbox" data-o="aplob" data-l="'+l+'"'+(allSel?' checked':'')+(pf.length?'':' disabled')+'></td><td><button class="exp'+(op?' on':'')+'" data-o="apexp" data-l="'+l+'" aria-label="'+(op?'Collapse ':'Expand ')+l+'">'+I(op?'cd':'cr')+'</button><span class="nm">'+l+'</span>'+(s.pf?'<div class="id" style="margin-left:32px">'+s.pf+' pending review'+(s.pf>1?'s':'')+'</div>':'')+'</td><td>'+fs.length+' file'+(fs.length>1?'s':'')+'</td><td class="n">'+nf(s.pending)+'</td><td class="n">'+nf(s.approved)+'</td><td class="n">'+nf(s.rejected)+'</td><td class="n">'+(s.pf?'<button class="x-btn sm pri" data-o="aprevlob" data-l="'+l+'">Review</button>':'<button class="x-btn sm" data-o="apview" data-l="'+l+'">View</button>')+'</td></tr>';
-    if(op)fs.forEach(function(f){rows+='<tr class="fl"><td>'+(f.st==='pending'?'<input type="checkbox" data-o="apsel" data-id="'+f.id+'"'+(AP.sel[f.id]?' checked':'')+'>':'')+'</td><td><div class="nm">'+esc(f.name)+'</div><div class="id">'+f.id+' · uploaded '+f.d+'</div></td><td>'+apPill(f.st)+'</td><td class="n">'+(f.st==='pending'?nf(f.n):'—')+'</td><td class="n">'+(f.st==='approved'?nf(f.n):'—')+'</td><td class="n">'+(f.st==='rejected'?nf(f.n):'—')+'</td><td class="n"><button class="o-lk" data-o="'+(f.st==='pending'?'aprevfile':'apviewfile')+'" data-id="'+f.id+'">'+(f.st==='pending'?'Review':'View')+'</button></td></tr>'})});
-  b.innerHTML=any?'<table class="x-tbl"><thead><tr><th></th><th>LOB</th><th>Files</th><th class="n">Pending</th><th class="n">Approved</th><th class="n">Rejected</th><th class="n">Action</th></tr></thead><tbody>'+rows+'</tbody></table>':(AP.q?'<div class="o-empty"><h3>Not Found</h3><p>No results match your search. Try a different keyword or check your spelling.</p><button class="x-btn" data-o="apclr">Clear search</button></div>':'<div class="o-empty"><h3>No Results</h3><p>No records match your current filters. Adjust or clear filters to see more results.</p><button class="x-btn" data-o="apf" data-k="all">Clear all filters</button></div>');
+  var pendAny=AP.files.some(function(f){return f.st==='pending'});
+  if(!AP.files.length){el.innerHTML=head('Approvals','Review and approve or reject across each LOB to finalize consents for migration')+'<div class="x-card ap-empty"><span class="ic">'+I('docs')+'</span><h3>No invoices pending review</h3><p>Proforma invoices will appear here once consent files are uploaded and sent for approval.</p></div>';return}
+  var s=sums(AP.files),apShare=s.all[0]?s.approved[0]/s.all[0]*100:0;
+  var tile=function(k,l,dot){var on=(AP.f===k)||(AP.f==='all'&&k==='pending');return '<button class="ap-tile'+(on?' on':'')+'" data-ap="f" data-k="'+(k==='total'?'all':k)+'"><span>'+(dot?'<i style="background:'+dot+'"></i>':'')+l+'</span><b>'+rs(s[k==='total'?'all':k][0])+'</b><small>'+nf(s[k==='total'?'all':k][1])+' consents</small></button>'};
+  var h=head('Approvals','Review and approve or reject proforma invoice across each LOB to finalize consents for migration','<button class="x-btn ap-dlb" data-ap="dl">'+I('dl')+'Download'+I('cd')+'</button>');
+  h+='<div class="ap-top"><div class="x-card ap-sum"><div class="ap-hero"><div class="row"><span class="k">Pending approval</span><span class="pill">'+nf(s.pending[1])+' consents</span></div><b>'+rs(s.pending[0])+'</b><div class="bar"><i style="width:'+apShare.toFixed(1)+'%"></i></div></div>'+
+     '<div class="ap-tiles">'+tile('total','Total')+tile('approved','Approved','#93c5fd')+tile('pending','Pending','#2563eb')+'</div>'+
+     '<button class="ap-rej'+(AP.f==='rejected'?' on':'')+'" data-ap="f" data-k="rejected"><span>Rejected</span><span><b>'+rs(s.rejected[0])+'</b><small>'+nf(s.rejected[1])+' consents</small></span></button></div>'+
+     '<div class="x-card ap-chart"><div class="hd"><span class="x-sec">LOB wise split</span><span class="ap-leg"><span><i style="background:#2563eb"></i>Pending</span><span><i style="background:#93c5fd"></i>Approved</span><span><i style="background:#c7dcfb"></i>Rejected</span></span></div>'+apChart()+'</div></div>';
+  h+='<div class="x-card ap-list"><div class="ap-tool"><div class="ap-pills">'+[['all','All'],['pending','Pending'],['approved','Approved'],['rejected','Rejected']].map(function(x){return '<button data-ap="f" data-k="'+x[0]+'" class="'+(AP.f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><span class="sp"></span><label class="x-search ap-search">'+I('search')+'<input id="apQ" placeholder="Search files..." value="'+esc(AP.q)+'"></label><button class="x-btn pri" data-ap="revall"'+(pendAny?'':' disabled')+'>Review all pending</button></div><div id="apBody"></div></div>';
+  el.innerHTML=h;apBody();var q=$('apQ');q.addEventListener('input',function(){AP.q=q.value;apBody()})};
+function col(k,v,c,cls){return '<div class="ap-col"><span>'+k+'</span><b class="'+(cls||'')+'">'+rs(v)+'</b><small>'+nf(c)+' consents</small></div>'}
+function apBody(){var b=$('apBody');if(!b)return;var h='';
+  ALOBS.forEach(function(l){var all=AP.files.filter(function(f){return f.lob===l}),fs=all.filter(apVisible);if(!fs.length)return;var s=sums(fs),pf=fs.filter(function(f){return f.st==='pending'}),allSel=pf.length&&pf.every(function(f){return AP.sel[f.id]}),op=!!AP.open[l];
+    h+='<div class="ap-lob'+(op?' open':'')+'"><input type="checkbox" data-ap="lobsel" data-l="'+l+'"'+(allSel?' checked':'')+(pf.length?'':' disabled')+'><div class="nm"><div class="t"><b>'+l+' · SBI</b><span class="chip">'+fs.length+' file'+(fs.length>1?'s':'')+'</span></div><small>'+rs(s.all[0])+' · '+nf(s.all[1])+' consents</small></div>'+
+      col('Pending',s.pending[0],s.pending[1],'amb')+col('Approved',s.approved[0],s.approved[1])+col('Rejected',s.rejected[0],s.rejected[1])+
+      '<div class="acts"><button class="x-btn sm pri" data-ap="revlob" data-l="'+l+'">Review</button><button class="ap-exp" data-ap="exp" data-l="'+l+'" aria-label="'+(op?'Collapse ':'Expand ')+l+'">'+I(op?'cd':'cr')+'</button></div></div>';
+    if(op){h+='<div class="ap-files"><div class="fh"><span>Files in '+l+' · SBI</span><span>'+(s.pf?s.pf+' pending review'+(s.pf>1?'s':''):'')+'</span></div>'+fs.map(function(f){var a=amt(f);return '<div class="ap-file'+(f.err?' err':'')+'"><div class="in"><input type="checkbox" data-ap="sel" data-id="'+f.id+'"'+(AP.sel[f.id]?' checked':'')+(f.st==='pending'?'':' disabled')+'><div class="fn"><b>'+esc(f.name)+'<button class="dli" data-ap="dlfile" data-id="'+f.id+'" title="Download file">'+I('dl')+'</button></b><small>'+f.lob+' · SBI</small></div>'+apPill(f.st)+'<div class="fa"><b>'+rs(a)+'</b><small>'+nf(f.n)+' consents</small></div><button class="x-btn sm" data-ap="'+(f.st==='pending'?'revfile':'viewfile')+'" data-id="'+f.id+'">'+(f.st==='pending'?'Review':'View')+'</button></div>'+(f.err?'<div class="es">Encountered error while '+(f.err==='rej'?'rejecting':'approving')+' this file.<button data-ap="retry" data-id="'+f.id+'">'+I('refresh')+'Retry</button></div>':'')+'</div>'}).join('')+'</div>'}});
+  b.innerHTML=h||(AP.q?'<div class="o-empty"><h3>Not Found</h3><p>No results match your search. Try a different keyword or check your spelling.</p><button class="x-btn" data-ap="clrq">Clear search</button></div>':'<div class="o-empty"><h3>No Results</h3><p>No records match your current filters. Adjust or clear filters to see more results.</p><button class="x-btn" data-ap="f" data-k="all">Clear all filters</button></div>');
   apBulk()}
 function apSelFiles(){return AP.files.filter(function(f){return AP.sel[f.id]&&f.st==='pending'})}
-function apBulk(){var fs=apSelFiles();if(!fs.length||S.view!=='appr')return bulk('apBulk','');var lobs={};fs.forEach(function(f){lobs[f.lob]=1});
-  bulk('apBulk','<span>Selected <b>'+Object.keys(lobs).length+' LOB'+(Object.keys(lobs).length>1?'s':'')+' · '+fs.length+' file'+(fs.length>1?'s':'')+'</b></span><button class="x-btn sm" data-o="apclrsel">Clear</button><button class="x-btn sm red" data-o="aprejsel">Reject Selected</button><button class="x-btn sm pri" data-o="aprevsel">Review Selection</button>')}
-function apReview(groups){AP.queue=groups.filter(function(g){return g.length});AP.qi=0;if(!AP.queue.length)return;AP.sel={};show('apprrev')}
-R.apprrev=function(){var el=$('xApprRev');hideBulks();var g=AP.queue[AP.qi]||[];var fs=AP.files.filter(function(f){return g.indexOf(f.id)>=0});if(!fs.length){show('appr');return}
-  var inv=invoice(fs),lobs={};fs.forEach(function(f){lobs[f.lob]=1});var nl=Object.keys(lobs).length,multi=fs.length>1,pend=fs.every(function(f){return f.st==='pending'});
-  var sub=(AP.queue.length>1?'Invoice '+(AP.qi+1)+' of '+AP.queue.length+' · ':'')+Object.keys(lobs).join(', ')+' · '+fs.length+' file'+(multi?'s':'');
-  var h=crumb('Back to Approvals','appr','Proforma Invoice Review')+head('Proforma Invoice Review',sub,'<button class="x-btn" data-o="apinvdl">'+I('dl')+'Download'+I('cd')+'</button>');
-  h+='<div class="o-cards"><div class="x-card o-kpi"><span class="x-sec">Consents in this invoice</span><b>'+nf(inv.n)+'</b><small>'+(multi?'Combined across selected invoices · ':'')+'Distributed across '+inv.rows.length+' GTM partners</small></div><div class="x-card o-kpi"><span class="x-sec">Total payable</span><b>'+rs(inv.tot)+'</b><small>Tax as applicable</small></div><div class="x-card o-kpi"><span class="x-sec">'+(multi?'In this selection':'Status')+'</span><b style="font-size:22px;margin-top:4px">'+(multi?nl+' LOB'+(nl>1?'s':'')+' · '+fs.length+' files':apPill(fs[0].st))+'</b><small>Uploaded '+fs[0].d+(multi?' – '+fs[fs.length-1].d:'')+'</small></div></div>';
-  h+='<div class="x-card o-sect" style="overflow:hidden"><div class="o-lh"><div><h3>GTM wise split</h3><p>'+(multi?'Partner allocation across selected files':'Partner allocation for this invoice')+'</p></div></div><table class="x-tbl"><thead><tr><th>GTM</th><th class="n">Allocation</th><th class="n">Consents</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>'+inv.rows.map(function(r){return '<tr><td><div style="display:flex;align-items:center;gap:10px">'+av(r.p)+'<span class="nm">'+r.p.name+'</span></div></td><td class="n">'+r.pct+'%</td><td class="n">'+nf(r.c)+'</td><td class="n x-mono">'+rs(r.rate)+'</td><td class="n bold">'+rs(r.amt)+'</td></tr>'}).join('')+'<tr><td class="bold">Total</td><td class="n">100%</td><td class="n bold">'+nf(inv.n)+'</td><td></td><td class="n bold">'+rs(inv.tot)+'</td></tr></tbody></table></div>';
-  h+='<div class="x-card o-sect" style="overflow:hidden"><div class="o-lh"><div><h3>File breakdown</h3><p>'+fs.length+' file'+(multi?'s':'')+' in this invoice</p></div></div><table class="x-tbl"><thead><tr><th>File</th><th>LOB</th><th class="n">Consents</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>'+fs.map(function(f){return '<tr><td><div class="nm">'+esc(f.name)+'</div><div class="id">'+f.id+' · '+f.d+'</div></td><td>'+f.lob+'</td><td class="n">'+nf(f.n)+'</td><td class="n">'+rs(f.n*inv.avg)+'</td><td>'+apPill(f.st)+'</td></tr>'}).join('')+'</tbody></table></div>';
-  h+='<div class="x-card o-after"><b style="font-size:15px">What happens after confirmation</b><ul><li>'+I('check')+'<span>Approved consents are finalised and move to migration on DLT for each LOB.</span></li><li>'+I('check')+'<span>Each GTM partner is billed for its share at the unit price shown above. Tax as applicable.</span></li><li>'+I('check')+'<span>Rejected files stop migrating. Upload a corrected file from Migration to send it again.</span></li></ul></div>';
-  h+='<div class="o-foot"><span class="hint">Approve to finalise these consents for migration. Reject to stop migrating these consents</span>'+(pend?(AP.queue.length>1&&AP.qi<AP.queue.length-1?'<button class="x-btn lg" data-o="apskip">Skip</button>':'')+'<button class="x-btn lg" data-o="aprej" style="color:var(--red-d)">Reject</button><button class="x-btn pri lg" data-o="apok">'+I('check')+'Approve</button>':'<button class="x-btn lg" data-o="go" data-v="appr">Back to Approvals</button>')+'</div>';
-  el.innerHTML=h};
+function apBulk(){var fs=apSelFiles();if(!fs.length||S.view!=='appr')return bulk('apBulk','');var lobs={};fs.forEach(function(f){lobs[f.lob]=1});var inv=invoice(fs),nl=Object.keys(lobs).length;
+  bulk('apBulk','<span>Selected <b>'+nl+' LOB'+(nl>1?'s':'')+' · '+fs.length+' file'+(fs.length>1?'s':'')+'</b></span><i class="sep"></i><span>Bulk approve <b>'+rs(inv.tot)+'</b> ('+nf(inv.n)+' consents)</span><span class="sp"></span><button class="x-btn sm ghost-d" data-ap="clrsel">Clear</button><button class="x-btn sm" data-ap="rejsel">Reject Selected</button><button class="x-btn sm pri" data-ap="revsel">Review Selection</button>')}
+function apReview(groups){AP.queue=groups.filter(function(g){return g.length});AP.qi=0;AP.gtmOpen=false;AP.filesOpen=true;if(!AP.queue.length)return;show('apprrev')}
 function apCur(){var g=AP.queue[AP.qi]||[];return AP.files.filter(function(f){return g.indexOf(f.id)>=0})}
+R.apprrev=function(){var el=$('xApprRev');hideBulks();var fs=apCur();if(!fs.length){show('appr');return}
+  var inv=invoice(fs),lobs={};fs.forEach(function(f){lobs[f.lob]=1});var nl=Object.keys(lobs).length,multi=fs.length>1,pend=fs.filter(function(f){return f.st==='pending'}).length,st=multi?'pending':fs[0].st;
+  var h='<button class="ap-back" data-ap="back">'+I('cl')+'Back to Approvals</button><div class="x-card ap-inv">';
+  h+='<div class="ap-ih"><div><h2>Proforma Invoice Review</h2><div class="ap-chips"><span>'+I('shield')+(nl>1?nl+' LOBs':fs[0].lob)+'</span><span>'+I('file')+(multi?fs.length+' files selected':esc(fs[0].name))+'</span></div></div><div class="r">'+apPill(st)+'<button class="x-btn pri" data-ap="invdl">'+I('dl')+'Download'+I('cd')+'</button></div></div>';
+  if(AP.fetchErr){el.innerHTML=h+'<div class="ap-ib"><div class="ap-ferr"><span class="ic">'+I('warn')+'</span><h3>Couldn’t load this invoice</h3><p>We could not find the selected approval files. Try again, or go back to Approvals.</p><button class="x-btn pri" data-ap="refetch">'+I('refresh')+'Try again</button></div></div></div>';return}
+  h+='<div class="ap-ib"><div class="ap-kpis"><div class="k"><span class="x-sec">Consents in this invoice</span><i>'+I('shield')+'</i><b>'+nf(inv.n)+'</b><small>'+(multi?'Combined across selected invoices':'Distributed across '+inv.rows.length+' GTM partners')+'</small></div><div class="k"><span class="x-sec">Total payable</span><i>'+I('rupee')+'</i><b class="blue">'+rs(inv.tot)+'</b><small>Tax as applicable</small></div></div>';
+  h+='<div class="ap-acc'+(AP.gtmOpen?' open':'')+'"><button class="ah" data-ap="gtm"><span><span class="x-sec">GTM wise split</span><small>'+(multi?'Partner allocation across selected files.':'Partner allocation for this invoice.')+'</small></span>'+I(AP.gtmOpen?'cd':'cr')+'</button>'+(AP.gtmOpen?'<table class="x-tbl"><thead><tr><th>GTM</th><th class="n">Allocation</th><th class="n">Consents</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>'+inv.rows.map(function(r){return '<tr><td class="nm">'+r.p.name+'</td><td class="n">'+r.pct+'%</td><td class="n">'+nf(r.c)+'</td><td class="n blue">'+rs3(r.rate)+'</td><td class="n bold">'+rs(r.amt)+'</td></tr>'}).join('')+'<tr class="tot"><td class="nm">Total</td><td class="n bold">100%</td><td class="n bold">'+nf(inv.n)+'</td><td></td><td class="n bold">'+rs(inv.tot)+'</td></tr></tbody></table>':'')+'</div>';
+  if(multi)h+='<div class="ap-acc'+(AP.filesOpen?' open':'')+'"><button class="ah" data-ap="files"><span><span class="x-sec">File breakdown</span><small>Expand to see selected invoice files.</small></span>'+I(AP.filesOpen?'cd':'cr')+'</button>'+(AP.filesOpen?'<table class="x-tbl"><thead><tr><th>File</th><th class="n">Consents</th><th class="n">Amount</th><th class="n">Action</th></tr></thead><tbody>'+fs.map(function(f){return '<tr><td><div class="nm">'+esc(f.name)+'<button class="dli" data-ap="dlfile" data-id="'+f.id+'" title="Download file">'+I('dl')+'</button></div><div class="id" style="font-family:var(--font);font-size:12px">'+f.lob+' · SBI</div></td><td class="n">'+nf(f.n)+'</td><td class="n bold">'+rs(amt(f))+'</td><td class="n">'+(f.st==='pending'?'<button class="x-btn sm" data-ap="skip" data-id="'+f.id+'">Skip</button> <button class="x-btn sm ap-red" data-ap="rejfile" data-id="'+f.id+'">Reject</button>':apPill(f.st))+'</td></tr>'}).join('')+'</tbody></table>':'')+'</div>';
+  h+='<div class="ap-after"><span class="x-sec">What happens after confirmation</span><ul><li>Approved consents will be finalized for Migration.</li><li>Excluded records won’t be migrated. You can re-upload reject consents before migration end date.</li><li>Payment terms as per GTM Partner signed agreement.</li></ul></div>';
+  if(pend)h+='<div class="ap-foot"><span>Approve to finalise these consents for migration. Reject to stop migrating these consents</span>'+(AP.queue.length>1&&AP.qi<AP.queue.length-1?'<button class="x-btn" data-ap="next">Skip</button>':'')+'<button class="x-btn ap-red lg" data-ap="rej">'+I('xc')+'Reject</button><button class="x-btn pri lg" data-ap="ok">'+I('cc')+'Approve</button></div>';
+  el.innerHTML=h+'</div></div>'};
 function apNext(){if(AP.qi<AP.queue.length-1){AP.qi++;show('apprrev')}else show('appr')}
-function apApprove(fs,fromHub){var n=0;fs.forEach(function(f){n+=f.n});var k=fs.length;
-  var m=conf({title:k>1?'Approve '+k+' selected invoices?':'Approve this invoice?',text:'Approving this invoice will finalize these consent records for Migration.',cancel:'Cancel',go:'Approve'});
-  onGo(m,function(){busy('Approving Proforma Invoice','Processing approval of '+nf(n)+' consent records',1600,function(){fs.forEach(function(f){f.st='approved';delete AP.sel[f.id]});
-    var more=!fromHub&&AP.qi<AP.queue.length-1;done(k>1?k+' Proforma invoices approved':'Proforma invoice approved',nf(n)+' consent records have been approved for Migration.',more?'Next invoice':'Back to Approvals',function(){if(fromHub)R.appr();else apNext()})})})}
-function apReject(fs,fromHub){var n=0;fs.forEach(function(f){n+=f.n});var k=fs.length;
-  var m=modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-form"><h3>'+(k>1?'Reject '+k+' selected invoices?':'Reject this invoice?')+'</h3><p class="lead">Rejecting stops these '+nf(n)+' consent records from migrating. The uploader can fix the file and send it again.</p><label class="x-lbl">Reason for rejection</label><textarea class="x-in" id="apWhy" placeholder="e.g. Incorrect record count, billing dispute, or requires re-upload"></textarea><div class="x-mfoot"><span class="sp"></span><button class="x-btn" data-x="close">Cancel</button><button class="x-btn red" id="apRejGo" disabled>Confirm rejection</button></div></div>');
+function kpis(inv,multi){return '<div class="ap-mk"><div><span class="x-sec">Consents in this invoice</span><b>'+nf(inv.n)+'</b><small>Distributed across '+inv.rows.length+' GTM partners</small></div><div><span class="x-sec">Total payable</span><b class="blue">'+rs(inv.tot)+'</b><small>Tax as applicable</small></div></div>'}
+function progressDlg(title,n,ms,then){var m=modal('<div class="x-conf ap-prog"><div class="sp-ic">'+I('refresh')+'</div><h3>'+title+'</h3><p>Processing '+(title.indexOf('Reject')>=0?'rejection':'approval')+' of '+nf(n)+' consent records</p><div class="pb"><div><i id="apPb"></i></div><b id="apPbN">0%</b></div></div>');m.addEventListener('mousedown',function(e){e.stopPropagation()},true);
+  var p=0,t=setInterval(function(){p=Math.min(100,p+Math.round(6+Math.random()*12));var i=$('apPb'),nn=$('apPbN');if(i)i.style.width=p+'%';if(nn)nn.textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(then,250)}},Math.max(60,ms/14))}
+function apApprove(fs,fromHub){var inv=invoice(fs),k=fs.length;
+  var m=modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-conf ap-cf">'+kpis(inv,k>1)+'<h3>'+(k>1?'Approve '+k+' selected invoices?':'Approve this invoice?')+'</h3><p>Once approved, '+(k>1?k+' selected invoices':'this invoice')+' will be accepted and this cannot be undone.</p><div class="acts"><button class="x-btn lg" data-x="close">Cancel</button><button class="x-btn pri lg" id="xConfGo">'+I('cc')+'Approve</button></div></div>','ap-dlg');
+  onGo(m,function(){var failOne=AP.failNext;AP.failNext=false;progressDlg('Approving Proforma Invoice',inv.n,1600,function(){
+    var bad=failOne?fs[fs.length-1]:null,ok=fs.filter(function(f){return f!==bad}),okN=0;ok.forEach(function(f){f.st='approved';f.err=null;delete AP.sel[f.id];okN+=f.n});if(bad){bad.err='app';delete AP.sel[bad.id]}
+    var more=!fromHub&&AP.qi<AP.queue.length-1;
+    if(bad&&ok.length){var d=modal('<div class="x-conf ap-res"><div class="bub warn">'+I('warn')+'</div><h3>'+ok.length+' Proforma invoice'+(ok.length>1?'s':'')+' approved, 1 failed</h3><p>'+nf(okN)+' consent records have been approved for Migration.</p><div class="ap-errbox">'+I('warn')+'1 invoice could not be approved. Try again for the failed invoice.</div><div class="acts"><button class="x-btn lg" id="apBack">'+I('ar','','transform:rotate(180deg)')+'Back to Approvals</button><button class="x-btn pri lg" id="apRetry">Retry Failed Invoice</button></div></div>','ap-dlg');
+      d.querySelector('#apBack').onclick=function(){closeAll();show('appr')};d.querySelector('#apRetry').onclick=function(){closeAll();apApprove([bad],true)};return}
+    if(bad){var d2=conf({title:'Failed Approving Proforma',text:'Invoice could not be approved. Try again',cancel:'Back to Approvals',go:'Retry'});d2.querySelector('[data-x=close].x-btn').onclick=function(){closeAll();show('appr')};onGo(d2,function(){closeAll();apApprove([bad],fromHub)});return}
+    done(k>1?k+' Proforma invoices approved':'Proforma invoice approved',nf(okN)+' consent records have been approved for Migration.',more?'Next invoice':'Back to Approvals',function(){if(fromHub||!more)show('appr');else apNext()})})})}
+function apReject(fs,fromHub,after){var n=0;fs.forEach(function(f){n+=f.n});var k=fs.length;
+  var m=modal('<button class="x-close" data-x="close">'+I('x')+'</button><div class="x-form"><h3>'+(k>1?'Reject '+k+' selected invoices?':'Reject this invoice?')+'</h3><p class="lead">Rejecting stops these '+nf(n)+' consent records from migrating. You can re-upload rejected consents before the migration end date.</p><label class="x-lbl">Reason for rejection</label><textarea class="x-in" id="apWhy" placeholder="e.g. Incorrect record count, billing dispute, or requires re-upload"></textarea><div class="x-mfoot"><span class="sp"></span><button class="x-btn" data-x="close">Cancel</button><button class="x-btn red" id="apRejGo" disabled>Confirm rejection</button></div></div>');
   var t=m.querySelector('#apWhy'),g=m.querySelector('#apRejGo');t.focus();t.addEventListener('input',function(){g.disabled=!t.value.trim()});
-  g.addEventListener('click',function(){var why=t.value.trim();busy('Rejecting Proforma Invoice','Processing rejection of '+nf(n)+' consent records',1400,function(){fs.forEach(function(f){f.st='rejected';f.why=why;delete AP.sel[f.id]});
-    var more=!fromHub&&AP.qi<AP.queue.length-1;done(k>1?k+' Proforma invoices rejected':'Proforma invoice rejected',nf(n)+' consent records have been rejected from Migration.',more?'Next invoice':'Back to Approvals',function(){if(fromHub)R.appr();else apNext()})})})}
-function apDownload(btn,fs,label){menu(btn,[['file','Download PDF',function(){var inv=invoice(fs),L=['SBI · '+label,'Generated '+today(),'', 'Consents: '+nf(inv.n),'Total payable: INR '+inv.tot.toFixed(2)+' (Tax as applicable)','','GTM wise split'].concat(inv.rows.map(function(r){return '  '+r.p.name+'  '+r.pct+'%  '+nf(r.c)+' consents x INR '+r.rate.toFixed(2)+' = INR '+r.amt.toFixed(2)}),['','Files'],fs.map(function(f){return '  '+f.id+'  '+f.name+'  '+f.lob+'  '+nf(f.n)+'  '+APST[f.st][0]}));save('SBI_'+label.replace(/\W+/g,'_')+'_'+stamp()+'.pdf',pdf(label,L),'application/pdf')}],
-  ['grid','Download Excel',function(){var inv=invoice(fs);save('SBI_'+label.replace(/\W+/g,'_')+'_'+stamp()+'.csv',csv([['Invoice ID','File','LOB','Uploaded','Consents','Amount (INR)','Status']].concat(fs.map(function(f){return [f.id,f.name,f.lob,f.d,f.n,(f.n*inv.avg).toFixed(2),APST[f.st][0]]}))))}]])}
+  g.addEventListener('click',function(){var why=t.value.trim();progressDlg('Rejecting Proforma Invoice',n,1300,function(){fs.forEach(function(f){f.st='rejected';f.why=why;f.err=null;delete AP.sel[f.id]});
+    if(after){closeAll();after();toast({title:'Invoice rejected',message:nf(n)+' consent records have been rejected from Migration.'});return}
+    var more=!fromHub&&AP.qi<AP.queue.length-1;done(k>1?k+' Proforma invoices rejected':'Proforma invoice rejected',nf(n)+' consent records have been rejected from Migration.',more?'Next invoice':'Back to Approvals',function(){if(fromHub||!more)show('appr');else apNext()})})})}
+function apDownload(btn,fs,label){menu(btn,[['file','Download PDF',function(){var inv=invoice(fs),L=['SBI · '+label,'Generated '+today(),'', 'Consents: '+nf(inv.n),'Total payable: INR '+inv.tot.toFixed(2)+' (Tax as applicable)','','GTM wise split'].concat(inv.rows.map(function(r){return '  '+r.p.name+'  '+r.pct+'%  '+nf(r.c)+' consents x INR '+r.rate.toFixed(3)+' = INR '+r.amt.toFixed(2)}),['','Files'],fs.map(function(f){return '  '+f.id+'  '+f.name+'  '+f.lob+'  '+nf(f.n)+'  '+APST[f.st][0]}));save('SBI_'+label.replace(/\W+/g,'_')+'_'+stamp()+'.pdf',pdf(label,L),'application/pdf')}],
+  ['grid','Download Excel',function(){var inv=invoice(fs);save('SBI_'+label.replace(/\W+/g,'_')+'_'+stamp()+'.csv',csv([['Invoice ID','File','LOB','Uploaded','Consents','Amount (INR)','Status']].concat(fs.map(function(f){return [f.id,f.name,f.lob,f.d,f.n,amt(f).toFixed(2),APST[f.st][0]]}))))}]])}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(!b||b.disabled)return;var o=b.dataset.ap,id=b.dataset.id,l=b.dataset.l;if(!(b.tagName==='INPUT'))e.preventDefault();
+  var byId=function(i){return AP.files.filter(function(f){return f.id===i})[0]};
+  switch(o){
+  case 'f':AP.f=b.dataset.k;R.appr();break;
+  case 'exp':AP.open[l]=!AP.open[l];apBody();break;
+  case 'lobsel':AP.files.forEach(function(f){if(f.lob===l&&f.st==='pending')AP.sel[f.id]=b.checked});AP.open[l]=true;apBody();break;
+  case 'sel':AP.sel[id]=b.checked;apBody();break;
+  case 'clrsel':AP.sel={};apBody();break;
+  case 'clrq':AP.q='';R.appr();break;
+  case 'revall':apReview([AP.files.filter(function(f){return f.st==='pending'}).map(function(f){return f.id})]);break;
+  case 'revlob':var pf=AP.files.filter(function(f){return f.lob===l&&f.st==='pending'});apReview([(pf.length?pf:AP.files.filter(function(f){return f.lob===l})).map(function(f){return f.id})]);break;
+  case 'revfile':case 'viewfile':apReview([[id]]);break;
+  case 'revsel':apReview([apSelFiles().map(function(f){return f.id})]);break;
+  case 'rejsel':apReject(apSelFiles(),true);break;
+  case 'retry':var f=byId(id);if(f)(f.err==='rej'?apReject:apApprove)([f],true);break;
+  case 'dlfile':var f2=byId(id);if(f2)save(f2.name,DG.build('valid',{total:Math.min(f2.n,2000),valid:Math.min(f2.n,2000),seed:f2.n%97}).text);break;
+  case 'dl':apDownload(b,AP.files,'Approvals Summary');break;
+  case 'back':show('appr');break;
+  case 'invdl':apDownload(b,apCur(),'Proforma Invoice');break;
+  case 'gtm':AP.gtmOpen=!AP.gtmOpen;R.apprrev();break;
+  case 'files':AP.filesOpen=!AP.filesOpen;R.apprrev();break;
+  case 'skip':var g=AP.queue[AP.qi];g.splice(g.indexOf(id),1);if(!g.length)apNext();else R.apprrev();break;
+  case 'rejfile':var f3=byId(id);apReject([f3],false,function(){var g2=AP.queue[AP.qi];g2.splice(g2.indexOf(id),1);if(!g2.length)apNext();else R.apprrev()});break;
+  case 'ok':apApprove(apCur().filter(function(f){return f.st==='pending'}),false);break;
+  case 'rej':apReject(apCur().filter(function(f){return f.st==='pending'}),false);break;
+  case 'next':apNext();break;
+  case 'refetch':AP.fetchErr=false;R.apprrev();break;
+  }});
 
 /* =================== PROMO TEMPLATE MAPPING =================== */
 var TL=['Credit Cards','Personal Loan','Home Loan','Debit Cards'];
@@ -475,24 +606,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-o]')
   case 'gupd':var p=pById(id);p.r[1]=+(p.r[1]-0.02).toFixed(2);delete G.upd[id];G.hist.unshift({t:'Rate update accepted',d:today(),p:p.name+' · Migration '+rs(p.r[1])+' per consent',c:'g'});toast({title:'Rate accepted',message:p.name+'’s new rate applies on new consents.'});R.gtm();break;
   case 'gupdx':delete G.upd[id];R.gtm();break;
   case 'grc':rateCard(+b.dataset.i);break;
-  /* approvals */
-  case 'apf':AP.f=b.dataset.k;R.appr();break;
-  case 'apexp':AP.open[b.dataset.l]=!AP.open[b.dataset.l];apBody();break;
-  case 'aplob':AP.files.forEach(function(f){if(f.lob===b.dataset.l&&f.st==='pending')AP.sel[f.id]=b.checked});AP.open[b.dataset.l]=true;apBody();break;
-  case 'apsel':AP.sel[id]=b.checked;apBody();break;
-  case 'apclrsel':AP.sel={};apBody();break;
-  case 'apclr':AP.q='';R.appr();break;
-  case 'aprevall':apReview(ALOBS.map(function(l){return AP.files.filter(function(f){return f.lob===l&&f.st==='pending'}).map(function(f){return f.id})}));break;
-  case 'aprevlob':apReview([AP.files.filter(function(f){return f.lob===b.dataset.l&&f.st==='pending'}).map(function(f){return f.id})]);break;
-  case 'apview':apReview([AP.files.filter(function(f){return f.lob===b.dataset.l}).map(function(f){return f.id})]);break;
-  case 'aprevfile':case 'apviewfile':apReview([[id]]);break;
-  case 'aprevsel':apReview([apSelFiles().map(function(f){return f.id})]);break;
-  case 'aprejsel':apReject(apSelFiles(),true);break;
-  case 'apok':apApprove(apCur().filter(function(f){return f.st==='pending'}),false);break;
-  case 'aprej':apReject(apCur().filter(function(f){return f.st==='pending'}),false);break;
-  case 'apskip':apNext();break;
-  case 'apdl':apDownload(b,AP.files,'Approvals Summary');break;
-  case 'apinvdl':apDownload(b,apCur(),'Proforma Invoice');break;
   /* template mapping */
   case 'tmmenu':menu(b,[['spark','AI suggested mapping',function(){show('tplai')}],['upload','Bulk upload',function(){show('tplbulk')}],['hist','Bulk upload history',function(){show('tplhist')}]]);break;
   case 'tmlob':TM.lob=b.dataset.l||null;TM.page=1;TM.sel={};R.tpl();break;
@@ -544,12 +657,22 @@ var _en=enterAcqWizard;enterAcqWizard=function(){var r=_en.apply(this,arguments)
 var _j=window.cmJump;
 window.cmJump=function(n){
   var J={
-    'appr':function(){show('appr')},
-    'appr-selected':function(){AP.sel={'PI-24081':true,'PI-24083':true};AP.open={'Credit Cards':true,'Debit Cards':true};show('appr')},
-    'appr-review':function(){apReview([['PI-24081','PI-24082']])},
-    'appr-approve':function(){apReview([['PI-24081','PI-24082']]);apApprove(apCur(),false)},
-    'appr-reject':function(){apReview([['PI-24081','PI-24082']]);apReject(apCur(),false)},
-    'appr-empty':function(){AP.files.forEach(function(f){if(f.st==='pending')f.st='approved'});show('appr')},
+    'appr':function(){AP.f='all';show('appr')},
+    'appr-files':function(){AP.f='all';AP.open={'Credit Cards':true};show('appr')},
+    'appr-selected':function(){AP.f='all';AP.sel={'PI-24081':true,'PI-24083':true,'PI-24085':true};AP.open={'Credit Cards':true};show('appr')},
+    'appr-pending':function(){AP.f='pending';AP.open={'Credit Cards':true};show('appr')},
+    'appr-failed':function(){AP.f='pending';AP.open={'Credit Cards':true};AP.files.forEach(function(f){if(f.id==='PI-24081')f.err='app'});show('appr')},
+    'appr-review':function(){apReview([['PI-24081']])},
+    'appr-review-gtm':function(){apReview([['PI-24081']]);AP.gtmOpen=true;R.apprrev()},
+    'appr-review-multi':function(){apReview([['PI-24085','PI-24081','PI-24083']]);AP.gtmOpen=true;R.apprrev()},
+    'appr-approved':function(){apReview([['PI-24077']])},
+    'appr-rejected':function(){apReview([['PI-24074']])},
+    'appr-approve':function(){apReview([['PI-24081']]);apApprove(apCur(),false)},
+    'appr-approve-multi':function(){apReview([['PI-24081','PI-24083']]);apApprove(apCur(),false)},
+    'appr-partial':function(){apReview([['PI-24085','PI-24081','PI-24083']]);AP.failNext=true;apApprove(apCur(),false)},
+    'appr-reject':function(){apReview([['PI-24081']]);apReject(apCur(),false)},
+    'appr-fetch-error':function(){apReview([['PI-24081']]);AP.fetchErr=true;R.apprrev()},
+    'appr-empty':function(){AP.files=[];show('appr')},
     'gtm':function(){G.linked=false;G.tab='active';show('gtm')},
     'gtm-select':function(){G.linked=false;G.sel={};G.step=1;show('gtmwiz')},
     'gtm-alloc':function(){G.linked=false;G.sel={nim:1,ver:1,arc:1};defAlloc();G.step=2;show('gtmwiz')},
