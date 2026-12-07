@@ -532,6 +532,12 @@ function sendAi(ids,lob){busy('Sending for approval','Sending '+ids.length+' tem
 try{Object.assign(CRUMBS,{acq:['Consent Acquisition'],acqwiz:['Consent Acquisition','New Upload'],acqhist:['Consent Acquisition','Appeal history'],intov:['Integrations','Overview'],intapi:['Integrations','API'],intwh:['Integrations','Webhook'],intsftp:['Integrations','SFTP'],
   appr:['Approvals'],apprrev:['Approvals','Proforma Invoice Review'],gtm:['GTM Partners'],gtmwiz:['GTM Partners','Select GTM Partners'],tpl:['Promo Template Mapping'],tplai:['Promo Template Mapping','AI suggested mapping'],tplrev:['Promo Template Mapping','Review suggestions'],tplbulk:['Promo Template Mapping','Bulk upload'],tplhist:['Promo Template Mapping','Bulk upload history']})}catch(e){}
 var _sh=show;show=function(v){hideBulks();var r=_sh.apply(this,arguments);try{renderCrumbs()}catch(e){}return r};
+/* breadcrumb: the section name is a link back to that section's main page (e.g. Consent Acquisition › New Upload) */
+var CRUMB_HOME={'Consent Acquisition':'acq','Integrations':'intov','Approvals':'appr','GTM Partners':'gtm','Promo Template Mapping':'tpl'};
+var _rc=renderCrumbs;renderCrumbs=function(){var r=_rc.apply(this,arguments);var el=$('topCrumbs');if(!el)return r;var first=el.firstElementChild,many=el.querySelectorAll('span,b,a').length>1;
+  if(first&&first.tagName==='SPAN'&&many&&CRUMB_HOME[first.textContent]){var a=document.createElement('a');a.setAttribute('role','link');a.tabIndex=0;a.dataset.crumbGo=CRUMB_HOME[first.textContent];a.textContent=first.textContent;first.replaceWith(a)}return r};
+function crumbGo(e){var a=e.target.closest('[data-crumb-go]');if(!a)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();var v=a.dataset.crumbGo;if(v==='acq'&&S.view==='acqwiz'&&typeof leaveAcqWizard==='function'){leaveAcqWizard();return}show(v)}
+if($('topCrumbs')){$('topCrumbs').addEventListener('click',crumbGo);$('topCrumbs').addEventListener('keydown',crumbGo)}
 var _en=enterAcqWizard;enterAcqWizard=function(){var r=_en.apply(this,arguments);S.view='acqwiz';try{renderCrumbs()}catch(e){}return r};
 
 /* ---------- prototype jumps ---------- */

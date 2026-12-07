@@ -2,6 +2,7 @@ import gzip, base64, sys
 import os; S=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 cm=open(S+'src/cm.html',encoding='utf-8').read()
 import sys; sys.path.insert(0,S+'build'); import patch_cm; cm=patch_cm.patch(cm)
+import acq_upload; cm=acq_upload.patch(cm)
 br=open(S+'build/bridge.html',encoding='utf-8').read()
 assert br.count("  post('ready');\n")==1
 br=br.replace("  post('ready');\n",'')
