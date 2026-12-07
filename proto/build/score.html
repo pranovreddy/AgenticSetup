@@ -307,6 +307,18 @@
 .tp-ta textarea::placeholder{color:#98a2b3}
 .tp-ta textarea:focus{border-color:var(--s-blue)!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important;outline:0}
 .tp-ta .cnt{border:0!important;background:none!important;padding:6px 2px 0!important;font-size:12px}
+/* rounded pop-up corners: clip the white header and footer to the card's 20px radius */
+#tsSheet{overflow:hidden;border-radius:20px}
+/* tighter dispute steps */
+.tp-steps{margin:0 0 14px}
+.tp-imp[hidden]{display:none}
+.tp-q1{margin:16px 0 2px;padding-top:16px}
+.tp-q1.first,.tp-steps+.tp-imp[hidden]+.tp-q1{margin-top:4px;padding-top:0;border-top:0}
+.tp-pk:not(.on) .tx small{display:none}
+.tp-pk .hd{padding:12px}
+.tp-pk .ev{margin-top:10px}
+.tp-cf{margin-top:8px}
+.tp-drop{padding:14px 16px}
 </style>
 <script id="tsJs">
 (function(){
@@ -379,44 +391,45 @@ function timeline(){var rv=D.st==='review',rs=D.st==='resolved';
     '<div class="'+(rv?'on':'dn')+'"><i>'+(rv?'':IC.check)+'</i><span><b>Under review</b>A reviewer checks your evidence against the sources. Operators see your score marked as disputed.</span></div>'+
     '<div class="'+(rs?'dn':'')+'"><i>'+(rs?IC.check:'')+'</i><span><b>Decision</b>'+(rs?'Upheld for '+D.upheld.length+' finding'+(D.upheld.length>1?'s':'')+'. Score revised from '+TS.base+' to '+score()+'.':'Usually within 5 working days. We email '+esc(CT.email)+'.')+'</span></div></div>'}
 /* ---------- dispute pop-up: three steps ---------- */
-var STEPN2=['Findings','Explain','Review'];
+var STEPN2=['Findings','Evidence'];
 function steps(n){return '<div class="tp-steps">'+STEPN2.map(function(s,i){var c=i+1<n?'dn':i+1===n?'on':'';return (i?'<b class="'+(i<n?'dn':'')+'"></b>':'')+'<span class="'+c+'"><i>'+(i+1<n?IC.check:(i+1))+'</i>'+s+'</span>'}).join('')+'</div>'}
-function impact(){var F2=V.form,g=gain(F2.sel),v=score();if(!g)return '<div class="tp-imp none">'+IC.eye+'<span>Pick the findings you think are wrong. We’ll show how much your score could change.</span></div>';
+function impact(){var F2=V.form,g=gain(F2.sel),v=score();if(!g)return '<div class="tp-imp none" hidden></div>';
   var to=Math.min(100,v+g),b2=band(to);return '<div class="tp-imp">'+IC.check+'<span>If upheld, your score could rise from <b>'+v+'</b> to <b>'+to+'</b> <em>'+b2[0]+'</em></span><span class="pl">+'+g+'</span></div>'}
 function formView(){var F2=V.form,n=F2.step,h=steps(n)+impact();
-  if(n===1){h+='<div class="tp-q1">Which findings are wrong?<small>Pick one or more, then choose what’s wrong with each.</small></div>'+TS.reasons.map(function(r){var on=r.k in F2.sel;
+  if(n===1){h+='<div class="tp-q1 first">Which findings are wrong?<small>Pick one or more.</small></div>'+TS.reasons.map(function(r){var on=r.k in F2.sel;
       return '<div class="tp-pk'+(on?' on':'')+'"><label class="hd"><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span class="ic">'+IC[r.ic]+'</span><span class="tx"><b>'+r.t+'</b><small>'+r.d+'</small></span><span class="pt">−'+r.pts+'</span></label>'+
         '<div class="bd"><div class="lbx">What’s wrong?</div><div class="ops">'+r.opts.map(function(o,i){return '<label class="op"><input type="radio" name="tso_'+r.k+'" data-tso="'+r.k+'" value="'+i+'"'+(F2.sel[r.k]===i?' checked':'')+'><span>'+o+'</span></label>'}).join('')+'</div><div class="ev">'+IC.file+'<span><b>Helps your case:</b> '+r.ev+'</span></div></div></div>'}).join('')}
-  else if(n===2){h+='<div class="tp-q1">Explain why the score is wrong<small>The reviewer reads this with your documents. Be specific: dates, names, filing numbers.</small></div>'+
+  else if(n===2){h+='<div class="tp-q1">Why is the score wrong?<small>Include dates, names and filing numbers.</small></div>'+
       '<div class="tp-ta"><textarea id="tsWhy" maxlength="1000" placeholder="For example: Amit Verma resigned as director of Money Grow on 12 March 2026. The DIR-12 filing is attached.">'+esc(F2.why)+'</textarea><div class="cnt"><span id="tsCnt">'+F2.why.length+'</span> / 1000</div></div>'+
-      '<div class="tp-q1">Supporting documents <em>Optional</em><small>Up to 5 files · PDF, JPG, PNG or ZIP · 10 MB each</small></div>'+
-      '<div class="tp-drop" id="tsDrop" tabindex="0" role="button"><span class="ic">'+IC.up+'</span><span><b>Drop files here, or <u>browse</u></b><small>For example: '+Object.keys(F2.sel).map(function(k){return R(k).ev.split(',')[0].toLowerCase()}).slice(0,2).join('; ')+'</small></span></div><input type="file" id="tsFile" multiple accept=".pdf,.jpg,.jpeg,.png,.zip" hidden><div id="tsFErr"></div><div class="tp-files" id="tsFiles">'+files()+'</div>'+
-      '<div class="tp-q1">Contact for this dispute<small>The reviewer contacts this person about the dispute and emails the decision here.</small></div>'+
+      '<div class="tp-q1">Supporting documents <em>Optional</em><small>PDF, JPG, PNG or ZIP · up to 5 files, 10 MB each</small></div>'+
+      '<div class="tp-drop" id="tsDrop" tabindex="0" role="button"><span class="ic">'+IC.up+'</span><span><b>Drop files here, or <u>browse</u></b><small>'+esc(Object.keys(F2.sel).map(function(k){return R(k).ev.split(',')[0]}).slice(0,2).join(' · '))+'</small></span></div><input type="file" id="tsFile" multiple accept=".pdf,.jpg,.jpeg,.png,.zip" hidden><div id="tsFErr"></div><div class="tp-files" id="tsFiles">'+files()+'</div>'+
+      '<div class="tp-q1">Contact for this dispute</div>'+
       '<div class="tp-cf"><label><span>Full name <i>*</i></span><input id="tsCtName" data-ct="name" value="'+esc(CT.name)+'" autocomplete="name"></label><label><span>Designation</span><input data-ct="role" value="'+esc(CT.role)+'" autocomplete="organization-title"></label>'+
-      '<label><span>Work email <i>*</i></span><input type="email" data-ct="email" value="'+esc(CT.email)+'" autocomplete="email"></label><label><span>Mobile number</span><div class="ph"><b>+91</b><input type="tel" data-ct="phone" value="'+esc(CT.phone)+'" inputmode="numeric" maxlength="11" autocomplete="tel-national"></div></label></div>'}
-  else {h+='<div class="tp-q1">Check and submit</div><div class="tp-rv">'+Object.keys(F2.sel).map(function(k){var r=R(k);return '<div class="row"><span class="ic">'+IC[r.ic]+'</span><span><b>'+r.t+'</b><small>'+r.opts[F2.sel[k]]+'</small></span><span class="pt">+'+r.pts+'</span><button class="lk" data-ts="go1">Edit</button></div>'}).join('')+'</div>'+
+      '<label><span>Work email <i>*</i></span><input type="email" data-ct="email" value="'+esc(CT.email)+'" autocomplete="email"></label><label><span>Mobile number</span><div class="ph"><b>+91</b><input type="tel" data-ct="phone" value="'+esc(CT.phone)+'" inputmode="numeric" maxlength="11" autocomplete="tel-national"></div></label></div>'+
+      '<label class="tp-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm this information and these documents are accurate. False statements may lead to the account being blocked.</span></label>'}
+  else {h+='<div class="tp-q1">Disputed findings</div><div class="tp-rv">'+Object.keys(F2.sel).map(function(k){var r=R(k);return '<div class="row"><span class="ic">'+IC[r.ic]+'</span><span><b>'+r.t+'</b><small>'+r.opts[F2.sel[k]]+'</small></span><span class="pt">+'+r.pts+'</span><button class="lk" data-ts="go1">Edit</button></div>'}).join('')+'</div>'+
       '<div class="tp-rv2"><div class="h"><span>Your explanation</span><button class="lk" data-ts="go2">Edit</button></div><p>'+esc(F2.why)+'</p><div class="h"><span>Documents</span><button class="lk" data-ts="go2">Edit</button></div>'+(F2.files.length?F2.files.map(function(x){return '<div class="fl">'+IC.file+esc(x.name)+'<small>'+(x.size/1048576).toFixed(1)+' MB</small></div>'}).join(''):'<p class="mu">No documents attached</p>')+'</div>'+
       '<div class="tp-rv2 ct"><div class="h"><span>Contact</span><button class="lk" data-ts="go2">Edit</button></div><div class="tp-ct"><span class="av">'+esc(ini(CT.name))+'</span><span><b>'+esc(CT.name)+'</b><small>'+[CT.role,CT.email,CT.phone&&'+91 '+CT.phone].filter(Boolean).map(esc).join(' · ')+'</small></span></div></div>'+
-      '<label class="tp-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm the information and documents in this dispute are accurate. False statements may lead to the account being blocked.</span></label>'}
+      '<label class="tp-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm this information and these documents are accurate. False statements may lead to the account being blocked.</span></label>'}
   return h}
 function files(){return (V.form.files||[]).map(function(x,i){var ext=(x.name.split('.').pop()||'').toUpperCase();return '<div class="tp-file"><span class="ext">'+ext+'</span><span class="nm">'+esc(x.name)+'<small>'+(x.size/1048576).toFixed(1)+' MB · ready</small></span><button data-tsrm="'+i+'" aria-label="Remove '+esc(x.name)+'">'+IC.x+'</button></div>'}).join('')}
 var CT={name:'Ravi Menon',role:'Director, Regulatory Affairs',email:'ravi.menon@thefuturetech.in',phone:'98201 45673'};
 function ini(n){return (n.trim().split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2)||'?').toUpperCase()}
 function valid(){var F2=V.form,ks=Object.keys(F2.sel);
   if(F2.step===1){if(!ks.length)return 'Pick at least one finding.';if(ks.some(function(k){return F2.sel[k]==null}))return 'Choose what’s wrong with each finding you picked.';return ''}
-  if(F2.step===2){if(F2.why.trim().length<20)return 'Add an explanation of at least 20 characters.';if(!CT.name.trim())return 'Add a contact name.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CT.email.trim()))return 'Enter a valid contact email.';if(CT.phone.replace(/\D/g,'')&&CT.phone.replace(/\D/g,'').length!==10)return 'Enter a 10-digit mobile number, or leave it blank.';return ''}
+  if(F2.step===2){if(F2.why.trim().length<20)return 'Add an explanation of at least 20 characters.';if(!CT.name.trim())return 'Add a contact name.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CT.email.trim()))return 'Enter a valid contact email.';if(CT.phone.replace(/\D/g,'')&&CT.phone.replace(/\D/g,'').length!==10)return 'Enter a 10-digit mobile number, or leave it blank.';if(!F2.att)return 'Confirm the information is accurate to submit.';return ''}
   if(!F2.att)return 'Confirm the information is accurate to submit.';return ''}
 function foot(){var F2=V.form,m=valid(),n=F2.step;
-  document.getElementById('tsFoot').innerHTML='<div class="ls'+(m?'':' ok')+'">'+(m||(n<3?'Looks good':'Ready to submit'))+'</div><div style="display:flex;gap:10px">'+(n>1?'<button class="btn ghost" data-ts="prev">'+IC.back+'Back</button>':'<button class="btn ghost" data-ts="open">Cancel</button>')+(n<3?'<button class="btn" data-ts="next"'+(m?' disabled':'')+'>Continue</button>':'<button class="btn" data-ts="submit"'+(m?' disabled':'')+'>Submit dispute</button>')+'</div>'}
+  document.getElementById('tsFoot').innerHTML='<div class="ls'+(m?'':' ok')+'">'+(m||(n<2?'Looks good':'Ready to submit'))+'</div><div style="display:flex;gap:10px">'+(n>1?'<button class="btn ghost" data-ts="prev">'+IC.back+'Back</button>':'<button class="btn ghost" data-ts="open">Cancel</button>')+(n<2?'<button class="btn" data-ts="next"'+(m?' disabled':'')+'>Continue</button>':'<button class="btn" data-ts="submit"'+(m?' disabled':'')+'>Submit dispute</button>')+'</div>'}
 function doneView(){return '<div class="tp-done"><div class="tsok">'+IC.check+'</div><h3>Your dispute is submitted</h3><p>Operators now see your score marked as disputed. A reviewer checks your evidence, usually within 5 working days.</p><span class="ts-id">Dispute ID · '+D.id+'</span></div>'+
   '<div class="tp-sec"><div class="tp-h"><h6>What happens next</h6></div>'+timeline()+'</div>'+
   '<div class="tp-sec"><div class="tp-h"><h6>What you disputed</h6><span>could add +'+gain(D.sel)+'</span></div><div class="tp-rv">'+Object.keys(D.sel).map(function(k){var r=R(k);return '<div class="row"><span class="ic">'+IC[r.ic]+'</span><span><b>'+r.t+'</b><small>'+r.opts[D.sel[k]]+'</small></span><span class="pt">+'+r.pts+'</span></div>'}).join('')+'</div></div>'}
 function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getElementById('tsTitle'),k=document.getElementById('tsKick');
   if(V.view==='score'){k.textContent='Reputation score';t.textContent='Enterprise trust score';b.innerHTML=scoreView();
-    f.innerHTML='<div class="ls">Updated after KYC approval</div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="close">Close</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
-  if(V.view==='form'){k.textContent='Step '+V.form.step+' of 3';t.textContent='Dispute your trust score';b.innerHTML=formView();foot();bindForm();return}
+    f.innerHTML='<div class="ls">Updated after KYC approval</div><div style="display:flex;gap:10px">'+(D?'':'<button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
+  if(V.view==='form'){k.textContent='Enterprise trust score · '+score()+' / 100';t.textContent='Dispute your score';b.innerHTML=formView();foot();bindForm();return}
   k.textContent='Dispute '+D.id;t.textContent='Dispute submitted';b.innerHTML=doneView();
-  f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn ghost" data-ts="open">View score</button><button class="btn" data-ts="close">Done</button></div>'}
+  f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn" data-ts="open">View score</button></div>'}
 function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
   document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
 function bindForm(){var F2=V.form,b=$b();
@@ -444,7 +457,7 @@ XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(fun
 XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
 XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
 XS['ts-form-filled']=function(){D=null;kycDone(function(){V.form={step:1,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};
-XS['ts-form-review']=function(){D=null;kycDone(function(){V.form={step:3,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:false};open('form')})};
+XS['ts-form-review']=function(){D=null;kycDone(function(){V.form={step:2,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};
 XS['ts-submitted']=function(){kycDone(function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};refresh();V.view='done';open('done')})};
 XS['ts-review']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'review',upheld:[]};kycDone(function(){open('score')})};
 XS['ts-resolved']=function(){D={id:'DSP-2612-4821',at:'7 Dec, 11:42',sel:{dir:0,pan:1},why:'…',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000}],st:'resolved',upheld:['dir','pan']};kycDone(function(){open('score')})};

@@ -65,7 +65,7 @@ af = af.replace('<title>Agentic flipcards specchanges · shortened animations</t
 # prototype menu: the trust score states at the top of "KYC details", which is the first group and opens by default
 o = '["KYC details",[["Profile approved by none"'
 assert af.count(o) == 1
-af = af.replace(o, '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: score and analysis","ts-panel"],["Trust score: dispute, step 1 empty","ts-form"],["Trust score: dispute, step 1 filled in","ts-form-filled"],["Trust score: dispute, step 3 review","ts-form-review"],["Trust score: dispute submitted","ts-submitted"],["Trust score: dispute under review","ts-review"],["Trust score: dispute upheld, score revised","ts-resolved"],["Profile approved by none"', 1)
+af = af.replace(o, '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: score and analysis","ts-panel"],["Trust score: dispute, step 1 empty","ts-form"],["Trust score: dispute, step 1 filled in","ts-form-filled"],["Trust score: dispute, step 2 ready to submit","ts-form-review"],["Trust score: dispute submitted","ts-submitted"],["Trust score: dispute under review","ts-review"],["Trust score: dispute upheld, score revised","ts-resolved"],["Profile approved by none"', 1)
 o = 'var ORDER=["Flow","Card animation","Agreements","Agent messages","AI processing","KYC details",'
 assert af.count(o) == 1
 af = af.replace(o, 'var ORDER=["KYC details","Flow","Card animation","Agreements","Agent messages","AI processing",', 1)
