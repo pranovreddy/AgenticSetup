@@ -5,7 +5,7 @@ import sys; sys.path.insert(0,S+'build'); import patch_cm; cm=patch_cm.patch(cm)
 br=open(S+'build/bridge.html',encoding='utf-8').read()
 assert br.count("  post('ready');\n")==1
 br=br.replace("  post('ready');\n",'')
-br+=open(S+'build/acq2.html',encoding='utf-8').read()+open(S+'build/ops.html',encoding='utf-8').read()+"<script>/* every page script has run: tell the setup app */try{parent.postMessage({afcm:'ready'},'*')}catch(e){}</script>"
+br+=open(S+'build/dlgen.html',encoding='utf-8').read()+open(S+'build/acq2.html',encoding='utf-8').read()+open(S+'build/ops.html',encoding='utf-8').read()+"<script>/* every page script has run: tell the setup app */try{parent.postMessage({afcm:'ready'},'*')}catch(e){}</script>"
 import sys as _s; _s.path.insert(0,S+'build'); import sidebar as _sb
 _a=cm.index('<aside class="sidebar">'); _b=cm.index('</aside>',_a); cm=cm[:_a]+_sb.fix_nav(cm[_a:_b])+cm[_b:]
 i=cm.rfind('</body>'); cm=cm[:i]+br+cm[i:]

@@ -1,0 +1,149 @@
+<script id="dlgen">
+/* ===== Download files for Migration and Acquisition =====
+   Formats follow the QA sample files and Jira:
+   - template headers with spaces (consent_upload_template)
+   - Error column, several messages joined by "; " (invalid_user_validation)
+   - valid file fills blank language with ENGLISH and blank channel with ALL (valid-consents)
+   - veracity files add Status and Reason, numeric language codes become names (combined-veracity)
+   - Valid Consents includes AI-fixed rows (CO-2400); AI-fixable rows carry an error description (CO-2423)
+   - Validation Errors after AI fix lists only unresolved rows (CO-2399)
+   - no internal reason codes, scammer/spammer labels or DND status (CO-2437, CO-2107); no file_id in duplicate reasons (CO-2396)
+   - dates stay YYYY-MM-DD (CO-925) */
+(function(){
+var HEAD=['Customer Mobile Number','Consent Collection Date','Consent Validity Date','Preferable Language','Channel Preference'];
+var LANGN={'0':'ENGLISH','1':'HINDI','2':'BENGALI','3':'ASSAMESE','4':'GUJARATI','5':'KANNADA','6':'MALAYALAM','7':'MARATHI','8':'ODIA','9':'PUNJABI','10':'TAMIL','11':'TELUGU','12':'MANIPURI','13':'URDU'};
+var LANGS=['ENGLISH','HINDI','TAMIL','TELUGU','MARATHI','GUJARATI','BENGALI','KANNADA','MALAYALAM','ODIA','PUNJABI','ASSAMESE','MANIPURI','EN','HI','TA','ML','AS','PB','GJ','0','2','3','6','7','8','9','10','13'];
+var CHANS=['SMS','VOICE','ALL','ALL','SMS','1','2','9'];
+var FAIL_REASON='We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.';
+var M={
+  mReq:'Mobile number is required.',
+  mBad:'Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.',
+  mSeq:'Mobile number is not valid. Sequential digit patterns are not allowed.',
+  cReq:'Consent collection date is required.',
+  cFmt:'Consent collection date is not valid. Use the format YYYY-MM-DD.',
+  cFut:'Collection date must be in the past, before the upload date.',
+  cOld:'Collection date cannot be earlier than 1 Jan 1950.',
+  vFmt:'Validity date is not valid. Use the format YYYY-MM-DD.',
+  vPast:'Validity date is in the past. Use a future date or leave the field blank.',
+  v30:'Validity date cannot be earlier than 30 days from the upload date.',
+  v365:'Validity date cannot be older than 365 days from the upload date.',
+  vBefore:'Validity date must be on or after the consent collection date.',
+  lang:'Preferable language is not valid. Use an allowed code, 2-letter code, or name.',
+  chan:'Channel preference is not valid. Use SMS, Voice, or ALL.'
+};
+function rnd(seed){var x=(seed*2654435761+1013904223)>>>0;return function(){x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+var DAY=864e5;
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addD(d,n){return new Date(d.getTime()+n*DAY)}
+function q(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function line(a){return a.map(q).join(',')}
+function mobile(r){var s=String(6+Math.floor(r()*4));for(var k=0;k<9;k++)s+=Math.floor(r()*10);if(/^(\d)\1+$/.test(s)||'0123456789'.indexOf(s)>=0||'9876543210'.indexOf(s)>=0)s=s.slice(0,9)+((+s[9]+3)%10);return s}
+/* one clean consent record */
+function clean(j,salt){var r=rnd(j*31+7+(salt||0)),up=today();
+  var coll=new Date(1955,0,1+Math.floor(r()*((up-new Date(1955,0,1))/DAY-3)));
+  var val=r()<.2?'':iso(addD(up,31+Math.floor(r()*330)));
+  var lang=r()<.08?'':LANGS[Math.floor(r()*LANGS.length)];
+  var ch=r()<.08?'':CHANS[Math.floor(r()*CHANS.length)];
+  return [mobile(r),iso(coll),val,lang,ch]}
+function asValid(c){return [c[0],c[1],c[2],c[3]||'ENGLISH',c[4]||'ALL']}
+function asVerified(c){var v=asValid(c);v[3]=LANGN[v[3]]||v[3];return v}
+/* AI-fixable variants: raw value as uploaded, description, and the fix */
+var AIV=[
+ function(c){var r=c.slice();r[4]=['sms','Sms','voice','All'][c[0].charCodeAt(3)%4];var f=c.slice();f[4]=r[4].toUpperCase();return [r,'Channel preference is not in capital letters. It will be saved as '+f[4]+'.','Channel Preference: '+f[4],f]},
+ function(c){var r=c.slice();r[0]='+91 '+c[0];return [r,'Mobile number has a country code. Use the 10-digit number only.','Customer Mobile Number: '+c[0],c]},
+ function(c){var r=c.slice();r[0]='0'+c[0];return [r,'Mobile number has a leading 0. Use the 10-digit number only.','Customer Mobile Number: '+c[0],c]},
+ function(c){var r=c.slice();r[0]=c[0]+'#';return [r,'Mobile number has characters that are not digits. Use digits only.','Customer Mobile Number: '+c[0],c]},
+ function(c){var r=c.slice(),f=c.slice();f[3]='ENGLISH';r[3]='ENGLISH​';return [r,'Preferable language has a hidden character after the name.','Preferable Language: ENGLISH',f]},
+ function(c){var r=c.slice(),p=c[1].split('-');r[1]=p[2]+'/'+p[1]+'/'+p[0];return [r,'Consent collection date is in DD/MM/YYYY format. Use the format YYYY-MM-DD.','Consent Collection Date: '+c[1],c]},
+ function(c){var r=c.slice();r[1]=c[1]+' 12:45:00';return [r,'Consent collection date includes a time. Use the date only, in the format YYYY-MM-DD.','Consent Collection Date: '+c[1],c]},
+ function(c){var r=c.slice(),d=new Date(c[1]+'T00:00:00Z');r[1]=String(Math.round(d.getTime()/DAY)+25569);return [r,'Consent collection date is a spreadsheet date number. Use the format YYYY-MM-DD.','Consent Collection Date: '+c[1],c]},
+ function(c){var r=c.slice(),d=new Date(c[1]+'T00:00:00Z');r[1]=String(d.getTime()/1000);return [r,'Consent collection date is a timestamp. Use the format YYYY-MM-DD.','Consent Collection Date: '+c[1],c]},
+ function(c){var r=c.slice();r[1]=c[1]+'T12:45:00';return [r,'Consent collection date includes a time. Use the date only, in the format YYYY-MM-DD.','Consent Collection Date: '+c[1],c]}
+];
+/* rows that cannot be fixed automatically: raw value and the errors */
+var ERV=[
+ function(c){var r=c.slice();r[0]='';return [r,[M.mReq]]},
+ function(c){var r=c.slice();r[0]='12345';return [r,[M.mBad]]},
+ function(c){var r=c.slice();r[0]='5'+c[0].slice(1);return [r,[M.mBad]]},
+ function(c){var r=c.slice();r[0]='9876543210';return [r,[M.mSeq]]},
+ function(c){var r=c.slice();r[1]='';return [r,[M.cReq]]},
+ function(c){var r=c.slice();r[1]='not-a-date';return [r,[M.cFmt]]},
+ function(c){var r=c.slice();r[1]=iso(addD(today(),45));r[2]=iso(addD(today(),200));return [r,[M.cFut]]},
+ function(c){var r=c.slice();r[1]='1905-05-25';return [r,[M.cOld]]},
+ function(c){var r=c.slice();r[2]=iso(addD(today(),-40));return [r,[M.vPast]]},
+ function(c){var r=c.slice();r[2]=iso(addD(today(),12));return [r,[M.v30]]},
+ function(c){var r=c.slice();r[2]=iso(addD(today(),500));return [r,[M.v365]]},
+ function(c){var r=c.slice();r[2]='2024-13-01';return [r,[M.vFmt]]},
+ function(c){var r=c.slice();r[1]=iso(addD(today(),-300));r[2]=iso(addD(today(),-320));return [r,[M.vBefore]]},
+ function(c){var r=c.slice();r[3]='XYZ';return [r,[M.lang]]},
+ function(c){var r=c.slice();r[4]='0';return [r,[M.chan]]},
+ function(c){var r=c.slice();r[0]='12345';r[1]='not-a-date';return [r,[M.mBad,M.cFmt]]},
+ function(c){var r=c.slice();r[0]='';r[1]='not-a-date';r[3]='INVALID_LANG';return [r,[M.mReq,M.cFmt,M.lang]]}
+];
+var DUPR=['Duplicate record. This mobile number appears more than once in this file.','Duplicate record. This mobile number was already uploaded for this LOB.'];
+/* a batch: total rows; valid, ai, manual, dupes counts. Rows are mixed through the file, not in blocks. */
+function Batch(o){
+  var t=o.total|0,s=o.seed||1;this.o=o;this.t=t;
+  var counts=[['v',o.valid|0],['a',o.ai|0],['e',o.manual|0],['d',o.dupes|0]];
+  var sum=0;counts.forEach(function(c){sum+=c[1]});if(sum<t)counts[0][1]+=t-sum;
+  /* spread categories evenly through the file */
+  var cat=new Array(t),idx=[0,0,0,0];
+  for(var p=0;p<t;p++){var best=-1,bv=2;for(var k=0;k<4;k++){var c=counts[k][1];if(idx[k]>=c)continue;var v=(idx[k]+.5)/c;if(v<bv){bv=v;best=k}}if(best<0)best=0;cat[p]=[counts[best][0],idx[best]++]}
+  this.cat=cat;this.s=s;
+  this.ready=[];this.validIdx=[];for(var i=0;i<t;i++){if(cat[i][0]==='v'){this.ready.push(i);this.validIdx.push(i)}}
+  for(i=0;i<t;i++)if(cat[i][0]==='a')this.ready.push(i);
+}
+Batch.prototype.rec=function(p){var c=this.cat[p],k=c[0],n=c[1],base=clean(p,this.s);
+  if(k==='v')return {k:k,raw:base,fix:base};
+  if(k==='a'){var v=AIV[n%AIV.length](base);return {k:k,raw:v[0],err:v[1],sug:v[2],fix:v[3]}}
+  if(k==='e'){var e=ERV[n%ERV.length](base);return {k:k,raw:e[0],errs:e[1]}}
+  var src=this.validIdx.length?this.validIdx[n%this.validIdx.length]:0;return {k:k,raw:clean(src,this.s),reason:DUPR[n%2]}};
+/* the rows that reach veracity, in order; the first `passed` pass */
+Batch.prototype.verified=function(aiApplied){return aiApplied?this.ready:this.validIdx};
+function errRow(raw){var r=raw.slice();r[3]=LANGN[r[3]]||r[3];return r}
+function build(kind,o){
+  var b=new Batch(o),L=[],n=0,aiApplied=!!o.aiApplied,ver=b.verified(aiApplied),passed=Math.min(o.passed==null?ver.length:o.passed,ver.length),failedTo=Math.min(ver.length,o.ready==null?ver.length:o.ready);
+  var add=function(a){L.push(line(a));n++};
+  var st=function(i){return i<passed?['Passed Verification','']:(o.optOut?['Opted Out','Consent verification unsuccessful. Removed from this migration.']:['Failed Verification',FAIL_REASON])};
+  switch(kind){
+  case 'template':L.push(line(HEAD));[['9812345678','2025-03-15','2027-02-05','EN','SMS'],['7045123890','2025-04-20','','',''],['8899012345','2025-05-10','2027-06-05','HI',''],['8123450987','2025-06-01','','EN','ALL'],['9988123456','2025-06-15','2027-03-07','','Voice']].forEach(add);break;
+  case 'uploaded':L.push(line(HEAD));for(var p=0;p<b.t;p++)add(b.rec(p).raw);break;
+  case 'valid':L.push(line(HEAD));(aiApplied?b.ready:b.validIdx).slice(0,o.limit||1e9).forEach(function(p){add(asValid(b.rec(p).fix))});break;
+  case 'errors':L.push(line(HEAD.concat('Error')));for(p=0;p<b.t;p++){var r=b.rec(p);if(r.k==='e')add(errRow(r.raw).concat(r.errs.join('; ')));else if(r.k==='a'&&!aiApplied)add(r.raw.concat(r.err))}break;
+  case 'fixsug':L.push(line(HEAD.concat(['Error','Suggested Fix'])));for(p=0;p<b.t;p++){r=b.rec(p);if(r.k==='a')add(r.raw.concat([r.err,r.sug]))}break;
+  case 'aifixed':L.push(line(HEAD));for(p=0;p<b.t;p++){r=b.rec(p);if(r.k==='a')add(asValid(r.fix))}break;
+  case 'dups':L.push(line(HEAD.concat('Reason')));for(p=0;p<b.t;p++){r=b.rec(p);if(r.k==='d')add(r.raw.concat(r.reason))}break;
+  case 'passed':L.push(line(HEAD.concat(['Status','Reason'])));ver.slice(0,passed).forEach(function(p,i){add(asVerified(b.rec(p).fix).concat(st(i)))});break;
+  case 'failed':L.push(line(HEAD.concat(['Status','Reason'])));ver.slice(passed,failedTo).forEach(function(p,i){add(asVerified(b.rec(p).fix).concat(st(passed+i)))});break;
+  case 'combined':L.push(line(HEAD.concat(['Status','Reason'])));ver.slice(0,o.migrating==null?failedTo:o.migrating).forEach(function(p,i){add(asVerified(b.rec(p).fix).concat(st(i)))});break;
+  case 'full':L.push(line(HEAD.concat(['Status','Reason'])));var pos={};ver.forEach(function(p,i){pos[p]=i});
+    for(p=0;p<b.t;p++){r=b.rec(p);
+      if(r.k==='e')add(errRow(r.raw).concat(['Validation Error',r.errs.join('; ')]));
+      else if(r.k==='d')add(r.raw.concat(['Duplicate',r.reason]));
+      else if(r.k==='a'&&!aiApplied)add(r.raw.concat(['AI Fixable',r.err]));
+      else add(asVerified(r.fix).concat(pos[p]<failedTo?st(pos[p]):['Valid','']))}
+    break;
+  }
+  return {text:L.join('\n')+'\n',n:n};
+}
+window.DG={HEAD:HEAD,build:build,M:M,FAIL_REASON:FAIL_REASON,line:line};
+
+/* ---- Migration: every download goes through the shared generator ---- */
+if(typeof mdModel==='function'){
+  var KIND={'all_uploaded_records.csv':'uploaded','all_valid_records.csv':'valid','all_success_records.csv':'combined','approved_records.csv':'combined','all_failed_records.csv':'failed','consent_needed_records.csv':'failed','ai_fixed_records.csv':'ai','manual_errors.csv':'errors','validation_errors.csv':'errors','duplicate_records.csv':'dups','reachable_records.csv':'passed','unverified_records.csv':'failed','authenticity_report.csv':'failed','migration_full_report.csv':'full'};
+  mdCsv=function(name){
+    MD_N=0;
+    if(name.indexOf('template')>=0){var t=build('template',{total:0});return t.text}
+    var k=KIND[name];if(!k)return null;
+    var m=mdModel();
+    var o={total:m.total,valid:m.valid,ai:m.ai,manual:m.manual,dupes:m.dupes,aiApplied:m.aiApplied,passed:m.passed,ready:m.ready,migrating:m.migrating,seed:(m.file||'f').length+(m.total%97),
+      optOut:(name==='unverified_records.csv'||name==='authenticity_report.csv'||(S.dropOptOut&&!MD_CTX))};
+    if(k==='ai')k=m.aiApplied?'aifixed':'fixsug';
+    if(k==='errors'&&name==='manual_errors.csv')o.aiApplied=true; /* manual errors never include AI-fixable rows */
+    var r=build(k,o);MD_N=r.n;return r.text};
+  /* names: SBI_<FileType>_<YYYYMMDD>.csv (CO-2504); add the files that were missing */
+  try{Object.assign(MD_NAMES,{'manual_errors.csv':'Validation_Errors','validation_errors.csv':'Validation_Errors','unverified_records.csv':'Opted_Out_Records','approved_records.csv':'Sent_For_Approval','all_success_records.csv':'Sent_For_Approval'})}catch(e){}
+}
+})();
+</script>

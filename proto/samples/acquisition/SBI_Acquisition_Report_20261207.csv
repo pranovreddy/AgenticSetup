@@ -1,0 +1,101 @@
+Customer Mobile Number,Consent Collection Date,Consent Validity Date,Preferable Language,Channel Preference,Status,Reason
+9092497820,2003-04-19,,MARATHI,SMS,Passed Verification,
+8276989218,1980-01-19,2027-04-08,MANIPURI,SMS,Passed Verification,
+6528890238,1956-10-19,2027-09-16,TELUGU,VOICE,Passed Verification,
+,2005-06-22,2027-03-31,ASSAMESE,2,Validation Error,Mobile number is required.
+7121623268,1982-03-24,2027-09-08,EN,ALL,Passed Verification,
+9473635287,1958-12-23,2027-03-24,TELUGU,SMS,Passed Verification,
+7725546107,2007-08-26,2027-09-01,MALAYALAM,SMS,Passed Verification,
+9187468117,1984-05-27,2027-03-16,HI,ALL,Passed Verification,
+7439379137,1961-02-25,2027-08-24,MARATHI,SMS,Passed Verification,
+8078038115,2009-10-29,,BENGALI,1,Passed Verification,
+7503229216,1986-07-31,,HINDI,SMS,Passed Verification,
+6384113186,1963-05-01,2027-02-28,GUJARATI,9,Passed Verification,
+12345,2012-01-03,2027-08-08,MARATHI,SMS,Validation Error,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+6988036116,1988-10-03,2027-02-20,TA,VOICE,Passed Verification,
+9239958136,1965-07-04,2027-07-31,BENGALI,2,Passed Verification,
+7581869146,2014-03-08,2027-02-12,ODIA,ALL,Passed Verification,
+9833871166,1990-12-07,2027-07-23,ML,SMS,Passed Verification,
+7185782185,1967-09-07,2027-02-04,BENGALI,2,Passed Verification,
+9437604095,2016-05-11,2027-07-16,PUNJABI,ALL,Passed Verification,
+6057885150,1993-02-09,,ENGLISH,SMS,Passed Verification,
+8003052603,1969-11-10,,MALAYALAM,VOICE,Passed Verification,
+5382448045,2018-07-15,2027-01-20,TAMIL,ALL,Validation Error,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+6634359065,1995-04-15,2027-06-30,AS,9,Passed Verification,
+8798626108,1972-01-14,2027-01-12,MALAYALAM,ALL,Passed Verification,
+6223827209,2020-09-17,2027-06-22,URDU,ALL,Passed Verification,
+9589194014,1997-06-18,2027-11-30,PB,2,Passed Verification,
+7831005034,1974-03-19,2027-06-14,ODIA,ALL,Passed Verification,
+6918391704,2022-11-21,2027-11-22,ENGLISH,9,Passed Verification,
+9876543210,1999-08-22,,MARATHI,2,Validation Error,Mobile number is not valid. Sequential digit patterns are not allowed.
+7078784098,1976-05-22,,GJ,2,Passed Verification,
+8038751993,2025-01-24,2027-05-29,ENGLISH,SMS,Passed Verification,
+6380672913,2001-10-25,2027-11-06,ENGLISH,1,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+8632684923,1978-07-26,2027-05-22,PUNJABI,ALL,Passed Verification,
+6984595943,1955-04-27,2027-10-30,HINDI,9,Passed Verification,
+9236407962,2003-12-29,2027-05-14,ENGLISH,SMS,Passed Verification,
+7587328972,1980-09-28,2027-10-22,ASSAMESE,VOICE,Passed Verification,
+9839330992,1957-06-30,2027-05-06,TAMIL,2,Passed Verification,
+7181241912,,2027-10-14,BENGALI,ALL,Validation Error,Consent collection date is required.
+6943316392,1982-12-03,,TAMIL,ALL,Passed Verification,
+8578507494,1959-09-03,,PUNJABI,ALL,Passed Verification,
+6037085961,2008-05-06,2027-04-20,ASSAMESE,ALL,Passed Verification,
+8388997871,1985-02-05,2027-09-28,EN,SMS,Passed Verification,
+6630818891,1961-11-06,2027-04-12,TELUGU,1,Passed Verification,
+9982820811,2010-07-10,2027-09-20,MALAYALAM,ALL,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+9324473182,1987-04-11,2027-04-04,ENGLISH,VOICE,Passed Verification,
+9596653841,1964-01-10,2027-09-12,MARATHI,SMS,Passed Verification,
+7947564860,not-a-date,2027-03-28,MARATHI,VOICE,Validation Error,Consent collection date is not valid. Use the format YYYY-MM-DD.
+9929957687,1989-06-14,2027-09-05,HI,ALL,Passed Verification,
+7554148789,1966-03-15,,ODIA,SMS,Passed Verification,
+6089330880,2014-11-16,,TELUGU,9,Passed Verification,
+8145210820,1991-08-18,2027-03-12,TA,1,Passed Verification,
+6497221840,1968-05-18,2027-08-20,GUJARATI,ALL,Passed Verification,
+8748143759,2017-01-19,2027-03-04,ODIA,SMS,Passed Verification,
+7090054779,2027-01-21,2027-06-25,ML,1,Validation Error,"Collection date must be in the past, before the upload date."
+9342966799,1970-07-22,2027-02-24,BENGALI,ALL,Passed Verification,
+9369497770,2019-03-25,2027-08-04,ENGLISH,1,Passed Verification,
+9946899729,1995-12-25,2027-02-16,ENGLISH,SMS,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+7297700749,1972-09-24,2027-07-27,KANNADA,VOICE,Passed Verification,
+9054961275,2021-05-28,,TA,SMS,Passed Verification,
+7589163377,1998-02-27,,PUNJABI,SMS,Passed Verification,
+6143544798,1974-11-28,2027-02-01,MALAYALAM,SMS,Passed Verification,
+8649545670,2023-08-01,2027-07-12,ENGLISH,ALL,Passed Verification,
+6746367728,1905-05-25,2027-01-24,PB,ALL,Validation Error,Collection date cannot be earlier than 1 Jan 1950.
+9098389647,1977-01-31,2027-07-04,ODIA,SMS,Passed Verification,
+7340290657,2025-10-04,2027-01-16,URDU,1,Passed Verification,
+9692102677,2002-07-06,2027-06-26,GJ,ALL,Passed Verification,
+7944023687,1979-04-06,2027-01-08,ODIA,9,Passed Verification,
+6592960356,1956-01-06,,TAMIL,ALL,Passed Verification,
+6554794662,2004-09-08,,ASSAMESE,VOICE,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+6899867636,1981-06-09,2027-06-10,PUNJABI,2,Passed Verification,
+8141779656,1958-03-11,2027-11-18,HINDI,ALL,Passed Verification,
+6149378067,2006-11-12,2026-10-28,ENGLISH,,Validation Error,Validity date is in the past. Use a future date or leave the field blank.
+8774569268,1983-08-13,2027-11-10,ENGLISH,SMS,Passed Verification,
+7096513606,1960-05-14,2027-05-25,HINDI,ALL,Passed Verification,
+9348525626,2009-01-15,2027-11-03,BENGALI,SMS,Passed Verification,
+7690436535,1985-10-16,2027-05-18,MANIPURI,1,Passed Verification,
+9942358555,1962-07-18,2027-10-26,TAMIL,ALL,Passed Verification,
+9429426957,2011-03-21,,MARATHI,2,Passed Verification,
+8054527058,1987-12-20,2026-12-19,URDU,2,Validation Error,Validity date cannot be earlier than 30 days from the upload date.
+8897182505,1964-09-20,2027-05-02,TELUGU,VOICE,Passed Verification,
+6159003525,2013-05-24,2027-10-10,MALAYALAM,2,Passed Verification,
+8401915534,1990-02-22,2027-04-24,EN,ALL,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+6753926554,1966-11-24,2027-10-02,MARATHI,SMS,Passed Verification,
+9005848564,2015-07-28,2027-04-16,MALAYALAM,1,Passed Verification,
+7356759584,1992-04-27,2027-09-24,HI,ALL,Passed Verification,
+9708661504,1969-01-27,2027-04-08,GUJARATI,SMS,Passed Verification,
+7050672414,2017-09-30,2027-09-16,MARATHI,1,Passed Verification,
+7030259443,1994-07-01,2028-04-20,ASSAMESE,ALL,Validation Error,Validity date cannot be older than 365 days from the upload date.
+9565440545,1971-04-02,,BENGALI,ALL,Passed Verification,
+8190531646,2019-12-04,2027-03-24,ENGLISH,ALL,Passed Verification,
+8257338483,1996-09-03,2027-09-01,TA,VOICE,Passed Verification,
+6509249403,1973-06-05,2027-03-16,BENGALI,2,Passed Verification,
+9851151412,2022-02-06,2027-08-24,PUNJABI,ALL,Passed Verification,
+7103062432,1998-11-08,2027-03-08,ML,SMS,Failed Verification,We could not verify this consent record. One or more platform verification checks did not pass for this mobile number.
+9454084452,1975-08-09,2027-08-16,KANNADA,1,Passed Verification,
+7470699546,2024-04-11,2027-02-28,PUNJABI,ALL,Passed Verification,
+6905880748,2001-01-11,2024-13-01,AS,,Validation Error,Validity date is not valid. Use the format YYYY-MM-DD.
+8530072830,1977-10-12,,AS,9,Passed Verification,
+6652739311,2026-06-15,2027-07-31,TAMIL,ALL,Passed Verification,
+8904641331,2003-03-17,2027-02-12,PB,9,Passed Verification,

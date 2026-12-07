@@ -1,0 +1,16 @@
+Customer Mobile Number,Consent Collection Date,Consent Validity Date,Preferable Language,Channel Preference,Error,Suggested Fix
+6935295181,2022-06-11,2027-11-20,PB,Sms,Channel preference is not in capital letters. It will be saved as SMS.,Channel Preference: SMS
++91 9504441736,2003-07-19,2027-05-11,PUNJABI,ALL,Mobile number has a country code. Use the 10-digit number only.,Customer Mobile Number: 9504441736
+09665793174,1984-08-26,,ODIA,ALL,Mobile number has a leading 0. Use the 10-digit number only.,Customer Mobile Number: 9665793174
+9458410643#,1989-01-02,2027-09-02,MARATHI,2,Mobile number has characters that are not digits. Use digits only.,Customer Mobile Number: 9458410643
+6850190066,1970-02-09,2027-02-22,ENGLISH​,9,Preferable language has a hidden character after the name.,Preferable Language: ENGLISH
+8663490571,20/02/2023,2027-07-09,AS,1,Consent collection date is in DD/MM/YYYY format. Use the format YYYY-MM-DD.,Consent Collection Date: 2023-02-20
+9464079470,1955-07-27 12:45:00,2027-06-16,PB,ALL,"Consent collection date includes a time. Use the date only, in the format YYYY-MM-DD.",Consent Collection Date: 1955-07-27
+9861746949,39665,2027-10-31,ASSAMESE,,Consent collection date is a spreadsheet date number. Use the format YYYY-MM-DD.,Consent Collection Date: 2008-08-05
+8760959307,621648000,2027-04-22,TELUGU,ALL,Consent collection date is a timestamp. Use the format YYYY-MM-DD.,Consent Collection Date: 1989-09-13
+9560528306,1994-01-20T12:45:00,2027-03-29,MARATHI,VOICE,"Consent collection date includes a time. Use the date only, in the format YYYY-MM-DD.",Consent Collection Date: 1994-01-20
+9613018225,1975-02-27,2027-08-14,8,All,Channel preference is not in capital letters. It will be saved as ALL.,Channel Preference: ALL
++91 8776418134,1956-04-06,2027-02-02,AS,SMS,Mobile number has a country code. Use the 10-digit number only.,Customer Mobile Number: 8776418134
+06577087133,1960-08-13,2027-01-10,GJ,9,Mobile number has a leading 0. Use the 10-digit number only.,Customer Mobile Number: 6577087133
+9729577052#,2013-08-23,2027-05-27,ASSAMESE,ALL,Mobile number has characters that are not digits. Use digits only.,Customer Mobile Number: 9729577052
+8872067061,1994-10-01,2027-10-12,ENGLISH​,2,Preferable language has a hidden character after the name.,Preferable Language: ENGLISH

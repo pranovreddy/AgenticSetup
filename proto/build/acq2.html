@@ -371,6 +371,12 @@ var DOCS={
 function docs(k,title){return '<div class="xi-h2">'+(title||'Documentation')+'</div><div class="xi-docs">'+DOCS[k].map(function(d){return '<button type="button" class="xi-doc" data-x="doc" data-t="'+esc(d[2])+'"><div class="di '+d[1]+'">'+I(d[0])+'</div><b>'+d[2]+'</b><span>'+d[3]+'</span><i class="go">'+I('ur')+'</i></button>'}).join('')+'</div>'}
 function dl(name,text){var b=new Blob([text],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast({title:'Download started',message:name})}
 function csvRows(n,extra){var h='Customer_Mobile_Number,Consent_Collection_Date,LOB'+(extra?','+extra[0]:'');var o=[h];for(var i=0;i<n;i++){var m=String(9000000000+((i*7919+12345)%999999999));o.push(m+',2026-08-'+String(1+i%28).padStart(2,'0')+',Credit Card'+(extra?','+extra[1](i):''))}return o.join('\n')}
+/* acquisition downloads use the same formats as Migration (QA samples + Jira); see dlgen.html */
+function acqOpts(x){var tot=x.up||200,man=x.fv||0,ai=x.ai||0,ver=x.ver||0;return {total:tot,valid:Math.max(0,tot-man-ai),ai:ai,manual:man,aiApplied:true,passed:Math.max(0,tot-man-ver),seed:(x.id||'a').length*13+tot%89}}
+function gen(kind,o){return DG.build(kind,o).text}
+function acqReport(x){dl('SBI_Acquisition_Report_'+stamp()+'.csv',gen('full',acqOpts(x)))}
+function acqFailedVeracity(n,opt){return gen('failed',{total:n,valid:n,passed:0,optOut:!!opt,seed:n%71+3})}
+function acqFailedValidation(n){return gen('errors',{total:n,valid:0,manual:n,aiApplied:true,seed:n%53+5})}
 
 /* ---------- views ---------- */
 var host=$('vAcq').parentNode;
@@ -499,7 +505,7 @@ function openTray(pre){var T={src:'all',lob:'all',from:'',to:'',sel:{},exp:{}};v
   o.addEventListener('change',function(e){var t=e.target;if(t.dataset.tf){T[t.dataset.tf]=t.value;draw()}if(t.dataset.ts){T.sel[t.dataset.ts]=t.checked;draw()}});
   o.addEventListener('click',function(e){var x=e.target.closest('[data-te]');if(x){T.exp[x.dataset.te]=!T.exp[x.dataset.te];draw()}});
   o.querySelector('#xtAll').addEventListener('click',function(){vis().forEach(function(e){if(!e.ap)T.sel[e.id]=true});draw()});
-  o.querySelector('#xtDl').addEventListener('click',function(){var n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});dl('SBI_Veracity_Failed_Records_'+stamp()+'.csv',csvRows(n,['Failure_Reason',function(i){return ['Number not reachable','Consent date after event','Duplicate consent'][i%3]}]))});
+  o.querySelector('#xtDl').addEventListener('click',function(){var n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});dl('SBI_Verification_Failed_'+stamp()+'.csv',acqFailedVeracity(n))});
   o.querySelector('#xtGo').addEventListener('click',function(){var id='A-'+String(Math.floor(10000000+Math.random()*89999999)),n=0,src={};ents.forEach(function(e){if(T.sel[e.id]){n+=e.n;src[e.k]=1;setAppeal(e.k,e.id,id)}});
     A.hist.unshift({id:id,d:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).replace('Sep ','Sept '),t:new Date().toTimeString().slice(0,5),src:Object.keys(src),st:'prog',sub:n,ok:null,bad:null});
     var m=conf({ok:1,title:'Submitted successfully',text:'Your appeal has been submitted to the registrar.',extra:'<div class="aid">Appeal ID:#'+id.slice(2,7)+'</div>',go:'Done'});onGo(m,function(){closeAll();R.acq()})});
@@ -671,11 +677,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
   if(x==='filters'){openFilters();return}
   if(x==='tray'){openTray();return}
   if(x==='appealmenu'){menu(b,[['file','Submit Appeal',function(){openTray()}],['clock','History',function(){show('acqhist')}]]);return}
-  if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){dl('SBI_Acquisition_Report_'+r.id+'.csv',csvRows(Math.min(r.up||200,2000),['Status',function(i){return i%9?'Accepted':'Failed'}]))}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){openTray(r.id)}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
-  if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){dl('SBI_API_Log_'+d.d.replace(/ /g,'_')+'.csv',csvRows(200,['Status',function(i){return i%40?'200':'422'}]))}]].concat(d&&d.ver&&!d.ap?[['file','Appeal veracity failures',function(){openTray(d.id)}]]:[]));return}
-  if(x==='dlfail'){var r2=(b.dataset.k==='file'?A.files:b.dataset.k==='sftp'?A.sftp:[]).filter(function(z){return z.id===id})[0];if(r2)dlFail(r2);else dl('SBI_API_Failed_Validation_'+stamp()+'.csv',csvRows(+String(b.textContent).replace(/\D/g,'')||10,['Error',function(i){return ['Invalid mobile number','Missing consent date','Duplicate record'][i%3]}]));return}
-  if(x==='dlout'){dl('SBI_API_Opted_Out_'+stamp()+'.csv',csvRows(+String(b.textContent).replace(/\D/g,'')||10,['Verification_Status',function(){return 'Opted out'}]));return}
-  if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0];dl('SBI_Appeal_'+id+'.csv',csvRows(Math.min(h.sub,3000),['Appeal_Status',function(i){return h.st==='prog'?'Under review':(h.ok&&i<h.ok?'Accepted':'Rejected')}]));return}
+  if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){acqReport(r)}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){openTray(r.id)}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
+  if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){var o=gen('valid',{total:200,valid:200,seed:d.d.length}).trim().split('\n').slice(1),L=['Request ID,Received At,Customer Mobile Number,LOB,HTTP Status,Result'];o.forEach(function(l,i){var ok=i%40!==39;L.push(['REQ-'+d.id.toUpperCase()+'-'+String(i+1).padStart(5,'0'),d.d+' '+String(9+Math.floor(i/20)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),l.split(',')[0],d.ch[i%d.ch.length][0],ok?'200':'422',ok?'Accepted':'Rejected: '+DG.M.cFmt].map(function(v){return /,/.test(v)?'"'+v+'"':v}).join(','))});dl('SBI_API_Request_Log_'+stamp()+'.csv',L.join('\n')+'\n')}]].concat(d&&d.ver&&!d.ap?[['file','Appeal veracity failures',function(){openTray(d.id)}]]:[]));return}
+  if(x==='dlfail'){var r2=(b.dataset.k==='file'?A.files:b.dataset.k==='sftp'?A.sftp:[]).filter(function(z){return z.id===id})[0];if(r2)dlFail(r2);else dl('SBI_Validation_Errors_'+stamp()+'.csv',acqFailedValidation(+String(b.textContent).replace(/\D/g,'')||10));return}
+  if(x==='dlout'){dl('SBI_Opted_Out_Records_'+stamp()+'.csv',acqFailedVeracity(+String(b.textContent).replace(/\D/g,'')||10,true));return}
+  if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0],n=Math.min(h.sub,3000),L=acqFailedVeracity(n).trim().split('\n');L[0]=DG.HEAD.concat(['Appeal Status','Reason']).join(',');for(var k=1;k<L.length;k++){var c=L[k].split(','),v=h.st==='prog'?['Under Review','']:(h.ok&&k-1<h.ok?['Appeal Accepted','']:['Appeal Rejected','The appeal was reviewed and the consent could not be verified.']);L[k]=c.slice(0,5).concat(v).map(function(x){return /,/.test(x)?'"'+x+'"':x}).join(',')}dl('SBI_Appeal_'+id+'_'+stamp()+'.csv',L.join('\n')+'\n');return}
   if(x==='doctab'){X.doc=b.dataset.t;R.intov();return}
   if(x==='doc'){toast({title:b.dataset.t,message:'The guide opens in the DigiConsent developer docs.'});return}
   if(x==='itab'){(b.dataset.k==='api'?X.api:X.sftp).tab=b.dataset.t;R['int'+b.dataset.k]();return}
@@ -698,7 +704,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
 });
 document.addEventListener('change',function(e){if(e.target.dataset.x==='per'){A.per=+e.target.value;A.page=1;relist()}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id&&e.target.id.indexOf('xIp_')===0&&e.target.id!=='xIp_wz'){e.preventDefault();var k=e.target.id.slice(4);var b=document.querySelector('[data-x=ipadd][data-k='+k+']');b&&b.click()}});
-function dlFail(r){dl('SBI_Failed_Validation_'+r.name.replace(/\.csv$/,'')+'.csv',csvRows(r.fv,['Error',function(i){return ['Invalid mobile number','Missing consent date','Consent date in the future','Duplicate record'][i%4]}]))}
+function dlFail(r){dl('SBI_Validation_Errors_'+stamp()+'.csv',gen('errors',Object.assign(acqOpts(r),{valid:0,ai:0,total:r.fv,manual:r.fv})))}
 
 /* ---------- prototype jumps ---------- */
 var _jump=window.cmJump;

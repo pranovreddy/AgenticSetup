@@ -1,0 +1,46 @@
+Customer Mobile Number,Consent Collection Date,Consent Validity Date,Preferable Language,Channel Preference,Error
+,1997-01-06,2027-11-28,MALAYALAM,2,Mobile number is required.
+12345,1999-03-12,2027-06-04,MALAYALAM,1,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+5520779586,2024-08-14,,MALAYALAM,9,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+9876543210,1978-02-14,2027-05-19,ENGLISH,VOICE,Mobile number is not valid. Sequential digit patterns are not allowed.
+7856352745,,2027-10-19,HINDI,VOICE,Consent collection date is required.
+7445028578,not-a-date,2027-10-11,,SMS,Consent collection date is not valid. Use the format YYYY-MM-DD.
+8053018715,2027-01-21,2027-06-25,BENGALI,1,"Collection date must be in the past, before the upload date."
+6909843764,1905-05-25,2027-04-10,ASSAMESE,SMS,Collection date cannot be earlier than 1 Jan 1950.
+7502775694,1986-10-30,2026-10-28,TELUGU,2,Validity date is in the past. Use a future date or leave the field blank.
+9854687614,1963-07-31,2026-12-19,ASSAMESE,ALL,Validity date cannot be earlier than 30 days from the upload date.
+7700421663,1965-10-03,2028-04-20,MALAYALAM,ALL,Validity date cannot be older than 365 days from the upload date.
+8530325469,1991-03-08,2024-13-01,BENGALI,SMS,Validity date is not valid. Use the format YYYY-MM-DD.
+8907177622,2026-02-10,2026-01-21,TA,9,Validity date must be on or after the consent collection date.
+7852911672,2018-10-14,2027-08-02,XYZ,2,"Preferable language is not valid. Use an allowed code, 2-letter code, or name."
+7456744512,1972-04-14,2027-07-25,PUNJABI,0,"Channel preference is not valid. Use SMS, Voice, or ALL."
+12345,not-a-date,,MARATHI,1,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.; Consent collection date is not valid. Use the format YYYY-MM-DD.
+,not-a-date,2027-01-21,INVALID_LANG,ALL,"Mobile number is required.; Consent collection date is not valid. Use the format YYYY-MM-DD.; Preferable language is not valid. Use an allowed code, 2-letter code, or name."
+,2025-04-25,2027-01-13,PB,SMS,Mobile number is required.
+12345,2002-01-24,2027-06-23,,ALL,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+5716980490,2004-03-29,2027-11-24,ODIA,SMS,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+9876543210,1957-09-29,,GUJARATI,VOICE,Mobile number is not valid. Sequential digit patterns are not allowed.
+8013636459,,2027-11-08,ENGLISH,1,Consent collection date is required.
+8396947040,not-a-date,2027-05-15,HINDI,,Consent collection date is not valid. Use the format YYYY-MM-DD.
+7562203448,2027-01-21,2027-06-25,ASSAMESE,2,"Collection date must be in the past, before the upload date."
+6516612637,1905-05-25,,AS,2,Collection date cannot be earlier than 1 Jan 1950.
+6201196132,1966-06-14,2026-10-28,,1,Validity date is in the past. Use a future date or leave the field blank.
+7615793357,1991-11-17,2026-12-19,TELUGU,ALL,Validity date cannot be earlier than 30 days from the upload date.
+9967605377,1968-08-17,2028-04-20,MALAYALAM,9,Validity date cannot be older than 365 days from the upload date.
+8812449326,1970-10-21,2024-13-01,MARATHI,2,Validity date is not valid. Use the format YYYY-MM-DD.
+6641636225,2026-02-10,2026-01-21,PB,ALL,Validity date must be on or after the consent collection date.
+8019195286,2021-08-28,2027-08-21,XYZ,ALL,"Preferable language is not valid. Use an allowed code, 2-letter code, or name."
+7965939235,2023-11-01,2027-02-26,ML,0,"Channel preference is not valid. Use SMS, Voice, or ALL."
+12345,not-a-date,2027-02-18,PUNJABI,SMS,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.; Consent collection date is not valid. Use the format YYYY-MM-DD.
+,not-a-date,,INVALID_LANG,SMS,"Mobile number is required.; Consent collection date is not valid. Use the format YYYY-MM-DD.; Preferable language is not valid. Use an allowed code, 2-letter code, or name."
+,2004-12-08,2027-07-13,MALAYALAM,1,Mobile number is required.
+12345,1958-06-10,2027-07-05,PB,SMS,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+5973164103,2007-02-11,2027-01-17,ODIA,1,Mobile number is not valid. Use a 10-digit number between 6000000000 and 9999999999.
+9876543210,2009-04-16,,MANIPURI,1,Mobile number is not valid. Sequential digit patterns are not allowed.
+8522821182,,2027-06-12,ENGLISH,2,Consent collection date is required.
+9126654112,not-a-date,2027-06-04,HINDI,SMS,Consent collection date is not valid. Use the format YYYY-MM-DD.
+7071498062,2027-01-21,2027-06-25,TAMIL,SMS,"Collection date must be in the past, before the upload date."
+8675311091,1905-05-25,2027-10-27,MANIPURI,ALL,Collection date cannot be earlier than 1 Jan 1950.
+8627814403,1969-04-28,2026-10-28,HI,VOICE,Validity date is in the past. Use a future date or leave the field blank.
+7212498808,1971-07-02,2026-12-19,MALAYALAM,,Validity date cannot be earlier than 30 days from the upload date.
+7727701910,1996-12-04,2028-04-20,MARATHI,1,Validity date cannot be older than 365 days from the upload date.
