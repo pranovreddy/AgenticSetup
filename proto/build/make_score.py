@@ -62,10 +62,16 @@ assert af.count('var UPN=null, UPSECS=5;') == 1
 af = af.replace('var UPN=null, UPSECS=5;', 'var UPN=null, UPSECS=8;')  # Up next waits 8 seconds before it moves on
 af = re.sub(r'HDFC_LOGO="data:[^"]+"', 'HDFC_LOGO="' + TFT_LOGO + '"', af, count=1)
 af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>Agentic onboarding plus score</title>', 1)
-# prototype menu: a group for the trust score
-o = '  ["Team",[["Nothing found","nothing-team"]'
+# prototype menu: the trust score states at the top of "KYC details", which is the first group and opens by default
+o = '["KYC details",[["Profile approved by none"'
 assert af.count(o) == 1
-af = af.replace(o, '  ["Trust score (after KYC)",[["Score under KYC approved","ts-score"],["Score and analysis","ts-panel"],["Dispute form","ts-form"],["Dispute form, filled in","ts-form-filled"],["Dispute submitted","ts-submitted"],["Dispute under review","ts-review"],["Dispute upheld, score revised","ts-resolved"]]],\n' + o, 1)
+af = af.replace(o, '["KYC details",[["Trust score: on KYC approved","ts-score"],["Trust score: score and analysis","ts-panel"],["Trust score: dispute, step 1 empty","ts-form"],["Trust score: dispute, step 1 filled in","ts-form-filled"],["Trust score: dispute, step 3 review","ts-form-review"],["Trust score: dispute submitted","ts-submitted"],["Trust score: dispute under review","ts-review"],["Trust score: dispute upheld, score revised","ts-resolved"],["Profile approved by none"', 1)
+o = 'var ORDER=["Flow","Card animation","Agreements","Agent messages","AI processing","KYC details",'
+assert af.count(o) == 1
+af = af.replace(o, 'var ORDER=["KYC details","Flow","Card animation","Agreements","Agent messages","AI processing",', 1)
+o = "XMENU.map(function(g){return '<details class=\"pmg\"><summary>'"
+assert af.count(o) == 1, 'menu template'
+af = af.replace(o, "XMENU.map(function(g){return '<details class=\"pmg\"'+(g[0]===\"KYC details\"?' open':'')+'><summary>'", 1)
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
 css = score[score.index('<style id="tsCss">'):score.index('</style>') + 8]
 js = score[score.index('<script id="tsJs">') + len('<script id="tsJs">'):score.rindex('</script>')]
