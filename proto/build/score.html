@@ -226,16 +226,16 @@
 .tsx4 .acts{margin-top:18px}
 
 /* operators on the left, the trust score on the right, so the screen keeps its height */
-.tsrow{display:flex;align-items:center;justify-content:center;gap:34px;margin:24px auto 0;width:fit-content;max-width:94vw}
+.tsrow{display:flex;flex-direction:column;align-items:center;gap:20px;margin:18px auto 0;max-width:94vw}
 .tsrow>.xops{margin:0!important}
-.tsrow .tsx4{margin:0;text-align:left;padding-left:34px;border-left:1px solid rgba(190,212,255,.28)}
-.tsx4 .n{justify-content:flex-start;align-items:center;gap:10px;margin-top:4px}
-.tsx4 .n b{font-size:48px}.tsx4 .n span:not(.bd){font-size:17px;margin-left:-4px;align-self:flex-end;padding-bottom:7px}
+.tsrow .tsx4{margin:0;text-align:center}
+.tsx4 .n{justify-content:center;align-items:center;gap:10px;margin-top:4px}
+.tsx4 .n b{font-size:46px}.tsx4 .n span:not(.bd){font-size:17px;margin-left:-4px;align-self:flex-end;padding-bottom:7px}
 .tsx4 .n .bd{margin:0 0 0 6px;font-size:13px;font-weight:650;letter-spacing:0;align-self:center;padding:0 12px}
 .tsx4.crit .n .bd{color:#b42318}.tsx4.warn .n .bd{color:#9a4f06}.tsx4.good .n .bd{color:#0b6b48}.tsx4.mid .n .bd{color:#1e3a8a}
-.tsx4 p{margin:4px 0 0;font-size:13.5px}
-.tsx4 .acts{margin:14px 0 0;justify-content:flex-start;width:auto}
-@media (max-width:1060px){.tsrow{flex-direction:column;gap:18px}.tsrow .tsx4{padding:0;border:0;text-align:center}.tsx4 .n,.tsx4 .acts{justify-content:center}}
+.tsx4 p{margin:2px auto 0;font-size:13.5px}
+.tsx4 .acts{margin:12px 0 0;justify-content:center;width:auto}
+@media (max-height:800px){.tsrow{gap:16px;margin-top:14px}.tsx4{display:grid;grid-template-columns:auto auto;column-gap:26px;align-items:center;justify-content:center}.tsx4 small{grid-column:1/-1}.tsx4 p{grid-column:1/-1;grid-row:3}.tsx4 .n b{font-size:42px}.tsx4 .acts{margin:4px 0 0}}
 </style>
 <script id="tsJs">
 (function(){
@@ -358,7 +358,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]'
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
-var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops'),row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.insertBefore(ops,row.firstChild)}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
+var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops'),row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops)}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){then&&then()},1400)}
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
