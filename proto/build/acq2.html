@@ -179,6 +179,12 @@ select.x-in{appearance:auto}
 .xf-opt input{width:16px;height:16px;accent-color:var(--blue)}
 .xf-opt span{flex:1}.xf-opt em{font:11px var(--mono);color:var(--ink-4);font-style:normal}
 .xf-hr{height:1px;background:var(--line);margin:12px 0}
+.x-modal.xt-pop{width:min(780px,calc(100vw - 40px))}
+.xt-m{padding:28px 28px 22px}
+.xt-m h3{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+.xt-m .lead{margin:0 0 18px;max-width:62ch;font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.xt-m .xt-box{min-height:0;max-height:280px;overflow:auto}
+.xt-m .xt-box .x-tbl th{position:sticky;top:0;z-index:1}
 .xt-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .xt-filters label{font-size:12px;font-weight:600;color:var(--ink-2)}
 .xt-filters .x-in{height:36px;margin-top:6px;font-size:13px}
@@ -539,7 +545,7 @@ function openFilters(){var list=A.tab==='file'?A.files:A.tab==='sftp'?A.sftp:nul
 /* appeal tray */
 function trayEntries(){var e=[];A.files.forEach(function(f){if(f.ver)e.push({k:'file',src:'File upload',id:f.id,name:f.name,sub:f.id,lob:f.lob,d:f.d,n:f.ver,ap:f.ap})});A.sftp.forEach(function(f){if(f.ver)e.push({k:'sftp',src:'SFTP',id:f.id,name:f.name,sub:f.id,lob:f.lob,d:f.d,n:f.ver,ap:f.ap})});A.api.forEach(function(d){if(d.ver)e.push({k:'api',src:'API',id:d.id,name:d.d,sub:d.ch.length+' LOB'+(d.ch.length>1?'s':''),lob:'—',lobs:d.ch.map(function(c){return c[0]}),d:d.d,n:d.ver,ap:d.ap,ch:d.ch})});return e}
 function openTray(pre){var T={src:'all',lob:'all',from:'',to:'',sel:{},exp:{}};var ents=trayEntries();ents.forEach(function(e){if(!e.ap&&(!pre||pre===e.id))T.sel[e.id]=true});
-  var o=drawer('<div class="dh"><div><h3>Appeal veracity failures</h3><p>Select a source, date range, and LOB. Download the failed records, or appeal them together.</p></div><button class="xx" data-x="close">'+I('x')+'</button></div><div class="db"><div class="xt-filters"><label>Source<select class="x-in" data-tf="src"><option value="all">All sources</option><option value="file">File upload</option><option value="sftp">SFTP</option><option value="api">API</option></select></label><label>From<input class="x-in" type="date" data-tf="from"></label><label>To<input class="x-in" type="date" data-tf="to"></label><label>LOB<select class="x-in" data-tf="lob"><option value="all">All LOBs</option>'+LOBS.map(function(l){return '<option>'+l+'</option>'}).join('')+'</select></label></div><div class="xt-sel"><span id="xtCount"></span><a id="xtAll">Select all</a></div><div class="xt-box" id="xtBox"></div></div><div class="df"><button class="x-btn lg" id="xtDl">'+I('dl')+'Download Failed records</button><button class="x-btn pri lg" id="xtGo">Appeal Selected</button></div>',732);
+  var o=modal('<button class="x-close" data-x="close" aria-label="Close">'+I('x')+'</button><div class="xt-m"><h3>Appeal veracity failures</h3><p class="lead">Select a source, date range, and LOB. Download the failed records, or appeal them together.</p><div class="xt-filters"><label>Source<select class="x-in" data-tf="src"><option value="all">All sources</option><option value="file">File upload</option><option value="sftp">SFTP</option><option value="api">API</option></select></label><label>From<input class="x-in" type="date" data-tf="from"></label><label>To<input class="x-in" type="date" data-tf="to"></label><label>LOB<select class="x-in" data-tf="lob"><option value="all">All LOBs</option>'+LOBS.map(function(l){return '<option>'+l+'</option>'}).join('')+'</select></label></div><div class="xt-sel"><span id="xtCount"></span><a id="xtAll">Select all</a></div><div class="xt-box" id="xtBox"></div><div class="x-mfoot"><span class="sp"></span><button class="x-btn lg" id="xtDl">'+I('dl')+'Download failed records</button><button class="x-btn pri lg" id="xtGo">Appeal selected</button></div></div>','xt-pop');
   var dt=function(s){var m={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Sept:8,Oct:9,Nov:10,Dec:11};var p=s.split(' ');return new Date(+p[2],m[p[1]],+p[0])};
   var vis=function(){return ents.filter(function(e){if(T.src!=='all'&&e.k!==T.src)return false;if(T.lob!=='all'&&e.lob!==T.lob&&!(e.lobs&&e.lobs.indexOf(T.lob)>=0))return false;if(T.from&&dt(e.d)<new Date(T.from))return false;if(T.to&&dt(e.d)>new Date(T.to))return false;return true})};
   var draw=function(){var v=vis(),n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});
@@ -554,10 +560,24 @@ function openTray(pre){var T={src:'all',lob:'all',from:'',to:'',sel:{},exp:{}};v
   o.addEventListener('click',function(e){var x=e.target.closest('[data-te]');if(x){T.exp[x.dataset.te]=!T.exp[x.dataset.te];draw()}});
   o.querySelector('#xtAll').addEventListener('click',function(){vis().forEach(function(e){if(!e.ap)T.sel[e.id]=true});draw()});
   o.querySelector('#xtDl').addEventListener('click',function(){var n=0;ents.forEach(function(e){if(T.sel[e.id])n+=e.n});dl('SBI_Verification_Failed_'+stamp()+'.csv',acqFailedVeracity(n))});
-  o.querySelector('#xtGo').addEventListener('click',function(){var id='A-'+String(Math.floor(10000000+Math.random()*89999999)),n=0,src={};ents.forEach(function(e){if(T.sel[e.id]){n+=e.n;src[e.k]=1;setAppeal(e.k,e.id,id)}});
-    A.hist.unshift({id:id,d:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).replace('Sep ','Sept '),t:new Date().toTimeString().slice(0,5),src:Object.keys(src),st:'prog',sub:n,ok:null,bad:null});
-    var m=conf({ok:1,title:'Submitted successfully',text:'Your appeal has been submitted to the registrar.',extra:'<div class="aid">Appeal ID:#'+id.slice(2,7)+'</div>',go:'Done'});onGo(m,function(){closeAll();R.acq()})});
+  o.querySelector('#xtGo').addEventListener('click',function(){var sel=ents.filter(function(e){return T.sel[e.id]}),n=0;sel.forEach(function(e){n+=e.n});if(!n)return;
+    closeAll();setTimeout(function(){appealDetails(sel)},200)});
   draw()}
+/* step 2: side tray for the appeal details: description, evidence, mapping file, attestation */
+function appealDetails(sel){var n=0;sel.forEach(function(e){n+=e.n});
+  S.acqAppealTarget={x2:true,sel:sel,count:n,id:sel[0].id,label:sel.length===1?sel[0].name:sel.length+' batches',sources:sel.map(function(e){return e.k})};
+  openProofForm({mode:'acq'})}
+var _submitProof=submitProofForm;
+submitProofForm=function(){var t=S.acqAppealTarget;if(!t||!t.x2)return _submitProof.apply(this,arguments);
+  var v=proofDraftValid();if(!v.ok){$('proofErrText').textContent=v.msg;$('proofErr')&&$('proofErr').classList.remove('hide');return}
+  var id='A-'+String(Math.floor(10000000+Math.random()*89999999)),src={};
+  t.sel.forEach(function(e){src[e.k]=1;setAppeal(e.k,e.id,id)});
+  A.hist.unshift({id:id,d:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).replace('Sep ','Sept '),t:new Date().toTimeString().slice(0,5),src:Object.keys(src),st:'prog',sub:t.count,ok:null,bad:null});
+  closeProofForm();
+  if($('mProofAppealId'))$('mProofAppealId').textContent=id;
+  openM('mProofSuccess');
+  toast({title:'Appeal submitted',message:'Appeal '+id+' filed for '+nf(t.count)+' records.'});
+  if(S.view==='acq')R.acq();if(S.view==='acqhist')R.acqhist()};
 function setAppeal(k,id,ap){var list=k==='file'?A.files:k==='sftp'?A.sftp:A.api;list.forEach(function(r){if(r.id===id){r.ap=ap;if(k!=='api')r.st='appeal'}})}
 function stamp(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 
@@ -725,8 +745,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
   if(x==='filters'){openFilters();return}
   if(x==='tray'){openTray();return}
   if(x==='appealmenu'){menu(b,[['file','Submit Appeal',function(){openTray()}],['clock','History',function(){show('acqhist')}]]);return}
-  if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){acqReport(r)}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){openTray(r.id)}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
-  if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){var o=gen('valid',{total:200,valid:200,seed:d.d.length}).trim().split('\n').slice(1),L=['Request ID,Received At,Customer Mobile Number,LOB,HTTP Status,Result'];o.forEach(function(l,i){var ok=i%40!==39;L.push(['REQ-'+d.id.toUpperCase()+'-'+String(i+1).padStart(5,'0'),d.d+' '+String(9+Math.floor(i/20)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),l.split(',')[0],d.ch[i%d.ch.length][0],ok?'200':'422',ok?'Accepted':'Rejected: '+DG.M.cFmt].map(function(v){return /,/.test(v)?'"'+v+'"':v}).join(','))});dl('SBI_API_Request_Log_'+stamp()+'.csv',L.join('\n')+'\n')}]].concat(d&&d.ver&&!d.ap?[['file','Appeal veracity failures',function(){openTray(d.id)}]]:[]));return}
+  if(x==='rowmenu'){var list=b.dataset.k==='file'?A.files:A.sftp,r=list.filter(function(z){return z.id===id})[0];if(!r)return;var it=[['dl','Download Report',function(){acqReport(r)}]];if(r.ver&&!r.ap)it.push(['file','Appeal',function(){var e=trayEntries().filter(function(z){return z.id===r.id})[0];if(e)appealDetails([e])}]);if(r.ap)it.push(['clock','View appeal '+r.ap,function(){show('acqhist')}]);menu(b,it);return}
+  if(x==='apimenu'){var d=A.api.filter(function(z){return id.indexOf(z.id)===0})[0];menu(b,[['dl','Download request log',function(){var o=gen('valid',{total:200,valid:200,seed:d.d.length}).trim().split('\n').slice(1),L=['Request ID,Received At,Customer Mobile Number,LOB,HTTP Status,Result'];o.forEach(function(l,i){var ok=i%40!==39;L.push(['REQ-'+d.id.toUpperCase()+'-'+String(i+1).padStart(5,'0'),d.d+' '+String(9+Math.floor(i/20)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),l.split(',')[0],d.ch[i%d.ch.length][0],ok?'200':'422',ok?'Accepted':'Rejected: '+DG.M.cFmt].map(function(v){return /,/.test(v)?'"'+v+'"':v}).join(','))});dl('SBI_API_Request_Log_'+stamp()+'.csv',L.join('\n')+'\n')}]].concat(d&&d.ver&&!d.ap?[['file','Appeal',function(){var e=trayEntries().filter(function(z){return z.id===d.id})[0];if(e)appealDetails([e])}]]:[]));return}
   if(x==='dlfail'){var r2=(b.dataset.k==='file'?A.files:b.dataset.k==='sftp'?A.sftp:[]).filter(function(z){return z.id===id})[0];if(r2)dlFail(r2);else dl('SBI_Validation_Errors_'+stamp()+'.csv',acqFailedValidation(+String(b.textContent).replace(/\D/g,'')||10));return}
   if(x==='dlout'){dl('SBI_Opted_Out_Records_'+stamp()+'.csv',acqFailedVeracity(+String(b.textContent).replace(/\D/g,'')||10,true));return}
   if(x==='dlappeal'){var h=A.hist.filter(function(z){return z.id===id})[0],n=Math.min(h.sub,3000),L=acqFailedVeracity(n).trim().split('\n');L[0]=DG.HEAD.concat(['Appeal Status','Reason']).join(',');for(var k=1;k<L.length;k++){var c=L[k].split(','),v=h.st==='prog'?['Under Review','']:(h.ok&&k-1<h.ok?['Appeal Accepted','']:['Appeal Rejected','The appeal was reviewed and the consent could not be verified.']);L[k]=c.slice(0,5).concat(v).map(function(x){return /,/.test(x)?'"'+x+'"':x}).join(',')}dl('SBI_Appeal_'+id+'_'+stamp()+'.csv',L.join('\n')+'\n');return}
@@ -768,6 +788,7 @@ window.cmJump=function(n){closeAll();
     'acq-api':function(){A.tab='api';A.page=1;show('acq')},
     'acq-filters':function(){A.tab='file';show('acq');openFilters()},
     'acq-tray':function(){show('acq');openTray()},
+    'acq-appeal-details':function(){show('acq');var e=trayEntries().filter(function(z){return !z.ap});appealDetails(e)},
     'acq-history':function(){show('acqhist')},
     'int-ov':function(){show('intov')},
     'int-ov-live':function(){if(!X.api.key)X.api.key=newKey();show('intov')},
