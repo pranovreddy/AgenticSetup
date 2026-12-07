@@ -164,6 +164,10 @@ AXG=[("Approvals",[("appr","Approvals hub"),("appr-files","Hub: LOB expanded wit
 ax_html=''.join('<details class="pmg"><summary>%s<i>%d</i></summary>%s</details>'%(t,len(it),''.join('<button data-j="mg-%s">%s</button>'%(k,v) for k,v in it)) for t,it in AXG)
 rep("""'</details><details class="pmg"><summary>Card animation</summary>'""","""'</details><details class="pmg"><summary>Migration<i>%d</i></summary>%s</details>%s<details class="pmg"><summary>Card animation</summary>'"""%(len(MG),mg_html,ax_html.replace("'","\\'")))
 out=S+'build/Agentic_flipcards_with_consent_migration.html'
+# Space toggles the animation pause only outside text fields (it was swallowing spaces typed in textareas)
+_o='if(e.code==="Space"&&!/INPUT|SELECT|BUTTON/.test(document.activeElement.tagName))'
+assert af.count(_o)==1
+af=af.replace(_o,'if(e.code==="Space"&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable)')
 af=light_only(af)
 open(out,'w',encoding='utf-8').write(af)
 print(len(af))
