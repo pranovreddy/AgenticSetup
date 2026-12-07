@@ -252,6 +252,47 @@
 .tsg .lb{display:flex;gap:3px;margin-top:9px;font-size:11.5px;font-weight:550;color:rgba(200,220,255,.6);text-shadow:none}
 .tsg .lb span{text-align:center;white-space:nowrap}.tsg .lb span.on{color:#fff;font-weight:650}
 @media (max-height:800px){.tsx4{grid-template-columns:auto auto auto}.tsx4 .n{grid-row:2;grid-column:1}.tsg{grid-row:2;grid-column:2;width:230px;margin:18px 0 0}.tsx4 .acts{grid-row:2;grid-column:3}.tsx4 p{grid-row:3}}
+/* score pop-up: one flat card, sections split by rules instead of separate cards */
+#tsSheet:has(.tp-flat){background:#fff}
+.tp-flat .tp-hero{background:none!important;border:0;border-radius:0;padding:2px 0 22px;box-shadow:none}
+#tsSheet .tp-sec{margin:0;background:none;border:0;border-top:1px solid var(--s-line);border-radius:0;padding:20px 0}
+#tsSheet .tp-sec:last-child{padding-bottom:2px}
+.tp-flat .tp-fs{gap:0}
+.tp-flat .tp-f{border:0;border-radius:0;padding:14px 0;border-top:1px solid #eef1f6}
+.tp-flat .tp-f:first-child{border-top:0;padding-top:4px}
+.tp-flat .tp-f.dsp,.tp-flat .tp-f.won{border-radius:10px;padding:12px;margin:2px 0}
+/* dispute pop-up: one white card like the score pop-up; rows split by rules, not separate cards */
+#tsSheet{background:#fff}
+#tsSheet .sh-ft .ls{text-align:left}
+.tp-steps{margin:2px 0 16px}
+.tp-q1{margin:20px 0 4px;padding-top:18px;border-top:1px solid var(--s-line)}
+.tp-pk{background:none;border:0;border-top:1px solid #eef1f6;border-radius:0;margin:0;box-shadow:none!important;transition:background .15s}
+.tp-q1+.tp-pk{border-top:0}
+.tp-pk:hover{background:#fafbfe}
+.tp-pk.on{background:#f5f8ff;border-radius:12px;border-top-color:transparent}
+.tp-pk.on+.tp-pk{border-top-color:transparent}
+.tp-pk .hd{padding:14px 12px}
+.tp-pk .bd{padding:0 14px 16px 80px}
+.tp-pk .lbx{margin:2px 0 8px}
+.tp-pk .ops{flex-direction:column;gap:6px}
+.tp-pk .op span{display:flex;width:100%;box-sizing:border-box;min-height:0;padding:9px 12px 9px 38px;border-radius:10px;border:1px solid #dfe5ef;background:#fff;font-size:13.5px;position:relative}
+.tp-pk .op span:before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-8px;border-radius:50%;border:1.5px solid #b8c4d8;background:#fff;transition:all .15s}
+.tp-pk .op input:checked+span{background:#fff;border-color:var(--s-blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.tp-pk .op input:checked+span:before{border:4.5px solid var(--s-blue)}
+.tp-pk .ev{margin-top:12px}
+.tp-ta{border-radius:12px}
+.tp-files{gap:0;margin-top:8px}
+.tp-file{border:0;border-top:1px solid #eef1f6;border-radius:0;padding:12px 2px;background:none}
+.tp-file:first-child{border-top:0}
+.tp-ct{border:0;padding:4px 0;background:none}
+.tp-rv{gap:0}
+.tp-rv .row{border:0;border-top:1px solid #eef1f6;border-radius:0;padding:14px 2px;background:none}
+.tp-rv .row:first-child{border-top:0;padding-top:6px}
+.tp-rv2{margin-top:6px;padding:18px 0 0;border:0;border-top:1px solid var(--s-line);border-radius:0;background:none}
+#tsSheet .sh-ft .ls{text-align:left!important;display:block!important;height:auto!important;max-height:none!important;line-height:20px;overflow:visible!important}
+.tp-pk .op span:before{box-sizing:border-box}
+.tp-ta{border-color:#d6deea}.tp-ta .cnt{background:#fff}
+.tp-att{background:#f6f8fc;border:0}
 </style>
 <script id="tsJs">
 (function(){
@@ -310,16 +351,15 @@ function scale(v){return '<div class="tp-scale"><div class="bands"><i class="b1"
 function gain(sel){var g=0;Object.keys(sel).forEach(function(k){g+=R(k).pts});return g}
 /* ---------- score pop-up ---------- */
 function scoreView(){var v=score(),bd=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good',left=TS.reasons.filter(function(r){return !(D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0)}),ded=100-v;
-  var h='<div class="tp-hero '+tone+'"><div class="tp-ent"><span class="lg"><img src="'+TFT_LOGO+'" alt=""></span><div class="nm"><h4>'+TS.ent+'</h4><div class="meta"><span>PE ID <b>'+TS.pe+'</b></span><span>DLT <b class="lnk">'+TS.dlt+'</b></span></div></div>'+chip()+'</div>'+
+  var h='<div class="tp-flat"><div class="tp-hero '+tone+'"><div class="tp-ent"><span class="lg"><img src="'+TFT_LOGO+'" alt=""></span><div class="nm"><h4>'+TS.ent+'</h4><div class="meta"><span>PE ID <b>'+TS.pe+'</b></span><span>DLT <b class="lnk">'+TS.dlt+'</b></span></div></div>'+chip()+'</div>'+
     '<div class="tp-sc"><div class="gz">'+bigGauge(v,bd[1])+'<div class="n"><b style="color:'+bd[1]+'">'+v+'</b><span>/ 100</span></div></div>'+
     '<div class="sx"><div class="lbl">Enterprise trust score <span class="ts-info" data-tip="'+esc(TIP)+'">i</span></div><span class="tp-band '+tone+'">'+bd[0]+'</span>'+(D&&D.st==='resolved'?'<span class="tp-was">was '+TS.base+' before your dispute</span>':'')+scale(v)+'</div></div>'+
     '<div class="tp-tel"><span class="logos">'+TEL.map(tl).join('')+'</span><span><b>Shown to telecom operators.</b> Airtel, Jio, Vi and BSNL see this score and the analysis below when they review your headers, templates and consent traffic.</span></div></div>';
-  h+='<div class="tp-sec"><div class="tp-h"><h6>How your score adds up</h6><span>Starts at 100 · '+(ded?'−'+ded+' from '+left.length+' finding'+(left.length>1?'s':''):'no deductions')+'</span></div><div class="tp-stack">'+left.map(function(r,i){return '<i style="flex:'+r.pts+';opacity:'+(1-i*.13)+'" title="'+esc(r.t)+' −'+r.pts+'"></i>'}).join('')+'<i class="rest" style="flex:'+v+'" title="Your score: '+v+'"></i></div><div class="tp-stk-l"><span><i class="d"></i>Deducted '+ded+'</span><span><i class="s"></i>Your score '+v+'</span></div></div>';
   h+='<div class="tp-sec"><div class="tp-h"><h6>Analysis</h6><span>Same text the operators see</span></div><blockquote class="tp-q'+(V.more?'':' clamp')+'">'+esc(TS.analysis)+'</blockquote>'+(TS.analysis.length>160?'<button class="ts-more" data-ts="more">'+(V.more?'Show less':'Read more')+'</button>':'')+'</div>';
   h+='<div class="tp-sec"><div class="tp-h"><h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class="tp-fs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&(r.k in D.sel);
     return '<div class="tp-f'+(ok?' won':ds?' dsp':'')+'"><span class="ic">'+(ok?IC.check:IC[r.ic])+'</span><div class="tx"><div class="tt"><b>'+r.t+'</b>'+(ds?'<span class="tg dsp">Disputed</span>':ok?'<span class="tg won">Removed</span>':'')+'</div><p>'+r.d+'</p><span class="sg">'+r.sig+'</span></div><span class="pt">'+(ok?'+':'−')+r.pts+'</span></div>'}).join('')+'</div></div>';
   if(D)h+='<div class="tp-sec"><div class="tp-h"><h6>Your dispute</h6><span class="mono">'+D.id+'</span></div>'+timeline()+'</div>';
-  return h}
+  return h+'</div>'}
 function timeline(){var rv=D.st==='review',rs=D.st==='resolved';
   return '<div class="tp-tl"><div class="dn"><i>'+IC.check+'</i><span><b>Submitted</b>'+D.at+' by Ravi Menon · '+Object.keys(D.sel).length+' finding'+(Object.keys(D.sel).length>1?'s':'')+' · '+D.files.length+' document'+(D.files.length===1?'':'s')+'</span></div>'+
     '<div class="'+(rv?'on':'dn')+'"><i>'+(rv?'':IC.check)+'</i><span><b>Under review</b>A reviewer checks your evidence against the sources. Operators see your score marked as disputed.</span></div>'+
