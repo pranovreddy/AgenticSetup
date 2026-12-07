@@ -294,7 +294,7 @@ function gauge(v){var segs=[['Very low',30,'crit'],['Low',20,'warn'],['Moderate'
 function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
   var st=D&&D.st==='review'?'Dispute '+D.id+' is under review':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute':'';
   return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+gauge(v)+(st?'<p>'+st+'</p>':'')+
-    '<div class="acts">'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'<button class="tsv" data-ts="open">View analysis</button></div></div>'}
+    '<div class="acts">'+'<button class="tsv" data-ts="open">View analysis</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'</div></div>'}
 /* side panel */
 var sh,scr;
 function ensure(){if(sh)return;scr=document.createElement('div');scr.className='scrim';scr.id='tsScrim';sh=document.createElement('aside');sh.className='sheet tspop';sh.id='tsSheet';sh.setAttribute('aria-modal','true');sh.setAttribute('aria-hidden','true');sh.setAttribute('role','dialog');
