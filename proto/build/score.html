@@ -367,7 +367,7 @@ var sh,scr;
 function ensure(){if(sh)return;scr=document.createElement('div');scr.className='scrim';scr.id='tsScrim';sh=document.createElement('aside');sh.className='sheet tspop';sh.id='tsSheet';sh.setAttribute('aria-modal','true');sh.setAttribute('aria-hidden','true');sh.setAttribute('role','dialog');
   sh.innerHTML='<div class="sh-hd"><div><small id="tsKick">Reputation score</small><h3 id="tsTitle">Enterprise trust score</h3></div><button class="sh-x" data-ts="close" aria-label="Close">'+IC.x+'</button></div><div class="sh-bd" id="tsBody"></div><div class="sh-ft" id="tsFoot"></div>';
   document.body.appendChild(scr);document.body.appendChild(sh);scr.addEventListener('click',close)}
-function open(view,step){ensure();V.view=view||'score';if(V.view==='form'){if(!V.form)V.form={sel:{},why:'',files:[],att:false,step:1};if(step)V.form.step=step}render();$b().scrollTop=0;sh.classList.toggle('wide',V.view==='form');sh.classList.add('on');sh.setAttribute('aria-hidden','false');scr.classList.add('on')}
+function open(view,step){ensure();if(UPN&&UPN.pause&&!UPN.el.classList.contains('paused'))UPN.pause(); /* hold Up next while the score or dispute is open */V.view=view||'score';if(V.view==='form'){if(!V.form)V.form={sel:{},why:'',files:[],att:false,step:1};if(step)V.form.step=step}render();$b().scrollTop=0;sh.classList.toggle('wide',V.view==='form');sh.classList.add('on');sh.setAttribute('aria-hidden','false');scr.classList.add('on')}
 function close(){if(!sh)return;sh.classList.remove('on');sh.setAttribute('aria-hidden','true');scr.classList.remove('on')}
 var $b=function(){return document.getElementById('tsBody')};
 var R=function(k){return TS.reasons.filter(function(r){return r.k===k})[0]};
@@ -429,7 +429,7 @@ function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getE
     f.innerHTML='<div class="ls">Updated after KYC approval</div><div style="display:flex;gap:10px">'+(D?'':'<button class="btn" data-ts="dispute">Dispute this score</button>')+'</div>';return}
   if(V.view==='form'){k.textContent='Enterprise trust score · '+score()+' / 100';t.textContent='Dispute your score';b.innerHTML=formView();foot();bindForm();return}
   k.textContent='Dispute '+D.id;t.textContent='Dispute submitted';b.innerHTML=doneView();
-  f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn" data-ts="open">View score</button></div>'}
+  f.innerHTML='<div></div><div style="display:flex;gap:10px"><button class="btn" data-ts="cont">'+esc(nextLabel())+'</button></div>'}
 function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
   document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
 function bindForm(){var F2=V.form,b=$b();
@@ -444,9 +444,11 @@ function bindForm(){var F2=V.form,b=$b();
 function submit(btn){btn.disabled=true;btn.innerHTML='<span class="ts-spin"></span>Submitting…';setTimeout(function(){var F2=V.form,d=new Date();
   D={id:'DSP-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*8999)),at:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),sel:F2.sel,why:F2.why,files:F2.files.slice(),st:'review',upheld:[]};
   V.form=null;V.view='done';sh.classList.remove('wide');render();$b().scrollTop=0;refresh();toast('Dispute '+D.id+' submitted. Telecom operators now see your score as disputed.')},1100)}
+function nextLabel(){var t=STEPS[stepIx('team')];return t?'Continue to '+t.title:'Continue'}
+function cont(){close();setTimeout(function(){if(UPN){UPN.go();return}var b=[].slice.call(document.querySelectorAll('#stage .btn,#extra .btn')).filter(function(x){return /^Continue/.test(x.textContent.trim())})[0];if(b)b.click()},260)}
 function refresh(){var el=document.getElementById('tsx');if(el){var tmp=document.createElement('div');tmp.innerHTML=teaser();el.replaceWith(tmp.firstChild)}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]');if(!b||b.disabled)return;var a=b.dataset.ts;e.preventDefault();
-  if(a==='open')open('score');else if(a==='dispute')open('form',1);else if(a==='close')close();else if(a==='more'){V.more=!V.more;render()}else if(a==='submit')submit(b);
+  if(a==='open')open('score');else if(a==='dispute')open('form',1);else if(a==='close')close();else if(a==='cont')cont();else if(a==='more'){V.more=!V.more;render()}else if(a==='submit')submit(b);
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
