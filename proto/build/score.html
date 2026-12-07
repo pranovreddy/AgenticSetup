@@ -331,6 +331,10 @@
 .tsrw .z{display:flex;align-items:center;gap:18px}.tsrw .tsv{color:var(--s-blue);text-decoration-color:rgba(37,99,235,.35)}.tsrw .tsv:hover{color:#1d4ed8}
 @media (max-width:980px){.tsrw{grid-template-columns:1fr}.tsrw .z{justify-content:flex-start}}
 .tsx4 .tsg+p{margin-top:12px}
+.tp-pk.on .bd{display:none}.tp-pk.on.exp .bd{display:block;animation:factIn .25s var(--ease-out)}
+.tp-pk .tx .sm{display:none;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:600;color:#1d4ed8}.tp-pk .tx .sm i{font-style:normal;color:#b45309}.tp-pk .tx .sm u{text-decoration:none;font-weight:500;color:var(--s-muted);margin-left:6px}
+.tp-pk.on:not(.exp) .tx .sm{display:block}.tp-pk.on:not(.exp) .tx small{display:none}
+.tp-pk.on:not(.exp){background:#f8faff}.tp-pk.on .hd{cursor:pointer}
 </style>
 <script id="tsJs">
 (function(){
@@ -409,7 +413,7 @@ function impact(){var F2=V.form,g=gain(F2.sel),v=score();if(!g)return '<div clas
   var to=Math.min(100,v+g),b2=band(to);return '<div class="tp-imp">'+IC.check+'<span>If upheld, your score could rise from <b>'+v+'</b> to <b>'+to+'</b> <em>'+b2[0]+'</em></span><span class="pl">+'+g+'</span></div>'}
 function formView(){var F2=V.form,n=F2.step,h=steps(n)+impact();
   if(n===1){h+='<div class="tp-q1 first">Which findings are wrong?<small>Pick one or more.</small></div>'+TS.reasons.map(function(r){var on=r.k in F2.sel;
-      return '<div class="tp-pk'+(on?' on':'')+'"><label class="hd"><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span class="ic">'+IC[r.ic]+'</span><span class="tx"><b>'+r.t+'</b><small>'+r.d+'</small></span><span class="pt">−'+r.pts+'</span></label>'+
+      return '<div class="tp-pk'+(on?' on':'')+(on&&F2.open===r.k?' exp':'')+'" data-k="'+r.k+'"><label class="hd"><input type="checkbox" data-tsk="'+r.k+'"'+(on?' checked':'')+'><span class="ic">'+IC[r.ic]+'</span><span class="tx"><b>'+r.t+'</b><small>'+r.d+'</small><em class="sm">'+pkSum(r.k)+'</em></span><span class="pt">−'+r.pts+'</span></label>'+
         '<div class="bd"><div class="lbx">What’s wrong?</div><div class="ops">'+r.opts.map(function(o,i){return '<label class="op"><input type="radio" name="tso_'+r.k+'" data-tso="'+r.k+'" value="'+i+'"'+(F2.sel[r.k]===i?' checked':'')+'><span>'+o+'</span></label>'}).join('')+'</div><div class="ev">'+IC.file+'<span><b>Helps your case:</b> '+r.ev+'</span></div></div></div>'}).join('')}
   else if(n===2){h+='<div class="tp-q1">Why is the score wrong?<small>Include dates, names and filing numbers.</small></div>'+
       '<div class="tp-ta"><textarea id="tsWhy" maxlength="1000" placeholder="For example: Amit Verma resigned as director of Money Grow on 12 March 2026. The DIR-12 filing is attached.">'+esc(F2.why)+'</textarea><div class="cnt"><span id="tsCnt">'+F2.why.length+'</span> / 1000</div></div>'+
@@ -424,6 +428,9 @@ function formView(){var F2=V.form,n=F2.step,h=steps(n)+impact();
       '<div class="tp-rv2 ct"><div class="h"><span>Contact</span><button class="lk" data-ts="go2">Edit</button></div><div class="tp-ct"><span class="av">'+esc(ini(CT.name))+'</span><span><b>'+esc(CT.name)+'</b><small>'+[CT.role,CT.email,CT.phone&&'+91 '+CT.phone].filter(Boolean).map(esc).join(' · ')+'</small></span></div></div>'+
       '<label class="tp-att"><input type="checkbox" id="tsAtt"'+(F2.att?' checked':'')+'><span>I confirm this information and these documents are accurate. False statements may lead to the account being blocked.</span></label>'}
   return h}
+function pkSum(k){var i=V.form&&V.form.sel[k],r=R(k);return i!=null&&r.opts[i]?esc(r.opts[i])+' <u>Change</u>':'<i>Choose what’s wrong</i>'}
+/* one finding open at a time: ticking a finding opens it and closes the others; ticked ones show the reason picked */
+function syncExp(){var F2=V.form;[].forEach.call($b().querySelectorAll('.tp-pk'),function(el){var k=el.dataset.k;el.classList.toggle('exp',F2.open===k&&el.classList.contains('on'));var m=el.querySelector('.sm');if(m)m.innerHTML=pkSum(k)})}
 function files(){return (V.form.files||[]).map(function(x,i){var ext=(x.name.split('.').pop()||'').toUpperCase();return '<div class="tp-file"><span class="ext">'+ext+'</span><span class="nm">'+esc(x.name)+'<small>'+(x.size/1048576).toFixed(1)+' MB · ready</small></span><button data-tsrm="'+i+'" aria-label="Remove '+esc(x.name)+'">'+IC.x+'</button></div>'}).join('')}
 var CT={name:'Ravi Menon',role:'Director, Regulatory Affairs',email:'ravi.menon@thefuturetech.in',phone:'98201 45673'};
 function ini(n){return (n.trim().split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2)||'?').toUpperCase()}
@@ -445,14 +452,14 @@ function render(){var b=$b(),f=document.getElementById('tsFoot'),t=document.getE
 function addFiles(list){var F2=V.form,err='';[].slice.call(list).forEach(function(f){if(F2.files.length>=5){err='You can add up to 5 files.';return}if(!/\.(pdf|jpe?g|png|zip)$/i.test(f.name)){err=f.name+' isn’t supported. Use PDF, JPG, PNG or ZIP.';return}if(f.size>10*1048576){err=f.name+' is over 10 MB.';return}F2.files.push({name:f.name,size:f.size||204800})});
   document.getElementById('tsFiles').innerHTML=files();document.getElementById('tsFErr').innerHTML=err?'<div class="ts-err">'+err+'</div>':''}
 function bindForm(){var F2=V.form,b=$b();
-  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked)F2.sel[k]=null;else delete F2.sel[k];t.closest('.tp-pk').classList.toggle('on',t.checked);upd()}
-    else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;upd()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
+  b.onchange=function(e){var t=e.target;if(t.dataset.tsk){var k=t.dataset.tsk;if(t.checked){F2.sel[k]=null;F2.open=k}else{delete F2.sel[k];if(F2.open===k)F2.open=null}t.closest('.tp-pk').classList.toggle('on',t.checked);syncExp();upd()}
+    else if(t.dataset.tso){F2.sel[t.dataset.tso]=+t.value;syncExp();upd()}else if(t.id==='tsAtt'){F2.att=t.checked;foot()}else if(t.id==='tsFile'){addFiles(t.files);t.value=''}};
   function upd(){var im=b.querySelector('.tp-imp');if(im){var tmp=document.createElement('div');tmp.innerHTML=impact();im.replaceWith(tmp.firstChild)}foot()}
   b.oninput=function(e){var k=e.target.dataset&&e.target.dataset.ct;if(k){CT[k]=e.target.value;foot()}};
   var w=document.getElementById('tsWhy');if(w)w.oninput=function(){F2.why=w.value;document.getElementById('tsCnt').textContent=w.value.length;foot()};
   var dz=document.getElementById('tsDrop'),fi=document.getElementById('tsFile');if(dz){dz.onclick=function(){fi.click()};dz.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
   dz.ondragover=function(e){e.preventDefault();dz.classList.add('over')};dz.ondragleave=function(){dz.classList.remove('over')};dz.ondrop=function(e){e.preventDefault();dz.classList.remove('over');addFiles(e.dataTransfer.files)}}
-  b.onclick=function(e){var r=e.target.closest('[data-tsrm]');if(r){F2.files.splice(+r.dataset.tsrm,1);document.getElementById('tsFiles').innerHTML=files()}}}
+  b.onclick=function(e){var hd=e.target.closest('.tp-pk.on .hd');if(hd&&!e.target.matches('input[type=checkbox]')){e.preventDefault();var k=hd.parentNode.dataset.k;F2.open=F2.open===k?null:k;syncExp();return}var r=e.target.closest('[data-tsrm]');if(r){F2.files.splice(+r.dataset.tsrm,1);document.getElementById('tsFiles').innerHTML=files()}}}
 function submit(btn){btn.disabled=true;btn.innerHTML='<span class="ts-spin"></span>Submitting…';setTimeout(function(){var F2=V.form,d=new Date();
   D={id:'DSP-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*8999)),at:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),sel:F2.sel,why:F2.why,files:F2.files.slice(),st:'review',upheld:[]};
   V.form=null;V.view='done';sh.classList.remove('wide');render();$b().scrollTop=0;refresh();toast('Dispute '+D.id+' submitted. Telecom operators now see your score as disputed.')},1100)}
