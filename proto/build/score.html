@@ -390,6 +390,7 @@ body:has(.tsrow) #status{visibility:hidden}
 .think.sbit{height:96px!important;min-height:96px!important;max-height:96px!important;overflow:hidden}
 body.kycout #status{visibility:hidden}
 .think.sbit{gap:10px;padding:8px 0;box-sizing:border-box;height:104px!important;min-height:104px!important;max-height:104px!important}.think.sbit li{animation:none;line-height:1.45}
+#kvthink.sbit{height:104px!important;min-height:104px!important;max-height:104px!important;gap:10px;padding:8px 0;box-sizing:border-box;overflow:hidden}
 </style>
 <script id="tsJs">
 (function(){
@@ -443,7 +444,7 @@ function posChips(){return TS.pos?'<div class="tspos">'+TS.pos.map(function(p){r
 function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your score is high</h6><span>'+TS.pos.length+' checks passed</span></div><div class="tp-fs">'+TS.pos.map(function(p){return '<div class="tp-f pos"><span class="ic">'+IC.check+'</span><div class="tx"><div class="tt"><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><span class="sg">'+esc(p.sig)+'</span></div><span></span></div>'}).join('')+'</div></div>'}
 /* KYC: the bank copy needs no operator approval; Future Tech gets two approvals and two rejections */
 verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('verify');
-  if(VAR==='sbi'){sbiCheck();return}
+  if(VAR==='sbi'){startKV();return}
   say({kick:STEPLINE(0),line:'Checking your business details',sub:'Sent to the 4 telecom operators',extra:'<div class="more">Team opens as soon as it is approved.</div>',status:['Waiting for operators','still']});
   later(function(){say({sub:'Waiting for their checks'})},1700);
   later(function(){say({sub:OK+'Approved by Airtel and BSNL · rejected by Jio and Vi'})},4300);
@@ -461,7 +462,20 @@ function sbiCheck(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='verify'
     var txt=steps[k],n=0,sp=li.children[1],iv=setInterval(function(){n=Math.min(txt.length,n+2);sp.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(iv);li.classList.remove('typing');setTimeout(function(){li.classList.remove('cur');li.classList.add('done')},250)}},28)}
   later(function(){add(0)},300);later(function(){add(1)},1500);later(function(){add(2)},3000);later(function(){add(3);say({status:['Pre-approved','done']})},4100);
   later(function(){document.body.classList.add('kycout');complete(0,KYCT)},5200)}
-if(VAR==='sbi')startKV=function(){sbiCheck()};
+/* the bank copy plays the same operator animation after submit, with its own title and steps */
+if(VAR==='sbi'){
+  var SBIK=['Submitting your KYC details','Fetching your approval status from Airtel, Jio, Vi and BSNL','Pre-approved by all 4 telecom operators'];
+  kvText=function(){var n=F.kv&&F.kv.rx||0;return ['Checking your KYC details','Verifying your registration with Airtel, Jio, Vi and BSNL',n<4?(n?'Replies from '+n+' out of 4 operators':'Sending to Airtel, Jio, Vi and BSNL'):'Pre-approved by all 4 operators']};
+  kvThink=function(){var ul=document.getElementById('kvthink');if(!ul||!F.kv)return;ul.classList.add('sbit');
+    var at=F.kv.rx>=4?2:(F.kv.ph==='rx'?1:0),now=performance.now();F.kv.ts=F.kv.ts||[];
+    if(at===2&&!F.kv.pa){F.kv.pa=1;say({status:['Pre-approved','done']})}
+    for(var k=0;k<=at;k++){if(F.kv.ts[k]==null)F.kv.ts[k]=now;var li=ul.querySelector('li[data-n="'+k+'"]');
+      if(!li){li=document.createElement('li');li.dataset.n=k;li.innerHTML='<i></i><span></span>';ul.appendChild(li)}
+      var txt=SBIK[k],typed=Math.min(txt.length,Math.floor((now-F.kv.ts[k])/1000*TYPE_CPS)),fin=typed>=txt.length&&(k<at||(k===2&&now-F.kv.ts[k]>txt.length/TYPE_CPS*1000+250));
+      li.classList.toggle('typing',typed<txt.length);li.classList.toggle('done',fin);li.classList.toggle('cur',!fin);
+      if(li.dataset.t!==''+typed){li.dataset.t=typed;li.children[1].textContent=txt.slice(0,typed)}}};
+  var _kvDone=kvDone;kvDone=function(){document.body.classList.add('kycout');_kvDone()};
+}
 if(VAR!=='sbi'&&OV&&OV.profile)OV.profile[0]=KYCT;
 if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Pre-approved by all 4 telecom operators. Nothing more to do here.'}}
 /* KYC details view: each operator's outcome, with the reasons for a rejection */
