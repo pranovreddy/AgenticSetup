@@ -366,6 +366,10 @@
 .tp-flat .tp-f.pos .ic{background:#e5f6ee;color:#0f8a5f}
 .tp-imp:not([hidden])+.tp-q1.first{margin-top:16px;padding-top:16px;border-top:1px solid var(--s-line)}
 .tp-rv .row:not(:has(.lk)){grid-template-columns:34px minmax(0,1fr) auto}
+/* KYC approved: no empty subtitle gap between the title and the score */
+body:has(.tsrow) #sub:empty{display:none}
+.tsrow{margin-top:30px}
+@media (max-height:800px){.tsrow{margin-top:22px}}
 </style>
 <script id="tsJs">
 (function(){
