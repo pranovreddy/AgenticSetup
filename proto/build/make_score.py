@@ -106,6 +106,8 @@ if not SBI:
 
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
 if not SBI:  # Future Tech: Airtel and BSNL approve, Jio and Vi reject
+    af = af.replace('complete(0,"KYC details approved")', 'complete(0,"KYC details partly approved")')
+    af = af.replace('<h3>KYC details approved</h3>', '<h3>KYC details partly approved</h3>')
     af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>KYC details approved</h3><p>7 fields filled · Approved by 2 out of 4 operators')
     af = af.replace('Approved by 4 out of 4 telecom operators', 'Approved by Airtel and BSNL · rejected by Jio and Vi')
 if SBI:
