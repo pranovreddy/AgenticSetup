@@ -150,6 +150,13 @@ h = af.index('</head>'); af = af[:h] + css + af[h:]
 # the onboarding app's code lives in one closure: the score code goes inside it, so it can use say, F, XS and toast
 e = af.index('</script>', af.index('function say(')); k = af.rindex('})()', 0, e)
 af = af[:k] + '\n/* ===== enterprise trust score ===== */\n' + js + '\n' + af[k:]
+if BASE:  # the base file hides the Prototype menu and trims it; show it, with the KYC and GTM states
+    o = '<style id="noproto">.proto{display:none!important}</style>'
+    assert af.count(o) == 1, 'noproto'
+    af = af.replace(o, '', 1)
+    o = 'if(t!=="Flow"&&t!=="Migration"&&t!=="GTM Partners")d.remove()'
+    assert af.count(o) == 1, 'prune'
+    af = af.replace(o, 'if(t!=="Flow"&&t!=="KYC details"&&t!=="GTM partners"&&t!=="Migration"&&t!=="GTM Partners")d.remove()', 1)
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
 left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]
