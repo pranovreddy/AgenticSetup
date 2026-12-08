@@ -1,0 +1,27 @@
+<style id="gsvCss">
+/* GTM partners step, "Others who want to serve you": pick the services you want from a selected partner (no rates) */
+.gsv{margin-top:2px;padding-top:14px;border-top:1px solid #eef1f6}
+.gsv p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--s-ink2)}.gsv p b{color:var(--s-ink)}
+.gsvc{display:flex;flex-wrap:wrap;gap:8px}
+.gsvb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #d3dbe8;border-radius:99px;background:#fff;font:500 13px Inter,sans-serif;color:var(--s-ink2);cursor:pointer;transition:all .15s}
+.gsvb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
+.gsvb:hover{border-color:#9db8f5}
+.gsvb.on{background:#eef3ff;border-color:var(--s-blue);color:#1d4ed8;font-weight:600}.gsvb.on svg{display:block}
+.gsvb:focus-visible{outline:2px solid #93b4f5;outline-offset:2px}
+.gsv .gsvn{display:none;margin-top:8px;font-size:12.5px;color:#b45309}.gsv.none .gsvn{display:block}
+</style>
+<script id="gsvJs">
+/* the services a partner can provide, the same ones the rate cards covered */
+var GSV=['Migration','Acquisition','Refresh','Scrubbing'];
+function gsvList(p){var m=F.gsv||(F.gsv={});return m[p.name]||(m[p.name]=GSV.slice())}
+function gsvBlock(p){var s=gsvList(p),ck='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  return '<div class="gsv'+(s.length?'':' none')+'" data-gsvp="'+esc(p.name)+'"><p><b>'+esc(p.name)+'</b> wants to serve you with these. Choose what you want from them.</p><div class="gsvc">'+
+    GSV.map(function(k){var on=s.indexOf(k)>-1;return '<button type="button" class="gsvb'+(on?' on':'')+'" data-gsv="'+k+'" data-gp="'+esc(p.name)+'" aria-pressed="'+on+'">'+ck+k+'</button>'}).join('')+
+    '</div><div class="gsvn">Pick at least one service.</div></div>'}
+var _gtmPart=gtmPart;gtmPart=function(p,dlt){var h=_gtmPart(p,dlt);if(dlt||!gqOn(p))return h;var k=h.lastIndexOf('</article>');return h.slice(0,k)+gsvBlock(p)+h.slice(k)};
+/* window capture runs before the card's own click handler, so a chip never toggles the partner */
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gsv]');if(!b)return;e.preventDefault();e.stopPropagation();
+  var p=GTMP.other.filter(function(x){return x.name===b.getAttribute('data-gp')})[0];if(!p)return;var s=gsvList(p),k=b.getAttribute('data-gsv'),i=s.indexOf(k);
+  if(i>-1)s.splice(i,1);else s.push(k);var on=i<0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  var w=b.closest('.gsv');if(w)w.classList.toggle('none',!s.length)},true);
+</script>

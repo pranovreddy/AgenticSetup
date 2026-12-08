@@ -147,6 +147,13 @@ if SBI:
 css = score[score.index('<style id="tsCss">'):score.index('</style>') + 8]
 js = score[score.index('<script id="tsJs">') + len('<script id="tsJs">'):score.rindex('</script>')]
 h = af.index('</head>'); af = af[:h] + css + af[h:]
+if BASE:  # GTM partners step: service chips on the partners who asked to serve you
+    g = open(S + 'build/gtm_services.html', encoding='utf-8').read()
+    gcss = g[g.index('<style id="gsvCss">'):g.index('</style>') + 8]
+    gjs = g[g.index('<script id="gsvJs">') + len('<script id="gsvJs">'):g.rindex('</script>')]
+    assert af.count('function gtmPart(') == 1, 'gtmPart'
+    h = af.index('</head>'); af = af[:h] + gcss + af[h:]
+    js = js + '\n' + gjs
 # the onboarding app's code lives in one closure: the score code goes inside it, so it can use say, F, XS and toast
 e = af.index('</script>', af.index('function say(')); k = af.rindex('})()', 0, e)
 af = af[:k] + '\n/* ===== enterprise trust score ===== */\n' + js + '\n' + af[k:]
