@@ -399,7 +399,7 @@ function rejR(){return REJK.map(function(k){return TS.reasons.filter(function(q)
 var _opsN=opsN;opsN=function(){return F.opsA==null?opsC():F.opsA};
 var _opsList=opsList;opsList=function(n){if(F.opsA!=null)return _opsList(n);
   return '<div class="xops">'+['Airtel','Jio','Vi','BSNL'].map(function(o){var st=OPS[o];
-    return st==='rej'?'<span class="rj">'+telcoLogo(o)+'<b>'+o+'</b>'+I('warn')+'Rejected</span>':'<span class="aok">'+telcoLogo(o)+'<b>'+o+'</b>'+I('check')+(st==='onb'?'Onboarded':'Approved')+'</span>'}).join('')+'</div>'};
+    return st==='rej'?'<span class="rj">'+telcoLogo(o)+'<b>'+o+'</b>'+I('warn')+'Rejected</span>':'<span class="aok">'+telcoLogo(o)+'<b>'+o+'</b>'+I('check')+(st==='onb'?'Pre-approved':'Approved')+'</span>'}).join('')+'</div>'};
 function rejNote(){var r=rejOps();if(!r.length||F.opsA!=null)return '';var RS={cta:'Blacklisted link',brand:'Brand impersonation',dir:'Risky director link',pan:'Shared PAN',act:'Illegal gambling activity'};
   return '<div class="tsrj">'+I('warn')+'<span><b>'+r.join(' and ')+' rejected your business:</b> '+REJK.map(function(k){return RS[k]}).join(' · ')+'</span></div>'}
 function posChips(){return TS.pos?'<div class="tspos">'+TS.pos.map(function(p){return '<span>'+I('check')+esc(p.s)+'</span>'}).join('')+'</div>':''}
@@ -407,7 +407,7 @@ function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your
 /* KYC: the bank copy needs no operator approval; Future Tech gets two approvals and two rejections */
 verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('verify');
   if(VAR==='sbi'){say({kick:STEPLINE(0),line:'Confirming your business details',sub:'Matching them with telecom operator records',status:['Confirming','still']});
-    later(function(){say({sub:OK+'Already onboarded with all 4 operators'})},1300);later(function(){complete(0,KYCT)},2400);return}
+    later(function(){say({sub:OK+'Pre-approved by all 4 operators'})},1300);later(function(){complete(0,KYCT)},2400);return}
   say({kick:STEPLINE(0),line:'Checking your business details',sub:'Sent to the 4 telecom operators',extra:'<div class="more">Team opens as soon as it is approved.</div>',status:['Waiting for operators','still']});
   later(function(){say({sub:'Waiting for their checks'})},1700);
   later(function(){say({sub:OK+'Approved by Airtel and BSNL · rejected by Jio and Vi'})},4300);
@@ -415,20 +415,20 @@ verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('ver
 /* the real submit plays the operator check on the blue field; the bank copy skips it: it is already onboarded */
 if(VAR==='sbi')startKV=function(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='kv';show('blank');
   say({kick:'',line:'Confirming your KYC details',sub:'Matching them with telecom operator records',status:['Confirming','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
-  later(function(){say({sub:OK+'Already onboarded with Airtel, Jio, Vi and BSNL'})},1200);
+  later(function(){say({sub:OK+'Pre-approved by Airtel, Jio, Vi and BSNL'})},1200);
   later(function(){complete(0,KYCT)},2400)};
-if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Already onboarded with all 4 telecom operators. Nothing more to do here.'}}
+if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Pre-approved by all 4 telecom operators. Nothing more to do here.'}}
 /* KYC details view: each operator's outcome, with the reasons for a rejection */
 var _tpo=telcoPanel;telcoPanel=function(){if(F.opsA!=null)return _tpo();var rj=rejOps(),n=opsC(),sbi=VAR==='sbi';
   var ic=rj.length?'<span class="tpic am">'+I('warn')+'</span>':'<span class="tpic gr">'+I('check')+'</span>';
-  var ttl=sbi?'Already onboarded with all Channel Owners':rj.length?'Approved for '+n+' of 4 Channel Owners':'Approved for all Channel Owners';
-  var sub=sbi?'<b>'+TS.ent+'</b> is already onboarded with all 4 telecom access providers, so no new approval was needed. Next, invite your team.'
+  var ttl=sbi?'Pre-approved by all Channel Owners':rj.length?'Approved for '+n+' of 4 Channel Owners':'Approved for all Channel Owners';
+  var sub=sbi?'<b>'+TS.ent+'</b> is pre-approved by all 4 telecom access providers, so no new approval was needed. Next, invite your team.'
     :'<b>'+TS.ent+'</b> is approved by '+n+' of 4 telecom access providers. '+rj.join(' and ')+' rejected your business. You can continue with the approved providers.';
   var X=F.tpx||(F.tpx={});rj.forEach(function(o){if(X[o]==null)X[o]=1});
   function card(o){var st=OPS[o],open=st==='rej'&&X[o];
     return '<div class="tpc '+(st==='rej'?'tna':'tok')+(open?' open':'')+'"'+(st==='rej'?' data-a="tpx" data-o="'+o+'"':'')+'><div class="tpc-h">'+telcoLogo(o)+'<div class="tpc-t"><b>'+TNAME[o]+'</b><span>'+
-      (st==='rej'?TNAME[o]+' rejected your business after reviewing your trust score.':st==='onb'?'Already onboarded. You can upload consents for '+TNAME[o]+' subscribers.':'You are approved to upload consents for '+TNAME[o]+' subscribers.')+'</span></div>'+
-      (st==='rej'?'<em class="tpp tpn2"><i></i>Rejected</em><svg class="tpv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>':'<em class="tpp tpo">'+I('check')+(st==='onb'?'Already onboarded':'Approved')+'</em>')+'</div>'+
+      (st==='rej'?TNAME[o]+' rejected your business after reviewing your trust score.':st==='onb'?'Pre-approved. You can upload consents for '+TNAME[o]+' subscribers.':'You are approved to upload consents for '+TNAME[o]+' subscribers.')+'</span></div>'+
+      (st==='rej'?'<em class="tpp tpn2"><i></i>Rejected</em><svg class="tpv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>':'<em class="tpp tpo">'+I('check')+(st==='onb'?'Pre-approved':'Approved')+'</em>')+'</div>'+
       (st==='rej'?'<div class="tpc-r"><b>Rejection reasons</b><ul>'+rejR().map(function(x){return '<li><b>'+esc(x.t)+'.</b> '+esc(x.d)+'</li>'}).join('')+'</ul></div>':'')+'</div>'}
   var order=rj.concat(['Airtel','Jio','Vi','BSNL'].filter(function(o){return OPS[o]!=='rej'}));
   return '<div class="tpanel">'+ic+'<h3>'+ttl+'</h3><p class="tps">'+sub+'</p><div class="tpl">'+order.map(card).join('')+'</div></div>'};
