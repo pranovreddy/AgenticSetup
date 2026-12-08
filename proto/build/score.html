@@ -385,6 +385,7 @@ body:has(.tsrow) #status{visibility:hidden}
 /* more air between the score, operators, note and actions on taller screens */
 @media (min-height:880px){.tsrow{gap:30px!important}.tsrow>.tsrj{margin-top:-10px}.tsrow>.tsacts{margin-top:2px!important}.tsx4 .tsg{margin-top:18px}.tsx4 .n{margin-top:10px}}
 .ts-info{width:14px;height:14px;border-width:1.2px;font-size:8.5px;vertical-align:1px}.tp-sc .lbl{gap:6px}
+.think.sbit{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible}.think.sbit li{animation:sbiIn .35s var(--ease-out) both}@keyframes sbiIn{from{opacity:0;transform:translateY(6px)}}
 </style>
 <script id="tsJs">
 (function(){
@@ -447,9 +448,9 @@ verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('ver
 /* the bank copy: one title, the orb, and the agent's steps ticking in underneath, like the other agent screens */
 function sbiCheck(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='verify';show('verify');
   var steps=['Submitting your KYC details','Fetching your approval status from Airtel, Jio, Vi and BSNL','Pre-approved by all 4 telecom operators'];
-  say({kick:'',line:'Checking your KYC details',sub:'Telecom operators already know your business',extra:'<ul class="think" id="sbithink" data-s="kv"></ul>',status:['Verifying','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
-  function add(k){var ul=document.getElementById('sbithink');if(!ul)return;[].forEach.call(ul.children,function(li){li.classList.remove('cur');li.classList.add('done');li.style.opacity=.62});
-    if(k>=steps.length)return;var li=document.createElement('li');li.className='cur';li.innerHTML='<i></i><span>'+steps[k]+'</span>';ul.appendChild(li);if(typeof thinkScroll==='function')thinkScroll(ul)}
+  say({kick:'',line:'Checking your KYC details',sub:'Verifying your registration with Airtel, Jio, Vi and BSNL',extra:'<ul class="think sbit" id="sbithink" data-s="sbi"></ul>',status:['Verifying','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
+  function add(k){var ul=document.getElementById('sbithink');if(!ul)return;[].forEach.call(ul.children,function(li){li.classList.remove('cur');li.classList.add('done');li.style.opacity='.7'});
+    if(k>=steps.length)return;var li=document.createElement('li');li.className='cur';li.innerHTML='<i></i><span>'+steps[k]+'</span>';ul.appendChild(li)}
   later(function(){add(0)},300);later(function(){add(1)},1500);later(function(){add(2)},3000);later(function(){add(3);say({status:['Pre-approved','done']})},4100);
   later(function(){complete(0,KYCT)},5200)}
 if(VAR==='sbi')startKV=function(){sbiCheck()};
