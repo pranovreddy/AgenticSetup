@@ -150,6 +150,10 @@ h = af.index('</head>'); af = af[:h] + css + af[h:]
 # the onboarding app's code lives in one closure: the score code goes inside it, so it can use say, F, XS and toast
 e = af.index('</script>', af.index('function say(')); k = af.rindex('})()', 0, e)
 af = af[:k] + '\n/* ===== enterprise trust score ===== */\n' + js + '\n' + af[k:]
+if BASE:  # GTM partner cards: no "In business since" / "Headquarters" line (onboarding step and the View details page)
+    o = 'facts=[["In business since",p.since],["Headquarters",p.hq]].filter(function(f){return f[1]});'
+    assert af.count(o) == 2, 'gtm facts'
+    af = af.replace(o, 'facts=[];')
 if BASE:  # the base file hides the Prototype menu and trims it; show it, with the KYC and GTM states
     o = '<style id="noproto">.proto{display:none!important}</style>'
     assert af.count(o) == 1, 'noproto'
