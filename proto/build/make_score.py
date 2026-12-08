@@ -128,8 +128,8 @@ if SBI:
     assert af.count('"Approved by "+opsN()+" out of 4 telcos"') >= 1
     af = af.replace('"Approved by "+opsN()+" out of 4 telcos"', '"Pre-approved by all 4 telcos"')
     af = af.replace('Every telco has approved your KYC details. Nothing more to do here.', 'Your KYC details match operator records, so no new approval was needed.')
-    af = af.replace('complete(0,"KYC details approved")', 'complete(0,"KYC details confirmed")')
-    af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>KYC details confirmed</h3><p>7 fields filled · Pre-approved by all 4 operators')
+    af = af.replace('complete(0,"KYC details approved")', 'complete(0,"Your profile is pre-onboarded")')
+    af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>Your profile is pre-onboarded</h3><p>7 fields filled · Pre-approved by all 4 operators')
     af = af.replace('Approved by 4 out of 4 telecom operators', 'Pre-approved by all 4 telecom operators')
     # no dispute anywhere
     ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute score</button>')", "''")
