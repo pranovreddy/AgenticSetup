@@ -438,20 +438,21 @@ function posChips(){return TS.pos?'<div class="tspos">'+TS.pos.map(function(p){r
 function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your score is high</h6><span>'+TS.pos.length+' checks passed</span></div><div class="tp-fs">'+TS.pos.map(function(p){return '<div class="tp-f pos"><span class="ic">'+IC.check+'</span><div class="tx"><div class="tt"><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><span class="sg">'+esc(p.sig)+'</span></div><span></span></div>'}).join('')+'</div></div>'}
 /* KYC: the bank copy needs no operator approval; Future Tech gets two approvals and two rejections */
 verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('verify');
-  if(VAR==='sbi'){say({kick:STEPLINE(0),line:'Submitting your KYC details',sub:'Sending them to Airtel, Jio, Vi and BSNL',status:['Submitting','still']});
-    later(function(){say({line:'Fetching your approval status',sub:'Checking with Airtel, Jio, Vi and BSNL',status:['Fetching status','still']})},1600);
-    later(function(){say({line:'You are pre-approved',sub:OK+'Pre-approved by Airtel, Jio, Vi and BSNL',status:['Pre-approved','done']})},3400);
-    later(function(){complete(0,KYCT)},4800);return}
+  if(VAR==='sbi'){sbiCheck();return}
   say({kick:STEPLINE(0),line:'Checking your business details',sub:'Sent to the 4 telecom operators',extra:'<div class="more">Team opens as soon as it is approved.</div>',status:['Waiting for operators','still']});
   later(function(){say({sub:'Waiting for their checks'})},1700);
   later(function(){say({sub:OK+'Approved by Airtel and BSNL · rejected by Jio and Vi'})},4300);
   later(function(){complete(0,KYCT)},5800)};
 /* the real submit plays the operator check on the blue field; the bank copy skips it: it is already onboarded */
-if(VAR==='sbi')startKV=function(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='kv';show('blank');
-  say({kick:'',line:'Submitting your KYC details',sub:'Sending them to Airtel, Jio, Vi and BSNL',status:['Submitting','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
-    later(function(){say({line:'Fetching your approval status',sub:'Checking with Airtel, Jio, Vi and BSNL',status:['Fetching status','still']})},1600);
-    later(function(){say({line:'You are pre-approved',sub:OK+'Pre-approved by Airtel, Jio, Vi and BSNL',status:['Pre-approved','done']})},3400);
-    later(function(){complete(0,KYCT)},4800)};
+/* the bank copy: one title, the orb, and the agent's steps ticking in underneath, like the other agent screens */
+function sbiCheck(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='verify';show('verify');
+  var steps=['Submitting your KYC details','Fetching your approval status from Airtel, Jio, Vi and BSNL','Pre-approved by all 4 telecom operators'];
+  say({kick:'',line:'Checking your KYC details',sub:'Telecom operators already know your business',extra:'<ul class="think" id="sbithink" data-s="kv"></ul>',status:['Verifying','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
+  function add(k){var ul=document.getElementById('sbithink');if(!ul)return;[].forEach.call(ul.children,function(li){li.classList.remove('cur');li.classList.add('done');li.style.opacity=.62});
+    if(k>=steps.length)return;var li=document.createElement('li');li.className='cur';li.innerHTML='<i></i><span>'+steps[k]+'</span>';ul.appendChild(li);if(typeof thinkScroll==='function')thinkScroll(ul)}
+  later(function(){add(0)},300);later(function(){add(1)},1500);later(function(){add(2)},3000);later(function(){add(3);say({status:['Pre-approved','done']})},4100);
+  later(function(){complete(0,KYCT)},5200)}
+if(VAR==='sbi')startKV=function(){sbiCheck()};
 if(VAR!=='sbi'&&OV&&OV.profile)OV.profile[0]=KYCT;
 if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Pre-approved by all 4 telecom operators. Nothing more to do here.'}}
 /* KYC details view: each operator's outcome, with the reasons for a rejection */
