@@ -8,9 +8,16 @@ import os, re, gzip, base64, subprocess, sys
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 # python3 build/make_score.py        -> The Future Tech, score 5 with dispute
 # python3 build/make_score.py sbi    -> SBI, score 100 / 100, no dispute
-SBI = len(sys.argv) > 1 and sys.argv[1] == 'sbi'
-OUT = os.path.join(os.path.dirname(S.rstrip('/')), 'agentic-onboarding-sbi-score.html' if SBI else 'agentic-onboarding-plus-score.html')
-subprocess.run([sys.executable, S + 'build/make.py'], check=True, stdout=subprocess.DEVNULL)
+# python3 build/make_score.py [sbi] --base proto/base/Migration_plus_onboarding_1.html
+#   builds on a finished prototype file instead of build/; only the KYC and enterprise changes are applied
+SBI = 'sbi' in sys.argv[1:]
+BASE = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else None
+ROOT = os.path.dirname(S.rstrip('/'))
+if BASE:
+    OUT = os.path.join(ROOT, 'migration-plus-onboarding-' + ('sbi' if SBI else 'future-tech') + '.html')
+else:
+    OUT = os.path.join(ROOT, 'agentic-onboarding-sbi-score.html' if SBI else 'agentic-onboarding-plus-score.html')
+    subprocess.run([sys.executable, S + 'build/make.py'], check=True, stdout=subprocess.DEVNULL)
 
 DATA = re.compile(r'data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]+')
 def outside_data(text, fn):
@@ -48,12 +55,12 @@ def ft(t):
     t = re.sub(r'\bSBI\b', 'Future Tech', t)
     return t
 
-src = open(S + 'build/Agentic_flipcards_with_consent_migration.html', encoding='utf-8').read()
+src = open(BASE if BASE else S + 'build/Agentic_flipcards_with_consent_migration.html', encoding='utf-8').read()
 a = src.index('<script type="application/octet-stream" id="cmSrc">'); b = src.index('</script>', a)
 af_head, af_tail = src[:a], src[b + 9:]
 
 # embedded Consent Migration app
-cm = open(S + 'build/cm_embed.html', encoding='utf-8').read()
+cm = gzip.decompress(base64.b64decode(src[a + len('<script type="application/octet-stream" id="cmSrc">'):b])).decode('utf-8') if BASE else open(S + 'build/cm_embed.html', encoding='utf-8').read()
 if not SBI:
     cm = outside_data(cm, ft)
     assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
@@ -63,9 +70,9 @@ b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 af = af_head + '\u0000CM\u0000' + af_tail
 if not SBI: af = outside_data(af, ft)
 assert af.count('var UPN=null, UPSECS=5;') == 1
-af = af.replace('var UPN=null, UPSECS=5;', 'var UPN=null, UPSECS=8;')  # Up next waits 8 seconds before it moves on
+if not BASE: af = af.replace('var UPN=null, UPSECS=5;', 'var UPN=null, UPSECS=8;')  # Up next waits 8 seconds before it moves on
 if not SBI: af = re.sub(r'HDFC_LOGO="data:[^"]+"', 'HDFC_LOGO="' + TFT_LOGO + '"', af, count=1)
-af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>'+('Agentic onboarding SBI score' if SBI else 'Agentic onboarding plus score')+'</title>', 1)
+if not BASE: af = af.replace('<title>Agentic flipcards specchanges · shortened animations</title>', '<title>'+('Agentic onboarding SBI score' if SBI else 'Agentic onboarding plus score')+'</title>', 1)
 # prototype menu: the trust score states at the top of "KYC details", which is the first group and opens by default
 o = '["KYC details",[["Profile approved by none"'
 assert af.count(o) == 1
@@ -105,6 +112,7 @@ if not SBI:
     swap('BRANDS[0].lobs.push("Gold Loan")', 'BRANDS[0].lobs.push("Gift Cards")')
 
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
+if BASE: score = score.replace('.test(o.line)?10:8;', '.test(o.line)?10:5;')  # the base file's own Up next timing, except on the KYC outcome
 if not SBI:  # Future Tech: Airtel and BSNL approve, Jio and Vi reject
     af = af.replace('complete(0,"KYC details approved")', 'complete(0,"KYC details partly approved")')
     af = af.replace('<h3>KYC details approved</h3>', '<h3>KYC details partly approved</h3>')
@@ -131,6 +139,7 @@ if SBI:
     af = af.replace('complete(0,"KYC details approved")', 'complete(0,"Your profile is pre-onboarded")')
     af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>Your profile is pre-onboarded</h3><p>7 fields filled · Pre-approved by all 4 operators')
     af = af.replace('Approved by 4 out of 4 telecom operators', 'Pre-approved by all 4 telecom operators')
+    af = af.replace('When you submit, your KYC details are sent to telecom operators for approval.', 'When you submit, we check your KYC details against your DLT registration.')
     # no dispute anywhere
     ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute score</button>')", "''")
     ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute this score</button>')", "''")
