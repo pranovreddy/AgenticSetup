@@ -172,4 +172,7 @@ af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="c
 left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]
 open(OUT, 'w', encoding='utf-8').write(af)
+if BASE:  # a copy without the Prototype menu, like the base file
+    h = af.index('</head>')
+    open(OUT.replace('.html', '-export.html'), 'w', encoding='utf-8').write(af[:h] + '<style id="noproto">.proto{display:none!important}</style>' + af[h:])
 print(OUT, len(af))
