@@ -388,6 +388,8 @@ body:has(.tsrow) #status{visibility:hidden}
 .think.sbit{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible}.think.sbit li{animation:sbiIn .35s var(--ease-out) both}@keyframes sbiIn{from{opacity:0;transform:translateY(6px)}}
 /* the step list keeps its height from the start, so the title and chip never move */
 .think.sbit{height:96px!important;min-height:96px!important;max-height:96px!important;overflow:hidden}
+body.kycout #status{visibility:hidden}
+.think.sbit{gap:10px;padding:8px 0;box-sizing:border-box;height:104px!important;min-height:104px!important;max-height:104px!important}.think.sbit li{animation:none;line-height:1.45}
 </style>
 <script id="tsJs">
 (function(){
@@ -449,15 +451,16 @@ verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('ver
 /* the real submit plays the operator check on the blue field; the bank copy skips it: it is already onboarded */
 /* the bank copy: one title, the orb, and the agent's steps ticking in underneath, like the other agent screens */
 /* waiting: an arc circles the agent; on pre-approval the pass scene closes the ring */
-DRAW.sbiwait=function(c,t){var cx=CORE.cx,cy=CORE.csy||L.cy,R=Math.max(CORE.Rs,3)*2.1,a=-Math.PI/2+t*2.6,len=Math.PI*.55+Math.sin(t*1.7)*Math.PI*.25;
-  c.lineWidth=1.2;A(c,.25);c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();A(c,1);c.beginPath();c.arc(cx,cy,R,a,a+len);c.stroke()};
+DRAW.sbiwait=function(c,t){var cx=CORE.cx,cy=CORE.csy||L.cy,R=Math.max(CORE.Rs,3)*2.1,len=Math.PI*.42,a=-Math.PI+(Math.PI-len)*(.5-.5*Math.cos(t*1.9));
+  c.lineWidth=1.2;A(c,.22);c.beginPath();c.arc(cx,cy,R,-Math.PI,0);c.stroke();A(c,1);c.beginPath();c.arc(cx,cy,R,a,a+len);c.stroke()};
 function sbiCheck(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='verify';show('sbiwait'); /* orb on (verify mode); a ring circles it while waiting, like the other agent steps */
   var steps=['Submitting your KYC details','Fetching your approval status from Airtel, Jio, Vi and BSNL','Pre-approved by all 4 telecom operators'];
   say({kick:'',line:'Checking your KYC details',sub:'Verifying your registration with Airtel, Jio, Vi and BSNL',extra:'<ul class="think sbit" id="sbithink" data-s="sbi"></ul>',status:['Verifying','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
-  function add(k){var ul=document.getElementById('sbithink');if(!ul)return;[].forEach.call(ul.children,function(li){li.classList.remove('cur');li.classList.add('done');li.style.opacity='.7'});
-    if(k>=steps.length)return;var li=document.createElement('li');li.className='cur';li.innerHTML='<i></i><span>'+steps[k]+'</span>';ul.appendChild(li)}
-  later(function(){add(0)},300);later(function(){add(1)},1500);later(function(){add(2)},3000);later(function(){add(3);say({status:['Pre-approved','done']});show('pass')},4100);
-  later(function(){complete(0,KYCT)},5200)}
+  function add(k){var ul=document.getElementById('sbithink');if(!ul)return;[].forEach.call(ul.children,function(li){li.classList.remove('cur','typing');li.classList.add('done')});
+    if(k>=steps.length)return;var li=document.createElement('li');li.className='cur typing';li.innerHTML='<i></i><span></span>';ul.appendChild(li);
+    var txt=steps[k],n=0,sp=li.children[1],iv=setInterval(function(){n=Math.min(txt.length,n+2);sp.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(iv);li.classList.remove('typing');setTimeout(function(){li.classList.remove('cur');li.classList.add('done')},250)}},28)}
+  later(function(){add(0)},300);later(function(){add(1)},1500);later(function(){add(2)},3000);later(function(){add(3);say({status:['Pre-approved','done']})},4100);
+  later(function(){document.body.classList.add('kycout');complete(0,KYCT)},5200)}
 if(VAR==='sbi')startKV=function(){sbiCheck()};
 if(VAR!=='sbi'&&OV&&OV.profile)OV.profile[0]=KYCT;
 if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Pre-approved by all 4 telecom operators. Nothing more to do here.'}}
@@ -604,7 +607,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]'
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
-var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details (partly approved|approved|confirmed)/.test(o.line)?10:8;if(o&&/KYC details (partly approved|approved|confirmed)/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops');if(!ops){var t2=document.createElement('div');t2.innerHTML=opsList(opsN());ops=t2.firstChild;tmp.appendChild(ops)}var row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops);var rn=rejNote();if(rn){var t3=document.createElement('div');t3.innerHTML=rn;row.appendChild(t3.firstChild);KYCHOLD=true}var t4=document.createElement('div');t4.innerHTML=tsActs();var tx=row.querySelector('#tsx');if(rn||!tx)row.appendChild(t4.firstChild);else tx.appendChild(t4.firstChild)} /* rejected: actions follow the reasons; all approved: View analysis stays with the score */else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
+var _say=say;say=function(o,q){if(o&&o.line&&!/KYC details/.test(o.line))document.body.classList.remove('kycout');if(o&&o.line!=null)UPSECS=/KYC details (partly approved|approved|confirmed)/.test(o.line)?10:8;if(o&&/KYC details (partly approved|approved|confirmed)/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops');if(!ops){var t2=document.createElement('div');t2.innerHTML=opsList(opsN());ops=t2.firstChild;tmp.appendChild(ops)}var row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops);var rn=rejNote();if(rn){var t3=document.createElement('div');t3.innerHTML=rn;row.appendChild(t3.firstChild);KYCHOLD=true}var t4=document.createElement('div');t4.innerHTML=tsActs();var tx=row.querySelector('#tsx');if(rn||!tx)row.appendChild(t4.firstChild);else tx.appendChild(t4.firstChild)} /* rejected: actions follow the reasons; all approved: View analysis stays with the score */else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){complete(0,KYCT);setTimeout(function(){then&&then()},1500)},600)} /* same screen and Up next bar as the real flow; opening the pop-up pauses the bar */
 XS['ts-dial']=function(){SSTYLE='dial';XS['ts-score']()};XS['ts-bar']=function(){SSTYLE='bar';XS['ts-score']()};
