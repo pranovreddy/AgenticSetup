@@ -398,6 +398,11 @@ body.kycout #status{visibility:hidden}
 .tp-pk .hd input[type=checkbox]:checked::after{content:"";width:5px;height:10px;margin-top:-2px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
 .tp-pk .hd input[type=checkbox]:focus-visible{box-shadow:0 0 0 3px rgba(37,99,235,.2)}
 .tp-pk .hd{grid-template-columns:20px 34px minmax(0,1fr) auto}
+/* one score layout at every screen height: score, gauge, chips and actions stacked and centred */
+@media (max-height:800px){.tsx4{display:block!important;text-align:center}.tsx4 small{text-align:center}.tsx4 .n{justify-content:center!important;margin-top:6px!important;padding:0!important}.tsx4 .n b{font-size:38px}
+.tsx4 .tsg{width:260px!important;margin:10px auto 0!important;padding:0!important;border:0!important}.tsx4 .tspos{justify-content:center;margin-top:10px!important}.tsx4 p{margin-top:6px!important}
+.tsx4 .tsacts,.tsx4 .acts{justify-content:center;margin:12px 0 0!important}.tsrow{gap:12px!important}}
+@media (max-height:800px){.tsrow>.xops{grid-template-columns:repeat(4,minmax(0,150px))!important;gap:6px!important}.tsrow>.xops span{padding:5px 9px;font-size:12px;gap:6px}.tsrow>.xops .tlogo{width:22px;height:22px}.tsx4 .tsg .lb{margin-top:5px}.tsrj{font-size:12.5px}}
 </style>
 <script id="tsJs">
 (function(){
@@ -619,7 +624,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.clas
 var _say=say;say=function(o,q){if(o&&o.line&&!/KYC details|pre-onboarded/.test(o.line))document.body.classList.remove('kycout');if(o&&o.line!=null)UPSECS=/KYC details (partly approved|approved|confirmed)|profile is pre-onboarded/.test(o.line)?10:8;if(o&&/KYC details (partly approved|approved|confirmed)|profile is pre-onboarded/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops');if(!ops){var t2=document.createElement('div');t2.innerHTML=opsList(opsN());ops=t2.firstChild;tmp.appendChild(ops)}var row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);if(VAR!=='sbi')row.appendChild(ops);else if(ops.parentNode)ops.parentNode.removeChild(ops);var rn=rejNote();if(rn){var t3=document.createElement('div');t3.innerHTML=rn;row.appendChild(t3.firstChild);KYCHOLD=true}var t4=document.createElement('div');t4.innerHTML=tsActs();var tx=row.querySelector('#tsx');if(rn||!tx)row.appendChild(t4.firstChild);else tx.appendChild(t4.firstChild)} /* rejected: actions follow the reasons; all approved: View analysis stays with the score */else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
 function kycDone(then){XS['done-profile']();setTimeout(function(){complete(0,KYCT);setTimeout(function(){then&&then()},1500)},600)} /* same screen and Up next bar as the real flow; opening the pop-up pauses the bar */
-XS['ts-dial']=function(){SSTYLE='dial';XS['ts-score']()};XS['ts-bar']=function(){SSTYLE='bar';XS['ts-score']()};
+
 XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,KYCT)},600)};
 XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
 XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
