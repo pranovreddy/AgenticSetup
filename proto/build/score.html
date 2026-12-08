@@ -382,6 +382,8 @@ body:has(.tsrow) #status{visibility:hidden}
 .tsrj em{display:block;font-style:normal;color:#cfe0ff;margin-top:2px}
 .tsrow>.tsacts{display:flex;align-items:center;justify-content:center;gap:20px;margin:0!important}
 @media (max-height:800px){.tsrow{gap:12px!important;margin-top:16px!important}.tsrow>.xops{gap:6px!important}.tsrow>.xops span{padding:5px 12px}.tsrj{margin-top:-2px}.tsx4 .n b{font-size:38px}}
+/* more air between the score, operators, note and actions on taller screens */
+@media (min-height:880px){.tsrow{gap:30px!important}.tsrow>.tsrj{margin-top:-10px}.tsrow>.tsacts{margin-top:2px!important}.tsx4 .tsg{margin-top:18px}.tsx4 .n{margin-top:10px}}
 </style>
 <script id="tsJs">
 (function(){
