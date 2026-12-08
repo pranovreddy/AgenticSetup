@@ -424,7 +424,7 @@ var _opsList=opsList;opsList=function(n){if(F.opsA!=null)return _opsList(n);
     return st==='rej'?'<span class="rj">'+telcoLogo(o)+'<b>'+o+'</b>'+I('warn')+'Rejected</span>':'<span class="aok">'+telcoLogo(o)+'<b>'+o+'</b>'+I('check')+(st==='onb'?'Pre-approved':'Approved')+'</span>'}).join('')+'</div>'};
 function rejNote(){var r=rejOps();if(!r.length||F.opsA!=null)return '';var RS={cta:'Blacklisted link',brand:'Brand impersonation',dir:'Risky director link',pan:'Shared PAN',act:'Illegal gambling activity'};
   var ok=['Airtel','Jio','Vi','BSNL'].filter(function(o){return OPS[o]!=='rej'});
-  return '<div class="tsrj">'+I('warn')+'<span><b>'+r.join(' and ')+' rejected your business:</b> '+REJK.map(function(k){return RS[k]}).join(' · ')+'<em>You can still continue with '+ok.join(' and ')+'. Dispute now, later, or after onboarding.</em></span></div>'}
+  return '<div class="tsrj">'+I('warn')+'<span><b>'+r.join(' and ')+' rejected your business:</b> '+REJK.map(function(k){return RS[k]}).join(' · ')+'<em>You can still continue with '+ok.join(' and ')+'. Dispute now or later after onboarding.</em></span></div>'}
 /* a rejection: no automatic move to Team; the user reads the options and continues when ready */
 var KYCHOLD=false,KYCNEXT=null;
 function holdNote(){var ok=['Airtel','Jio','Vi','BSNL'].filter(function(o){return OPS[o]!=='rej'});
