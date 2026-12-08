@@ -1,5 +1,5 @@
 <style id="gsvCss">
-/* GTM partners step, "Others who want to serve you": pick the services you want from a partner (no rates) */
+/* GTM partners step, registered DLTs and others who want to serve you: pick the services you want from a partner (no rates) */
 .gsv{margin-top:2px;padding-top:14px;border-top:1px solid #eef1f6}
 .gsv p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--s-ink2)}.gsv p b{color:var(--s-ink)}
 .gsvc{display:flex;flex-wrap:wrap;gap:8px}
@@ -27,12 +27,12 @@ function gsvBlock(p){var on0=gqOn(p),s=gsvList(p),ck='<svg viewBox="0 0 24 24" a
 var _gtmPart=gtmPart;gtmPart=function(p,dlt){var h=_gtmPart(p,dlt);
   if(GQX[p.name])h=h.replace('<article class="gq','<article class="gq gsx');
   var j=h.indexOf('</p>',h.indexOf('<p class="gqs">'));if(j>0)h=h.slice(0,j+4)+'<button type="button" class="gqm" data-gqm="'+esc(p.name)+'">'+(GQX[p.name]?'Show less':'Show more')+'</button>'+h.slice(j+4);
-  if(dlt)return h;var k=h.lastIndexOf('</article>');return h.slice(0,k)+gsvBlock(p)+h.slice(k)};
+  var k=h.lastIndexOf('</article>');return h.slice(0,k)+gsvBlock(p)+h.slice(k)};
 /* window capture runs before the card's own click handler, so these never toggle the partner by accident */
 window.addEventListener('click',function(e){var t=e.target.closest&&e.target;if(!t)return;
   var m=t.closest('[data-gqm]');if(m){e.preventDefault();e.stopPropagation();var n=m.getAttribute('data-gqm');GQX[n]=!GQX[n];var a=m.closest('article');if(a)a.classList.toggle('gsx',GQX[n]);m.textContent=GQX[n]?'Show less':'Show more';return}
   var b=t.closest('[data-gsv]');if(!b)return;e.preventDefault();e.stopPropagation();
-  var p=GTMP.other.filter(function(x){return x.name===b.getAttribute('data-gp')})[0];if(!p)return;var s=gsvList(p),k=b.getAttribute('data-gsv');
+  var p=GTMP.dlt.concat(GTMP.other).filter(function(x){return x.name===b.getAttribute('data-gp')})[0];if(!p)return;var s=gsvList(p),k=b.getAttribute('data-gsv');
   if(!gqOn(p)){F.gsv[p.name]=[k];F.gqs[p.name]=true;refresh();return} /* a chip on an unselected partner selects it, with just that service */
   var i=s.indexOf(k);if(i>-1)s.splice(i,1);else s.push(k);var on=i<0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
   var w=b.closest('.gsv');if(w)w.classList.toggle('none',!s.length)},true);
