@@ -46,6 +46,12 @@ COMMON = [  # longest first
     ('logo:["SBI","GEN"', 'logo:["FT","PAY"'), ('logo:["SBI","SEC"', 'logo:["FT","RWD"'),
     ('SBI-ENTERPRISE', 'FUTURETECH-ENTERPRISE'), ('sbi-daily', 'ft-daily'),
 ]
+def digi(t):
+    """Wisely Consent is DigiConsent everywhere people can see it (names, headers, folders, file names); wiselyxt.com hosts stay"""
+    for x, y in [('WISELY CONSENT', 'DIGICONSENT'), ('Wisely Consent', 'DigiConsent'), ('WiselyConsent', 'DigiConsent'), ('Wisely Webhook', 'DigiConsent Webhook'),
+                 ('wisely-consent', 'digiconsent'), ('x-wisely-signature', 'x-digiconsent-signature'), ('wisely-webhook', 'digiconsent-webhook'), ('/data/wisely', '/data/digiconsent')]:
+        t = t.replace(x, y)
+    return t
 def ft(t):
     for a, b in COMMON: t = t.replace(a, b)
     t = re.sub(r'\bSBI_', 'FutureTech_', t)
@@ -64,6 +70,7 @@ cm = gzip.decompress(base64.b64decode(src[a + len('<script type="application/oct
 if not SBI:
     cm = outside_data(cm, ft)
     assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
+cm = outside_data(cm, digi)
 b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 
 # onboarding app
@@ -168,6 +175,7 @@ if BASE:  # the base file hides the Prototype menu and trims it; show it, with t
     o = 'if(t!=="Flow"&&t!=="Migration"&&t!=="GTM Partners")d.remove()'
     assert af.count(o) == 1, 'prune'
     af = af.replace(o, 'if(t!=="Flow"&&t!=="KYC details"&&t!=="GTM partners"&&t!=="Migration"&&t!=="GTM Partners")d.remove()', 1)
+af = outside_data(af, digi)
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
 left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]
