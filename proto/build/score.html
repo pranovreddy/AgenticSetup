@@ -360,6 +360,12 @@
 .tspos{flex-wrap:nowrap;max-width:none;margin-top:10px;gap:6px}.tspos span{font-size:12px;padding:3px 9px;white-space:nowrap}
 .tsrow{gap:20px}
 @media (max-height:800px){.tsx4 .tspos{grid-column:1/-1;grid-row:3;margin-top:2px;justify-content:center}.tsx4 p{grid-row:4}}
+/* spacing pass */
+.tp-sc .gz .n{bottom:4px}.tp-sc .gz .n b{font-size:36px}.tp-sc .gz .n span{font-size:13px;margin-left:3px}
+.tp-scale{padding-bottom:20px}.tp-scale .lb{margin-top:12px}
+.tp-flat .tp-f.pos .ic{background:#e5f6ee;color:#0f8a5f}
+.tp-imp:not([hidden])+.tp-q1.first{margin-top:16px;padding-top:16px;border-top:1px solid var(--s-line)}
+.tp-rv .row:not(:has(.lk)){grid-template-columns:34px minmax(0,1fr) auto}
 </style>
 <script id="tsJs">
 (function(){
@@ -403,7 +409,7 @@ var _opsList=opsList;opsList=function(n){if(F.opsA!=null)return _opsList(n);
 function rejNote(){var r=rejOps();if(!r.length||F.opsA!=null)return '';var RS={cta:'Blacklisted link',brand:'Brand impersonation',dir:'Risky director link',pan:'Shared PAN',act:'Illegal gambling activity'};
   return '<div class="tsrj">'+I('warn')+'<span><b>'+r.join(' and ')+' rejected your business:</b> '+REJK.map(function(k){return RS[k]}).join(' · ')+'</span></div>'}
 function posChips(){return TS.pos?'<div class="tspos">'+TS.pos.map(function(p){return '<span>'+I('check')+esc(p.s)+'</span>'}).join('')+'</div>':''}
-function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your score is high</h6><span>'+TS.pos.length+' checks passed</span></div><div class="tp-fs">'+TS.pos.map(function(p){return '<div class="tp-f won"><span class="ic">'+IC.check+'</span><div class="tx"><div class="tt"><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><span class="sg">'+esc(p.sig)+'</span></div><span></span></div>'}).join('')+'</div></div>'}
+function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your score is high</h6><span>'+TS.pos.length+' checks passed</span></div><div class="tp-fs">'+TS.pos.map(function(p){return '<div class="tp-f pos"><span class="ic">'+IC.check+'</span><div class="tx"><div class="tt"><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><span class="sg">'+esc(p.sig)+'</span></div><span></span></div>'}).join('')+'</div></div>'}
 /* KYC: the bank copy needs no operator approval; Future Tech gets two approvals and two rejections */
 verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('verify');
   if(VAR==='sbi'){say({kick:STEPLINE(0),line:'Confirming your business details',sub:'Matching them with telecom operator records',status:['Confirming','still']});
