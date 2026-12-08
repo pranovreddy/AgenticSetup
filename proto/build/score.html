@@ -347,6 +347,19 @@
 .tsx4.crit .tsd .bd{background:#ffe1dc;color:#b42318}.tsx4.warn .tsd .bd{background:#ffeccf;color:#9a4f06}.tsx4.good .tsd .bd{background:#d9f6e8;color:#0b6b48}
 .tsx4.dl small{text-align:center}.tsx4.dl .acts{justify-content:center}
 @media (max-height:960px){.tsx4.dl{display:grid;grid-template-columns:auto auto;column-gap:36px;row-gap:10px;justify-content:center;align-items:center}.tsx4.dl small{grid-column:1/-1}.tsx4.dl .acts{margin:0}.tsx4.dl{grid-template-columns:auto auto}.tsx4.dl .tsd{grid-row:2;grid-column:1;display:grid;grid-template-columns:auto auto;grid-template-areas:"svg dn" "svg bd";column-gap:14px;align-items:center}.tsx4.dl .tsd svg{grid-area:svg;width:150px}.tsx4.dl .tsd .dn{grid-area:dn;align-self:end;margin:0}.tsx4.dl .tsd .bd{grid-area:bd;align-self:start;margin-top:6px;justify-self:start}.tsx4.dl .acts{grid-row:2;grid-column:2}.tsx4.dl p{grid-row:3}}
+.xops .rj{background:rgba(255,120,110,.2);color:#ffd0c9}.xops .rj .i{color:#ffb3a8}
+.card .xops .rj{background:#fdecea;box-shadow:inset 0 0 0 1px #f6c9c2;color:#b42318}.card .xops .rj .i{color:#d92d20}
+.tsrj{width:470px;max-width:92vw;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:rgba(255,110,100,.14);box-shadow:inset 0 0 0 1px rgba(255,170,160,.35);text-align:left;font-size:13px;color:#ffe1dc;text-shadow:none}
+.tsrj b{display:block;font-size:13px;font-weight:650;color:#fff;margin-bottom:3px}.tsrj ul{margin:0;padding-left:18px;line-height:1.55}
+.tspos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;max-width:560px;margin:14px auto 0}.tspos span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(142,235,192,.16);font-size:12.5px;font-weight:600;color:#d9f6e8;text-shadow:none}.tspos .i{width:13px;height:13px;color:#8eebc0}
+.tsx4.dl .tspos{grid-column:1/-1}
+.tpc-r ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.tpc-r li b{display:inline;font-size:14px;margin:0}
+/* compact outcome notes so the check orb stays on screen */
+.tsrj{display:flex;gap:8px;align-items:flex-start;width:auto;max-width:640px;padding:0;background:none;box-shadow:none;font-size:13px;line-height:1.5;color:#ffd6cf;text-align:left;margin-top:-8px}
+.tsrj b{display:inline;margin:0;color:#fff;font-size:13px}.tsrj .i{width:15px;height:15px;flex:none;margin-top:2px;color:#ffb3a8}
+.tspos{flex-wrap:nowrap;max-width:none;margin-top:10px;gap:6px}.tspos span{font-size:12px;padding:3px 9px;white-space:nowrap}
+.tsrow{gap:20px}
+@media (max-height:800px){.tsx4 .tspos{grid-column:1/-1;grid-row:3;margin-top:2px;justify-content:center}.tsx4 p{grid-row:4}}
 </style>
 <script id="tsJs">
 (function(){
@@ -361,20 +374,64 @@ var IC={link:SV('<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.
   file:SV('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>'),check:SV('<path d="M20 6L9 17l-5-5"/>'),
   eye:SV('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),back:SV('<path d="M15 18l-6-6 6-6"/>')};
 /* what Graph Intelligence holds for THE FUTURE TECH; the same analysis telecom operators see */
-var TS={ent:'THE FUTURE TECH',pe:'1201160415305950883',dlt:'jio.com',status:'Blacklisted',base:5,
+var TS={ent:'THE FUTURE TECH',pe:'1201160415305950883',dlt:'jio.com',status:'Blacklisted',base:24,
   analysis:'Operates illegal gambling platform. Lotus365 brand impersonation confirmed. Blacklisted CTA (lotus365.cc) embedded in DLT templates. Shares director and PAN cluster with CRITICAL entity Money Grow.',
   reasons:[
-   {k:'cta',ic:'link',t:'Blacklisted link in your DLT templates',d:'lotus365.cc is embedded in your active DLT templates. The domain is blacklisted as an illegal online gambling platform.',sig:'Link (CTA) check',pts:30,
+   {k:'cta',ic:'link',t:'Blacklisted link in your DLT templates',d:'lotus365.cc is embedded in your active DLT templates. The domain is blacklisted as an illegal online gambling platform.',sig:'Link (CTA) check',pts:24,
     opts:['This link is not in our templates','We have already removed it from our templates','The domain is wrongly blacklisted'],ev:'An export of your current templates, or domain ownership records'},
-   {k:'brand',ic:'tag',t:'Brand impersonation: Lotus365',d:'Lotus365 is registered under your entity on DLT and is confirmed as an illegal gambling brand.',sig:'Brand check',pts:25,
+   {k:'brand',ic:'tag',t:'Brand impersonation: Lotus365',d:'Lotus365 is registered under your entity on DLT and is confirmed as an illegal gambling brand.',sig:'Brand check',pts:20,
     opts:['We are authorised to use this brand','This brand was not registered by us','This is not a gambling brand'],ev:'Trademark registration or a brand authorisation letter'},
-   {k:'dir',ic:'user',t:'Director linked to a critical-risk enterprise',d:'Amit Verma (DIN 09876543) is also a director of Money Grow, which is rated critical risk.',sig:'Director network',pts:20,
+   {k:'dir',ic:'user',t:'Director linked to a critical-risk enterprise',d:'Amit Verma (DIN 09876543) is also a director of Money Grow, which is rated critical risk.',sig:'Director network',pts:14,
     opts:['The director has resigned from that company','It is a different person with a similar name','The link to that company is wrong'],ev:'DIR-12 resignation filing, or MCA director records'},
    {k:'pan',ic:'card',t:'PAN shared with a critical-risk enterprise',d:'PAN BBACG5678K is used by 2 DLT entities, including Money Grow.',sig:'PAN cluster',pts:10,
     opts:['That entity does not use our PAN','It is a group company registered correctly','The PAN record is out of date'],ev:'PAN card and MCA records for both entities'},
-   {k:'act',ic:'alert',t:'Business activity flagged as illegal gambling',d:'Your messages and links point to an illegal online gambling platform.',sig:'Content analysis',pts:10,
+   {k:'act',ic:'alert',t:'Business activity flagged as illegal gambling',d:'Your messages and links point to an illegal online gambling platform.',sig:'Content analysis',pts:8,
     opts:['Our business activity is described wrongly','We hold the licences our business needs','Those messages were not sent by us'],ev:'Certificate of incorporation, business licences, or samples of your real templates'}]};
 var D=null; /* the dispute: {id,at,sel:{k:opt},why,files,st:'review'|'resolved',upheld:[k]} */
+/* ===== KYC outcome per copy: Future Tech is approved by Airtel and BSNL and rejected by Jio and Vi; the bank copy is already onboarded everywhere ===== */
+var VAR='ft';
+var KYCT=VAR==='sbi'?'KYC details confirmed':'KYC details approved';
+var OPS=VAR==='sbi'?{Airtel:'onb',Jio:'onb',Vi:'onb',BSNL:'onb'}:{Airtel:'ok',Jio:'rej',Vi:'rej',BSNL:'ok'};
+var REJK=['cta','brand','dir']; /* the findings Jio and Vi cite */
+function opsC(){return ['Airtel','Jio','Vi','BSNL'].filter(function(o){return OPS[o]!=='rej'}).length}
+function rejOps(){return ['Jio','Vi','Airtel','BSNL'].filter(function(o){return OPS[o]==='rej'})}
+function rejR(){return REJK.map(function(k){return TS.reasons.filter(function(q){return q.k===k})[0]}).filter(Boolean)}
+var _opsN=opsN;opsN=function(){return F.opsA==null?opsC():F.opsA};
+var _opsList=opsList;opsList=function(n){if(F.opsA!=null)return _opsList(n);
+  return '<div class="xops">'+['Airtel','Jio','Vi','BSNL'].map(function(o){var st=OPS[o];
+    return st==='rej'?'<span class="rj">'+telcoLogo(o)+'<b>'+o+'</b>'+I('warn')+'Rejected</span>':'<span class="aok">'+telcoLogo(o)+'<b>'+o+'</b>'+I('check')+(st==='onb'?'Onboarded':'Approved')+'</span>'}).join('')+'</div>'};
+function rejNote(){var r=rejOps();if(!r.length||F.opsA!=null)return '';var RS={cta:'Blacklisted link',brand:'Brand impersonation',dir:'Risky director link',pan:'Shared PAN',act:'Illegal gambling activity'};
+  return '<div class="tsrj">'+I('warn')+'<span><b>'+r.join(' and ')+' rejected your business:</b> '+REJK.map(function(k){return RS[k]}).join(' · ')+'</span></div>'}
+function posChips(){return TS.pos?'<div class="tspos">'+TS.pos.map(function(p){return '<span>'+I('check')+esc(p.s)+'</span>'}).join('')+'</div>':''}
+function posSection(){return '<div class="tp-sec"><div class="tp-h"><h6>Why your score is high</h6><span>'+TS.pos.length+' checks passed</span></div><div class="tp-fs">'+TS.pos.map(function(p){return '<div class="tp-f won"><span class="ic">'+IC.check+'</span><div class="tx"><div class="tt"><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><span class="sg">'+esc(p.sig)+'</span></div><span></span></div>'}).join('')+'</div></div>'}
+/* KYC: the bank copy needs no operator approval; Future Tech gets two approvals and two rejections */
+verify=function(){closeSheet();F.mode='verify';F.status[0]='verifying';show('verify');
+  if(VAR==='sbi'){say({kick:STEPLINE(0),line:'Confirming your business details',sub:'Matching them with telecom operator records',status:['Confirming','still']});
+    later(function(){say({sub:OK+'Already onboarded with all 4 operators'})},1300);later(function(){complete(0,KYCT)},2400);return}
+  say({kick:STEPLINE(0),line:'Checking your business details',sub:'Sent to the 4 telecom operators',extra:'<div class="more">Team opens as soon as it is approved.</div>',status:['Waiting for operators','still']});
+  later(function(){say({sub:'Waiting for their checks'})},1700);
+  later(function(){say({sub:OK+'Approved by Airtel and BSNL · rejected by Jio and Vi'})},4300);
+  later(function(){complete(0,KYCT)},5800)};
+/* the real submit plays the operator check on the blue field; the bank copy skips it: it is already onboarded */
+if(VAR==='sbi')startKV=function(){F.kv=null;F.status[0]='verifying';hideCard();F.mode='kv';show('blank');
+  say({kick:'',line:'Confirming your KYC details',sub:'Matching them with telecom operator records',status:['Confirming','still'],prog:{label:'Steps',items:STEPN,states:states(5,0,0)}});
+  later(function(){say({sub:OK+'Already onboarded with Airtel, Jio, Vi and BSNL'})},1200);
+  later(function(){complete(0,KYCT)},2400)};
+if(VAR==='sbi'&&OV&&OV.profile){OV.profile[0]='KYC details confirmed';OV.profile[2]=function(){return 'Already onboarded with all 4 telecom operators. Nothing more to do here.'}}
+/* KYC details view: each operator's outcome, with the reasons for a rejection */
+var _tpo=telcoPanel;telcoPanel=function(){if(F.opsA!=null)return _tpo();var rj=rejOps(),n=opsC(),sbi=VAR==='sbi';
+  var ic=rj.length?'<span class="tpic am">'+I('warn')+'</span>':'<span class="tpic gr">'+I('check')+'</span>';
+  var ttl=sbi?'Already onboarded with all Channel Owners':rj.length?'Approved for '+n+' of 4 Channel Owners':'Approved for all Channel Owners';
+  var sub=sbi?'<b>'+TS.ent+'</b> is already onboarded with all 4 telecom access providers, so no new approval was needed. Next, invite your team.'
+    :'<b>'+TS.ent+'</b> is approved by '+n+' of 4 telecom access providers. '+rj.join(' and ')+' rejected your business. You can continue with the approved providers.';
+  var X=F.tpx||(F.tpx={});rj.forEach(function(o){if(X[o]==null)X[o]=1});
+  function card(o){var st=OPS[o],open=st==='rej'&&X[o];
+    return '<div class="tpc '+(st==='rej'?'tna':'tok')+(open?' open':'')+'"'+(st==='rej'?' data-a="tpx" data-o="'+o+'"':'')+'><div class="tpc-h">'+telcoLogo(o)+'<div class="tpc-t"><b>'+TNAME[o]+'</b><span>'+
+      (st==='rej'?TNAME[o]+' rejected your business after reviewing your trust score.':st==='onb'?'Already onboarded. You can upload consents for '+TNAME[o]+' subscribers.':'You are approved to upload consents for '+TNAME[o]+' subscribers.')+'</span></div>'+
+      (st==='rej'?'<em class="tpp tpn2"><i></i>Rejected</em><svg class="tpv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>':'<em class="tpp tpo">'+I('check')+(st==='onb'?'Already onboarded':'Approved')+'</em>')+'</div>'+
+      (st==='rej'?'<div class="tpc-r"><b>Rejection reasons</b><ul>'+rejR().map(function(x){return '<li><b>'+esc(x.t)+'.</b> '+esc(x.d)+'</li>'}).join('')+'</ul></div>':'')+'</div>'}
+  var order=rj.concat(['Airtel','Jio','Vi','BSNL'].filter(function(o){return OPS[o]!=='rej'}));
+  return '<div class="tpanel">'+ic+'<h3>'+ttl+'</h3><p class="tps">'+sub+'</p><div class="tpl">'+order.map(card).join('')+'</div></div>'};
 var V={view:'score',more:false,form:null};
 function score(){var s=TS.base;if(D&&D.st==='resolved')D.upheld.forEach(function(k){s+=TS.reasons.filter(function(r){return r.k===k})[0].pts});return Math.min(100,s)}
 function band(v){return v>=70?['Trusted','#0f8a5f']:v>=50?['Moderate trust','#2563eb']:v>=30?['Low trust','#c2410c']:['Very low trust','#b42318']}
@@ -399,9 +456,9 @@ function dial(v,label){var cx=100,cy=100,r=78,segs=[[0,30,'#e0553f'],[30,50,'#f0
     '<div class="dn"><b>'+v+'</b><span>/ 100</span></div><span class="bd">'+label+'</span></div>'}
 function teaser(){var v=score(),b=band(v),tone=v<30?'crit':v<50?'warn':v<70?'mid':'good';
   var st=D&&D.st==='review'?'Dispute '+D.id+' is under review':D&&D.st==='resolved'?'Revised from '+TS.base+' after your dispute':'';
-  if(SSTYLE==='dial')return '<div class="tsx4 dl '+tone+'" id="tsx"><small>Enterprise trust score</small>'+dial(v,b[0])+(st?'<p>'+st+'</p>':'')+
+  if(SSTYLE==='dial')return '<div class="tsx4 dl '+tone+'" id="tsx"><small>Enterprise trust score</small>'+dial(v,b[0])+posChips()+(st?'<p>'+st+'</p>':'')+
     '<div class="acts">'+'<button class="tsv" data-ts="open">View analysis</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'</div></div>';
-  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+gauge(v)+(st?'<p>'+st+'</p>':'')+
+  return '<div class="tsx4 '+tone+'" id="tsx"><small>Enterprise trust score</small><div class="n"><b>'+v+'</b><span>/ 100</span><span class="bd">'+b[0]+'</span></div>'+gauge(v)+posChips()+(st?'<p>'+st+'</p>':'')+
     '<div class="acts">'+'<button class="tsv" data-ts="open">View analysis</button>'+(D?'':'<button class="btn" data-ts="dispute">Dispute score</button>')+'</div></div>'}
 /* side panel */
 var sh,scr;
@@ -423,7 +480,7 @@ function scoreView(){var v=score(),bd=band(v),tone=v<30?'crit':v<50?'warn':v<70?
     '<div class="sx"><div class="lbl">Enterprise trust score <span class="ts-info" data-tip="'+esc(TIP)+'">i</span></div><span class="tp-band '+tone+'">'+bd[0]+'</span>'+(D&&D.st==='resolved'?'<span class="tp-was">was '+TS.base+' before your dispute</span>':'')+scale(v)+'</div></div>'+
     '<div class="tp-tel"><span class="logos">'+TEL.map(tl).join('')+'</span><span><b>Shown to telecom operators.</b> Airtel, Jio, Vi and BSNL see this score and the analysis below when they review your headers, templates and consent traffic.</span></div></div>';
   h+='<div class="tp-sec"><div class="tp-h"><h6>Analysis</h6><span>Same text the operators see</span></div><blockquote class="tp-q">'+esc(TS.analysis)+'</blockquote></div>';
-  h+='<div class="tp-sec"><div class="tp-h"><h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class="tp-fs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&(r.k in D.sel);
+  if(TS.pos)h+=posSection();else h+='<div class="tp-sec"><div class="tp-h"><h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class="tp-fs">'+TS.reasons.map(function(r){var ok=D&&D.st==='resolved'&&D.upheld.indexOf(r.k)>=0,ds=D&&D.st==='review'&&(r.k in D.sel);
     return '<div class="tp-f'+(ok?' won':ds?' dsp':'')+'"><span class="ic">'+(ok?IC.check:IC[r.ic])+'</span><div class="tx"><div class="tt"><b>'+r.t+'</b>'+(ds?'<span class="tg dsp">Disputed</span>':ok?'<span class="tg won">Removed</span>':'')+'</div><p>'+r.d+'</p><span class="sg">'+r.sig+'</span></div><span class="pt">'+(ok?'+':'−')+r.pts+'</span></div>'}).join('')+'</div></div>';
   if(D)h+='<div class="tp-sec"><div class="tp-h"><h6>Your dispute</h6><span class="mono">'+D.id+'</span></div>'+timeline()+'</div>';
   return h+'</div>'}
@@ -502,11 +559,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ts]'
   else if(a==='next'&&!valid()){V.form.step++;render();$b().scrollTop=0}else if(a==='prev'){V.form.step--;render();$b().scrollTop=0}else if(a==='go1'){V.form.step=1;render()}else if(a==='go2'){V.form.step=2;render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh&&sh.classList.contains('on'))close()});
 /* show the score under "KYC details approved", wherever that screen is drawn */
-var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details approved/.test(o.line)?10:8;if(o&&/KYC details approved/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops'),row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops)}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
+var _say=say;say=function(o,q){if(o&&o.line!=null)UPSECS=/KYC details (approved|confirmed)/.test(o.line)?10:8;if(o&&/KYC details (approved|confirmed)/.test(o.line||'')&&F.mode==='pass'){o=Object.assign({},o);var tmp=document.createElement('div');tmp.innerHTML=o.extra||'';[].slice.call(tmp.children).forEach(function(c){if(c.classList.contains('facts'))c.remove()});var ops=tmp.querySelector(':scope > .xops');if(!ops){var t2=document.createElement('div');t2.innerHTML=opsList(opsN());ops=t2.firstChild;tmp.appendChild(ops)}var row=document.createElement('div');row.className='tsrow';row.innerHTML=teaser();if(ops){ops.parentNode.insertBefore(row,ops);row.appendChild(ops);var rn=rejNote();if(rn){var t3=document.createElement('div');t3.innerHTML=rn;row.appendChild(t3.firstChild)}}else{var ac=tmp.querySelector(':scope > .acts');tmp.insertBefore(row,ac||null)}o.extra=tmp.innerHTML}return _say.call(this,o,q)};
 /* prototype jumps */
-function kycDone(then){XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved');setTimeout(function(){then&&then()},1500)},600)} /* same screen and Up next bar as the real flow; opening the pop-up pauses the bar */
+function kycDone(then){XS['done-profile']();setTimeout(function(){complete(0,KYCT);setTimeout(function(){then&&then()},1500)},600)} /* same screen and Up next bar as the real flow; opening the pop-up pauses the bar */
 XS['ts-dial']=function(){SSTYLE='dial';XS['ts-score']()};XS['ts-bar']=function(){SSTYLE='bar';XS['ts-score']()};
-XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,'KYC details approved')},600)};
+XS['ts-score']=function(){D=null;V.form=null;XS['done-profile']();setTimeout(function(){complete(0,KYCT)},600)};
 XS['ts-panel']=function(){D=null;V.form=null;kycDone(function(){open('score')})};
 XS['ts-form']=function(){D=null;V.form=null;kycDone(function(){open('form')})};
 XS['ts-form-filled']=function(){D=null;kycDone(function(){V.form={step:1,sel:{dir:0,pan:1},why:'Amit Verma resigned as director of Money Grow on 12 March 2026, and that company is not part of our group. The DIR-12 filing and our PAN card are attached.',files:[{name:'DIR-12_Amit_Verma_resignation.pdf',size:842000},{name:'PAN_BBACG5678K.pdf',size:312000}],att:true};open('form')})};

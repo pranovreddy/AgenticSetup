@@ -105,6 +105,9 @@ if not SBI:
     swap('BRANDS[0].lobs.push("Gold Loan")', 'BRANDS[0].lobs.push("Gift Cards")')
 
 score = open(S + 'build/score.html', encoding='utf-8').read().replace("TFT_LOGO", "HDFC_LOGO")
+if not SBI:  # Future Tech: Airtel and BSNL approve, Jio and Vi reject
+    af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>KYC details approved</h3><p>7 fields filled · Approved by 2 out of 4 operators')
+    af = af.replace('Approved by 4 out of 4 telecom operators', 'Approved by Airtel and BSNL · rejected by Jio and Vi')
 if SBI:
     def ssw(a, b):
         global score
@@ -112,12 +115,23 @@ if SBI:
         score = score.replace(a, b)
     a = score.index("var TS={"); b = score.index("\nvar D=null;", a)
     score = score[:a] + ("var TS={ent:'STATE BANK OF INDIA',pe:'1101400000000010001',dlt:'airtel.in',status:'Verified',base:100,"
-        "analysis:'Verified scheduled commercial bank. No blacklisted links, brand impersonation, risky director or PAN links, or flagged business activity found across your DLT headers, templates and consent traffic.',reasons:[]};") + score[b:]
+        "analysis:'Verified scheduled commercial bank. No blacklisted links, brand impersonation, risky director or PAN links, or flagged business activity found across your DLT headers, templates and consent traffic.',reasons:[],"
+        "pos:[{s:'Clean links',t:'Links in your templates are clean',d:'Every link in your DLT templates points to verified sbi.co.in and onlinesbi.sbi domains.',sig:'Link (CTA) check'},"
+        "{s:'Brand verified',t:'Brand registered to you',d:'Your SBI and YONO headers are registered to your PE ID, with matching trademark records.',sig:'Brand check'},"
+        "{s:'Directors clear',t:'No risky director links',d:'None of your directors is linked to a flagged or critical-risk enterprise.',sig:'Director network'},"
+        "{s:'PAN unique',t:'PAN used only by you',d:'PAN AAACS4821D maps to one DLT entity: yours.',sig:'PAN cluster'},"
+        "{s:'7 years clean',t:'Long, clean sending history',d:'On DLT since 2019, with no blacklisting and no upheld spam complaints.',sig:'Sending history'}]};") + score[b:]
+    ssw("var VAR='ft';", "var VAR='sbi';")
+    # the bank is already onboarded: no operator approval wording in the summaries
+    assert af.count('"Approved by "+opsN()+" out of 4 telcos"') >= 1
+    af = af.replace('"Approved by "+opsN()+" out of 4 telcos"', '"Already onboarded with all 4 telcos"')
+    af = af.replace('Every telco has approved your KYC details. Nothing more to do here.', 'Your KYC details match operator records, so no new approval was needed.')
+    af = af.replace('complete(0,"KYC details approved")', 'complete(0,"KYC details confirmed")')
+    af = af.replace('<h3>KYC details approved</h3><p>7 fields filled · Approved by 4 out of 4 operators', '<h3>KYC details confirmed</h3><p>7 fields filled · Already onboarded with all 4 operators')
+    af = af.replace('Approved by 4 out of 4 telecom operators', 'Already onboarded with all 4 telecom operators')
     # no dispute anywhere
     ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute score</button>')", "''")
     ssw("(D?'':'<button class=\"btn\" data-ts=\"dispute\">Dispute this score</button>')", "''")
-    ssw("<h6>Findings</h6><span>'+left.length+' lowering your score</span></div><div class=\"tp-fs\">'+TS.reasons.map(",
-        "<h6>Findings</h6><span>None</span></div><div class=\"tp-fs\">'+(TS.reasons.length?'':'<div class=\"tp-none\">'+IC.check+'<span><b>No findings lowering your score</b>Every check passed: links, brand, directors, PAN and business activity.</span></div>')+TS.reasons.map(")
     ssw("</style>", ".tp-none{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:13.5px;color:var(--s-muted)}.tp-none .i{width:34px;height:34px;padding:9px;box-sizing:border-box;border-radius:10px;background:#e5f6ee;color:#0f8a5f;flex:none}.tp-none b{display:block;font-size:14px;color:var(--s-ink)}.tp-q{border-left-color:#0f8a5f!important}</style>")
 css = score[score.index('<style id="tsCss">'):score.index('</style>') + 8]
 js = score[score.index('<script id="tsJs">') + len('<script id="tsJs">'):score.rindex('</script>')]
