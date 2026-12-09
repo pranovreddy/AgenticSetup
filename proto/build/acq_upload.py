@@ -31,7 +31,7 @@ def clone_css(css, src, dst):
 def patch(cm):
     css=''.join(re.findall(r'<style[^>]*>(.*?)</style>',cm,re.S))
     add=clone_css(css,'#s1Card','#aqS1Card')
-    add+='\n#vAcqWiz .s1-grid{max-width:none;margin-left:0;margin-right:0}\n#vAcqWiz{max-width:none!important}\n#vAcqWiz>.wz-top{display:none}\n'
+    add+='\n#vAcqWiz .s1-grid{max-width:none;margin-left:0;margin-right:0}\n#vAcqWiz{max-width:none!important}\n#vAcqWiz>.wz-top{display:none}\n#aqS1Card .fld:has(#aqLobPop){z-index:30}\n'
     i=cm.rindex('</style>',0,cm.index('<body')); cm=cm[:i]+'\n/* acquisition upload card = migration upload card */\n'+add+cm[i:]
     o='<div class="card s1-card fadeup vaulted-v2" id="aqS1Card">'
     assert cm.count(o)==1; cm=cm.replace(o,'<div class="card s1-card fadeup vaulted-v2 sx-a" id="aqS1Card">')

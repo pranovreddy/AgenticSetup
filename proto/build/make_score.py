@@ -71,6 +71,9 @@ if not SBI:
     cm = outside_data(cm, ft)
     assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
 cm = outside_data(cm, digi)
+if BASE and '.fld:has(#aqLobPop)' not in cm:  # the LOB list must open above the consent file area
+    assert cm.count('</head>') >= 1
+    cm = cm.replace('</head>', '<style>#aqS1Card .fld:has(#aqLobPop){z-index:30}</style></head>', 1)
 b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 
 # onboarding app

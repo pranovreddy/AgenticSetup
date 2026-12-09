@@ -109,7 +109,7 @@ rep('window.addEventListener("message",function(e){var d=e.data&&e.data.afcm,','
   if(a.getAttribute("data-sb")==="navIntegrationsToggle"){a.parentNode.classList.toggle("open"); return}
   var k=a.getAttribute("data-sb");
   if(k==="navMigration"){sbActive(k); var ap=$("app"), f=ap.querySelector(".cmf"); if(ap.classList.contains("cmon")&&f&&f.contentWindow.cmShowDash) f.contentWindow.cmShowDash(); return}
-  var RT={navAcquisition:"v:acq",navIntOverview:"v:intov",navIntApi:"v:intapi",navIntWebhook:"v:intwh",navIntSftp:"v:intsftp",navApprovals:"v:appr",navGtm:"v:gtm"};
+  var RT={navAcquisition:"v:acq",navIntOverview:"v:intov",navIntApi:"v:intapi",navIntWebhook:"v:intwh",navIntSftp:"v:intsftp",navApprovals:"v:appr"}; /* GTM Partners and Promo Template Mapping are not clickable: only Migration, Approvals, Integrations and Consent Acquisition open */
   if(RT[k]){sbActive(k); cmJump(RT[k])}
 });
 function sbActive(k){var sb=document.querySelector(".app .sidebar"); if(!sb) return; sb.querySelectorAll(".nav-item.active,.nav-sub-item.active").forEach(function(x){x.classList.remove("active"); x.removeAttribute("aria-current")}); var t=sb.querySelector('[data-sb="'+k+'"]'); if(!t) return; t.classList.add("active"); t.setAttribute("aria-current","page"); var g=t.closest(".nav-group"); if(g){g.classList.add("open"); g.querySelector(".nav-parent").classList.add("active")}}
