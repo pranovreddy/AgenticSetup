@@ -1886,6 +1886,40 @@ body.rsb #metrics,body.rsb #canvas .file-row2{box-shadow:0 1px 2px rgba(16,33,59
 .rd2>.x-gate{margin:2px -18px -16px!important;padding:14px 18px 16px!important}
 /* footer as a simple action row: one line of text, the two actions in focus */
 .gate-line{display:none}
+/* review in the side panel */
+.rv-pane{display:none}
+body.rv-on #sb4Ai>*:not(.rv-pane){display:none!important}
+body.rv-on #sb4Ai>.rv-pane{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body.rv-on .rv-pane.rv-in{animation:rv-in .3s cubic-bezier(.22,1,.36,1)}
+@keyframes rv-in{0%{opacity:0;transform:translateX(16px)}100%{opacity:1;transform:none}}
+body.rv-on.rsb.upx.sb4:not(.s4-railed)[data-sec][data-pos="right"] .agent{grid-template-columns:minmax(0,1fr) 460px!important}
+body.rv-on.rsb.upx.sb4:not(.s4-railed)[data-sec][data-pos="left"] .agent{grid-template-columns:460px minmax(0,1fr)!important}
+body.rv-on.rsb.upx.sb4:not(.s4-railed) .sb4-ai{width:460px!important}
+.rv-hd{display:flex;align-items:flex-start;gap:10px;padding:16px 14px 12px 12px;border-bottom:1px solid #eef0f4;flex:0 0 auto}
+.rv-back,.rv-x{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:#5d6b8e}
+.rv-back:hover,.rv-x:hover{background:#f1f4fa;color:#0f1a33}
+.rv-back svg,.rv-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rv-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding-top:1px}
+.rv-t small{font:600 10.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#7a869f}
+.rv-name{font:650 15.5px var(--font);color:#0f1a33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-meta{font:500 12px var(--font);color:#5d6b8e}
+.rv-status{flex:0 0 auto;padding:10px 18px 12px;border-bottom:1px solid #eef0f4}
+.rv-status:empty{display:none}
+.rv-body{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:16px 18px 20px}
+.rv-body .x-cols,.rv-body .x-cols.even{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.rv-body .x-main{order:2}
+.rv-body .x-side,.rv-body .x-right{order:1}
+.rv-body .vb-tiles:not(.rd-tiles){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rv-body .vb-foot,.rv-body .rd3>.x-gate{grid-template-columns:minmax(0,1fr)!important;row-gap:10px!important}
+.rv-body .vb-foot .x-btns,.rv-body .rd3>.x-gate .x-btns{grid-column:1!important;grid-row:auto!important;justify-content:flex-end}
+.rv-body .vb-card .vb-big{flex-wrap:wrap}
+.rv-body .vb-hero{flex-wrap:wrap;row-gap:6px}
+.rv-body .rd-cost{margin-left:auto}
+.rv-body .x{opacity:1!important;transform:none!important;visibility:visible!important}
+/* list: the file under review is marked, and its card does not expand */
+body[data-rv="side"]:not([data-pos="bottom"]) #canvas article.open .r-more{display:none!important}
+body[data-rv="side"]:not([data-pos="bottom"]) #canvas article.open .tile-row>.btn{display:inline-flex!important}
+#canvas article.rv-sel{border-color:#2560f6!important;box-shadow:0 0 0 3px rgba(37,96,246,.14)!important}
 /* one step at a time: only the step to do next shows, its arrow draws in as it appears */
 .coach-card:not(.cur),.coach-pin:not(.cur),.coach g:not(.cur){display:none!important}
 .coach-card.cur small{display:block!important}
@@ -2817,7 +2851,7 @@ span.r-pick{cursor:default}
 <div class="app">
   <aside class="sidebar">
     <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3.5v13.2l9-8.6z" fill="#4766ff"/><path d="M32 11.8l-9.6 8.4 12.4 3.6z" fill="#5b79ff"/><path d="M34.6 27.2l-12.2-3.9 0 12.3z" fill="#6f8bff"/><path d="M19 36.5V23.3l-9 8.6z" fill="#4766ff"/><path d="M8 28.2l9.6-8.4-12.4-3.6z" fill="#5b79ff"/><path d="M5.4 12.8l12.2 3.9 0-12.3z" fill="#6f8bff"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
-    <details class="dn-proto"><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="Bar position"><span>Bar position</span><div class="seg2"><button type="button" class="chip-btn is-on" data-pos="right" aria-pressed="true">Right</button><button type="button" class="chip-btn" data-pos="left" aria-pressed="false">Left</button><button type="button" class="chip-btn" data-pos="bottom" aria-pressed="false">Bottom</button></div></div><div class="view-sw" role="group" aria-label="Summary style"><span>Summary style</span><div class="seg2"><button type="button" class="chip-btn is-on" data-sum="card" aria-pressed="true">Card</button><button type="button" class="chip-btn" data-sum="flush" aria-pressed="false">Flush</button></div></div>
+    <details class="dn-proto"><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="Bar position"><span>Bar position</span><div class="seg2"><button type="button" class="chip-btn is-on" data-pos="right" aria-pressed="true">Right</button><button type="button" class="chip-btn" data-pos="left" aria-pressed="false">Left</button><button type="button" class="chip-btn" data-pos="bottom" aria-pressed="false">Bottom</button></div></div><div class="view-sw" role="group" aria-label="Review in"><span>Review in</span><div class="seg2"><button type="button" class="chip-btn is-on" data-rv="side" aria-pressed="true">Side panel</button><button type="button" class="chip-btn" data-rv="card" aria-pressed="false">Expanded card</button></div></div><div class="view-sw" role="group" aria-label="Summary style"><span>Summary style</span><div class="seg2"><button type="button" class="chip-btn is-on" data-sum="card" aria-pressed="true">Card</button><button type="button" class="chip-btn" data-sum="flush" aria-pressed="false">Flush</button></div></div>
     </details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
   </aside>
 
@@ -5868,6 +5902,44 @@ span.r-pick{cursor:default}
         curve(o, sx, o.cy + o.ch / 2, right ? px - 15 : px + 15, o.ty, true); });
     };
     addEventListener('resize', draw); addEventListener('scroll', draw, { passive: true }); setInterval(draw, 250); draw();
+  })();
+
+  /* review in the side panel: opening a file shows its details in the upload panel instead of expanding the card */
+  (() => {
+    B.dataset.rv = 'side';
+    document.querySelectorAll('button[data-rv]').forEach(x => x.onclick = () => { B.dataset.rv = x.dataset.rv; document.querySelectorAll('button[data-rv]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); sync(); });
+    const ai = $('#sb4Ai'), pane = document.createElement('div'); pane.className = 'rv-pane'; pane.id = 'rvPane';
+    pane.innerHTML = '<div class="rv-hd"><button type="button" class="rv-back" aria-label="Back to upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="rv-t"><small>Reviewing</small><b class="rv-name"></b><span class="rv-meta"></span></div><button type="button" class="rv-x" aria-label="Close review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="rv-status"></div><div class="rv-body"></div>';
+    ai.appendChild(pane);
+    const body = pane.querySelector('.rv-body'), side = () => B.dataset.rv === 'side' && B.dataset.pos !== 'bottom';
+    const toggleOf = a => a.querySelector('.r-chev, [data-act="toggle"], button[aria-label*="xpand"], button[aria-label*="ollapse"], [aria-expanded]');
+    let cur = null, sig = '', prevOpen = [];
+    const close = () => { const a = cur && cur.isConnected ? cur : $('#canvas article.open'); if (a) { const t = toggleOf(a); if (t) t.click(); } };
+    pane.querySelector('.rv-x').onclick = close; pane.querySelector('.rv-back').onclick = close;
+    const targets = root => [...root.querySelectorAll('[data-do], [data-act], input, select, textarea')];
+    /* forward actions from the mirrored panel to the real card, so the app logic stays in one place */
+    body.addEventListener('click', e => { const el = e.target.closest('[data-do], [data-act], input, select, textarea, label'); if (!el || !cur) return;
+      if (el.tagName === 'LABEL' || el.matches('input, select, textarea')) return;
+      e.preventDefault(); e.stopPropagation(); const k = targets(body).indexOf(el), real = targets(cur.querySelector('.r-more'))[k]; if (real) real.click(); setTimeout(sync, 30); });
+    body.addEventListener('change', e => { const el = e.target; if (!cur) return; const k = targets(body).indexOf(el), real = targets(cur.querySelector('.r-more'))[k]; if (!real) return;
+      if (real.type === 'checkbox' || real.type === 'radio') { if (real.checked !== el.checked) real.click(); } else { real.value = el.value; real.dispatchEvent(new Event('input', { bubbles: true })); real.dispatchEvent(new Event('change', { bubbles: true })); } setTimeout(sync, 30); });
+    body.addEventListener('input', e => { const el = e.target; if (!cur || el.type === 'checkbox') return; const k = targets(body).indexOf(el), real = targets(cur.querySelector('.r-more'))[k]; if (real && real.value !== el.value) { real.value = el.value; real.dispatchEvent(new Event('input', { bubbles: true })); } });
+    const sync = () => {
+      const open = [...document.querySelectorAll('#canvas article.open')];
+      if (side() && open.length > 1) { const fresh = open.find(a => !prevOpen.includes(a)) || open[open.length - 1]; open.filter(a => a !== fresh).forEach(a => { const t = toggleOf(a); if (t) t.click(); }); prevOpen = [fresh]; return; }
+      prevOpen = open; const a = side() ? open[0] : null;
+      document.querySelectorAll('#canvas article.rv-sel').forEach(x => x !== a && x.classList.remove('rv-sel'));
+      if (!a) { if (B.classList.contains('rv-on')) { B.classList.remove('rv-on'); cur = null; sig = ''; } return; }
+      a.classList.add('rv-sel');
+      if (!B.classList.contains('rv-on')) { B.classList.add('rv-on'); if (B.classList.contains('s4-railed')) $('#s4Col').click(); pane.classList.remove('rv-in'); void pane.offsetWidth; pane.classList.add('rv-in'); }
+      const more = a.querySelector('.r-more'); if (!more) return;
+      const focusIdx = targets(body).indexOf(document.activeElement);
+      const html = more.innerHTML, nm = (a.querySelector('.r-file b') || {}).textContent || '', meta = (a.querySelector('.r-meta') || {}).textContent || '', st = (a.querySelector('.r-ai') || {}).innerHTML || '';
+      if (a !== cur || html !== sig) { cur = a; sig = html; body.innerHTML = html; pane.querySelector('.rv-name').textContent = nm; pane.querySelector('.rv-meta').textContent = [...(a.querySelector('.r-meta') || { children: [] }).children].map(x => x.textContent.trim()).filter(Boolean).join(' · '); pane.querySelector('.rv-status').innerHTML = st;
+        targets(more).forEach((r, k) => { const c = targets(body)[k]; if (c && (r.type === 'checkbox' || r.type === 'radio')) c.checked = r.checked; else if (c && 'value' in r && r.tagName !== 'BUTTON') c.value = r.value; });
+        if (focusIdx >= 0 && targets(body)[focusIdx]) targets(body)[focusIdx].focus({ preventScroll: true }); }
+    };
+    setInterval(sync, 200); document.addEventListener('click', () => setTimeout(sync, 20));
   })();
   /* a file dragged anywhere on the page: one clear target */
   const ov = document.createElement('div'); ov.className = 'inl-drop'; ov.setAttribute('aria-hidden', 'true'); ov.innerHTML = '<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12.5c0 9.6-6.4 17.2-16 20.5C14.4 39.7 8 32.1 8 22.5V10z" fill="#2560f6"/><path d="M24 29V18.5M19.6 22.6L24 18.2l4.4 4.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drop to encrypt and upload</b><span>One CSV file · sealed on this device before it is sent</span></div>'; B.appendChild(ov);
