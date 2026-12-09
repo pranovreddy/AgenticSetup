@@ -68,7 +68,7 @@ def patch(cm):
     cm=cm[:k]+card+cm[e:]
     css=('\n/* acquisition CSV format (Figma 19520:41414) */\n#vAcqWiz .aside-card .spec-dl{width:100%;margin:12px 0 14px;height:40px;font-size:13.5px;border-radius:10px}'
          '\n#vAcqWiz .aside-card .spec-row{padding:9px 0;font-size:12.5px}#vAcqWiz .aside-card .spec-row span{font-weight:600}'
-         '\n.aqfi{position:relative;flex:none;width:14px;height:14px;border-radius:50%;background:#8a94a6;color:#fff;font:700 9px/14px Inter,sans-serif;font-style:normal;text-align:center;cursor:help;margin-left:2px}'
+         '\n.aqfi{position:relative;flex:none;width:11px;height:11px;border-radius:50%;background:#9aa3b5;color:#fff;font:700 7.5px/11px Inter,sans-serif;font-style:normal;text-align:center;cursor:help;margin-left:2px}'
          '\n.aqfi:hover::after,.aqfi:focus::after{content:attr(data-tip);position:absolute;right:-6px;top:22px;z-index:20;width:220px;padding:8px 10px;border-radius:8px;background:#0f1b3d;color:#fff;font:500 11.5px/1.45 Inter,sans-serif;text-align:left;box-shadow:0 10px 24px -10px rgba(4,20,100,.5)}')
     i=cm.rindex('</style>',0,cm.index('<body')); cm=cm[:i]+css+'\n'+cm[i:]
     # its template is the acquisition one, not the migration one
