@@ -1919,7 +1919,15 @@ body.rv-on.rsb.upx.sb4:not(.s4-railed) .sb4-ai{width:460px!important}
 /* list: the file under review is marked, and its card does not expand */
 body[data-rv="side"]:not([data-pos="bottom"]) #canvas article.open .r-more{display:none!important}
 body[data-rv="side"]:not([data-pos="bottom"]) #canvas article.open .tile-row>.btn{display:inline-flex!important}
-#canvas article.rv-sel{border-color:#2560f6!important;box-shadow:0 0 0 3px rgba(37,96,246,.14)!important}
+#canvas article.rv-sel{position:relative;border-color:#2560f6!important;background:linear-gradient(90deg,#f3f7ff 0%,#fff 72%)!important;box-shadow:none!important}
+body.rv-on[data-pos="right"] #canvas article.rv-sel{margin-right:-28px!important;border-right:0!important;border-radius:16px 0 0 16px!important}
+body.rv-on[data-pos="left"] #canvas article.rv-sel{margin-left:-28px!important;border-left:0!important;border-radius:0 16px 16px 0!important;background:linear-gradient(270deg,#f3f7ff 0%,#fff 72%)!important}
+body.rv-on[data-pos="right"] #sb4Ai{border-left:1.5px solid #2560f6!important}
+body.rv-on[data-pos="left"] #sb4Ai{border-right:1.5px solid #2560f6!important}
+body.rv-on .rv-hd{background:#fff}
+.rv-link{position:fixed;z-index:12;pointer-events:none}
+.rv-link[hidden]{display:none}
+.rv-gap{position:absolute;inset:0;background:#fff}
 /* one step at a time: only the step to do next shows, its arrow draws in as it appears */
 .coach-card:not(.cur),.coach-pin:not(.cur),.coach g:not(.cur){display:none!important}
 .coach-card.cur small{display:block!important}
@@ -5939,6 +5947,13 @@ span.r-pick{cursor:default}
         targets(more).forEach((r, k) => { const c = targets(body)[k]; if (c && (r.type === 'checkbox' || r.type === 'radio')) c.checked = r.checked; else if (c && 'value' in r && r.tagName !== 'BUTTON') c.value = r.value; });
         if (focusIdx >= 0 && targets(body)[focusIdx]) targets(body)[focusIdx].focus({ preventScroll: true }); }
     };
+    /* a connector from the selected card into the panel, so the two read as one */
+    const link = document.createElement('div'); link.className = 'rv-link'; link.innerHTML = '<i class="rv-gap"></i>'; B.appendChild(link);
+    const place = () => { const a = B.classList.contains('rv-on') && cur && cur.isConnected ? cur : null; if (!a) { link.hidden = true; return; }
+      const r = a.getBoundingClientRect(), s = ai.getBoundingClientRect(), right = B.dataset.pos !== 'left', y = r.top + Math.min(r.height / 2, 38);
+      const vis = r.bottom > 0 && r.top < innerHeight; link.hidden = !vis; if (!vis) return;
+      link.style.left = (right ? s.left - 2 : s.right - 2) + 'px'; link.style.width = '4px'; link.style.top = (r.top + 1.5) + 'px'; link.style.height = Math.max(0, r.height - 3) + 'px'; };
+    const loop = () => { place(); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     setInterval(sync, 200); document.addEventListener('click', () => setTimeout(sync, 20));
   })();
   /* a file dragged anywhere on the page: one clear target */
