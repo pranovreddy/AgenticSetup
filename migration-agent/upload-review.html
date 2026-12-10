@@ -6408,6 +6408,17 @@ body.rv-on .rv-body .ap-drop{padding:12px 14px!important}
 body.rv-on .rv-body .ap-ok{padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 body.rv-on .rv-body .ap-ok:has(input:checked){background:none!important}
 body.rv-on .rv-body .ap-desc{margin-top:2px!important}
+
+/* selection mode: no row actions, a Selected chip instead */
+body.bk-on #canvas article .r-act>*{display:none!important}
+body.bk-on #canvas article:has(.r-pick input){cursor:pointer}
+body.bk-on #canvas article:not(:has(.r-pick input)){opacity:.5}
+body.bk-on #canvas article.picked .r-act::before{content:"Selected";display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:99px;background:#e6eeff;color:#154ace;font:600 12px var(--font);white-space:nowrap}
+body.bk-on #canvas article.picked .r-act::before{content:"✓  Selected"}
+body.bk-on #canvas article:has(.r-pick input):not(.picked) .r-act::before{content:"Select";display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;border:1px dashed #cfd7e6;color:#6b7487;font:600 12px var(--font)}
+body.bk-on[data-cl] #canvas article.file-row2.picked{background:#f2f6ff!important}
+body.bk-on[data-cl="a"] #canvas article.file-row2.picked{box-shadow:inset 3px 0 0 #2f6fed!important}
+body.bk-on[data-cl]:not([data-cl="a"]) #canvas article.file-row2.picked{border-color:#c9d8fb!important;box-shadow:0 0 0 1px #c9d8fb!important}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
@@ -6485,6 +6496,9 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   document.addEventListener('click', e => { const l = e.target.closest('#rvPane .x-main>.auth-lbl'); if (!l) return; const pane = document.getElementById('rvPane'); pane.dataset.stg = pane.dataset.stg === 'open' ? 'closed' : 'open'; stg(); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#rvPane .x-main>.auth-lbl')) { e.preventDefault(); e.target.click(); } });
   setInterval(stg, 200);
+  /* while files are selected, a click on a selectable row toggles it; rows carry no actions */
+  document.addEventListener('click', e => { if (!B.classList.contains('bk-on')) return; const r = e.target.closest && e.target.closest('#canvas article'); if (!r) return;
+    if (e.target.closest('.r-pick, input, .r-meta button, .r-meta [tabindex]')) return; const c = r.querySelector('.r-pick input'); if (!c) return; e.preventDefault(); e.stopPropagation(); c.click(); }, true);
   /* after Upload securely: point at the new card once, so people know they can track it in the list */
   (() => { const go = document.getElementById('s4Go'); if (!go) return;
     const tip = document.createElement('div'); tip.className = 'trk'; tip.setAttribute('role', 'status'); tip.hidden = true;
