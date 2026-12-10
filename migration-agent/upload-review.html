@@ -6216,6 +6216,33 @@ body.bk-on #sb4Ai>.bk-pane{display:flex;flex-direction:column;flex:1 1 auto;min-
 #bkPane #bulk .x-btns>[data-bulk="all"]{grid-column:1/-1;justify-self:start;padding:0!important;height:auto!important;background:none!important;color:#154ace!important}
 #bkPane #bulk .x-btns>.btn{white-space:nowrap!important;padding:0 14px!important;height:44px!important;justify-content:center;border-radius:10px!important;font-size:13.5px!important}
 #bkPane #bulk .x-btns>[data-bulk="clear"],#bkPane #bulk .x-btns>[data-bulk="cancel"]{padding:0 18px!important;border:1px solid #dfe4ec!important;background:#fff!important;color:#0f1a33!important}
+
+.bk-scroll{flex:1 1 auto;min-height:0;overflow:auto}
+#bkPane .bk-list{overflow:visible;flex:none;padding-top:0}
+.bk-sum{padding:18px 20px 16px;border-bottom:1px solid #eef0f4}
+.bk-sl,.bk-lh{font:600 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#7a869f}
+.bk-lh{padding:16px 20px 4px}
+.bk-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px}
+.bk-hero>div:first-child{min-width:0;white-space:nowrap}
+.bk-hero>div:first-child b{font:700 26px/1 var(--font);letter-spacing:-.02em;color:#0f1a33}
+.bk-hero>div:first-child span{margin-left:8px;font:600 14px var(--font);color:#0f1a33}
+.bk-hero>div:first-child small{white-space:normal;display:block;margin-top:6px;font:500 12.5px var(--font);color:#5d6b8e}
+.bk-cost{text-align:right;flex:none}
+.bk-cost small{display:block;font:500 11.5px var(--font);color:#7a869f}
+.bk-cost b{font:650 15px var(--font);color:#0f1a33}
+.bk-bar{display:flex;gap:2px;height:6px;margin:16px 0 4px;border-radius:99px;overflow:hidden;background:#eef1f6}
+.bk-bar i{display:block;height:100%}
+.bk-tiles{list-style:none;margin:0;padding:0}
+.bk-tiles li{display:grid;grid-template-columns:22px minmax(0,1fr) auto 48px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f3f7;font:500 13px var(--font);color:#0f1a33}
+.bk-tiles li:last-child{border-bottom:0}
+.bk-tiles .vt-ic{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.bk-tiles .vt-ic svg{width:13px;height:13px}
+.bk-tiles b{font:650 13.5px var(--font)}
+.bk-tiles em{font:500 12px var(--font);font-style:normal;color:#7a869f;text-align:right}
+.bk-rc{flex:none;text-align:right}
+.bk-rc b{display:block;font:600 13px var(--font);color:#0f1a33}
+.bk-rc small{display:block;margin-top:2px;font:500 11.5px var(--font);color:#9a6408}
+#bkPane #bulk:has([data-bulk="open"])>p{display:none!important}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
@@ -6293,7 +6320,7 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   /* bulk selection lives in the right tray, not above the list */
   (() => { const ai = document.getElementById('sb4Ai'), bulk = document.getElementById('bulk'); if (!ai || !bulk) return;
     const bp = document.createElement('div'); bp.id = 'bkPane'; bp.className = 'bk-pane'; bp.setAttribute('role', 'region'); bp.setAttribute('aria-label', 'Bulk submit');
-    bp.innerHTML = '<div class="bk-hd"><div><small>Bulk submit</small><b class="bk-n"></b></div><button type="button" class="bk-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="bk-list"></ul>';
+    bp.innerHTML = '<div class="bk-hd"><div><small>Bulk submit</small><b class="bk-n"></b></div><button type="button" class="bk-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bk-scroll"><section class="bk-sum"></section><div class="bk-lh">Files</div><ul class="bk-list"></ul></div>';
     ai.appendChild(bp); bp.appendChild(bulk);
     bp.querySelector('.bk-x').onclick = () => { const c = bulk.querySelector('[data-bulk="clear"]') || bulk.querySelector('[data-bulk="cancel"]'); if (c) c.click(); const c2 = bulk.querySelector('[data-bulk="clear"]'); if (c2) c2.click(); };
     let sig = '';
@@ -6303,8 +6330,20 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
       const rows = [...document.querySelectorAll('#canvas article')].filter(r => { const c = r.querySelector('.r-pick input'); return c && c.checked; });
       const s = rows.map(r => r.dataset.id).join(','); if (s === sig) return; sig = s;
       bp.querySelector('.bk-n').textContent = `${rows.length} file${rows.length > 1 ? 's' : ''} selected`;
+      const N = t => parseFloat(String(t || '').replace(/[^0-9.]/g, '')) || 0, fmt = n => Math.round(n).toLocaleString('en-IN');
+      const data = rows.map(r => { const c = r.querySelector('.r-more .rd-card'); if (!c) return null; const big = c.querySelector('.vb-big>b'), sm = c.querySelector('.vb-big small'), cost = c.querySelector('.rd-cost b');
+        const tiles = [...c.querySelectorAll('.vb-tiles li')].map(li => ({ l: (li.querySelector('.vt-l') || {}).textContent.trim(), v: N((li.querySelector('.vt-v b') || {}).textContent), c: li.style.getPropertyValue('--c'), ic: (li.querySelector('.vt-ic') || {}).outerHTML || '' }));
+        return { ready: N(big && big.textContent), total: N(sm && sm.textContent), cost: N(cost && cost.textContent), tiles }; });
+      const ok = data.filter(Boolean), ready = ok.reduce((s, d) => s + d.ready, 0), total = ok.reduce((s, d) => s + d.total, 0), cost = ok.reduce((s, d) => s + d.cost, 0);
+      const tl = []; ok.forEach(d => d.tiles.forEach(t => { const x = tl.find(y => y.l === t.l); if (x) x.v += t.v; else tl.push({ ...t }); }));
+      const pct = v => total ? (v / total * 100).toFixed(1) + '%' : '0%';
+      bp.querySelector('.bk-sum').innerHTML = ok.length ? `<div class="bk-sl">Combined summary</div>
+        <div class="bk-hero"><div><b>${fmt(ready)}</b><span>ready to submit</span><small>of ${fmt(total)} records checked</small></div><div class="bk-cost"><small>Est. cost</small><b>₹${cost.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></div></div>
+        <div class="bk-bar">${tl.map(t => `<i style="width:${pct(t.v)};background:${t.c || '#2563eb'}"></i>`).join('')}</div>
+        <ul class="bk-tiles">${tl.map(t => `<li style="--c:${t.c}">${t.ic}<span>${t.l}</span><b>${fmt(t.v)}</b><em>${pct(t.v)}</em></li>`).join('')}</ul>` : '';
+      data.forEach((d, i) => { if (d) rows[i]._bk = d; });
       bp.querySelector('.bk-list').innerHTML = rows.map(r => { const ico = r.querySelector('.r-ico'); const nm = (r.querySelector('.r-file b') || {}).textContent || ''; const meta = [...(r.querySelector('.r-meta') || { children: [] }).children].map(x => x.textContent.trim()).filter(Boolean).join(' · ');
-        return `<li data-id="${r.dataset.id}"><span class="bk-ico">${ico ? ico.innerHTML : ''}</span><span class="bk-t"><b>${nm}</b><small>${meta}</small></span><button type="button" class="bk-rm" aria-label="Remove ${nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`; }).join('');
+        return `<li data-id="${r.dataset.id}"><span class="bk-ico">${ico ? ico.innerHTML : ''}</span><span class="bk-t"><b>${nm}</b><small>${meta}</small></span>${r._bk ? `<span class="bk-rc"><b>${fmt(r._bk.ready)}</b><small>${fmt(r._bk.total - r._bk.ready)} errors</small></span>` : ''}<button type="button" class="bk-rm" aria-label="Remove ${nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`; }).join('');
     };
     bp.querySelector('.bk-list').addEventListener('click', e => { const b = e.target.closest('.bk-rm'); if (!b) return; const r = document.querySelector(`#canvas article[data-id="${b.closest('li').dataset.id}"] .r-pick input`); if (r) r.click(); setTimeout(tick, 30); });
     setInterval(tick, 150); })();
