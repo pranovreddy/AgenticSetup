@@ -6419,6 +6419,10 @@ body.bk-on #canvas article:has(.r-pick input):not(.picked) .r-act::before{conten
 body.bk-on[data-cl] #canvas article.file-row2.picked{background:#f2f6ff!important}
 body.bk-on[data-cl="a"] #canvas article.file-row2.picked{box-shadow:inset 3px 0 0 #2f6fed!important}
 body.bk-on[data-cl]:not([data-cl="a"]) #canvas article.file-row2.picked{border-color:#c9d8fb!important;box-shadow:0 0 0 1px #c9d8fb!important}
+/* clean single checkbox + bulk counts flush right */
+.r-pick input:checked+i{background-repeat:no-repeat!important;background-position:center!important;background-size:12px 12px!important}
+#bkPane .bk-rm{width:0!important;margin-left:-12px;overflow:hidden;transition:width .15s,margin .15s,opacity .15s}
+#bkPane .bk-list li:hover .bk-rm,#bkPane .bk-rm:focus-visible{width:28px!important;margin-left:0}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
