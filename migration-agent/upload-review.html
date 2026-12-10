@@ -6446,6 +6446,10 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   document.addEventListener('click', e => { const l = e.target.closest('#rvPane .x-main>.auth-lbl'); if (!l) return; const pane = document.getElementById('rvPane'); pane.dataset.stg = pane.dataset.stg === 'open' ? 'closed' : 'open'; stg(); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#rvPane .x-main>.auth-lbl')) { e.preventDefault(); e.target.click(); } });
   setInterval(stg, 200);
+  /* clicking empty space in the centre closes the review and returns to the list */
+  document.addEventListener('click', e => { if (!B.classList.contains('rv-on')) return; const t = e.target;
+    if (!t.closest || !t.closest('main') || t.closest('#sb4Ai, .sb4-ai, aside, nav, #canvas article, button, a, input, select, textarea, label, summary, details, [role="button"], [role="tab"], [tabindex], .dn-proto')) return;
+    const x = document.querySelector('#rvPane .rv-x'); if (x) x.click(); });
   /* bulk selection lives in the right tray, not above the list */
   (() => { const ai = document.getElementById('sb4Ai'), bulk = document.getElementById('bulk'); if (!ai || !bulk) return;
     const bp = document.createElement('div'); bp.id = 'bkPane'; bp.className = 'bk-pane'; bp.setAttribute('role', 'region'); bp.setAttribute('aria-label', 'Bulk submit');
