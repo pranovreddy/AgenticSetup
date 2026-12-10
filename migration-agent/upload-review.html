@@ -6247,6 +6247,10 @@ body.bk-on #sb4Ai>.bk-pane{display:flex;flex-direction:column;flex:1 1 auto;min-
 /* one tray width for upload, review and bulk */
 body.rsb.rsb.upx.upx.sb4.sb4:not(.s4-railed)[data-sec][data-pos="right"] .agent{grid-template-columns:minmax(0,1fr) var(--tray-w,380px)!important}
 body.rsb.rsb.upx.upx.sb4.sb4:not(.s4-railed) .sb4-ai{width:var(--tray-w,380px)!important}
+
+/* appeal form sits flush on the tray, no card */
+body.rv-on .rv-body .ap{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+body.rv-on .rv-body .ap-h{margin-bottom:6px}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
