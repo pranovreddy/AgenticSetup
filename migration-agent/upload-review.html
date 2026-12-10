@@ -6423,6 +6423,18 @@ body.bk-on[data-cl]:not([data-cl="a"]) #canvas article.file-row2.picked{border-c
 .r-pick input:checked+i{background-repeat:no-repeat!important;background-position:center!important;background-size:12px 12px!important}
 #bkPane .bk-rm{width:0!important;margin-left:-12px;overflow:hidden;transition:width .15s,margin .15s,opacity .15s}
 #bkPane .bk-list li:hover .bk-rm,#bkPane .bk-rm:focus-visible{width:28px!important;margin-left:0}
+/* collapsible side nav */
+.sidebar{transition:width .18s ease}
+.dn-col{cursor:pointer}.dn-col:hover{background:#eef1f6;color:#0f1a33}
+.dn-col svg{transition:transform .18s ease}
+body.nav-mini .sidebar{width:72px!important}
+body.nav-mini .dn-head{flex-direction:column;justify-content:center;gap:10px;height:auto;padding:14px 0}
+body.nav-mini .dn-logo b,body.nav-mini .dn-item>span,body.nav-mini .dn-item .dn-ch,body.nav-mini .dn-who,body.nav-mini .dn-proto{display:none!important}
+body.nav-mini .dn-col svg{transform:rotate(180deg)}
+body.nav-mini .dn-lbl{font-size:0;padding:0;margin:8px 18px!important;height:1px;background:#eef0f4}
+body.nav-mini .dn-lbl:first-child{margin-top:0!important;background:none}
+body.nav-mini .dn-item{justify-content:center;padding:0;gap:0}
+body.nav-mini .dn-user{justify-content:center;padding:0}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
@@ -6500,6 +6512,12 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   document.addEventListener('click', e => { const l = e.target.closest('#rvPane .x-main>.auth-lbl'); if (!l) return; const pane = document.getElementById('rvPane'); pane.dataset.stg = pane.dataset.stg === 'open' ? 'closed' : 'open'; stg(); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#rvPane .x-main>.auth-lbl')) { e.preventDefault(); e.target.click(); } });
   setInterval(stg, 200);
+  /* collapsible side nav: the header button toggles a 72px icon rail */
+  (() => { const sb = document.querySelector('.sidebar'), bt = sb && sb.querySelector('.dn-col'); if (!bt) return;
+    sb.querySelectorAll('.dn-item').forEach(a => { const t = a.querySelector('span'); if (t) a.title = t.textContent.trim(); });
+    const set = on => { B.classList.toggle('nav-mini', on); bt.setAttribute('aria-label', on ? 'Expand menu' : 'Collapse menu'); bt.title = on ? 'Expand menu' : 'Collapse menu'; bt.setAttribute('aria-expanded', String(!on)); try { localStorage.setItem('dc-nav-mini', on ? '1' : '0'); } catch (e) {} };
+    let saved = false; try { saved = localStorage.getItem('dc-nav-mini') === '1'; } catch (e) {} set(saved);
+    bt.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); set(!B.classList.contains('nav-mini')); }); })();
   /* while files are selected, a click on a selectable row toggles it; rows carry no actions */
   document.addEventListener('click', e => { if (!B.classList.contains('bk-on')) return; const r = e.target.closest && e.target.closest('#canvas article'); if (!r) return;
     if (e.target.closest('.r-pick, input, .r-meta button, .r-meta [tabindex]')) return; const c = r.querySelector('.r-pick input'); if (!c) return; e.preventDefault(); e.stopPropagation(); c.click(); }, true);
