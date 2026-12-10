@@ -6243,6 +6243,10 @@ body.bk-on #sb4Ai>.bk-pane{display:flex;flex-direction:column;flex:1 1 auto;min-
 .bk-rc b{display:block;font:600 13px var(--font);color:#0f1a33}
 .bk-rc small{display:block;margin-top:2px;font:500 11.5px var(--font);color:#9a6408}
 #bkPane #bulk:has([data-bulk="open"])>p{display:none!important}
+
+/* one tray width for upload, review and bulk */
+body.rsb.rsb.upx.upx.sb4.sb4:not(.s4-railed)[data-sec][data-pos="right"] .agent{grid-template-columns:minmax(0,1fr) var(--tray-w,380px)!important}
+body.rsb.rsb.upx.upx.sb4.sb4:not(.s4-railed) .sb4-ai{width:var(--tray-w,380px)!important}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
