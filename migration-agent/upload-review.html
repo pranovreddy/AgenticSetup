@@ -6369,6 +6369,45 @@ body.rv-on .rv-body .ap-ok input{flex:none;width:16px;height:16px;margin:2px 0 0
 body.rv-on .rv-body .ap-submit{width:100%!important;height:44px!important;border-radius:10px!important;font:600 14px var(--font)!important}
 body.rv-on .rv-body .ap-submit:not(:disabled){background:#1f5cf0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(16,24,40,.12)!important}
 body.rv-on .rv-body .ap-submit:disabled{background:#eef1f6!important;color:#9aa3b5!important;box-shadow:none!important}
+
+/* track-it callout after upload */
+.trk{position:fixed;z-index:8;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
+.trk[hidden]{display:none}
+.trk.in{animation:trk-in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes trk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.trk-arw{width:46px;height:34px;margin:-2px 0 2px 18px;transform:scaleX(-1) rotate(-8deg);overflow:visible}
+.trk-arw path{fill:none;stroke:#2f6fed;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trk-arw path:first-child{stroke-dasharray:80;stroke-dashoffset:80;animation:trk-draw .6s .15s ease-out forwards}
+@keyframes trk-draw{to{stroke-dashoffset:0}}
+.trk-card{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;width:300px;padding:12px 12px 12px 12px;border:1px solid #dfe7fb;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06),0 18px 40px -18px rgba(37,96,246,.35)}
+.trk-ic{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#eef3ff;color:#2f6fed}
+.trk-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trk-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.trk-t b{font:600 13.5px/1.3 var(--font);color:#0b1220}
+.trk-t small{font:500 12px/1.45 var(--font);color:#6b7487}
+.trk-ok{flex:none;align-self:center;height:28px;padding:0 10px;border:1px solid #dfe4ec;border-radius:8px;background:#fff;font:600 12px var(--font);color:#1f2937;cursor:pointer}
+.trk-ok:hover{background:#f5f7fa}
+.trk-ok:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}
+/* the new card glows briefly and carries a New tag */
+#canvas article.trk-new{box-shadow:0 0 0 2px #2f6fed,0 14px 30px -16px rgba(47,111,237,.5)!important;animation:trk-glow 1.6s ease-out 2}
+@keyframes trk-glow{0%{box-shadow:0 0 0 0 rgba(47,111,237,.45),0 0 0 2px #2f6fed}100%{box-shadow:0 0 0 10px rgba(47,111,237,0),0 0 0 2px #2f6fed}}
+#canvas article.trk-new .r-file b::after{content:"New";display:inline-flex;align-items:center;height:18px;margin-left:8px;padding:0 7px;border-radius:99px;background:#e9f1ff;color:#1d4fc4;font:600 10.5px var(--font);vertical-align:middle;width:auto}
+body[data-cl="a"] #canvas article.trk-new{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.trk.in,#canvas article.trk-new,.trk-arw path:first-child{animation:none}.trk-arw path:first-child{stroke-dashoffset:0}}
+
+/* tighter gap between the page title and the status card */
+body.sb4 #agentView>.metrics{margin-top:2px!important}
+
+/* appeal: flat, no nested boxes */
+body.rv-on .rv-body .ap-files{border:0!important;border-radius:0!important;overflow:visible!important;gap:20px!important}
+body.rv-on .rv-body .ap-f{padding:0!important}
+body.rv-on .rv-body .ap-f+.ap-f{border-top:0!important}
+body.rv-on .rv-body .ap-up{width:auto!important;height:auto!important;border:0!important;background:none!important;border-radius:0!important}
+body.rv-on .rv-body .ap-up svg{width:18px;height:18px}
+body.rv-on .rv-body .ap-drop{padding:12px 14px!important}
+body.rv-on .rv-body .ap-ok{padding:0!important;border:0!important;background:none!important;border-radius:0!important}
+body.rv-on .rv-body .ap-ok:has(input:checked){background:none!important}
+body.rv-on .rv-body .ap-desc{margin-top:2px!important}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
@@ -6446,6 +6485,23 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   document.addEventListener('click', e => { const l = e.target.closest('#rvPane .x-main>.auth-lbl'); if (!l) return; const pane = document.getElementById('rvPane'); pane.dataset.stg = pane.dataset.stg === 'open' ? 'closed' : 'open'; stg(); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#rvPane .x-main>.auth-lbl')) { e.preventDefault(); e.target.click(); } });
   setInterval(stg, 200);
+  /* after Upload securely: point at the new card once, so people know they can track it in the list */
+  (() => { const go = document.getElementById('s4Go'); if (!go) return;
+    const tip = document.createElement('div'); tip.className = 'trk'; tip.setAttribute('role', 'status'); tip.hidden = true;
+    tip.innerHTML = '<svg class="trk-arw" viewBox="0 0 60 44" aria-hidden="true"><path d="M8 42 C 10 22, 24 10, 48 6"/><path d="M41 2 L49 6 L42 11"/></svg><div class="trk-card"><span class="trk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="trk-t"><b>Track it here</b><small>The status updates live as checks run. We will flag this file if it needs you.</small></span><button type="button" class="trk-ok">Got it</button></div>';
+    document.body.appendChild(tip);
+    let id = null, seen = false, before = [];
+    const ids = () => [...document.querySelectorAll('#canvas article')].map(a => a.dataset.id);
+    const row = () => id && document.querySelector(`#canvas article[data-id="${id}"]`);
+    const end = () => { const r = row(); if (r) r.classList.remove('trk-new'); id = null; tip.hidden = true; };
+    tip.querySelector('.trk-ok').onclick = () => { seen = true; end(); };
+    go.addEventListener('click', () => { before = ids(); setTimeout(function find(n) { const fresh = ids().find(x => !before.includes(x)); if (fresh) { id = fresh; const r = row(); if (r) { r.classList.add('trk-new'); r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } if (!seen) { tip.hidden = false; tip.classList.remove('in'); void tip.offsetWidth; tip.classList.add('in'); } setTimeout(() => { const q = row(); if (q) q.classList.remove('trk-new'); }, 6000); } else if (n < 20) setTimeout(() => find(n + 1), 150); }, 150, 0); }, true);
+    document.addEventListener('click', e => { if (id && !tip.hidden && e.target.closest && e.target.closest('#canvas article')) { seen = true; end(); } });
+    setInterval(() => { if (tip.hidden) return; const r = row();
+      if (!r || !r.classList.contains('run') || B.classList.contains('rv-on') || r.offsetParent === null) { if (r && !r.classList.contains('run')) seen = true; tip.hidden = true; return; }
+      const ai = (r.querySelector('.r-ai') || r).getBoundingClientRect(), rb = r.getBoundingClientRect();
+      tip.style.left = Math.round(ai.left - 6) + 'px'; tip.style.top = Math.round(rb.bottom + 6) + 'px'; }, 120);
+  })();
   /* clicking empty space in the centre closes the review and returns to the list */
   document.addEventListener('click', e => { if (!B.classList.contains('rv-on')) return; const t = e.target;
     if (!t.closest || !t.closest('main') || t.closest('#sb4Ai, .sb4-ai, aside, nav, #canvas article, button, a, input, select, textarea, label, summary, details, [role="button"], [role="tab"], [tabindex], .dn-proto')) return;
