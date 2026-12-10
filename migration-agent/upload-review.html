@@ -6169,6 +6169,53 @@ body[data-ps="e"].rv-on .rv-body .xsl-i summary{display:flex!important;grid-temp
 body[data-ps="e"].rv-on .rv-body .xsl-i summary b{font-size:11.5px!important;line-height:1.3;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:72px}
 body[data-ps="e"].rv-on .rv-body .xsl-i .xsl-s,body[data-ps="e"].rv-on .rv-body .xs-chev,body[data-ps="e"].rv-on .rv-body .xsl-b,body[data-ps="e"].rv-on .rv-body .xsl-t{display:none!important}
 body[data-ps="e"].rv-on .rv-body .xsl-i:not(:last-child)::before{left:calc(50% + 14px);right:calc(-50% + 14px);width:auto;top:17px;bottom:auto;height:2px}
+
+/* stages: collapsed by default, header row toggles */
+body.rv-on .rv-body .x-main>.auth-lbl{display:flex!important;align-items:center;gap:8px;cursor:pointer;user-select:none;margin:0!important;padding:4px 0}
+body.rv-on .rv-body .x-main>.auth-lbl::after{content:attr(data-n);margin-left:auto;font:500 12px var(--font);letter-spacing:0;text-transform:none;color:#5d6b8e}
+body.rv-on .rv-body .x-main>.auth-lbl::before{content:"";order:3;width:7px;height:7px;border-right:1.6px solid #7a869f;border-bottom:1.6px solid #7a869f;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+body.rv-on #rvPane[data-stg="open"] .rv-body .x-main>.auth-lbl::before{transform:rotate(-135deg) translateY(-1px)}
+body.rv-on .rv-body .x-main>.auth-lbl:hover::after{color:#154ace}
+body.rv-on .rv-body .x-main>.auth-lbl:focus-visible{outline:2px solid #2563eb;outline-offset:2px;border-radius:4px}
+body.rv-on #rvPane:not([data-stg="open"]) .rv-body .x-main>:not(.auth-lbl){display:none!important}
+body.rv-on #rvPane[data-stg="open"] .rv-body .xsl{animation:stgIn .2s ease-out}
+@keyframes stgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* bulk submit in the right tray */
+.bk-pane{display:none}
+body.bk-on.bk-on #sb4Ai>*:not(.bk-pane){display:none!important}
+body.bk-on #sb4Ai>.bk-pane{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.bk-pane.bk-in{animation:rv-in .3s cubic-bezier(.22,1,.36,1)}
+.bk-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 14px 14px 20px;border-bottom:1px solid #eef0f4}
+.bk-hd small{display:block;font:600 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#7a869f;margin-bottom:4px}
+.bk-hd b{font:650 16px var(--font);color:#0f1a33}
+.bk-x,.bk-rm{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:#5d6b8e;cursor:pointer}
+.bk-x:hover,.bk-rm:hover{background:#f1f4f9;color:#0f1a33}
+.bk-x svg,.bk-rm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.bk-rm{width:28px;height:28px;opacity:0;transition:opacity .15s}
+.bk-list li:hover .bk-rm,.bk-rm:focus-visible{opacity:1}
+.bk-list{list-style:none;margin:0;padding:8px 12px;flex:1 1 auto;overflow:auto;min-height:0}
+.bk-list li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:10px}
+.bk-list li+li{border-top:1px solid #f1f3f7}
+.bk-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6eaf1;border-radius:9px;background:#fff;overflow:hidden}
+.bk-ico img{width:22px;height:22px;object-fit:contain}
+.bk-ico>*:not(img){display:none}
+.bk-t{min-width:0;flex:1}
+.bk-t b{display:block;font:600 13.5px var(--font);color:#0f1a33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-t small{display:block;margin-top:2px;font:500 12px var(--font);color:#7a869f}
+#bkPane #bulk{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;position:static!important;margin:0!important;padding:16px 20px 18px!important;border:0!important;border-top:1px solid #eef0f4!important;border-radius:0!important;background:#fff!important;box-shadow:0 -10px 24px -18px rgba(16,33,59,.25)!important;color:#0f1a33!important;animation:none!important}
+#bkPane #bulk[hidden]{display:none!important}
+#bkPane #bulk>p{margin:0!important;font:500 13px/1.5 var(--font)!important;color:#5d6b8e!important}
+#bkPane #bulk>p b{color:#0f1a33}
+#bkPane #bulk{flex:0 0 auto!important;width:auto!important;max-width:none!important;height:auto!important}
+#bkPane #bulk>*{flex:none!important;min-height:0!important;height:auto!important;width:auto!important;max-width:100%!important}
+#bkPane #bulk .declare{display:flex!important;align-items:flex-start!important;gap:10px!important;width:auto!important;max-width:100%!important;margin:0!important;padding:12px!important;border:1px solid #e6eaf1!important;border-radius:10px!important;background:#f8fafc!important;font:500 12.5px/1.5 var(--font)!important;color:#33415e!important;white-space:normal!important;flex-direction:row!important}
+#bkPane #bulk .declare input{flex:none;margin:2px 0 0!important;width:16px;height:16px;position:static!important}
+#bkPane #bulk .declare span{flex:1;min-width:0}
+#bkPane #bulk .x-btns{display:grid!important;grid-template-columns:auto 1fr;gap:10px!important;margin:0!important}
+#bkPane #bulk .x-btns>[data-bulk="all"]{grid-column:1/-1;justify-self:start;padding:0!important;height:auto!important;background:none!important;color:#154ace!important}
+#bkPane #bulk .x-btns>.btn{white-space:nowrap!important;padding:0 14px!important;height:44px!important;justify-content:center;border-radius:10px!important;font-size:13.5px!important}
+#bkPane #bulk .x-btns>[data-bulk="clear"],#bkPane #bulk .x-btns>[data-bulk="cancel"]{padding:0 18px!important;border:1px solid #dfe4ec!important;background:#fff!important;color:#0f1a33!important}
 /* D: the decision and its actions first, details after */
 body[data-pl="d"] .rv-foot{order:2;border-top:0;border-bottom:1px solid #e9edf4;box-shadow:none;background:#f7f9fd}
 body[data-pl="d"] .rv-q{order:1}
@@ -6235,6 +6282,32 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
     }
   };
   B.dataset.ps = 'a';
+  const stg = () => { const pane = document.getElementById('rvPane'); if (!pane) return; if (!pane.dataset.stg) pane.dataset.stg = 'closed';
+    const lbl = pane.querySelector('.x-main>.auth-lbl'); if (!lbl) return; const all = pane.querySelectorAll('.xsl-i').length, done = pane.querySelectorAll('.xsl-i.done').length;
+    const wait = pane.querySelector('.xsl-i.wait summary b');
+    lbl.dataset.n = wait ? `${done} of ${all} done · ${wait.textContent.trim()} waiting` : `${done} of ${all} done`;
+    lbl.setAttribute('role', 'button'); lbl.tabIndex = 0; lbl.setAttribute('aria-expanded', String(pane.dataset.stg === 'open')); };
+  document.addEventListener('click', e => { const l = e.target.closest('#rvPane .x-main>.auth-lbl'); if (!l) return; const pane = document.getElementById('rvPane'); pane.dataset.stg = pane.dataset.stg === 'open' ? 'closed' : 'open'; stg(); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#rvPane .x-main>.auth-lbl')) { e.preventDefault(); e.target.click(); } });
+  setInterval(stg, 200);
+  /* bulk selection lives in the right tray, not above the list */
+  (() => { const ai = document.getElementById('sb4Ai'), bulk = document.getElementById('bulk'); if (!ai || !bulk) return;
+    const bp = document.createElement('div'); bp.id = 'bkPane'; bp.className = 'bk-pane'; bp.setAttribute('role', 'region'); bp.setAttribute('aria-label', 'Bulk submit');
+    bp.innerHTML = '<div class="bk-hd"><div><small>Bulk submit</small><b class="bk-n"></b></div><button type="button" class="bk-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="bk-list"></ul>';
+    ai.appendChild(bp); bp.appendChild(bulk);
+    bp.querySelector('.bk-x').onclick = () => { const c = bulk.querySelector('[data-bulk="clear"]') || bulk.querySelector('[data-bulk="cancel"]'); if (c) c.click(); const c2 = bulk.querySelector('[data-bulk="clear"]'); if (c2) c2.click(); };
+    let sig = '';
+    const tick = () => { const on = !bulk.hidden && bulk.innerHTML.trim() !== '';
+      if (on && !B.classList.contains('bk-on')) { const x = document.querySelector('#rvPane .rv-x'); if (B.classList.contains('rv-on') && x) x.click(); if (B.classList.contains('s4-railed')) { const c = document.getElementById('s4Col'); if (c) c.click(); } bp.classList.remove('bk-in'); void bp.offsetWidth; bp.classList.add('bk-in'); }
+      B.classList.toggle('bk-on', on); if (!on) { sig = ''; return; }
+      const rows = [...document.querySelectorAll('#canvas article')].filter(r => { const c = r.querySelector('.r-pick input'); return c && c.checked; });
+      const s = rows.map(r => r.dataset.id).join(','); if (s === sig) return; sig = s;
+      bp.querySelector('.bk-n').textContent = `${rows.length} file${rows.length > 1 ? 's' : ''} selected`;
+      bp.querySelector('.bk-list').innerHTML = rows.map(r => { const ico = r.querySelector('.r-ico'); const nm = (r.querySelector('.r-file b') || {}).textContent || ''; const meta = [...(r.querySelector('.r-meta') || { children: [] }).children].map(x => x.textContent.trim()).filter(Boolean).join(' · ');
+        return `<li data-id="${r.dataset.id}"><span class="bk-ico">${ico ? ico.innerHTML : ''}</span><span class="bk-t"><b>${nm}</b><small>${meta}</small></span><button type="button" class="bk-rm" aria-label="Remove ${nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`; }).join('');
+    };
+    bp.querySelector('.bk-list').addEventListener('click', e => { const b = e.target.closest('.bk-rm'); if (!b) return; const r = document.querySelector(`#canvas article[data-id="${b.closest('li').dataset.id}"] .r-pick input`); if (r) r.click(); setTimeout(tick, 30); });
+    setInterval(tick, 150); })();
   document.querySelectorAll('button[data-ps]').forEach(x => x.onclick = () => { B.dataset.ps = x.dataset.ps; document.querySelectorAll('button[data-ps]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const COL = ['#93bdfa', '#2563eb', '#d9a54a', '#1e3a8a'], RCOL = ['#2563eb', '#d9a54a'];
   const bars = () => { const lis = [...document.querySelectorAll('#rvPane .vb-tiles li')]; let acc = 0; const seg = [];
