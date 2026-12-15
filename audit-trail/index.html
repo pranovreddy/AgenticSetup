@@ -266,13 +266,13 @@
   .pager { margin-top:12px; padding:12px 16px; background:#fff; border:1px solid var(--line); border-radius:8px; gap:12px; flex-wrap:wrap; }
   .pager-left { display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
   .pp-label { font-size:12px; line-height:18px; color:var(--muted); }
-  .pp-select { height:28px; width:59px; padding:0 22px 0 10px; border:1px solid var(--line); border-radius:5px; font:400 12px/16px 'Geist',sans-serif; color:var(--ink); cursor:pointer; outline:none; appearance:none; -webkit-appearance:none; background:#fff url("assets/chevron-down.svg") no-repeat right 8px center / 11px 11px; }
+  .pp-select { height:28px; width:59px; padding:0 22px 0 10px; border:1px solid var(--line); border-radius:5px; font:400 12px/16px 'Geist',sans-serif; color:var(--ink); cursor:pointer; outline:none; appearance:none; -webkit-appearance:none; background:#fff url("data:image/svg+xml,%3Csvg width='11' height='11' viewBox='0 0 11 11' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg%3E%3Cpath d='M2.75 4.125L5.5 6.875L8.25 4.125' stroke-width='0.916667' stroke='%235C6781'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 8px center / 11px 11px; }
   .pp-select:focus-visible { border-color:var(--blue); }
   .pager-info { margin-left:4px; padding-left:6px; border-left:1px solid var(--line); font-size:12px; line-height:18px; color:var(--nav-ink); }
   .pager-info b { font-weight:700; color:var(--ink); }
   .pager-nav { gap:12px; }
   .pbtn { height:31px; display:inline-flex; align-items:center; gap:8px; font-size:13px; border-radius:6px; }
-  .pbtn img { width:13px; height:13px; display:block; }
+  .pbtn svg { width:13px; height:13px; display:block; flex:none; }
   .pnums { display:flex; align-items:center; gap:6px; }
   .pnum { min-width:30px; height:30px; padding:0 6px; border-radius:5px; border:0; background:none; font:500 12px 'Geist',sans-serif; color:var(--ink); cursor:pointer; }
   .pnum:hover { background:var(--surface); }
@@ -324,21 +324,21 @@
     <nav class="nav">
       <div class="nav-group">
         <div class="nav-label">Workspace</div>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/home.svg" alt="">Home</a>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/analytics.svg" alt="">Analytics</a>
+        <a class="nav-item" href="#">Home</a>
+        <a class="nav-item" href="#">Analytics</a>
       </div>
       <div class="nav-group">
         <div class="nav-label">Operate</div>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/rate-card.svg" alt="">Rate Card</a>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/enterprise.svg" alt="">Enterprises</a>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/gtm-partners.svg" alt="">GTM Partners</a>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/channel-owner.svg" alt="">Channel Owners</a>
+        <a class="nav-item" href="#">Rate Card</a>
+        <a class="nav-item" href="#">Enterprises</a>
+        <a class="nav-item" href="#">GTM Partners</a>
+        <a class="nav-item" href="#">Channel Owners</a>
       </div>
       <div class="nav-group">
         <div class="nav-label">Admin</div>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/users.svg" alt="">User and Roles</a>
-        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/finance.svg" alt="">Finance</a>
-        <a class="nav-item active" href="#" aria-current="page"><img onerror="this.remove()" src="assets/audit.svg" alt="">Audit Trail</a>
+        <a class="nav-item" href="#">User and Roles</a>
+        <a class="nav-item" href="#">Finance</a>
+        <a class="nav-item active" href="#" aria-current="page">Audit Trail</a>
       </div>
     </nav>
     <div class="sidebar-user">
@@ -391,9 +391,9 @@
           <span class="pager-info" id="pinfo" aria-live="polite"></span>
         </div>
         <div class="pager-nav">
-          <button class="btn pbtn" id="prev" type="button"><img src="assets/chevron-left.svg" width="13" height="13" alt="">Previous</button>
+          <button class="btn pbtn" id="prev" type="button"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M8.125 9.75L4.875 6.5L8.125 3.25" stroke-width="1.08333" stroke="#0B1A33"/></g></svg>Previous</button>
           <div class="pnums" id="pnums"></div>
-          <button class="btn pbtn" id="next" type="button">Next<img src="assets/chevron-right.svg" width="13" height="13" alt=""></button>
+          <button class="btn pbtn" id="next" type="button">Next<svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M4.875 9.75L8.125 6.5L4.875 3.25" stroke-width="1.08333" stroke="#0B1A33"/></g></svg></button>
         </div>
       </nav>
       </div>
