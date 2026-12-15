@@ -380,7 +380,7 @@
       </div>
 
       <div class="card">
-        <div class="row head"><span>Time (IST)</span><span>Who</span><span>Action</span><span>Section</span><span></span></div>
+        <div class="row head"><span>Time (IST)</span><span>Actor</span><span>Action</span><span>Section</span><span></span></div>
         <div id="rows"></div>
       </div>
 
@@ -826,7 +826,7 @@
     const lines = [
       ['Enterprise', ENT], ['Exported by', ME.name], ['Generated', fmtDate(now) + ' ' + fmtTime(now) + ' IST'], ['Rows', list.length], ['Filters', filt], []
     ].map(r => r.map(csvCell).join(','));
-    lines.push(['Time', 'Who', 'Initiated By', 'Action Type', 'Action Title', 'Entry Text', 'Section', 'Item Reference', 'Before', 'After', 'Reason'].join(','));
+    lines.push(['Time', 'Actor', 'Initiated By', 'Action Type', 'Action Title', 'Entry Text', 'Section', 'Item Reference', 'Before', 'After', 'Reason'].join(','));
     list.forEach(e => lines.push([
       fmtDate(e.ts) + ' ' + fmtTime(e.ts), e.who, e.by, e.type, e.title, e.text, e.section, e.ref,
       e.ba ? e.ba.map(b => b[0] + ': ' + b[1]).join('; ') : '', e.ba ? e.ba.map(b => b[0] + ': ' + b[2]).join('; ') : '', e.reason
