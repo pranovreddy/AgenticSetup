@@ -725,7 +725,7 @@
     return '<b>' + (d === t ? 'Today' : d === t - 864e5 ? 'Yesterday' : wd) + '</b> · ' + fmtDate(ts);
   }
   function detailHtml(e) {
-    const rows = [['Audit ID', '<span class="mono">' + esc(e.id) + '</span>'], ['Integrity', '<span class="ok">✓ Chain check passed</span>'], ['Initiated by', esc(e.by)], ['Action type', esc(typeLabel(e.type))]];
+    const rows = [['Audit ID', '<span class="mono">' + esc(e.id) + '</span>'], ['Integrity', '<span class="ok">✓ Chain check passed</span>'], ['Initiated by', esc(e.role ? e.who + ' · ' + e.role : e.who === 'System' ? e.by : e.who + ' · ' + e.by)], ['Action type', esc(typeLabel(e.type))]];
     if (e.ref) rows.push(['Item reference', '<span class="mono">' + esc(e.ref) + '</span>']);
     if (e.ba) rows.push(['Before and after', e.ba.map(b => '<span class="ba">' + esc(b[0]) + ': <s>' + esc(b[1]) + '</s> → ' + esc(b[2]) + '</span>').join('')]);
     if (e.reason) rows.push(['Reason', esc(e.reason)]);
