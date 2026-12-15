@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Trail · DigiConsent</title>
+<meta name="claude:search" content="An enterprise audit trail prototype for a consent-management admin console. Browse a paginated, time-stamped log of user, partner and system actions, filter by action type, actor and date range, and hover entries for details. Looks like a clean SaaS admin dashboard with a sidebar and pill-tagged event rows; also known as an activity log or event history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b1a33;
+    --nav-ink: #1f2a44;
+    --muted: #5c6781;
+    --faint: #8590a8;
+    --line: #e4e8f0;
+    --line-soft: #eef1f6;
+    --surface: #f4f6fa;
+    --blue: #2563eb;
+    --blue-bg: #eef4ff;
+    --green: #15814c;
+    --green-bg: #e0f1e7;
+    --red: #b5294c;
+    --red-bg: #fce5ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Geist', system-ui, sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #fff;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 252px;
+    flex-shrink: 0;
+    position: sticky; top: 0; height: 100vh;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+  .sidebar-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .sidebar-head img.logo { width: 152px; height: 32px; object-fit: cover; }
+  .collapse-btn {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .collapse-btn img { width: 11px; height: 11px; display: block; }
+  .nav { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .nav-group { display: flex; flex-direction: column; }
+  .nav-label {
+    padding: 8px 12px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.44px;
+    text-transform: uppercase; color: var(--faint);
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    font-size: 14px; font-weight: 500; color: var(--nav-ink);
+    cursor: pointer; transition: background .15s;
+  }
+  .nav-item:hover { background: var(--surface); }
+  .nav-item img { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+  .nav-item.active {
+    background: var(--blue-bg); color: var(--blue);
+    border-left: 3px solid var(--blue); padding-left: 13px;
+  }
+  .sidebar-user {
+    padding: 14px 12px;
+    border-top: 1px solid var(--line-soft);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .avatar-lg {
+    width: 32px; height: 32px; border-radius: 16px; background: var(--blue);
+    color: #fff; font-size: 12px; font-weight: 600;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .user-name { font-size: 14px; font-weight: 500; line-height: 18px; color: var(--ink); }
+  .role-pill {
+    display: inline-block; margin-top: 4px;
+    background: #fff4da; color: #8a6d2a;
+    font-size: 10px; font-weight: 500; letter-spacing: .4px; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 100px;
+  }
+
+  /* Main */
+  .main { flex: 1; min-width: 0; background: var(--surface); display: flex; flex-direction: column; }
+  .topbar {
+    height: 61px; background: #fff; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+    padding: 0 22px;
+  }
+  .icon-btn {
+    position: relative; width: 32px; height: 32px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line-soft);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .icon-btn img { width: 16px; height: 16px; display: block; }
+  .icon-btn .dot {
+    position: absolute; top: 6px; right: 6px; width: 3px; height: 3px;
+    background: var(--blue); border: 2px solid #fff; border-radius: 50%; box-sizing: content-box;
+  }
+  .context {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--line-soft);
+    border-radius: 8px; padding: 5px 13px;
+  }
+  .tap-logo {
+    width: 26px; height: 26px; border-radius: 6px; overflow: hidden;
+    background: linear-gradient(135deg, #ed1c24, #c41218);
+  }
+  .tap-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .context-name { font-size: 12px; font-weight: 600; line-height: 14.4px; color: var(--ink); white-space: nowrap; }
+  .context-role {
+    font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: .72px;
+    text-transform: uppercase; color: var(--muted); line-height: 13.5px; margin-top: 1px; white-space: nowrap;
+  }
+
+  .content { padding: 40px; width: 100%; max-width: 1600px; margin: 0 auto; }
+  .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -.6px; line-height: 45px; color: var(--ink); }
+  .subtitle { font-size: 13px; line-height: 19.5px; color: var(--muted); }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-bg); color: var(--green);
+    font-size: 11px; font-weight: 500; line-height: 16.5px;
+    padding: 3px 12px 3px 10px; border-radius: 12px; white-space: nowrap;
+  }
+  .live-pill::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: var(--green); }
+
+  .filters { display: flex; gap: 8px; margin-top: 24px; }
+  .input, .select {
+    height: 41px; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+    font: 400 13px 'Geist', sans-serif; color: var(--ink); padding: 0 12px; outline: none;
+  }
+  .input { flex: 1.9; min-width: 0; }
+  .input::placeholder { color: #757575; }
+  .input:focus, .select:focus { border-color: var(--blue); }
+  .select {
+    flex: 1; min-width: 0; padding: 0 28px 0 16px; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235c6781' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;
+  }
+
+  .count {
+    margin: 18px 0 8px;
+    font: 600 11px 'Geist Mono', monospace; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted);
+  }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .row {
+    display: grid; grid-template-columns: 146px 146px minmax(0, 360px) minmax(0, 1fr);
+    padding: 0 20px; align-items: center;
+  }
+  .row.head { height: 44px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .row.head span {
+    font: 600 10px 'Geist Mono', monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted);
+  }
+  .row.entry { min-height: 102px; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+  .row.entry:last-child { border-bottom: 0; }
+  .time { font: 400 11.5px/17.25px 'Geist Mono', monospace; color: var(--ink); }
+  .date { font: 400 10px/15px 'Geist Mono', monospace; color: var(--muted); }
+  .actor { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .actor.system { color: var(--muted); }
+  .av {
+    width: 22px; height: 22px; border-radius: 11px; flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px;
+  }
+  .av.sys { font-size: 9px; }
+  .action { padding-right: 16px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 19px; padding: 0 8px; border-radius: 12px;
+    font-size: 10px; font-weight: 500; line-height: 15px; text-transform: uppercase; white-space: nowrap;
+  }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.blue  { background: var(--blue-bg);  color: var(--blue); }
+  .pill.red   { background: var(--red-bg);   color: var(--red); }
+  .action-title { font-size: 13px; line-height: 19.5px; margin-top: 3px; color: var(--ink); }
+  .action-meta { font: 400 10px/15px 'Geist Mono', monospace; color: var(--muted); margin-top: 3px; }
+  .entity { font-size: 11px; line-height: 16.5px; color: var(--muted); }
+
+  .pager { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+  .pager-info { font-size: 12px; color: var(--muted); }
+  .pager-nav { display: flex; align-items: center; gap: 8px; }
+  .page-of { font: 400 11px 'Geist Mono', monospace; color: var(--muted); }
+  .btn {
+    height: 30px; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+    font: 500 12px 'Geist', sans-serif; color: var(--ink); cursor: pointer;
+  }
+  .btn:hover { background: var(--surface); }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .row { grid-template-columns: 110px 130px 1fr; }
+    .row > :nth-child(4) { display: none; }
+    .filters { flex-wrap: wrap; }
+    .input { flex-basis: 100%; }
+  }
+
+  /* ---- spec additions ---- */
+  .banner { display:none; margin-bottom:16px; padding:12px 16px; border-radius:8px; background:var(--red-bg); color:var(--red); border:1px solid #f4c4d1; font-size:13px; line-height:19.5px; }
+  .banner.show { display:block; }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 8px; }
+  .toolbar .count { margin:0; }
+  .export-btn { display:inline-flex; align-items:center; gap:6px; }
+  .filters { align-items:flex-start; flex-wrap:wrap; }
+  .filters .input { flex:1.6; min-width:200px; }
+  .ms { position:relative; flex:1; min-width:150px; }
+  .ms > button, .filters select.select { width:100%; text-align:left; }
+  .ms > button.select { display:block; }
+  .ms-panel { position:absolute; z-index:20; top:46px; left:0; min-width:100%; max-height:280px; overflow:auto; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px #0b1a331a; padding:6px; display:none; }
+  .ms.open .ms-panel { display:block; }
+  .ms-panel label { display:flex; align-items:center; gap:8px; padding:7px 8px; font-size:12.5px; border-radius:6px; cursor:pointer; white-space:nowrap; }
+  .ms-panel label:hover { background:var(--surface); }
+  .ms-panel .clear { width:100%; text-align:left; padding:7px 8px; font:500 12px 'Geist',sans-serif; color:var(--blue); background:none; border:0; cursor:pointer; }
+  .range-wrap { flex:1; min-width:150px; display:flex; flex-direction:column; gap:6px; }
+  .range-wrap .select { height:41px; flex:none; }
+  .range-wrap .dates { display:none; gap:6px; }
+  .range-wrap.custom .dates { display:flex; }
+  .range-wrap .dates input { flex:1; min-width:0; height:34px; }
+  .row.head, .row.entry-main { grid-template-columns: 128px 176px minmax(0,1fr) 230px 24px; gap:0 12px; }
+  .entry { border-bottom:1px solid var(--line-soft); }
+  .entry:last-child { border-bottom:0; }
+  .entry-main { width:100%; background:none; border:0; text-align:left; cursor:pointer; font:inherit; color:inherit; min-height:96px; padding-top:14px; padding-bottom:14px; }
+  .entry-main:hover { background:#fafbfd; }
+  .entry-main:focus-visible { outline:2px solid var(--blue); outline-offset:-2px; }
+  .row.entry-main { border-bottom:0; }
+  .actor-cell .who { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink); }
+  .actor-cell .role { margin:3px 0 0 30px; font-size:11px; color:var(--muted); }
+  .title-line { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .title-line .t { font-size:12px; font-weight:500; color:var(--ink); }
+  .pill.failed { background:var(--red-bg); color:var(--red); }
+  .section { font-size:11px; line-height:16.5px; color:var(--muted); }
+  .chev { width:16px; height:16px; color:var(--faint); transition:transform .15s; justify-self:end; }
+  .entry:hover .chev, .entry.open .chev { color:var(--blue); }
+  .detail { display:none; position:fixed; z-index:40; width:min(380px, calc(100vw - 24px)); padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px #0b1a3326, 0 0 0 1px #0b1a330a; }
+  .detail.show { display:block; }
+  .detail dl { display:grid; grid-template-columns: 120px 1fr; gap:7px 12px; font-size:12px; }
+  .detail dt { color:var(--muted); }
+  .detail dd { color:var(--ink); word-break:break-word; }
+  .detail dd.mono { font:400 11px/16px 'Geist Mono',monospace; }
+  .ok { color:var(--green); font-weight:500; }
+  .ba { display:block; }
+  .ba s { color:var(--muted); }
+  .empty { padding:56px 20px; text-align:center; font-size:14px; color:var(--muted); }
+  .pager-nav select.select { height:30px; padding:0 24px 0 10px; font-size:12px; width:auto; background-position:right 8px center; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; }
+  .toast { position:fixed; right:24px; bottom:24px; max-width:360px; background:var(--ink); color:#fff; font-size:13px; line-height:19px; padding:12px 16px; border-radius:8px; box-shadow:0 8px 24px #0b1a334d; opacity:0; transform:translateY(8px); pointer-events:none; transition:.2s; z-index:50; }
+  .toast.show { opacity:1; transform:none; }
+  @keyframes fresh { from { background:#eef4ff; } to { background:transparent; } }
+  .entry.fresh .entry-main { animation:fresh 2.5s ease-out; }
+  .no-access { padding:80px 20px; text-align:center; font-size:15px; color:var(--muted); }
+  @media (max-width: 900px) {
+    .row.head, .row.entry-main { grid-template-columns: 100px 1fr 24px; }
+    .row.head > :nth-child(2), .row.entry-main > :nth-child(2) { display:none; }
+    .row.head > :nth-child(4), .row.entry-main > :nth-child(4) { display:none; }
+    .detail dl { grid-template-columns: 100px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span style="font-size:18px;font-weight:600;color:var(--blue);padding:4px 4px">DigiConsent</span>
+      <button class="collapse-btn" aria-label="Collapse sidebar"><img onerror="this.remove()" src="assets/collapse.svg" alt=""></button>
+    </div>
+    <nav class="nav">
+      <div class="nav-group">
+        <div class="nav-label">Workspace</div>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/home.svg" alt="">Home</a>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/analytics.svg" alt="">Analytics</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Operate</div>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/rate-card.svg" alt="">Rate Card</a>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/enterprise.svg" alt="">Enterprises</a>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/gtm-partners.svg" alt="">GTM Partners</a>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/channel-owner.svg" alt="">Channel Owners</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Admin</div>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/users.svg" alt="">User and Roles</a>
+        <a class="nav-item" href="#"><img onerror="this.remove()" src="assets/finance.svg" alt="">Finance</a>
+        <a class="nav-item active" href="#" aria-current="page"><img onerror="this.remove()" src="assets/audit.svg" alt="">Audit Trail</a>
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar-lg">AJ</div>
+      <div>
+        <div class="user-name">Aarav Jain</div>
+        <span class="role-pill">Super Admin</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content" id="content">
+      <div class="banner" id="integrity" role="alert"><strong>This trail may have been altered.</strong> The integrity check failed for one or more entries.</div>
+      <div id="view">
+      <div class="page-head">
+        <div>
+          <h1>Audit trail</h1>
+          <p class="subtitle" id="subtitle"></p>
+        </div>
+        <span class="live-pill" id="live">Live · synced 0s ago</span>
+      </div>
+
+      <div class="filters">
+        <input class="input" id="q" type="search" placeholder="Search by action, record or actor" aria-label="Search audit events">
+        <div class="ms" id="msType"></div>
+        <div class="ms" id="msActor"></div>
+        <div class="range-wrap" id="rangeWrap">
+          <select class="select" id="range" aria-label="Date range">
+            <option value="today">Today</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option><option value="custom">Custom</option>
+          </select>
+          <div class="dates"><input class="input" type="date" id="from" aria-label="From date"><input class="input" type="date" id="to" aria-label="To date"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="count" id="count"></div>
+        <button class="btn export-btn" id="export" type="button">Export CSV ↓</button>
+      </div>
+
+      <div class="card">
+        <div class="row head"><span>Time (IST)</span><span>Who</span><span>Action</span><span>Section</span><span></span></div>
+        <div id="rows"></div>
+      </div>
+
+      <div class="pager">
+        <span class="pager-info" id="pinfo"></span>
+        <div class="pager-nav">
+          <select class="select" id="pp" aria-label="Entries per page"><option value="10">10 per page</option><option value="25">25 per page</option><option value="50">50 per page</option><option value="100">100 per page</option></select>
+          <button class="btn" id="prev" type="button">← Previous</button>
+          <span class="page-of" id="pof"></span>
+          <button class="btn" id="next" type="button">Next →</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* Enterprise Audit Trail — prototype per Functional Spec v2.
+   Sample data is generated locally from the 71-action list. */
+(function () {
+  'use strict';
+  const ENT = 'Northwind Finance Ltd';
+  const ME = { name: 'Aarav Jain', role: 'Super Admin' };
+  const PARAMS = new URLSearchParams(location.search);
+
+  /* ---------- seeded random ---------- */
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const R = mulberry(20261215);
+  const pick = a => a[Math.floor(R() * a.length)];
+  const int = (a, b) => a + Math.floor(R() * (b - a + 1));
+  const fmtN = n => Number(n).toLocaleString('en-IN');
+
+  /* ---------- pools ---------- */
+  const USERS = [
+    { name: 'Aarav Jain', role: 'Super Admin' }, { name: 'Meera Iyer', role: 'Finance Admin' },
+    { name: 'Pavan FA', role: 'Finance Admin' }, { name: 'Anjali Sharma', role: 'Compliance Manager' },
+    { name: 'Rohit Verma', role: 'Operations Manager' }
+  ];
+  const INVITEES = ['Kavya Rao', 'Sameer Khan', 'Divya Nair', 'Arjun Mehta'];
+  const ROLES = ['Super Admin', 'Finance Admin', 'Compliance Manager', 'Operations Manager', 'Viewer'];
+  const DEPTS = ['Finance', 'Compliance', 'Operations', 'Marketing'];
+  const BROWSERS = ['Chrome', 'Safari', 'Firefox', 'Edge'];
+  const OSES = ['Windows', 'macOS', 'Ubuntu', 'Android'];
+  const METHODS = ['Password + authenticator app', 'Password + SMS code', 'Single sign-on'];
+  const FAIL_REASONS = ['Incorrect password', 'Invalid one-time code', 'Account locked'];
+  const TYPED_REASONS = ['Discontinued', 'Merged into another brand', 'Campaign ended', 'Duplicate of an existing LOB'];
+  const AGREEMENTS = ['Platform Agreement', 'Terms of Use', 'Data Processing Addendum'];
+  const BRANDS = ['Northwind Pay', 'Northwind Cards', 'Northwind Wealth'];
+  const LOBS = ['Personal Loan', 'Prepaid', 'Credit Card', 'Insurance'];
+  const PARTNERS = ['Tanla', 'Kaleyra', 'Route Mobile', 'Gupshup'];
+  const CHANNEL_OWNERS = ['Bharti Airtel', 'Reliance Jio', 'Vodafone Idea'];
+  const CARDS = ['Standard FY27', 'Promo Q4', 'Volume Tier B'];
+  const FILES = ['consents_batch_12.csv', 'consents_batch_13.csv', 'migration_nov.csv', 'leads_dec.csv', 'leads_nov.csv'];
+  const TEMPLATES = ['OTP Login', 'Loan Offer', 'Payment Reminder', 'KYC Update'];
+  const FIELD_SAMPLES = [
+    ['Department', 'Finance', 'Operations'], ['Designation', 'Analyst', 'Senior Analyst'],
+    ['Phone', '+91 90000 11111', '+91 90000 22222'], ['Brand name', 'Northwind Pay', 'Northwind Pay Plus'],
+    ['Category', 'Banking', 'Financial services'], ['Description', 'Retail payments', 'Retail and merchant payments']
+  ];
+  const slug = n => n.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '');
+  const emailOf = n => slug(n) + '@northwind.example';
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* ---------- 71 actions: [n, title, type, by, entry text, request tokens] ---------- */
+  // by: U user, P GTM partner, C Channel Owner, S system, R system (reviewer), I integration, X partner or system
+  const A = [
+    [1, 'Signed in', 'SIGN-IN', 'U', '{User} signed in · {Sign-in method} · {Browser} on {OS}', ''],
+    [2, 'Signed out', 'SIGN-OUT', 'U', '{User} signed out · {Browser} on {OS}', ''],
+    [3, 'Failed sign-in', 'SECURITY_FAILURE', 'U', 'Failed sign-in for {Account} · {Reason} · {Browser} on {OS}', ''],
+    [4, 'Password changed', 'UPDATED', 'U', '{User} changed their own password', ''],
+    [5, 'Password reset completed', 'UPDATED', 'U', '{User} reset their password · {Browser} on {OS}', ''],
+    [6, 'MFA set up', 'CONFIG_CHANGED', 'U', '{User} set up multi-factor authentication', ''],
+    [7, 'MFA reconfigured', 'CONFIG_CHANGED', 'U', '{User} changed their multi-factor authentication setup', ''],
+    [8, 'Session revoked by user', 'SIGN-OUT', 'U', '{User} ended one of their own sessions', ''],
+    [9, 'Session revoked by admin', 'SIGN-OUT', 'U', '{User} ended the session of {Target user}', ''],
+    [10, 'User invited', 'INVITED', 'U', '{User} invited {Invitee} · Role: {Role} · {Email} · {Department}', 'desig'],
+    [11, 'Invitation resent', 'INVITED', 'U', '{User} resent the invitation to {Invitee} · Role: {Role} · {Email}', ''],
+    [12, 'User accepted invitation', 'USER_ADDED', 'V', '{Invitee} accepted the invitation and joined · Role: {Role}', ''],
+    [13, 'User details edited', 'UPDATED', 'U', '{User} edited {Target user} · Fields changed: {Fields}', 'ba'],
+    [14, 'User role changed', 'UPDATED', 'U', '{User} changed the role of {Target user} · {Old role} → {New role}', 'ba'],
+    [15, 'User suspended', 'UPDATED', 'U', '{User} suspended {Target user} · Role: {Role}', ''],
+    [16, 'User deleted', 'USER_REMOVED', 'U', '{User} deleted {Target user} · Role: {Role} · {Email} · {Department}', ''],
+    [17, 'Custom role created', 'CREATED', 'U', '{User} created the role {Role name} · {N} permissions', 'list:Permissions'],
+    [18, 'Custom role updated', 'UPDATED', 'U', '{User} updated the role {Role name} · {N} permissions added · {N2} removed', 'list:Permissions added and removed'],
+    [19, 'Custom role deleted', 'DELETED', 'U', '{User} deleted the role {Role name}', ''],
+    [20, 'Platform agreement accepted', 'SIGNED', 'U', '{User} accepted {Agreement name} · {Time}', ''],
+    [21, 'Agreement downloaded', 'EXPORTED', 'U', '{User} downloaded {Agreement name}', ''],
+    [22, 'KYC submitted', 'SUBMITTED', 'U', '{User} submitted the KYC details of {Business name} · Sent to {N} Channel Owners', ''],
+    [23, 'KYC approved', 'APPROVED', 'C', 'KYC details of {Business name} approved by {Channel Owner}', ''],
+    [24, 'Brands and LOBs sent for approval at onboarding', 'SUBMITTED', 'U', '{User} sent {N} brands and {N2} LOBs for approval · Onboarding', 'list:Brands and LOBs'],
+    [25, 'Brand created', 'CREATED', 'U', '{User} created the brand {Brand}', ''],
+    [26, 'LOB created', 'CREATED', 'U', '{User} created the LOB {LOB} under {Brand}', ''],
+    [27, 'Brand submitted for approval', 'SUBMITTED', 'U', '{User} submitted the brand {Brand} for approval · Fields changed: {Fields}', 'ba'],
+    [28, 'LOB submitted for approval', 'SUBMITTED', 'U', '{User} submitted the LOB {LOB} under {Brand} for approval · Fields changed: {Fields}', 'ba'],
+    [29, 'Brand logo changed', 'UPDATED', 'U', '{User} changed the logo of the brand {Brand}', ''],
+    [30, 'Brand deactivated', 'UPDATED', 'U', '{User} deactivated the brand {Brand} · Reason: "{Typed reason}"', 'reason'],
+    [31, 'LOB deactivated', 'UPDATED', 'U', '{User} deactivated the LOB {LOB} under {Brand} · Reason: "{Typed reason}"', 'reason'],
+    [32, 'Brand reactivated', 'UPDATED', 'U', '{User} reactivated the brand {Brand}', ''],
+    [33, 'LOB reactivated', 'UPDATED', 'U', '{User} reactivated the LOB {LOB} under {Brand}', ''],
+    [34, 'Brand approved', 'APPROVED', 'R', 'The brand {Brand} was approved', ''],
+    [35, 'Brand rejected', 'REJECTED', 'R', 'The brand {Brand} was rejected', ''],
+    [36, 'LOB approved', 'APPROVED', 'R', 'The LOB {LOB} under {Brand} was approved', ''],
+    [37, 'LOB rejected', 'REJECTED', 'R', 'The LOB {LOB} under {Brand} was rejected', ''],
+    [38, 'Template mapping submitted for approval', 'SUBMITTED', 'U', '{User} submitted the mapping of {Template} to {LOB} for approval · DLT ID: {DLT ID}', 'brand'],
+    [39, 'Template mapping approved', 'APPROVED', 'R', 'The mapping of {Template} to {LOB} was approved', 'brand'],
+    [40, 'Migration file uploaded', 'UPLOADED', 'U', '{User} uploaded {File name} · LOB: {LOB} · {Records} records · Declaration accepted', 'brand|upl'],
+    [41, 'Migration validation retried', 'UPDATED', 'U', '{User} retried the data validation of {File name}', ''],
+    [42, 'Migration verification retried', 'UPDATED', 'U', '{User} retried the consent verification of {File name}', ''],
+    [43, 'Migration AI fixes requested', 'UPDATED', 'U', '{User} requested AI fixes for {File name}', ''],
+    [44, 'Migration sent for approval', 'SUBMITTED', 'U', '{User} sent {File name} for approval', ''],
+    [45, 'Migration cancelled', 'UPDATED', 'U', '{User} cancelled the migration of {File name}', ''],
+    [46, 'Migration window closed', 'UPDATED', 'S', 'The migration window closed on {Date}', ''],
+    [47, 'Migration window reopened', 'UPDATED', 'S', 'The migration window reopened · Open until {Date}', ''],
+    [48, 'Proforma invoice approved', 'APPROVED', 'U', '{User} approved the proforma invoice for {LOB} · {N} files · {Amount} · {Consents} consents', 'brand|status'],
+    [49, 'Proforma invoice rejected', 'REJECTED', 'U', '{User} rejected the proforma invoice for {LOB} · {N} files · {Amount} · {Consents} consents', 'brand|status'],
+    [50, 'Proforma invoices downloaded', 'EXPORTED', 'U', '{User} downloaded proforma invoices · {Scope} · {Rows} rows', ''],
+    [51, 'Acquisition file uploaded', 'UPLOADED', 'U', '{User} uploaded {File name} · {Records} records', 'upl'],
+    [52, 'GTM partner added', 'CONFIG_CHANGED', 'U', '{User} added {Partner} as a GTM partner', ''],
+    [53, 'GTM partner removed', 'CONFIG_CHANGED', 'U', '{User} removed {Partner} as a GTM partner', ''],
+    [54, 'Partner allocation changed', 'UPDATED', 'U', '{User} changed the allocation for {Partner} · {Phase}: {Old}% → {New}%', 'ba|split'],
+    [55, 'Partner rate card accepted', 'APPROVED', 'U', '{User} accepted the rate card {Card name} from {Partner} · Starts {Date}', 'req|lines|prev'],
+    [56, 'Partner rate card rejected', 'REJECTED', 'U', '{User} rejected the rate card {Card name} from {Partner}', 'req|lines'],
+    [57, 'Partner rate card withdrawn', 'UPDATED', 'P', '{Partner} withdrew the rate card {Card name}', 'req|lines'],
+    [58, 'Partner rate card lapsed', 'UPDATED', 'S', 'The rate card {Card name} from {Partner} lapsed', 'req|lines'],
+    [59, 'Partner rate card terminated', 'UPDATED', 'X', 'The rate card {Card name} from {Partner} was terminated', 'req|lines'],
+    [60, 'Default DLT setting changed', 'CONFIG_CHANGED', 'U', '{User} changed the default DLT setting · {Old value} → {New value}', 'ba'],
+    [61, 'Audit trail exported', 'EXPORTED', 'U', '{User} exported the audit trail · Filters: {Filters} · {Rows} rows · CSV', 'hash'],
+    [62, 'API key generated', 'CONFIG_CHANGED', 'U', '{User} generated an API key · Client ID: {Client ID}', ''],
+    [63, 'mTLS turned on', 'CONFIG_CHANGED', 'U', '{User} turned mTLS on for the API', ''],
+    [64, 'mTLS turned off', 'CONFIG_CHANGED', 'U', '{User} turned mTLS off for the API', ''],
+    [65, 'Payload encryption turned on', 'CONFIG_CHANGED', 'U', '{User} turned payload encryption on for the API', ''],
+    [66, 'Payload encryption turned off', 'CONFIG_CHANGED', 'U', '{User} turned payload encryption off for the API', ''],
+    [67, 'IP allowlist turned on', 'CONFIG_CHANGED', 'U', '{User} turned the API IP allowlist on · {N} entries', 'list:Allowed addresses'],
+    [68, 'IP allowlist turned off', 'CONFIG_CHANGED', 'U', '{User} turned the API IP allowlist off', ''],
+    [69, 'Webhook set up', 'CONFIG_CHANGED', 'U', '{User} set up a webhook · Endpoint: {Endpoint address} · Use cases: {Use cases}', ''],
+    [70, 'SFTP connection set up', 'CONFIG_CHANGED', 'U', '{User} set up an SFTP connection · Hosting: {Hosting option}', ''],
+    [71, 'SFTP file transferred', 'UPLOADED', 'I', '{Integration name} transferred {File name} · {Records} records', 'tref']
+  ];
+  const TYPES = ['CREATED', 'UPDATED', 'DELETED', 'UPLOADED', 'SUBMITTED', 'APPROVED', 'REJECTED', 'SIGNED', 'SIGN-IN', 'SIGN-OUT', 'INVITED', 'USER_ADDED', 'USER_REMOVED', 'EXPORTED', 'CONFIG_CHANGED', 'SECURITY_FAILURE'];
+  const BY_LABEL = { U: 'User', V: 'User', P: 'GTM partner', C: 'Channel Owner', S: 'System', R: 'System (reviewer)', I: 'Integration', X: 'GTM partner' };
+
+  /* ---------- time helpers (IST) ---------- */
+  const IST = 5.5 * 3600e3;
+  const istParts = ts => { const d = new Date(ts + IST); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), H: d.getUTCHours(), M: d.getUTCMinutes(), S: d.getUTCSeconds() }; };
+  const p2 = n => String(n).padStart(2, '0');
+  const fmtDate = ts => { const p = istParts(ts); return p.d + ' ' + MONTHS[p.m] + ' ' + p.y; };
+  const fmtTime = ts => { const p = istParts(ts); return p2(p.H) + ':' + p2(p.M) + ':' + p2(p.S); };
+  const dayStart = ts => Math.floor((ts + IST) / 864e5) * 864e5 - IST;
+  const isoDay = ts => { const p = istParts(ts); return p.y + '-' + p2(p.m + 1) + '-' + p2(p.d); };
+  const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) - IST; };
+
+  /* ---------- entry generation ---------- */
+  let seq = 0;
+  function sectionFor(n, c) {
+    if (n === 3) return 'Security';
+    if (n <= 9) return 'User Account';
+    if (n <= 16) return 'User Management · ' + (n <= 12 ? c.Invitee + ' (' + c.Email + ')' : c['Target user'] + ' (' + c.Email + ')');
+    if (n <= 19) return 'User Management · ' + c['Role name'];
+    if (n <= 21) return 'Agreements · ' + c['Agreement name'];
+    if (n <= 23) return 'Business Profile / KYC';
+    if (n <= 37) return 'Brands & LOBs · ' + ([26, 28, 31, 33, 36, 37].includes(n) ? c.LOB : c.Brand);
+    if (n <= 39) return 'Promo Template Mapping · ' + c.LOB;
+    if (n <= 45) return 'Migration · ' + c['File name'];
+    if (n <= 47) return 'Migration · Window';
+    if (n <= 50) return 'Approvals · ' + c.LOB;
+    if (n === 51) return 'Acquisition · ' + c['File name'];
+    if (n <= 59) return 'GTM Partners · ' + c.Partner;
+    if (n === 60) return 'Workspace Settings';
+    if (n === 61) return 'Audit Trail';
+    return 'Integrations · ' + (n <= 68 ? 'API' : n === 69 ? 'Webhook' : 'SFTP');
+  }
+  const hex = k => { let s = ''; for (let i = 0; i < k; i++) s += int(0, 15).toString(16); return s; };
+  const fileRef = f => { let h = 0; for (const ch of f) h = (h * 31 + ch.charCodeAt(0)) % 9000; return 'UPL-' + (1000 + h); };
+
+  function buildEntry(a, ts) {
+    const [n, title, type, by, tpl, rq] = a;
+    const u = pick(USERS), t = pick(USERS.filter(x => x !== u));
+    const oldRole = pick(ROLES), newRole = pick(ROLES.filter(r => r !== oldRole));
+    const fields = [pick(FIELD_SAMPLES)]; if (R() > .5) { const f2 = pick(FIELD_SAMPLES); if (f2 !== fields[0]) fields.push(f2); }
+    const invitee = pick(INVITEES);
+    const phase = pick(['Acquisition', 'Refresh']), oldP = int(20, 50), newP = oldP + int(5, 20);
+    const dlt = pick([['On', 'Off'], ['Off', 'On']]);
+    const c = {
+      User: u.name, 'Target user': t.name, Invitee: invitee, Role: pick(ROLES), 'Old role': oldRole, 'New role': newRole,
+      Email: emailOf(n <= 12 ? invitee : t.name), Department: pick(DEPTS), Browser: pick(BROWSERS), OS: pick(OSES),
+      'Sign-in method': pick(METHODS), Account: emailOf(u.name), Reason: pick(FAIL_REASONS), 'Typed reason': pick(TYPED_REASONS),
+      'Agreement name': pick(AGREEMENTS), 'Business name': ENT, 'Channel Owner': pick(CHANNEL_OWNERS), Brand: pick(BRANDS), LOB: pick(LOBS),
+      Fields: fields.map(f => f[0]).join(', '), 'File name': pick(FILES), Partner: pick(PARTNERS), 'Card name': pick(CARDS),
+      Template: pick(TEMPLATES), 'DLT ID': '110' + int(1000000000, 9999999999) % 10000000000, 'Role name': pick(['Billing Reviewer', 'Compliance Auditor', 'Campaign Operator']),
+      N: int(2, 24), N2: int(1, 8), Records: fmtN(int(500, 20000)), Consents: fmtN(int(50000, 900000)), Rows: fmtN(int(8, 600)),
+      Amount: '₹' + fmtN(int(20, 900) * 1000), Scope: pick(['All LOBs', 'Pending only', 'Last quarter']),
+      Phase: phase, Old: oldP, New: newP, 'Old value': dlt[0], 'New value': dlt[1], Filters: 'Last 30 days',
+      'Client ID': 'nw_' + hex(10), 'Endpoint address': 'https://hooks.northwind.example/consent', 'Use cases': pick(['Acquisition', 'Acquisition, Refresh']),
+      'Hosting option': pick(['Northwind-hosted', 'Platform-hosted']), 'Integration name': 'Northwind SFTP', Date: '', Time: ''
+    };
+    const d1 = ts + int(2, 40) * 864e5, d2 = ts - int(2, 40) * 864e5;
+    c.Date = fmtDate(n === 46 ? ts : d1);
+    c.Time = fmtTime(ts) + ' IST';
+    let whoName, whoRole = '', initiated = BY_LABEL[by];
+    if (by === 'U' || by === 'V') { const wu = by === 'V' ? { name: invitee, role: c.Role } : u; whoName = wu.name; whoRole = wu.role; }
+    else if (by === 'P') whoName = c.Partner;
+    else if (by === 'X') { if (R() > .5) { whoName = c.Partner; } else { whoName = 'System'; initiated = 'System'; } }
+    else if (by === 'C') whoName = c['Channel Owner'];
+    else if (by === 'I') whoName = c['Integration name'];
+    else whoName = 'System';
+    if (n === 3) { whoName = c.Account; whoRole = ''; }
+    if (by === 'U' && n !== 3) c.User = whoName;
+    const text = tpl.replace(/\{([^}]+)\}/g, (_, k) => (k in c ? c[k] : '{' + k + '}'));
+    // before / after
+    let ba = null;
+    if (rq.includes('ba')) {
+      if (n === 14) ba = [['Role', c['Old role'], c['New role']]];
+      else if (n === 54) ba = [[phase + ' allocation', oldP + '%', newP + '%']];
+      else if (n === 60) ba = [['Default DLT setting', c['Old value'], c['New value']]];
+      else ba = fields.map(f => [f[0], f[1], f[2]]);
+    }
+    // item reference
+    let ref = '';
+    if (n >= 40 && n <= 45) ref = fileRef(c['File name']);
+    else if (n === 51) ref = fileRef(c['File name']);
+    else if (n === 71) ref = 'TRF-' + int(10000, 99999);
+    else if (n === 48 || n === 49) ref = 'PI-' + int(2026000, 2026999);
+    else if (n === 38 || n === 39) ref = 'TPL-' + int(100, 999);
+    else if (n >= 55 && n <= 59) ref = 'PR-' + int(10000, 99999);
+    const sc = sectionFor(n, c);
+    const e = {
+      n, ts, title, type, text, section: sc, who: whoName, role: whoRole, by: initiated, failed: n === 3,
+      ref, ba, reason: (n === 30 || n === 31) ? c['Typed reason'] : '', extras: [], id: ''
+    };
+    // "available on request" extras
+    rq.split('|').filter(Boolean).forEach(tk => {
+      const [k, lab] = tk.split(':');
+      if (k === 'desig') e.extras.push(['Designation', pick(['Finance Manager', 'Compliance Lead', 'Analyst'])]);
+      else if (k === 'list') e.extras.push([lab, listFor(n, c)]);
+      else if (k === 'brand') e.extras.push(['Brand', c.Brand]);
+      else if (k === 'upl') e.extras.push(['Upload reference', ref]);
+      else if (k === 'req') e.extras.push(['Request reference', ref]);
+      else if (k === 'lines') e.extras.push(['Rate lines on the card', 'Acquisition ₹' + (1 + R()).toFixed(2) + ' · Refresh ₹' + (0.3 + R() / 2).toFixed(2)]);
+      else if (k === 'prev') e.extras.push(['Previous rate card', pick(CARDS) + ' (ended ' + fmtDate(d2) + ')']);
+      else if (k === 'status') e.extras.push(['Status before → after', n === 48 ? 'Pending → Approved' : 'Pending → Rejected']);
+      else if (k === 'split') e.extras.push(['Split across partners', PARTNERS.slice(0, 3).map((p, i) => p + ' ' + [oldP, 100 - oldP - 20, 20][i] + '%').join(' · ')]);
+      else if (k === 'hash') e.extras.push(['File hash (SHA-256)', hex(32)]);
+      else if (k === 'tref') e.extras.push(['Transfer reference', ref]);
+    });
+    return e;
+  }
+  function listFor(n, c) {
+    if (n === 17) return 'View workspace audit trail, View proforma invoices, Approve proforma invoices';
+    if (n === 18) return 'Added: ' + 'Export audit trail CSV, ' + 'Download agreements' + ' · Removed: Approve proforma invoices';
+    if (n === 24) return c.Brand + ', ' + c.LOB + ' (+' + (c.N2 - 1) + ' more LOBs)';
+    return '203.0.113.0/24, 198.51.100.17';
+  }
+
+  const NOW = Date.now();
+  const DATA = [];
+  (function gen() {
+    const total = 190;
+    const stamps = [];
+    for (let i = 0; i < total; i++) {
+      const daysAgo = Math.floor(Math.pow(R(), 1.35) * 98);
+      const base = dayStart(NOW - daysAgo * 864e5);
+      let ts = base + int(8 * 60, 19 * 60 + 40) * 60e3 + int(0, 59) * 1e3;
+      if (ts > NOW - 5000) ts = NOW - int(60, 3600) * 1e3;
+      stamps.push(ts);
+    }
+    stamps.sort((a, b) => a - b);
+    // ensure every action appears at least once among the first 71 stamps (spread)
+    stamps.forEach((ts, i) => {
+      const a = i < 71 ? A[(i * 13) % 71] : A[Math.floor(Math.pow(R(), 1.3) * 71) % 71];
+      DATA.push(buildEntry(a, ts));
+    });
+    DATA.forEach((e, i) => { e.id = 'AT-' + String(i + 1).padStart(6, '0'); });
+    seq = DATA.length;
+  })();
+  if (PARAMS.get('empty') === '1') DATA.length = 0;
+
+  /* ---------- state ---------- */
+  const st = {
+    q: PARAMS.get('q') || '', types: new Set((PARAMS.get('type') || '').split(',').filter(Boolean)),
+    actors: new Set((PARAMS.get('actor') || '').split('|').filter(Boolean)),
+    range: PARAMS.get('range') || '30d', from: PARAMS.get('from') || '', to: PARAMS.get('to') || '',
+    page: Math.max(1, parseInt(PARAMS.get('page') || '1', 10)), pp: [10, 25, 50, 100].includes(+PARAMS.get('pp')) ? +PARAMS.get('pp') : 10
+  };
+  const open = new Set();
+  let fresh = null;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  function bounds() {
+    const today = dayStart(NOW);
+    if (st.range === 'today') return [today, Infinity];
+    if (st.range === '7d') return [today - 6 * 864e5, Infinity];
+    if (st.range === '90d') return [today - 89 * 864e5, Infinity];
+    if (st.range === 'custom') return [st.from ? parseDay(st.from) : -Infinity, st.to ? parseDay(st.to) + 864e5 : Infinity];
+    return [today - 29 * 864e5, Infinity];
+  }
+  const rangeLabel = () => ({ today: 'Today', '7d': 'Last 7 days', '30d': 'Last 30 days', '90d': 'Last 90 days' }[st.range] || ('Custom' + (st.from || st.to ? ' ' + (st.from || '…') + ' to ' + (st.to || '…') : '')));
+
+  function inRange() { const [a, b] = bounds(); return DATA.filter(e => e.ts >= a && e.ts < b); }
+  function matching() {
+    const q = st.q.trim().toLowerCase();
+    return inRange().filter(e =>
+      (!st.types.size || st.types.has(e.type)) && (!st.actors.size || st.actors.has(e.who)) &&
+      (!q || [e.title, e.text, e.section, e.who, e.ref].some(v => v && v.toLowerCase().includes(q)))
+    ).sort((a, b) => b.ts - a.ts);
+  }
+
+  /* ---------- URL sync ---------- */
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (st.q) p.set('q', st.q);
+    if (st.types.size) p.set('type', [...st.types].join(','));
+    if (st.actors.size) p.set('actor', [...st.actors].join('|'));
+    if (st.range !== '30d') p.set('range', st.range);
+    if (st.range === 'custom') { if (st.from) p.set('from', st.from); if (st.to) p.set('to', st.to); }
+    if (st.page > 1) p.set('page', st.page);
+    if (st.pp !== 10) p.set('pp', st.pp);
+    ['integrity', 'access', 'empty'].forEach(k => { if (PARAMS.get(k)) p.set(k, PARAMS.get(k)); });
+    try { history.replaceState(null, '', p.toString() ? '?' + p : location.pathname); } catch (_) { /* file:// */ }
+  }
+
+  /* ---------- rendering ---------- */
+  const initials = n => n === 'System' ? 'SYS' : n.replace(/@.*/, '').split(/[\s.]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const COLORS = ['#5b2a9d', '#2563eb', '#15814c', '#b5294c', '#8a6d2a', '#0f766e'];
+  const colorFor = n => n === 'System' ? '#0b1a33' : COLORS[[...n].reduce((a, ch) => a + ch.charCodeAt(0), 0) % COLORS.length];
+  const pillClass = t => ['APPROVED', 'SIGNED'].includes(t) ? 'green' : ['REJECTED', 'SECURITY_FAILURE', 'DELETED', 'USER_REMOVED'].includes(t) ? 'red' : 'blue';
+  const typeLabel = t => t.replace(/_/g, ' ');
+
+  function detailHtml(e) {
+    const rows = [['Entry ID', '<span class="mono">' + esc(e.id) + '</span>'], ['Integrity', '<span class="ok">✓ Chain check passed</span>'], ['Initiated by', esc(e.by)], ['Action type', esc(typeLabel(e.type))]];
+    if (e.ref) rows.push(['Item reference', '<span class="mono">' + esc(e.ref) + '</span>']);
+    if (e.ba) rows.push(['Before and after', e.ba.map(b => '<span class="ba">' + esc(b[0]) + ': <s>' + esc(b[1]) + '</s> → ' + esc(b[2]) + '</span>').join('')]);
+    if (e.reason) rows.push(['Reason', esc(e.reason)]);
+    e.extras.forEach(x => { if (x[0] !== 'Upload reference' && x[0] !== 'Request reference' && x[0] !== 'Transfer reference') rows.push([x[0], esc(x[1])]); });
+    return '<dl>' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>';
+  }
+  const CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 5v.1"/></svg>';
+
+  function render() {
+    if (PARAMS.get('access') === 'denied') {
+      $('view').innerHTML = '<div class="no-access">You don\'t have access</div>';
+      const nav = document.querySelector('.nav-item.active'); if (nav) nav.style.display = 'none';
+      return;
+    }
+    $('integrity').classList.toggle('show', PARAMS.get('integrity') === 'fail');
+    const rangeCount = inRange().length;
+    $('subtitle').textContent = 'Every action on ' + ENT + ' · ' + fmtN(rangeCount) + ' events in the selected date range · attributable, time-stamped, immutable';
+    const list = matching();
+    const total = list.length;
+    const pages = Math.max(1, Math.ceil(total / st.pp));
+    if (st.page > pages) st.page = pages;
+    const start = (st.page - 1) * st.pp, slice = list.slice(start, start + st.pp);
+    $('count').textContent = fmtN(total) + ' events' + (total ? ' · showing ' + fmtN(start + 1) + '–' + fmtN(start + slice.length) : '');
+    $('pinfo').textContent = total ? 'Showing ' + fmtN(start + 1) + '–' + fmtN(start + slice.length) + ' of ' + fmtN(total) + ' events' : '';
+    $('pof').textContent = 'Page ' + fmtN(st.page) + ' of ' + fmtN(pages);
+    $('prev').disabled = st.page <= 1; $('next').disabled = st.page >= pages;
+    $('export').disabled = !total;
+    $('pp').value = st.pp;
+    if (!total) {
+      $('rows').innerHTML = '<div class="empty">' + (DATA.length ? 'No events match your filters' : 'No activity recorded yet') + '</div>';
+    } else {
+      $('rows').innerHTML = slice.map(e => {
+        const isOpen = open.has(e.id);
+        return '<div class="entry' + (isOpen ? ' open' : '') + (fresh === e.id ? ' fresh' : '') + '" data-id="' + e.id + '">' +
+          '<button class="row entry-main" type="button" aria-haspopup="true" aria-label="' + esc(e.title) + ' — show details">' +
+          '<div><div class="time">' + fmtTime(e.ts) + '</div><div class="date">' + fmtDate(e.ts) + '</div></div>' +
+          '<div class="actor-cell"><div class="who"><span class="av" style="background:' + colorFor(e.who) + '">' + esc(initials(e.who)) + '</span><span>' + esc(e.who) + '</span></div>' + (e.role ? '<div class="role">' + esc(e.role) + '</div>' : '') + '</div>' +
+          '<div class="action"><div class="title-line"><span class="pill ' + pillClass(e.type) + '">' + esc(typeLabel(e.type)) + '</span>' + (e.failed ? '<span class="pill failed">Failed</span>' : '') + '<span class="t">' + esc(e.title) + '</span></div>' +
+          '<div class="action-title">' + esc(e.text) + '</div><div class="action-meta">Initiated by ' + esc(e.by) + '</div></div>' +
+          '<div class="section">' + esc(e.section) + '</div>' + CHEV + '</button>' +
+          '<div class="detail">' + detailHtml(e) + '</div></div>';
+      }).join('');
+    }
+    syncUrl();
+  }
+
+  /* ---------- live indicator ---------- */
+  let lastSync = Date.now();
+  setInterval(() => { $('live') && ($('live').textContent = 'Live · synced ' + Math.floor((Date.now() - lastSync) / 1000) + 's ago'); }, 1000);
+  setInterval(() => {
+    if (PARAMS.get('empty') === '1' || PARAMS.get('access') === 'denied') return;
+    const a = pick(A.filter(x => ![46, 47, 61].includes(x[0])));
+    const e = buildEntry(a, Date.now()); e.id = 'AT-' + String(++seq).padStart(6, '0');
+    DATA.push(e); lastSync = Date.now(); fresh = e.id; render();
+  }, 45000);
+
+  /* ---------- multi-select ---------- */
+  function multi(host, label, optionsFn, set) {
+    host.innerHTML = '<button type="button" class="select"></button><div class="ms-panel"></div>';
+    const btn = host.querySelector('button'), panel = host.querySelector('.ms-panel');
+    const sync = () => { btn.textContent = set.size === 0 ? 'All ' + label : set.size === 1 ? typeLabel([...set][0]) : set.size + ' selected'; };
+    const build = () => {
+      panel.innerHTML = '<button type="button" class="clear">Clear selection</button>' + optionsFn().map(o => '<label><input type="checkbox" value="' + esc(o) + '"' + (set.has(o) ? ' checked' : '') + '> ' + esc(typeLabel(o)) + '</label>').join('');
+    };
+    btn.onclick = ev => { ev.stopPropagation(); document.querySelectorAll('.ms.open').forEach(m => m !== host && m.classList.remove('open')); build(); host.classList.toggle('open'); };
+    panel.onclick = ev => ev.stopPropagation();
+    panel.onchange = ev => { ev.target.checked ? set.add(ev.target.value) : set.delete(ev.target.value); st.page = 1; sync(); render(); };
+    panel.addEventListener('click', ev => { if (ev.target.classList.contains('clear')) { set.clear(); st.page = 1; build(); sync(); render(); } });
+    sync();
+    host._sync = sync;
+  }
+  document.addEventListener('click', () => document.querySelectorAll('.ms.open').forEach(m => m.classList.remove('open')));
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ms.open').forEach(m => m.classList.remove('open')); });
+
+  /* ---------- export ---------- */
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 4500); }
+  const csvCell = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  async function sha(text) {
+    try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+    catch (_) { let h = 0; for (let i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) >>> 0; return h.toString(16).padStart(8, '0').repeat(8); }
+  }
+  async function exportCsv() {
+    const list = matching(); if (!list.length) return;
+    if (list.length > 50000) { toast('The file will be prepared in the background and you will be notified when it is ready'); return; }
+    const filt = [st.q && 'Search: ' + st.q, st.types.size && 'Action type: ' + [...st.types].join(', '), st.actors.size && 'Actor: ' + [...st.actors].join(', '), rangeLabel()].filter(Boolean).join('; ');
+    const now = Date.now();
+    const lines = [
+      ['Enterprise', ENT], ['Exported by', ME.name], ['Generated', fmtDate(now) + ' ' + fmtTime(now) + ' IST'], ['Rows', list.length], ['Filters', filt], []
+    ].map(r => r.map(csvCell).join(','));
+    lines.push(['Time', 'Who', 'Initiated By', 'Action Type', 'Action Title', 'Entry Text', 'Section', 'Item Reference', 'Before', 'After', 'Reason'].join(','));
+    list.forEach(e => lines.push([
+      fmtDate(e.ts) + ' ' + fmtTime(e.ts), e.who, e.by, e.type, e.title, e.text, e.section, e.ref,
+      e.ba ? e.ba.map(b => b[0] + ': ' + b[1]).join('; ') : '', e.ba ? e.ba.map(b => b[0] + ': ' + b[2]).join('; ') : '', e.reason
+    ].map(csvCell).join(',')));
+    const csv = lines.join('\n');
+    const hash = await sha(csv);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'audit-trail-' + isoDay(now) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    // record the export as an entry (action 61)
+    const e = buildEntry(A[60], now);
+    e.who = ME.name; e.role = ME.role;
+    e.text = ME.name + ' exported the audit trail · Filters: ' + filt + ' · ' + fmtN(list.length) + ' rows · CSV';
+    e.extras = [['File hash (SHA-256)', hash]]; e.id = 'AT-' + String(++seq).padStart(6, '0');
+    DATA.push(e); fresh = e.id; lastSync = Date.now(); render();
+  }
+
+  /* ---------- wire up ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    if (PARAMS.get('access') !== 'denied') {
+      $('q').value = st.q;
+      $('range').value = st.range;
+      $('rangeWrap').classList.toggle('custom', st.range === 'custom');
+      $('from').value = st.from; $('to').value = st.to;
+      multi($('msType'), 'action types', () => TYPES, st.types);
+      multi($('msActor'), 'actors', () => [...new Set(DATA.map(e => e.who))].sort(), st.actors);
+      let qt; $('q').addEventListener('input', ev => { clearTimeout(qt); qt = setTimeout(() => { st.q = ev.target.value; st.page = 1; render(); }, 150); });
+      $('range').addEventListener('change', ev => { st.range = ev.target.value; $('rangeWrap').classList.toggle('custom', st.range === 'custom'); st.page = 1; render(); });
+      $('from').addEventListener('change', ev => { st.from = ev.target.value; st.page = 1; render(); });
+      $('to').addEventListener('change', ev => { st.to = ev.target.value; st.page = 1; render(); });
+      $('pp').addEventListener('change', ev => { st.pp = +ev.target.value; st.page = 1; render(); });
+      $('prev').addEventListener('click', () => { st.page--; render(); });
+      $('next').addEventListener('click', () => { st.page++; render(); });
+      $('export').addEventListener('click', exportCsv);
+      // hover (or keyboard focus / tap) shows the entry details as a floating card
+      let cur = null, hideT;
+      const show = row => {
+        clearTimeout(hideT);
+        if (cur && cur !== row) cur.querySelector('.detail').classList.remove('show');
+        cur = row; const d = row.querySelector('.detail'); d.classList.add('show');
+        const r = row.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight;
+        let left = Math.min(r.right - w - 40, window.innerWidth - w - 12); left = Math.max(12, left);
+        let top = r.bottom - 14; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h + 14);
+        d.style.left = left + 'px'; d.style.top = top + 'px';
+      };
+      const hide = () => { hideT = setTimeout(() => { if (cur) cur.querySelector('.detail').classList.remove('show'); cur = null; }, 120); };
+      const rows = $('rows');
+      rows.addEventListener('mouseover', ev => { const row = ev.target.closest('.entry'); if (row) show(row); });
+      rows.addEventListener('mouseout', ev => { if (ev.target.closest('.entry') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('.entry') === ev.target.closest('.entry'))) hide(); });
+      rows.addEventListener('focusin', ev => { const row = ev.target.closest('.entry'); if (row) show(row); });
+      rows.addEventListener('focusout', hide);
+      rows.addEventListener('click', ev => { const row = ev.target.closest('.entry'); if (row) show(row); });
+      window.addEventListener('scroll', () => { if (cur) { cur.querySelector('.detail').classList.remove('show'); cur = null; } }, true);
+    }
+    render();
+  });
+})();
+
+</script>
+</body>
+</html>
