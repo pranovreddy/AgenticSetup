@@ -480,7 +480,7 @@
     [66, 'Payload encryption turned off', 'CONFIG_CHANGED', 'U', '{User} turned payload encryption off for the API', ''],
     [67, 'IP allowlist turned on', 'CONFIG_CHANGED', 'U', '{User} turned the API IP allowlist on · {N} entries', 'list:Allowed addresses'],
     [68, 'IP allowlist turned off', 'CONFIG_CHANGED', 'U', '{User} turned the API IP allowlist off', ''],
-    [69, 'Webhook set up', 'CONFIG_CHANGED', 'U', '{User} set up a webhook · Endpoint: {Endpoint address} · Use cases: {Use cases}', ''],
+    [69, 'Webhook set up', 'CONFIG_CHANGED', 'U', '{User} set up a webhook · Endpoint: {Endpoint address}', ''],
     [70, 'SFTP connection set up', 'CONFIG_CHANGED', 'U', '{User} set up an SFTP connection · Hosting: {Hosting option}', ''],
     [71, 'SFTP file transferred', 'UPLOADED', 'I', '{Integration name} transferred {File name} · {Records} records', 'tref']
   ];
@@ -538,7 +538,7 @@
       N: int(2, 24), N2: int(1, 8), Records: fmtN(int(500, 20000)), Consents: fmtN(int(50000, 900000)), Rows: fmtN(int(8, 600)),
       Amount: '₹' + fmtN(int(20, 900) * 1000), Scope: pick(['All LOBs', 'Pending only', 'Last quarter']),
       Phase: phase, Old: oldP, New: newP, 'Old value': dlt[0], 'New value': dlt[1], Filters: 'Last 30 days',
-      'Client ID': 'nw_' + hex(10), 'Endpoint address': 'https://hooks.northwind.example/consent', 'Use cases': pick(['Acquisition', 'Acquisition, Refresh']),
+      'Client ID': 'nw_' + hex(10), 'Endpoint address': 'https://hooks.northwind.example/consent',
       'Hosting option': pick(['Northwind-hosted', 'Platform-hosted']), 'Integration name': 'Northwind SFTP', Date: '', Time: ''
     };
     const d1 = ts + int(2, 40) * 864e5, d2 = ts - int(2, 40) * 864e5;
