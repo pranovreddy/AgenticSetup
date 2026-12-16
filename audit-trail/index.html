@@ -224,13 +224,14 @@
   .toolbar .count { margin:0; }
   .export-btn svg { display:block; flex:none; }
   .filters { align-items:flex-start; flex-wrap:wrap; }
-  .filters .input { flex:1.6; min-width:200px; }
+  .filters .input { flex:1; min-width:200px; }
+  .filters { align-items:center; }
+  .fbtn:disabled { opacity:.45; cursor:not-allowed; }
+  .tdates { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px 0 8px 23px; }
+  .tdates label { display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--muted); }
+  .tdates input { height:32px; padding:0 8px; border:1px solid var(--line); border-radius:6px; font:400 12px 'Geist',sans-serif; color:var(--ink); min-width:0; }
+  .topt input[type=radio] { accent-color:var(--blue); }
   .filters select.select { width:100%; text-align:left; }
-  .range-wrap { flex:1; min-width:150px; display:flex; flex-direction:column; gap:6px; }
-  .range-wrap .select { height:41px; flex:none; }
-  .range-wrap .dates { display:none; gap:6px; }
-  .range-wrap.custom .dates { display:flex; }
-  .range-wrap .dates input { flex:1; min-width:0; height:34px; }
   .row.head, .row.entry-main { grid-template-columns: 96px 176px minmax(0,1fr) 230px 28px; gap:0 12px; }
   .entry { border-bottom:1px solid var(--line-soft); }
   .entry:last-child { border-bottom:0; }
@@ -385,17 +386,11 @@
       <div class="filters">
         <input class="input" id="q" type="search" placeholder="Search by action, record or actor" aria-label="Search audit events">
         <button type="button" class="fbtn" id="fbtn" aria-haspopup="dialog" aria-controls="tray"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M16.2141 3.48258C16.1275 3.28255 15.984 3.11238 15.8015 2.99324C15.619 2.8741 15.4055 2.81125 15.1875 2.8125H2.8125C2.59476 2.81293 2.38183 2.87653 2.19953 2.9956C2.01724 3.11466 1.87341 3.28407 1.78549 3.48327C1.69758 3.68247 1.66936 3.9029 1.70426 4.11782C1.73916 4.33274 1.83568 4.53292 1.98211 4.69406L1.98773 4.70039L6.75 9.78539V15.1875C6.74995 15.3911 6.80516 15.5909 6.90975 15.7656C7.01433 15.9403 7.16436 16.0834 7.34385 16.1795C7.52334 16.2756 7.72555 16.3212 7.92893 16.3115C8.1323 16.3017 8.32922 16.2369 8.49867 16.1241L10.7487 14.6236C10.9029 14.5209 11.0294 14.3816 11.1168 14.2182C11.2043 14.0548 11.25 13.8724 11.25 13.687V9.78539L16.013 4.70039L16.0186 4.69406C16.1666 4.53365 16.264 4.33321 16.2988 4.11776C16.3335 3.90231 16.3041 3.68139 16.2141 3.48258ZM10.2783 9.18141C10.181 9.28457 10.1262 9.42069 10.125 9.5625V13.687L7.875 15.1875V9.5625C7.87504 9.41966 7.82075 9.28216 7.72313 9.17789L2.8125 3.9375H15.1875L10.2783 9.18141Z" fill="#0b1a33"/></g></svg><span>Filters</span><b class="fcount" id="fcount" hidden></b></button>
-        <div class="range-wrap" id="rangeWrap">
-          <select class="select" id="range" aria-label="Date range">
-            <option value="today">Today</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option><option value="custom">Custom</option>
-          </select>
-          <div class="dates"><input class="input" type="date" id="from" aria-label="From date"><input class="input" type="date" id="to" aria-label="To date"></div>
-        </div>
+        <button class="fbtn export-btn" id="export" type="button"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#0B1A33" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2v6.5M3.75 5.75L6.5 8.5l2.75-2.75M2.5 10.75h8"/></svg>Export CSV</button>
       </div>
 
       <div class="toolbar">
         <div class="tb-left"><div class="count" id="count"></div><div class="chips" id="chips"></div></div>
-        <button class="btn pbtn export-btn" id="export" type="button"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#0B1A33" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2v6.5M3.75 5.75L6.5 8.5l2.75-2.75M2.5 10.75h8"/></svg>Export CSV</button>
       </div>
 
       <div class="card">
@@ -699,17 +694,18 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
-  function bounds() {
+  function bounds(R = st) {
     const today = dayStart(NOW);
-    if (st.range === 'today') return [today, Infinity];
-    if (st.range === '7d') return [today - 6 * 864e5, Infinity];
-    if (st.range === '90d') return [today - 89 * 864e5, Infinity];
-    if (st.range === 'custom') return [st.from ? parseDay(st.from) : -Infinity, st.to ? parseDay(st.to) + 864e5 : Infinity];
+    if (R.range === 'today') return [today, Infinity];
+    if (R.range === '7d') return [today - 6 * 864e5, Infinity];
+    if (R.range === '90d') return [today - 89 * 864e5, Infinity];
+    if (R.range === 'custom') return [R.from ? parseDay(R.from) : -Infinity, R.to ? parseDay(R.to) + 864e5 : Infinity];
     return [today - 29 * 864e5, Infinity];
   }
-  const rangeLabel = () => ({ today: 'Today', '7d': 'Last 7 days', '30d': 'Last 30 days', '90d': 'Last 90 days' }[st.range] || ('Custom' + (st.from || st.to ? ' ' + (st.from || '…') + ' to ' + (st.to || '…') : '')));
+  const RANGES = [['today', 'Today'], ['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['custom', 'Custom']];
+  const rangeLabel = (R = st) => ({ today: 'Today', '7d': 'Last 7 days', '30d': 'Last 30 days', '90d': 'Last 90 days' }[R.range] || ('Custom' + (R.from || R.to ? ' ' + (R.from || '…') + ' to ' + (R.to || '…') : '')));
 
-  function inRange() { const [a, b] = bounds(); return DATA.filter(e => e.ts >= a && e.ts < b); }
+  function inRange(R) { const [a, b] = bounds(R); return DATA.filter(e => e.ts >= a && e.ts < b); }
   function matching() {
     const q = st.q.trim().toLowerCase();
     return inRange().filter(e =>
@@ -820,19 +816,22 @@
 
   /* ---------- multi-select ---------- */
   /* ---------- filter tray ---------- */
-  const draft = { types: new Set(), actors: new Set() };
+  const draft = { types: new Set(), actors: new Set(), range: '30d', from: '', to: '' };
   const SECS = [
     { k: 'types', label: 'Action type', opts: () => TYPES, key: e => e.type, name: typeLabel },
     { k: 'actors', label: 'Actor', opts: () => [...new Set(DATA.map(e => e.who))].sort(), key: e => e.who, name: v => v }
   ];
   function syncFilterBtn() {
-    const n = st.types.size + st.actors.size, c = $('fcount');
+    const n = st.types.size + st.actors.size + (st.range !== '30d' ? 1 : 0), c = $('fcount');
     c.hidden = !n; c.textContent = n;
     $('fbtn').setAttribute('aria-label', 'Filters' + (n ? ', ' + n + ' selected' : ''));
   }
   function buildTray() {
-    const pool = inRange();
-    $('trayBody').innerHTML = SECS.map(sec => {
+    const pool = inRange(draft);
+    const dateSec = '<div class="tsec" data-sec="range"><div class="tsec-h"><span>Date range</span><button type="button" data-clear="range">Clear</button></div>' +
+      RANGES.map(([v, l]) => '<label class="topt"><input type="radio" name="trange" value="' + v + '"' + (draft.range === v ? ' checked' : '') + '>' + l + (v !== 'custom' ? '<em>' + fmtN(inRange({ range: v }).length) + '</em>' : '') + '</label>').join('') +
+      (draft.range === 'custom' ? '<div class="tdates"><label>From<input type="date" id="tFrom" value="' + esc(draft.from) + '"></label><label>To<input type="date" id="tTo" value="' + esc(draft.to) + '"></label></div>' : '') + '</div>';
+    $('trayBody').innerHTML = dateSec + SECS.map(sec => {
       const cnt = {}; pool.forEach(e => { const v = sec.key(e); cnt[v] = (cnt[v] || 0) + 1; });
       return '<div class="tsec" data-sec="' + sec.k + '"><div class="tsec-h"><span>' + sec.label + '</span><button type="button" data-clear="' + sec.k + '">Clear</button></div>' +
         sec.opts().map(o => '<label class="topt"><input type="checkbox" value="' + esc(o) + '"' + (draft[sec.k].has(o) ? ' checked' : '') + '>' + esc(sec.name(o)) + '<em>' + fmtN(cnt[o] || 0) + '</em></label>').join('') + '</div>';
@@ -840,7 +839,7 @@
   }
   let trayReturn = null;
   function openTray() {
-    draft.types = new Set(st.types); draft.actors = new Set(st.actors);
+    draft.types = new Set(st.types); draft.actors = new Set(st.actors); draft.range = st.range; draft.from = st.from; draft.to = st.to;
     buildTray(); trayReturn = document.activeElement;
     $('scrim').hidden = false; $('tray').hidden = false; $('trayX').focus();
   }
@@ -892,19 +891,24 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (PARAMS.get('access') !== 'denied') {
       $('q').value = st.q;
-      $('range').value = st.range;
-      $('rangeWrap').classList.toggle('custom', st.range === 'custom');
-      $('from').value = st.from; $('to').value = st.to;
       syncFilterBtn();
       $('fbtn').addEventListener('click', openTray);
       $('trayX').addEventListener('click', closeTray);
       $('scrim').addEventListener('click', closeTray);
-      $('trayBody').addEventListener('change', ev => { const k = ev.target.closest('.tsec').dataset.sec; ev.target.checked ? draft[k].add(ev.target.value) : draft[k].delete(ev.target.value); });
-      $('trayBody').addEventListener('click', ev => { const k = ev.target.dataset && ev.target.dataset.clear; if (k) { draft[k].clear(); buildTray(); } });
-      $('trayClear').addEventListener('click', () => { draft.types.clear(); draft.actors.clear(); buildTray(); });
+      const resetRange = () => { draft.range = '30d'; draft.from = ''; draft.to = ''; };
+      $('trayBody').addEventListener('change', ev => {
+        const t = ev.target, k = t.closest('.tsec').dataset.sec;
+        if (t.id === 'tFrom') { draft.from = t.value; buildTray(); $('tFrom').focus(); return; }
+        if (t.id === 'tTo') { draft.to = t.value; buildTray(); $('tTo').focus(); return; }
+        if (k === 'range') { draft.range = t.value; buildTray(); document.querySelector('#trayBody input[name=trange]:checked').focus(); return; }
+        t.checked ? draft[k].add(t.value) : draft[k].delete(t.value);
+      });
+      $('trayBody').addEventListener('click', ev => { const k = ev.target.dataset && ev.target.dataset.clear; if (k) { k === 'range' ? resetRange() : draft[k].clear(); buildTray(); } });
+      $('trayClear').addEventListener('click', () => { draft.types.clear(); draft.actors.clear(); resetRange(); buildTray(); });
       $('trayApply').addEventListener('click', () => {
         st.types.clear(); draft.types.forEach(v => st.types.add(v));
         st.actors.clear(); draft.actors.forEach(v => st.actors.add(v));
+        st.range = draft.range; st.from = draft.range === 'custom' ? draft.from : ''; st.to = draft.range === 'custom' ? draft.to : '';
         st.page = 1; syncFilterBtn(); closeTray(); render();
       });
       $('tray').addEventListener('keydown', ev => {
@@ -913,9 +917,6 @@
           if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }
       });
       let qt; $('q').addEventListener('input', ev => { clearTimeout(qt); qt = setTimeout(() => { st.q = ev.target.value; st.page = 1; render(); }, 150); });
-      $('range').addEventListener('change', ev => { st.range = ev.target.value; $('rangeWrap').classList.toggle('custom', st.range === 'custom'); st.page = 1; render(); });
-      $('from').addEventListener('change', ev => { st.from = ev.target.value; st.page = 1; render(); });
-      $('to').addEventListener('change', ev => { st.to = ev.target.value; st.page = 1; render(); });
       $('pp').addEventListener('change', ev => { st.pp = +ev.target.value; st.page = 1; render(); });
       $('prev').addEventListener('click', () => { st.page--; render(); });
       $('next').addEventListener('click', () => { st.page++; render(); });
@@ -924,7 +925,7 @@
         if (k === 'type') st.types.delete(v);
         if (k === 'actor') st.actors.delete(v);
         if (k === 'all') { st.types.clear(); st.actors.clear(); }
-        if (k === 'range' || k === 'all') { st.range = '30d'; $('range').value = '30d'; $('rangeWrap').classList.remove('custom'); }
+        if (k === 'range' || k === 'all') { st.range = '30d'; st.from = ''; st.to = ''; }
         syncFilterBtn(); st.page = 1; render();
       };
       document.addEventListener('click', ev => { const b = ev.target.closest('.chip, .chip-clear, .empty .btn'); if (b) clearFilter(b.dataset.k, b.dataset.v); });
