@@ -225,14 +225,7 @@
   .export-btn svg { display:block; flex:none; }
   .filters { align-items:flex-start; flex-wrap:wrap; }
   .filters .input { flex:1.6; min-width:200px; }
-  .ms { position:relative; flex:1; min-width:150px; }
-  .ms > button, .filters select.select { width:100%; text-align:left; }
-  .ms > button.select { display:block; }
-  .ms-panel { position:absolute; z-index:20; top:46px; left:0; min-width:100%; max-height:280px; overflow:auto; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px #0b1a331a; padding:6px; display:none; }
-  .ms.open .ms-panel { display:block; }
-  .ms-panel label { display:flex; align-items:center; gap:8px; padding:7px 8px; font-size:12.5px; border-radius:6px; cursor:pointer; white-space:nowrap; }
-  .ms-panel label:hover { background:var(--surface); }
-  .ms-panel .clear { width:100%; text-align:left; padding:7px 8px; font:500 12px 'Geist',sans-serif; color:var(--blue); background:none; border:0; cursor:pointer; }
+  .filters select.select { width:100%; text-align:left; }
   .range-wrap { flex:1; min-width:150px; display:flex; flex-direction:column; gap:6px; }
   .range-wrap .select { height:41px; flex:none; }
   .range-wrap .dates { display:none; gap:6px; }
@@ -301,6 +294,33 @@
   .info:focus-visible { outline:2px solid var(--blue); outline-offset:0; }
   .info .chev { color:inherit; }
   .entry:hover .chev { color:inherit; }
+  .fbtn { flex:none; height:41px; display:inline-flex; align-items:center; gap:10px; padding:0 12px; background:#fff; border:1px solid var(--line); border-radius:6px; font:400 13px 'Geist',sans-serif; color:var(--ink); cursor:pointer; }
+  .fbtn:hover { background:var(--surface); }
+  .fbtn:focus-visible, .tray button:focus-visible { outline:2px solid var(--blue); outline-offset:1px; }
+  .fbtn svg { width:18px; height:18px; display:block; flex:none; }
+  .fcount { min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--blue); color:#fff; font:600 10px/18px 'Geist',sans-serif; text-align:center; }
+  .scrim { position:fixed; inset:0; z-index:60; background:#0b1a3359; }
+  .tray { position:fixed; z-index:61; top:16px; right:16px; bottom:16px; width:min(420px, calc(100vw - 32px)); background:#fff; display:flex; flex-direction:column; box-shadow:0 16px 48px #0b1a3333; }
+  .scrim[hidden], .tray[hidden] { display:none; }
+  .tray-head { display:flex; align-items:center; justify-content:space-between; padding:14px 14px 6px; }
+  .tray-head h2 { font-size:18px; font-weight:600; color:var(--ink); }
+  .tray-x { width:32px; height:32px; display:grid; place-items:center; border:0; background:none; border-radius:6px; cursor:pointer; }
+  .tray-x:hover { background:var(--surface); }
+  .tray-x svg { width:24px; height:24px; display:block; }
+  .tray-body { flex:1; overflow:auto; padding:0 14px; }
+  .tsec { padding:6px 0 4px; border-bottom:1px solid var(--line); }
+  .tsec:last-child { border-bottom:0; }
+  .tsec-h { display:flex; align-items:center; justify-content:space-between; padding:8px 0 6px; }
+  .tsec-h span { font:600 9px 'Geist Mono',monospace; letter-spacing:.9px; text-transform:uppercase; color:var(--ink); }
+  .tsec-h button { border:0; background:none; font:500 11px 'Geist',sans-serif; color:var(--blue); cursor:pointer; padding:2px 0; }
+  .topt { display:flex; align-items:center; gap:10px; min-height:27px; font-size:12px; color:var(--nav-ink); cursor:pointer; }
+  .topt input { width:13px; height:13px; margin:0; accent-color:var(--blue); flex:none; cursor:pointer; }
+  .topt em { margin-left:auto; font:400 10px 'Geist Mono',monospace; font-style:normal; color:var(--muted); }
+  .tray-foot { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:14px 10px 14px; }
+  .tbtn { height:34px; border:1px solid var(--line); border-radius:4px; background:#fff; font:500 13px 'Geist',sans-serif; color:var(--ink); cursor:pointer; }
+  .tbtn:hover { background:var(--surface); }
+  .tbtn.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .tbtn.primary:hover { background:#1d4fd7; }
   .no-access { padding:80px 20px; text-align:center; font-size:15px; color:var(--muted); }
   @media (max-width: 900px) {
     .row.head, .row.entry-main { grid-template-columns: 64px minmax(0,1fr) 28px; padding-left:14px; padding-right:14px; }
@@ -364,8 +384,7 @@
 
       <div class="filters">
         <input class="input" id="q" type="search" placeholder="Search by action, record or actor" aria-label="Search audit events">
-        <div class="ms" id="msType"></div>
-        <div class="ms" id="msActor"></div>
+        <button type="button" class="fbtn" id="fbtn" aria-haspopup="dialog" aria-controls="tray"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M16.2141 3.48258C16.1275 3.28255 15.984 3.11238 15.8015 2.99324C15.619 2.8741 15.4055 2.81125 15.1875 2.8125H2.8125C2.59476 2.81293 2.38183 2.87653 2.19953 2.9956C2.01724 3.11466 1.87341 3.28407 1.78549 3.48327C1.69758 3.68247 1.66936 3.9029 1.70426 4.11782C1.73916 4.33274 1.83568 4.53292 1.98211 4.69406L1.98773 4.70039L6.75 9.78539V15.1875C6.74995 15.3911 6.80516 15.5909 6.90975 15.7656C7.01433 15.9403 7.16436 16.0834 7.34385 16.1795C7.52334 16.2756 7.72555 16.3212 7.92893 16.3115C8.1323 16.3017 8.32922 16.2369 8.49867 16.1241L10.7487 14.6236C10.9029 14.5209 11.0294 14.3816 11.1168 14.2182C11.2043 14.0548 11.25 13.8724 11.25 13.687V9.78539L16.013 4.70039L16.0186 4.69406C16.1666 4.53365 16.264 4.33321 16.2988 4.11776C16.3335 3.90231 16.3041 3.68139 16.2141 3.48258ZM10.2783 9.18141C10.181 9.28457 10.1262 9.42069 10.125 9.5625V13.687L7.875 15.1875V9.5625C7.87504 9.41966 7.82075 9.28216 7.72313 9.17789L2.8125 3.9375H15.1875L10.2783 9.18141Z" fill="#0b1a33"/></g></svg><span>Filters</span><b class="fcount" id="fcount" hidden></b></button>
         <div class="range-wrap" id="rangeWrap">
           <select class="select" id="range" aria-label="Date range">
             <option value="today">Today</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option><option value="custom">Custom</option>
@@ -400,6 +419,12 @@
     </div>
   </main>
 </div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="tray" id="tray" role="dialog" aria-modal="true" aria-labelledby="trayTitle" hidden>
+  <div class="tray-head"><h2 id="trayTitle">Filters</h2><button type="button" class="tray-x" id="trayX" aria-label="Close filters"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M19.2806 18.2194C19.3503 18.2891 19.4056 18.3718 19.4433 18.4628C19.481 18.5539 19.5004 18.6515 19.5004 18.75C19.5004 18.8485 19.481 18.9461 19.4433 19.0372C19.4056 19.1282 19.3503 19.2109 19.2806 19.2806C19.2109 19.3503 19.1282 19.4056 19.0372 19.4433C18.9461 19.481 18.8485 19.5004 18.75 19.5004C18.6515 19.5004 18.5539 19.481 18.4628 19.4433C18.3718 19.4056 18.2891 19.3503 18.2194 19.2806L12 13.0603L5.78063 19.2806C5.63989 19.4214 5.44902 19.5004 5.25 19.5004C5.05098 19.5004 4.86011 19.4214 4.71938 19.2806C4.57864 19.1399 4.49958 18.949 4.49958 18.75C4.49958 18.551 4.57864 18.3601 4.71938 18.2194L10.9397 12L4.71938 5.78063C4.57864 5.63989 4.49958 5.44902 4.49958 5.25C4.49958 5.05098 4.57864 4.86011 4.71938 4.71938C4.86011 4.57864 5.05098 4.49958 5.25 4.49958C5.44902 4.49958 5.63989 4.57864 5.78063 4.71938L12 10.9397L18.2194 4.71938C18.3601 4.57864 18.551 4.49958 18.75 4.49958C18.949 4.49958 19.1399 4.57864 19.2806 4.71938C19.4214 4.86011 19.5004 5.05098 19.5004 5.25C19.5004 5.44902 19.4214 5.63989 19.2806 5.78063L13.0603 12L19.2806 18.2194Z" fill="#0b1a33"/></g></svg></button></div>
+  <div class="tray-body" id="trayBody"></div>
+  <div class="tray-foot"><button type="button" class="tbtn" id="trayClear">Clear</button><button type="button" class="tbtn primary" id="trayApply">Apply</button></div>
+</aside>
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* Enterprise Audit Trail — prototype per Functional Spec v2.
@@ -794,22 +819,35 @@
   }, 45000);
 
   /* ---------- multi-select ---------- */
-  function multi(host, label, optionsFn, set) {
-    host.innerHTML = '<button type="button" class="select"></button><div class="ms-panel"></div>';
-    const btn = host.querySelector('button'), panel = host.querySelector('.ms-panel');
-    const sync = () => { btn.textContent = set.size === 0 ? 'All ' + label : set.size === 1 ? typeLabel([...set][0]) : set.size + ' selected'; };
-    const build = () => {
-      panel.innerHTML = '<button type="button" class="clear">Clear selection</button>' + optionsFn().map(o => '<label><input type="checkbox" value="' + esc(o) + '"' + (set.has(o) ? ' checked' : '') + '> ' + esc(typeLabel(o)) + '</label>').join('');
-    };
-    btn.onclick = ev => { ev.stopPropagation(); document.querySelectorAll('.ms.open').forEach(m => m !== host && m.classList.remove('open')); build(); host.classList.toggle('open'); };
-    panel.onclick = ev => ev.stopPropagation();
-    panel.onchange = ev => { ev.target.checked ? set.add(ev.target.value) : set.delete(ev.target.value); st.page = 1; sync(); render(); };
-    panel.addEventListener('click', ev => { if (ev.target.classList.contains('clear')) { set.clear(); st.page = 1; build(); sync(); render(); } });
-    sync();
-    host._sync = sync;
+  /* ---------- filter tray ---------- */
+  const draft = { types: new Set(), actors: new Set() };
+  const SECS = [
+    { k: 'types', label: 'Action type', opts: () => TYPES, key: e => e.type, name: typeLabel },
+    { k: 'actors', label: 'Actor', opts: () => [...new Set(DATA.map(e => e.who))].sort(), key: e => e.who, name: v => v }
+  ];
+  function syncFilterBtn() {
+    const n = st.types.size + st.actors.size, c = $('fcount');
+    c.hidden = !n; c.textContent = n;
+    $('fbtn').setAttribute('aria-label', 'Filters' + (n ? ', ' + n + ' selected' : ''));
   }
-  document.addEventListener('click', () => document.querySelectorAll('.ms.open').forEach(m => m.classList.remove('open')));
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.ms.open').forEach(m => m.classList.remove('open')); });
+  function buildTray() {
+    const pool = inRange();
+    $('trayBody').innerHTML = SECS.map(sec => {
+      const cnt = {}; pool.forEach(e => { const v = sec.key(e); cnt[v] = (cnt[v] || 0) + 1; });
+      return '<div class="tsec" data-sec="' + sec.k + '"><div class="tsec-h"><span>' + sec.label + '</span><button type="button" data-clear="' + sec.k + '">Clear</button></div>' +
+        sec.opts().map(o => '<label class="topt"><input type="checkbox" value="' + esc(o) + '"' + (draft[sec.k].has(o) ? ' checked' : '') + '>' + esc(sec.name(o)) + '<em>' + fmtN(cnt[o] || 0) + '</em></label>').join('') + '</div>';
+    }).join('');
+  }
+  let trayReturn = null;
+  function openTray() {
+    draft.types = new Set(st.types); draft.actors = new Set(st.actors);
+    buildTray(); trayReturn = document.activeElement;
+    $('scrim').hidden = false; $('tray').hidden = false; $('trayX').focus();
+  }
+  function closeTray() {
+    $('scrim').hidden = true; $('tray').hidden = true;
+    if (trayReturn) trayReturn.focus();
+  }
 
   /* ---------- export ---------- */
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 4500); }
@@ -857,8 +895,23 @@
       $('range').value = st.range;
       $('rangeWrap').classList.toggle('custom', st.range === 'custom');
       $('from').value = st.from; $('to').value = st.to;
-      multi($('msType'), 'action types', () => TYPES, st.types);
-      multi($('msActor'), 'actors', () => [...new Set(DATA.map(e => e.who))].sort(), st.actors);
+      syncFilterBtn();
+      $('fbtn').addEventListener('click', openTray);
+      $('trayX').addEventListener('click', closeTray);
+      $('scrim').addEventListener('click', closeTray);
+      $('trayBody').addEventListener('change', ev => { const k = ev.target.closest('.tsec').dataset.sec; ev.target.checked ? draft[k].add(ev.target.value) : draft[k].delete(ev.target.value); });
+      $('trayBody').addEventListener('click', ev => { const k = ev.target.dataset && ev.target.dataset.clear; if (k) { draft[k].clear(); buildTray(); } });
+      $('trayClear').addEventListener('click', () => { draft.types.clear(); draft.actors.clear(); buildTray(); });
+      $('trayApply').addEventListener('click', () => {
+        st.types.clear(); draft.types.forEach(v => st.types.add(v));
+        st.actors.clear(); draft.actors.forEach(v => st.actors.add(v));
+        st.page = 1; syncFilterBtn(); closeTray(); render();
+      });
+      $('tray').addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') { ev.stopPropagation(); closeTray(); }
+        if (ev.key === 'Tab') { const f = [...$('tray').querySelectorAll('button, input')], a = f[0], z = f[f.length - 1];
+          if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }
+      });
       let qt; $('q').addEventListener('input', ev => { clearTimeout(qt); qt = setTimeout(() => { st.q = ev.target.value; st.page = 1; render(); }, 150); });
       $('range').addEventListener('change', ev => { st.range = ev.target.value; $('rangeWrap').classList.toggle('custom', st.range === 'custom'); st.page = 1; render(); });
       $('from').addEventListener('change', ev => { st.from = ev.target.value; st.page = 1; render(); });
@@ -872,7 +925,7 @@
         if (k === 'actor') st.actors.delete(v);
         if (k === 'all') { st.types.clear(); st.actors.clear(); }
         if (k === 'range' || k === 'all') { st.range = '30d'; $('range').value = '30d'; $('rangeWrap').classList.remove('custom'); }
-        $('msType')._sync(); $('msActor')._sync(); st.page = 1; render();
+        syncFilterBtn(); st.page = 1; render();
       };
       document.addEventListener('click', ev => { const b = ev.target.closest('.chip, .chip-clear, .empty .btn'); if (b) clearFilter(b.dataset.k, b.dataset.v); });
       document.addEventListener('keydown', ev => { if (ev.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); $('q').focus(); } });
