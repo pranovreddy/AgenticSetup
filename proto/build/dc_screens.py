@@ -111,8 +111,8 @@ def matching(t):
     assert t.count(o) == 1, 'aivid hook'
     t = t.replace(o, "const mf=$('#aimatch');if(mf){const done=()=>{if(!S.pm.ai.loaded&&route()==='promo-ai'){S.pm.ai.loaded=1;render()}};"
                      "try{parent.__mlLoad(mf,done)}catch(e){setTimeout(done,600)}clearTimeout(window.__aiT);window.__aiT=setTimeout(done,16000)}" + o)
-    t = t.replace('</head>', '<style>.aivid.aimatch{aspect-ratio:auto;height:470px;max-width:820px}.aivid.aimatch iframe{width:100%;height:100%;border:0;display:block;background:transparent}'
-                  '.aivid.aimatch .skip{bottom:-30px}</style></head>', 1)
+    t = t.replace('</head>', '<style>.aivid.aimatch{aspect-ratio:auto;height:min(660px,calc(100vh - 120px));max-width:1120px;margin-top:8px}.aivid.aimatch iframe{width:100%;height:100%;border:0;display:block;background:transparent}'
+                  '.aivid.aimatch .skip{display:none}</style></head>', 1)
     return t
 
 def loader_src():
