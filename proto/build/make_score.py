@@ -67,6 +67,9 @@ af_head, af_tail = src[:a], src[b + 9:]
 
 # embedded Consent Migration app
 cm = gzip.decompress(base64.b64decode(src[a + len('<script type="application/octet-stream" id="cmSrc">'):b])).decode('utf-8') if BASE else open(S + 'build/cm_embed.html', encoding='utf-8').read()
+if BASE:  # our latest app (Approvals, Integrations, Consent Acquisition), keeping the base file's GTM Partners page and Download menu
+    sys.path.insert(0, S + 'build'); import port_base
+    cm = port_base.port(open(S + 'build/cm_embed.html', encoding='utf-8').read(), cm)
 if not SBI:
     cm = outside_data(cm, ft)
     assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
@@ -183,6 +186,8 @@ if BASE:  # the base file hides the Prototype menu and trims it; show it, with t
     o = 'if(t!=="Flow"&&t!=="Migration"&&t!=="GTM Partners")d.remove()'
     assert af.count(o) == 1, 'prune'
     af = af.replace(o, 'if(t!=="Flow"&&t!=="KYC details"&&t!=="GTM partners"&&t!=="Migration"&&t!=="GTM Partners")d.remove()', 1)
+    # every sidebar screen opens (not Promo Template Mapping), and the Prototype menu has our latest states for them
+    af = port_base.af_nav(af, open(S + 'build/Agentic_flipcards_with_consent_migration.html', encoding='utf-8').read())
 af = outside_data(af, digi)
 if BASE and 'id="afdl"' not in af: af = dlshim.into_head(af, dlshim.AF)
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
