@@ -30,10 +30,26 @@ JS = r'''<style id="dcCss">.dcf{position:absolute;top:0;bottom:0;height:100%;bor
   window.addEventListener("resize",function(){var f=document.querySelector(".app .dcf");if(f)place(f)});
 })();</script>'''
 
+import re
+
+def no_review(t):
+    """Brands & LOBs: no under-review state (no submitted-update rows, no under-review brand or LOB, no Under Review chip or legend row)"""
+    n0 = len(t)
+    t = re.sub(r",upd:'[^']*'", '', t)
+    t = re.sub(r"\n \{n:'asd',[^\n]*\},", '', t)
+    t = t.replace("'underreview','2617", "'approved','2617")
+    o = "['underreview','Under Review',ca.underreview],"; assert t.count(o) == 1, 'chip'
+    t = t.replace(o, '')
+    o = "const K=['approved','underreview','rejected','deactivated','blacklisted'];"; assert t.count(o) == 1, 'legend'
+    t = t.replace(o, "const K=['approved','rejected','deactivated','blacklisted'];")
+    assert "upd:'" not in t and "n:'asd'" not in t and "'underreview','2617" not in t
+    return t
+
 def add(af, digi=lambda t: t):
     d = os.path.dirname(os.path.abspath(__file__))
     t = open(os.path.join(d, '..', 'base', 'enterprise_screens.html'), encoding='utf-8').read()
     t = digi(t)
+    t = no_review(t)
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
     k = af.rindex('</body>')
