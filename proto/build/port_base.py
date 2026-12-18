@@ -58,12 +58,12 @@ def af_nav(af, main_af):
     i = af.index('<script id="navlockjs">'); j = af.index('</script>', i) + 9
     lock = af[i:j]
     pr = re.search(r'function prune\(\)\{.*?\}\s*prune\(\);', lock, re.S).group(0)
-    pr = pr.replace('t!=="Migration"&&', 't!=="Migration"&&t!=="Approvals"&&t!=="Integrations"&&t!=="Consent Acquisition"&&')
+    pr = pr.replace('t!=="Migration"&&', 't!=="Migration"&&t!=="Approvals"&&t!=="Integrations"&&t!=="Consent Acquisition"&&t!=="Promo Template Mapping"&&')
     af = af[:i] + '<script id="navlockjs">(function(){' + pr + '})();</script>' + af[j:]
     o = '.app .sidebar .nav-group .nav-sub{display:none!important}\n'; assert af.count(o) == 1, 'navsub'
     af = af.replace(o, '', 1)  # the Integrations group opens to Overview, API, Webhook and SFTP
     o = 'navApprovals:"v:appr",navGtm:"v:gtm",navTemplateMapping:"v:tpl"};'; assert af.count(o) == 1, 'RT'
-    af = af.replace(o, 'navApprovals:"v:appr",navGtm:"v:gtm"}; /* Promo Template Mapping stays closed */', 1)
+    af = af.replace(o, o, 1)  # every screen, Promo Template Mapping included
     a, b = '<details class="pmg"><summary>Approvals<i>', '<details class="pmg"><summary>GTM Partners<i>'
     mi, mj = _between(main_af, a, b); bi, bj = _between(af, a, b)
     return af[:bi] + main_af[mi:mj] + af[bj:]
