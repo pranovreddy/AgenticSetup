@@ -50,6 +50,7 @@ def add(af, digi=lambda t: t):
     t = open(os.path.join(d, '..', 'base', 'enterprise_screens.html'), encoding='utf-8').read()
     t = digi(t)
     t = no_review(t)
+    t = t.replace("'NTC VI 3'", "'Anudeep'")  # the signed-in user is Anudeep, as in our sidebar
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
     k = af.rindex('</body>')
