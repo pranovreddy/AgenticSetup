@@ -20,6 +20,7 @@ def light_only(t):
     i=t.find('</head>')
     return t[:i]+LIGHT+t[i:] if i>=0 else t
 cm=light_only(cm)
+import dlshim as _dl; cm=_dl.into_head(cm,_dl.CM)
 open(S+'build/cm_embed.html','w',encoding='utf-8').write(cm)
 b64=base64.b64encode(gzip.compress(cm.encode('utf-8'),9)).decode()
 af=open(S+'src/af.html',encoding='utf-8').read()
@@ -169,5 +170,6 @@ _o='if(e.code==="Space"&&!/INPUT|SELECT|BUTTON/.test(document.activeElement.tagN
 assert af.count(_o)==1
 af=af.replace(_o,'if(e.code==="Space"&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable)')
 af=light_only(af)
+af=_dl.into_head(af,_dl.AF)
 open(out,'w',encoding='utf-8').write(af)
 print(len(af))

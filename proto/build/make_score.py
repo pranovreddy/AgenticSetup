@@ -71,6 +71,8 @@ if not SBI:
     cm = outside_data(cm, ft)
     assert not re.search(r'\bSBI\b', DATA.sub('', cm)), 'SBI left in CM'
 cm = outside_data(cm, digi)
+sys.path.insert(0, S + 'build'); import dlshim
+if BASE and 'id="afdl"' not in cm: cm = dlshim.into_head(cm, dlshim.CM)
 if BASE and '.fld:has(#aqLobPop)' not in cm:  # the LOB list must open above the consent file area
     assert cm.count('</head>') >= 1
     cm = cm.replace('</head>', '<style>#aqS1Card .fld:has(#aqLobPop){z-index:30}</style></head>', 1)
@@ -179,6 +181,7 @@ if BASE:  # the base file hides the Prototype menu and trims it; show it, with t
     assert af.count(o) == 1, 'prune'
     af = af.replace(o, 'if(t!=="Flow"&&t!=="KYC details"&&t!=="GTM partners"&&t!=="Migration"&&t!=="GTM Partners")d.remove()', 1)
 af = outside_data(af, digi)
+if BASE and 'id="afdl"' not in af: af = dlshim.into_head(af, dlshim.AF)
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
 left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]
