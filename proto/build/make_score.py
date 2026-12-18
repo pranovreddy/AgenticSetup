@@ -190,6 +190,9 @@ if BASE:  # the base file hides the Prototype menu and trims it; show it, with t
     af = port_base.af_nav(af, open(S + 'build/Agentic_flipcards_with_consent_migration.html', encoding='utf-8').read())
 af = outside_data(af, digi)
 if BASE and 'id="afdl"' not in af: af = dlshim.into_head(af, dlshim.AF)
+if BASE:  # Home, Analytics, Brands & LOBs, Promo Template Mapping, GTM Partners, User Management and Audit Trail: the enterprise console screens
+    import dc_screens
+    af = dc_screens.add(af, digi)
 af = af.replace('\u0000CM\u0000', '<script type="application/octet-stream" id="cmSrc">' + b64 + '</script>', 1)
 left = [] if SBI else re.findall(r'.{30}\bSBI\b.{30}', DATA.sub('', af[:af.index('id="cmSrc"')] + af[af.index('</script>', af.index('id="cmSrc"')):]))
 assert not left, left[:5]

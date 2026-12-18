@@ -1,0 +1,40 @@
+"""Enterprise console screens (Home, Analytics, Brands & LOBs, Promo Template Mapping, GTM Partners, User Management,
+Audit Trail) from base/enterprise_screens.html, opened in a frame over the main area from our own sidebar."""
+import base64, gzip, os
+
+HIDE = ('<style id="dcEmbed">#dc-app{grid-template-columns:minmax(0,1fr)!important;--sb:0px!important}'
+        '#dc-app>.sb,#dc-app .mob{display:none!important}body{background:#f6f8fc}</style>'
+        '<script>/* buttons that lead outside the console open that screen in the setup app */'
+        'addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-go=migration]");if(!b)return;'
+        'e.preventDefault();e.stopImmediatePropagation();try{parent.__dcOut&&parent.__dcOut("Migration")}catch(x){}},true)</script>')
+
+JS = r'''<style id="dcCss">.dcf{position:absolute;top:0;bottom:0;height:100%;border:0;background:#f6f8fc;z-index:3;display:none}.app.dcon .dcf{display:block}</style>
+<script id="dcJs">(function(){
+  /* our sidebar label -> the console screen (its own hash route) */
+  var DC={"Home":"home","Analytics":"analytics","Brands & LOBs":"brands","Promo Template Mapping":"promo","GTM Partners":"gtm","User Management":"users","Audit Trail":"audit"};
+  var SRC=null;
+  function frame(){var a=document.getElementById("app");if(!a)return null;var f=a.querySelector(".dcf");if(f)return f;
+    f=document.createElement("iframe");f.className="dcf";f.title="Enterprise console";a.appendChild(f);
+    try{var bin=atob(document.getElementById("dcSrc").textContent.trim()),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+      new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(function(t){SRC=t;f.srcdoc=t;f.addEventListener("load",function(){if(f._h)go(f._h)},{once:true})})}catch(e){console.error(e)}
+    return f}
+  function place(f){var sb=document.querySelector(".app .sidebar"),x=sb?Math.round(sb.getBoundingClientRect().right):240;f.style.left=x+"px";f.style.width="calc(100% - "+x+"px)"}
+  function go(h){var f=frame();if(!f)return;f._h=h;place(f);try{if(SRC&&f.contentWindow&&f.contentWindow.location)f.contentWindow.location.hash=h}catch(e){}}
+  function mark(el){var sb=el.closest(".sidebar");sb.querySelectorAll(".nav-item.active,.nav-sub-item.active").forEach(function(x){x.classList.remove("active");x.removeAttribute("aria-current")});
+    sb.querySelectorAll(".nav-parent.active").forEach(function(x){x.classList.remove("active")});el.classList.add("active");el.setAttribute("aria-current","page")}
+  window.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest(".app .sidebar a.nav-item,.app .sidebar .nav-sub-item,.app .sidebar button.nav-item");if(!el)return;
+    var t=(el.textContent||"").replace(/\s+/g," ").trim(),h=DC[t],a=document.getElementById("app");
+    if(!h){if(el.getAttribute("data-sb")!=="navIntegrationsToggle")a.classList.remove("dcon");return}
+    e.preventDefault();e.stopImmediatePropagation();mark(el);a.classList.add("dcon");go(h)},true);
+  window.__dcOut=function(label){var el=[].slice.call(document.querySelectorAll(".app .sidebar a.nav-item")).filter(function(x){return (x.textContent||"").replace(/\s+/g," ").trim()===label})[0];if(el)el.click()};
+  window.addEventListener("resize",function(){var f=document.querySelector(".app .dcf");if(f)place(f)});
+})();</script>'''
+
+def add(af, digi=lambda t: t):
+    d = os.path.dirname(os.path.abspath(__file__))
+    t = open(os.path.join(d, '..', 'base', 'enterprise_screens.html'), encoding='utf-8').read()
+    t = digi(t)
+    t = t.replace('</head>', HIDE + '</head>', 1)
+    b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
+    k = af.rindex('</body>')
+    return af[:k] + '<script type="application/octet-stream" id="dcSrc">' + b + '</script>' + JS + af[k:]
