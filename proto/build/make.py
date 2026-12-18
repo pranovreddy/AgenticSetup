@@ -21,6 +21,10 @@ def light_only(t):
     return t[:i]+LIGHT+t[i:] if i>=0 else t
 cm=light_only(cm)
 import dlshim as _dl; cm=_dl.into_head(cm,_dl.CM)
+# Wisely Consent is DigiConsent wherever people can see it (names, headers, folders, file names); wiselyxt.com hosts stay
+for _x,_y in [('WISELY CONSENT','DIGICONSENT'),('Wisely Consent','DigiConsent'),('WiselyConsent','DigiConsent'),('Wisely Webhook','DigiConsent Webhook'),
+              ('wisely-consent','digiconsent'),('x-wisely-signature','x-digiconsent-signature'),('wisely-webhook','digiconsent-webhook'),('/data/wisely','/data/digiconsent')]:
+    cm=cm.replace(_x,_y)
 open(S+'build/cm_embed.html','w',encoding='utf-8').write(cm)
 b64=base64.b64encode(gzip.compress(cm.encode('utf-8'),9)).decode()
 af=open(S+'src/af.html',encoding='utf-8').read()

@@ -76,6 +76,9 @@ if BASE and 'id="afdl"' not in cm: cm = dlshim.into_head(cm, dlshim.CM)
 if BASE and '.fld:has(#aqLobPop)' not in cm:  # the LOB list must open above the consent file area
     assert cm.count('</head>') >= 1
     cm = cm.replace('</head>', '<style>#aqS1Card .fld:has(#aqLobPop){z-index:30}</style></head>', 1)
+GK0 = "if(x==='genkey'){X.api.key=newKey();wizard(1);return}"
+if BASE and GK0 in cm:  # Generate key shows its work on the button, then the credentials dialog opens
+    cm = cm.replace(GK0, "if(x==='genkey'){if(b.disabled)return;b.disabled=true;b.classList.add('busy');b.innerHTML='<span class=\"x-spin\"></span>Generating key…';setTimeout(function(){X.api.key=newKey();wizard(1)},1400);return}")
 b64 = base64.b64encode(gzip.compress(cm.encode('utf-8'), 9)).decode()
 
 # onboarding app
