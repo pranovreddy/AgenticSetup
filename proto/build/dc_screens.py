@@ -4,11 +4,24 @@ import base64, gzip, os
 
 HIDE = ('<style id="dcEmbed">#dc-app{grid-template-columns:minmax(0,1fr)!important;--sb:0px!important}'
         '#dc-app>.sb,#dc-app .mob{display:none!important}body{background:#f6f8fc}</style>'
+        '<style id="dcMotion">@keyframes dcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}'
+        '#main.pg-in>*{animation:dcIn .32s cubic-bezier(.2,.7,.2,1) both}'
+        '#main.pg-in>*:nth-child(2){animation-delay:.04s}#main.pg-in>*:nth-child(3){animation-delay:.08s}#main.pg-in>*:nth-child(4){animation-delay:.12s}'
+        '#main.pg-in>*:nth-child(5){animation-delay:.16s}#main.pg-in>*:nth-child(n+6){animation-delay:.2s}'
+        '.btn,.chip,.nb,.card,.lobi,.trow{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}'
+        '@media (prefers-reduced-motion:reduce){#main.pg-in>*{animation:none!important}}</style>'
+        '<script>/* a new page rises in once; redraws inside the same page (filters, tabs, selections) stay still */'
+        'window.__pgIn=function(){var m=document.getElementById("main");if(!m)return;m.classList.remove("pg-in");void m.offsetWidth;m.classList.add("pg-in");clearTimeout(window.__pgT);window.__pgT=setTimeout(function(){m.classList.remove("pg-in")},800)};'
+        'addEventListener("hashchange",function(){window.__pgIn()});</script>'
         '<script>/* buttons that lead outside the console open that screen in the setup app */'
         'addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-go=migration]");if(!b)return;'
         'e.preventDefault();e.stopImmediatePropagation();try{parent.__dcOut&&parent.__dcOut("Migration")}catch(x){}},true)</script>')
 
-JS = r'''<style id="dcCss">.app .main .pg{padding-top:24px!important}.app .main .pg>h2{font-size:30px!important;font-weight:600!important;letter-spacing:-.025em!important;line-height:1.15!important;margin-top:0!important}.app .main .pg>h2+*{font-size:13px!important;line-height:1.45!important;color:#5c6781!important;margin-top:4px!important}.dcf{position:absolute;top:0;bottom:0;height:100%;border:0;background:#f6f8fc;z-index:3;display:none}.app.dcon .dcf{display:block}</style>
+JS = r'''<style id="dcCss">.app .main .pg{padding-top:24px!important}.app .main .pg>h2{font-size:30px!important;font-weight:600!important;letter-spacing:-.025em!important;line-height:1.15!important;margin-top:0!important}.app .main .pg>h2+*{font-size:13px!important;line-height:1.45!important;color:#5c6781!important;margin-top:4px!important}.dcf{position:absolute;top:0;bottom:0;height:100%;border:0;background:#f6f8fc;z-index:3;display:block;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s linear .24s}.app.dcon .dcf{opacity:1;visibility:visible;transition:opacity .24s ease,visibility 0s}
+.app .cmf{transition:opacity .24s ease,left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s!important}.app.cmon .cmf{transition:opacity .24s ease,left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+.app .sidebar .nav-item,.app .sidebar .nav-sub-item{transition:background-color .15s ease,color .15s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.app.pgin .main .pg>*{animation:pgIn .32s cubic-bezier(.2,.7,.2,1) both}.app.pgin .main .pg>*:nth-child(2){animation-delay:.04s}.app.pgin .main .pg>*:nth-child(3){animation-delay:.08s}.app.pgin .main .pg>*:nth-child(n+4){animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){.dcf,.app .cmf{transition:none!important}.app.pgin .main .pg>*{animation:none!important}}</style>
 <script id="dcJs">(function(){
   /* our sidebar label -> the console screen (its own hash route) */
   var DC={"Home":"home","Analytics":"analytics","Brands & LOBs":"brands","Promo Template Mapping":"promo","GTM Partners":"gtm","User Management":"users","Audit Trail":"audit"};
@@ -19,12 +32,13 @@ JS = r'''<style id="dcCss">.app .main .pg{padding-top:24px!important}.app .main 
       new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(function(t){SRC=t;f.srcdoc=t;f.addEventListener("load",function(){if(f._h)go(f._h)},{once:true})})}catch(e){console.error(e)}
     return f}
   function place(f){var sb=document.querySelector(".app .sidebar"),x=sb?Math.round(sb.getBoundingClientRect().right):240;f.style.left=x+"px";f.style.width="calc(100% - "+x+"px)"}
-  function go(h){var f=frame();if(!f)return;f._h=h;place(f);try{if(SRC&&f.contentWindow&&f.contentWindow.location)f.contentWindow.location.hash=h}catch(e){}}
+  function go(h){var f=frame();if(!f)return;f._h=h;place(f);try{if(SRC&&f.contentWindow&&f.contentWindow.location){var w=f.contentWindow;if(w.location.hash==="#"+h){w.__pgIn&&w.__pgIn()}else w.location.hash=h}}catch(e){}}
   function mark(el){var sb=el.closest(".sidebar");sb.querySelectorAll(".nav-item.active,.nav-sub-item.active").forEach(function(x){x.classList.remove("active");x.removeAttribute("aria-current")});
     sb.querySelectorAll(".nav-parent.active").forEach(function(x){x.classList.remove("active")});el.classList.add("active");el.setAttribute("aria-current","page")}
   window.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest(".app .sidebar a.nav-item,.app .sidebar .nav-sub-item,.app .sidebar button.nav-item");if(!el)return;
     var t=(el.textContent||"").replace(/\s+/g," ").trim(),h=DC[t],a=document.getElementById("app");
-    if(!h){if(el.getAttribute("data-sb")!=="navIntegrationsToggle")a.classList.remove("dcon");return}
+    if(!h){if(el.getAttribute("data-sb")!=="navIntegrationsToggle"){var was=a.classList.contains("dcon");a.classList.remove("dcon");
+      if(was&&t==="Migration"&&!a.classList.contains("cmon")){a.classList.remove("pgin");void a.offsetWidth;a.classList.add("pgin");setTimeout(function(){a.classList.remove("pgin")},700)}}return}
     e.preventDefault();e.stopImmediatePropagation();mark(el);a.classList.add("dcon");go(h)},true);
   window.__dcOut=function(label){var el=[].slice.call(document.querySelectorAll(".app .sidebar a.nav-item")).filter(function(x){return (x.textContent||"").replace(/\s+/g," ").trim()===label})[0];if(el)el.click()};
   var ML=null;function mlText(){if(!ML){var bin=atob(document.getElementById("mlSrc").textContent.trim()),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);

@@ -13,6 +13,10 @@ body.lvl1 main.main>.content.x2,body.lvl1 #vDash{padding-top:24px!important}
 .std-head h1{margin:0}
 .std-sub{margin:4px 0 22px!important}
 #xIntOv>h1{margin-bottom:0!important}
+@keyframes xFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.x-enter{animation-duration:.32s!important;animation-timing-function:cubic-bezier(.2,.7,.2,1)!important}
+body.settled .x-enter{animation:none!important}
+@media (prefers-reduced-motion:reduce){.x-enter{animation:none!important}}
 </style>'''
 
 JS = r'''<script id="stdTitlesJs">(function(){
@@ -30,6 +34,13 @@ JS = r'''<script id="stdTitlesJs">(function(){
   function tick(){lvl();heads();subs()}
   var mo=new MutationObserver(function(){clearTimeout(tick.t);tick.t=setTimeout(tick,0)});
   function start(){var m=document.querySelector("main.main");if(m)mo.observe(m,{childList:true,subtree:true,characterData:true});var c=document.getElementById("topCrumbs");if(c)mo.observe(c,{childList:true,subtree:true,characterData:true});tick()}
+  /* a new page rises in once; redraws inside the same page (filters, tabs, selections) stay still */
+  var key="",st;function unsettle(){document.body.classList.remove("settled");clearTimeout(st);st=setTimeout(function(){document.body.classList.add("settled")},700)}
+  if(typeof show==="function"){var _s=show;show=function(v){if(v!==S.view)unsettle();return _s.apply(this,arguments)}}
+  if(typeof renderCrumbs==="function"){var _rc=renderCrumbs;renderCrumbs=function(){var r=_rc.apply(this,arguments),c=document.getElementById("topCrumbs"),k=c?c.textContent:"";if(k!==key){key=k;unsettle()}return r}}
+  if(typeof window.cmJump==="function"){var _j=window.cmJump;window.cmJump=function(){unsettle();return _j.apply(this,arguments)}}
+  if(typeof window.cmShowDash==="function"){var _d=window.cmShowDash;window.cmShowDash=function(){unsettle();return _d.apply(this,arguments)}}
+  setTimeout(function(){document.body.classList.add("settled")},900);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();</script>'''
 
