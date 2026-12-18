@@ -27,6 +27,10 @@ JS = r'''<style id="dcCss">.dcf{position:absolute;top:0;bottom:0;height:100%;bor
     if(!h){if(el.getAttribute("data-sb")!=="navIntegrationsToggle")a.classList.remove("dcon");return}
     e.preventDefault();e.stopImmediatePropagation();mark(el);a.classList.add("dcon");go(h)},true);
   window.__dcOut=function(label){var el=[].slice.call(document.querySelectorAll(".app .sidebar a.nav-item")).filter(function(x){return (x.textContent||"").replace(/\s+/g," ").trim()===label})[0];if(el)el.click()};
+  var ML=null;function mlText(){if(!ML){var bin=atob(document.getElementById("mlSrc").textContent.trim()),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+    ML=new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}return ML}
+  /* Matching: about 10 s of mapping, then "Templates matched"; the suggestions open just after */
+  window.__mlLoad=function(f,done){mlText().then(function(t){if(!f.isConnected)return;f.srcdoc=t;f.addEventListener("load",function(){setTimeout(done,11800)},{once:true})}).catch(function(){setTimeout(done,600)})};
   window.addEventListener("resize",function(){var f=document.querySelector(".app .dcf");if(f)place(f)});
 })();</script>'''
 
@@ -98,6 +102,31 @@ def enterprise(t):
         assert not re.search(r"'" + re.escape(ob) + r"[|']", t), ob
     return t
 
+def matching(t):
+    """Promo Template Mapping > AI suggestions: the Matching animation (Agent Loaders v35) instead of the video, then the suggestions"""
+    o = '<div class="aivid"><video id="aivid" src="${AIVID}" autoplay muted playsinline preload="auto" aria-label="AI reading templates and lines of business, then suggesting mappings"></video>'
+    assert t.count(o) == 1, 'aivid'
+    t = t.replace(o, '<div class="aivid aimatch"><iframe id="aimatch" title="Matching your templates" tabindex="-1"></iframe>')
+    o = "const v=$('#aivid');if(v){"
+    assert t.count(o) == 1, 'aivid hook'
+    t = t.replace(o, "const mf=$('#aimatch');if(mf){const done=()=>{if(!S.pm.ai.loaded&&route()==='promo-ai'){S.pm.ai.loaded=1;render()}};"
+                     "try{parent.__mlLoad(mf,done)}catch(e){setTimeout(done,600)}clearTimeout(window.__aiT);window.__aiT=setTimeout(done,16000)}" + o)
+    t = t.replace('</head>', '<style>.aivid.aimatch{aspect-ratio:auto;height:470px;max-width:820px}.aivid.aimatch iframe{width:100%;height:100%;border:0;display:block;background:transparent}'
+                  '.aivid.aimatch .skip{bottom:-30px}</style></head>', 1)
+    return t
+
+def loader_src():
+    d = os.path.dirname(os.path.abspath(__file__))
+    t = open(os.path.join(d, '..', 'base', 'agent_loaders_v35.html'), encoding='utf-8').read()
+    o = '\nboot();\n</script>'
+    assert t.count(o) == 1, 'loader boot'
+    t = t.replace(o, "\ndocument.documentElement.classList.add('embed');document.documentElement.setAttribute('data-theme','light');\nboot();\ngo('match',0,true);\n</script>", 1)
+    o = "if (location.hash !== h) history.replaceState(null, '', `${location.search}${h}`);"
+    assert t.count(o) == 1, 'replaceState'
+    t = t.replace(o, 'try { ' + o + ' } catch (e) {}')  # a frame cannot rewrite its address
+    t = t.replace('</head>', '<style>html.embed,html.embed body{background:transparent!important}</style></head>', 1)
+    return t
+
 def add(af, digi=lambda t: t, ft=None):
     d = os.path.dirname(os.path.abspath(__file__))
     t = open(os.path.join(d, '..', 'base', 'enterprise_screens.html'), encoding='utf-8').read()
@@ -108,7 +137,9 @@ def add(af, digi=lambda t: t, ft=None):
         parts = re.split(r'(<script>window.__AIVID=[^\n]*|<script type="application/json" id="india">[^\n]*)', t)
         t = ''.join(x if i % 2 else ft(x) for i, x in enumerate(parts))
   # the signed-in user is Anudeep, as in our sidebar
+    t = matching(t)
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
     k = af.rindex('</body>')
-    return af[:k] + '<script type="application/octet-stream" id="dcSrc">' + b + '</script>' + JS + af[k:]
+    lb = base64.b64encode(gzip.compress(loader_src().encode('utf-8'), 9)).decode()
+    return af[:k] + '<script type="application/octet-stream" id="dcSrc">' + b + '</script><script type="application/octet-stream" id="mlSrc">' + lb + '</script>' + JS + af[k:]
