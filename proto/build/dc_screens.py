@@ -8,7 +8,7 @@ HIDE = ('<style id="dcEmbed">#dc-app{grid-template-columns:minmax(0,1fr)!importa
         'addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-go=migration]");if(!b)return;'
         'e.preventDefault();e.stopImmediatePropagation();try{parent.__dcOut&&parent.__dcOut("Migration")}catch(x){}},true)</script>')
 
-JS = r'''<style id="dcCss">.dcf{position:absolute;top:0;bottom:0;height:100%;border:0;background:#f6f8fc;z-index:3;display:none}.app.dcon .dcf{display:block}</style>
+JS = r'''<style id="dcCss">.app .main .pg{padding-top:24px!important}.app .main .pg>h2{font-size:30px!important;font-weight:600!important;letter-spacing:-.025em!important;line-height:1.15!important;margin-top:0!important}.app .main .pg>h2+*{font-size:13px!important;line-height:1.45!important;color:#5c6781!important;margin-top:4px!important}.dcf{position:absolute;top:0;bottom:0;height:100%;border:0;background:#f6f8fc;z-index:3;display:none}.app.dcon .dcf{display:block}</style>
 <script id="dcJs">(function(){
   /* our sidebar label -> the console screen (its own hash route) */
   var DC={"Home":"home","Analytics":"analytics","Brands & LOBs":"brands","Promo Template Mapping":"promo","GTM Partners":"gtm","User Management":"users","Audit Trail":"audit"};
@@ -138,6 +138,8 @@ def add(af, digi=lambda t: t, ft=None):
         t = ''.join(x if i % 2 else ft(x) for i, x in enumerate(parts))
   # the signed-in user is Anudeep, as in our sidebar
     t = matching(t)
+    import cm_std
+    t = cm_std.screens(t)
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
     k = af.rindex('</body>')

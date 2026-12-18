@@ -57,6 +57,8 @@ def port(main, base):
     m = m[:i] + open(os.path.join(d, 'gtm_cards_cm.js'), encoding='utf-8').read() + m[j:]
     o = '<style id="baseui">'; m = m.replace(o, '<style id="gtmcards">' + open(os.path.join(d, 'gtm_cards_cm.css'), encoding='utf-8').read() + '</style>\n' + o, 1)
     m = m.replace("<section class=\"gq-sec\"><div class=\"gq-g\">", "<section class=\"gq-sec\"><div class=\"gq-g\">")
+    import cm_std
+    m = cm_std.apply(m)  # one page-title standard; no breadcrumb on sidebar pages
     return m
 
 def af_nav(af, main_af):
