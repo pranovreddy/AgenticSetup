@@ -61,6 +61,20 @@ ENT = [  # old brand, new brand, {old LOB: new LOB}
     ('Western Union', 'SBI DFHI', {'Debit Card': 'Treasury Bills', 'Credit Card': 'Govt Securities', 'Personal Loan': 'Call Money'}),
 ]
 
+USERS_ENT = [  # old email, name, email, department, designation
+    ('sameerqaent@yopmail.com', 'Sameer Kulkarni', 'sameer.kulkarni@sbi.co.in', 'Legal & Compliance', 'Chief Manager'),
+    ('pavan_ntc_fa@yopmail.com', 'Pavan Reddy', 'pavan.reddy@sbi.co.in', 'Finance Operations', 'Finance Admin'),
+    ('pranov.dammannagari@tanla.com', 'Priya Nair', 'priya.nair@sbi.co.in', 'Marketing', ''),
+    ('aarav_pd@yopmail.com', 'Aarav Jain', 'aarav.jain@sbi.co.in', 'Operations', 'Product Lead'),
+    ('arif_ntc@yopmail.com', 'Arif Chauhan', 'arif.chauhan@sbi.co.in', 'Technology / IT', 'Engineering Manager'),
+    ('ntc_vi5@yopmail.com', 'Neha Sharma', 'neha.sharma@sbi.co.in', 'Operations', 'Deputy Manager'),
+    ('ntc_vi4@yopmail.com', 'Rahul Verma', 'rahul.verma@sbi.co.in', 'Marketing', 'Campaign Manager'),
+    ('ntc_vi3@yopmail.com', 'Anudeep', 'anudeep@sbi.co.in', 'Operations', 'Senior Manager'),
+    ('ntc_vi2@yopmail.com', 'Kavya Iyer', 'kavya.iyer@sbi.co.in', 'Technology / IT', 'Platform Admin'),
+    ('ntc_vapt@yopmail.com', 'Sreehari Menon', 'sreehari.menon@sbi.co.in', 'Technology / IT', 'Security Lead'),
+    ('ntc_vi@yopmail.com', 'STATE BANK OF INDIA ENT', 'consent.admin@sbi.co.in', '', ''),
+]
+
 def enterprise(t):
     lines = t.split('\n')
     for i, l in enumerate(lines):  # each brand row: its own LOB names
@@ -74,6 +88,12 @@ def enterprise(t):
         t = t.replace("'" + ob + "'", "'" + nb + "'")
         t = re.sub(r'([{,])' + re.escape(ob) + r":'#", lambda m: m.group(1) + "'" + nb + "':'#", t)
     t = t.replace("'NATIONAL TELECOM COMPANY ENT'", "'STATE BANK OF INDIA ENT'").replace("org:'NATIONAL TELECOM COMPANY'", "org:'STATE BANK OF INDIA'")
+    # User Management: the enterprise's people, on its own email domain (Future Tech: @thefuturetech.in); the signed-in user is Anudeep
+    for old, name, email, dept, des in USERS_ENT:
+        o = re.search(r"\['[^']*','" + re.escape(old) + r"','[^']*','[^']*'", t); assert o, old
+        t = t.replace(o.group(0), "['" + name + "','" + email + "','" + dept + "','" + des + "'", 1)
+    t = t.replace("'NTC VI 3'", "'Anudeep'").replace('ntc_vi3@yopmail.com', 'anudeep@sbi.co.in')
+    assert 'yopmail' not in t and 'tanla.com' not in t, re.findall(r'.{30}(?:yopmail|tanla\.com).{10}', t)[:3]
     for ob, nb, lm in ENT:
         assert not re.search(r"'" + re.escape(ob) + r"[|']", t), ob
     return t
@@ -87,7 +107,7 @@ def add(af, digi=lambda t: t, ft=None):
     if ft:  # Future Tech: its own names, outside the embedded video and map data
         parts = re.split(r'(<script>window.__AIVID=[^\n]*|<script type="application/json" id="india">[^\n]*)', t)
         t = ''.join(x if i % 2 else ft(x) for i, x in enumerate(parts))
-    t = t.replace("'NTC VI 3'", "'Anudeep'")  # the signed-in user is Anudeep, as in our sidebar
+  # the signed-in user is Anudeep, as in our sidebar
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
     k = af.rindex('</body>')
