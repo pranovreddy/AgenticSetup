@@ -45,11 +45,48 @@ def no_review(t):
     assert "upd:'" not in t and "n:'asd'" not in t and "'underreview','2617" not in t
     return t
 
-def add(af, digi=lambda t: t):
+# the console's QA-tenant companies become the enterprise's own brands and lines of business (the SBI group)
+ENT = [  # old brand, new brand, {old LOB: new LOB}
+    ('National Telecom', 'SBI', {'Telecom and Communication Services': 'Credit Cards', 'TRAI': 'Personal Loan', 'Home Broadband': 'Education Loan'}),
+    ('Tanla', 'SBI Life', {'Karix': 'Savings Plans', 'Value First': 'Term Insurance', 'Wisely Consent': 'Health Insurance'}),
+    ('AIRCEL', 'SBI General', {'4G': 'Motor Insurance', '5G': 'Travel Insurance', 'Broadband': 'Home Insurance', 'Roaming': 'Fire Insurance'}),
+    ('Aritel', 'SBI Securities', {'2G': 'Demat Accounts', '5G': 'Mutual Funds'}),
+    ('Axis Bank', 'SBI Card', {'Debig Card': 'Credit Cards'}),
+    ('BSNL India', 'YONO SBI', {'2G': 'Savings Account', '3G': 'Fixed Deposit', '4G': 'Recurring Deposit'}),
+    ('BSNL', 'SBI Mutual Fund', {'Mobile': 'Equity Funds', 'FTTH': 'Debt Funds', 'Landline': 'SIP', 'Enterprise': 'ELSS'}),
+    ('HDFC Netbanking', 'SBI Pension Funds', {'FD Online': 'NPS'}),
+    ('PNB Ltd.', 'SBI Caps', {'Loans': 'Advisory', 'Deposits': 'Bonds'}),
+    ('Union Bank', 'SBI Payments', {}),
+    ('VI Ltd', 'SBI Global Factors', {'5G': 'Factoring'}),
+    ('Western Union', 'SBI DFHI', {'Debit Card': 'Treasury Bills', 'Credit Card': 'Govt Securities', 'Personal Loan': 'Call Money'}),
+]
+
+def enterprise(t):
+    lines = t.split('\n')
+    for i, l in enumerate(lines):  # each brand row: its own LOB names
+        for ob, nb, lm in ENT:
+            if l.startswith(" {n:'" + ob + "',"):
+                for ol, nl in lm.items(): l = l.replace("L_('" + ol + "',", "L_('" + nl + "',")
+                lines[i] = l.replace("{n:'" + ob + "',", "{n:'" + nb + "',", 1)
+    t = '\n'.join(lines)
+    for ob, nb, lm in ENT:  # brand|LOB keys, then the brand name wherever it is quoted
+        for ol, nl in lm.items(): t = t.replace("'" + ob + '|' + ol + "'", "'" + nb + '|' + nl + "'")
+        t = t.replace("'" + ob + "'", "'" + nb + "'")
+        t = re.sub(r'([{,])' + re.escape(ob) + r":'#", lambda m: m.group(1) + "'" + nb + "':'#", t)
+    t = t.replace("'NATIONAL TELECOM COMPANY ENT'", "'STATE BANK OF INDIA ENT'").replace("org:'NATIONAL TELECOM COMPANY'", "org:'STATE BANK OF INDIA'")
+    for ob, nb, lm in ENT:
+        assert not re.search(r"'" + re.escape(ob) + r"[|']", t), ob
+    return t
+
+def add(af, digi=lambda t: t, ft=None):
     d = os.path.dirname(os.path.abspath(__file__))
     t = open(os.path.join(d, '..', 'base', 'enterprise_screens.html'), encoding='utf-8').read()
     t = digi(t)
     t = no_review(t)
+    t = enterprise(t)
+    if ft:  # Future Tech: its own names, outside the embedded video and map data
+        parts = re.split(r'(<script>window.__AIVID=[^\n]*|<script type="application/json" id="india">[^\n]*)', t)
+        t = ''.join(x if i % 2 else ft(x) for i, x in enumerate(parts))
     t = t.replace("'NTC VI 3'", "'Anudeep'")  # the signed-in user is Anudeep, as in our sidebar
     t = t.replace('</head>', HIDE + '</head>', 1)
     b = base64.b64encode(gzip.compress(t.encode('utf-8'), 9)).decode()
