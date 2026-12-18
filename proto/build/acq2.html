@@ -776,7 +776,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-x]')
   if(x==='doctab'){X.doc=b.dataset.t;R.intov();return}
   if(x==='doc'){toast({title:b.dataset.t,message:'The guide opens in the DigiConsent developer docs.'});return}
   if(x==='itab'){(b.dataset.k==='api'?X.api:X.sftp).tab=b.dataset.t;R['int'+b.dataset.k]();var pg=$(V['int'+b.dataset.k]);enter(pg);[].forEach.call(pg.querySelectorAll('.x-enter'),function(n){if(n.querySelector('.xi-tabs')||n.classList.contains('xi-tabs')||n.classList.contains('x-head')){n.classList.remove('x-enter')}});return}
-  if(x==='genkey'){X.api.key=newKey();wizard(1);return}
+  if(x==='genkey'){if(b.disabled)return;b.disabled=true;b.classList.add('busy');b.innerHTML='<span class="x-spin"></span>Generating key…';setTimeout(function(){X.api.key=newKey();wizard(1)},1400);return} /* the button shows the work, then the dialog opens */
   if(x==='resetkey'){resetKey();return}
   if(x==='ratelimit'){rateLimit();return}
   if(x==='eye'){X.api.eye=!X.api.eye;R.intapi();return}
