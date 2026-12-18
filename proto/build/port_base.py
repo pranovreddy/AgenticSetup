@@ -50,6 +50,13 @@ def port(main, base):
     m = m.replace(o, '<style id="baseui">' + css + '</style>\n' + o, 1)
     o = "<script>/* every page script has run: tell the setup app */"; assert m.count(o) == 1, 'ready'
     m = m.replace(o, '<script>' + more + '</script>\n' + o, 1)
+    # partner cards: the same card as the onboarding GTM partners step
+    import os
+    d = os.path.dirname(os.path.abspath(__file__))
+    i = m.index('function gqCard(x,kind,i){'); j = m.index('R.gtm=function(){', i)
+    m = m[:i] + open(os.path.join(d, 'gtm_cards_cm.js'), encoding='utf-8').read() + m[j:]
+    o = '<style id="baseui">'; m = m.replace(o, '<style id="gtmcards">' + open(os.path.join(d, 'gtm_cards_cm.css'), encoding='utf-8').read() + '</style>\n' + o, 1)
+    m = m.replace("<section class=\"gq-sec\"><div class=\"gq-g\">", "<section class=\"gq-sec\"><div class=\"gq-g\">")
     return m
 
 def af_nav(af, main_af):
