@@ -57,6 +57,10 @@ def screens(t):
     o = '<h1>Promo Template Mapping</h1><div class="tmb">'
     assert t.count(o) == 1, 'promo h1'
     t = t.replace(o, '<div><h1>Promo Template Mapping</h1><p>Map each promotional template to the line of business it promotes.</p></div><div class="tmb">')
+    # Add brand / Add LOB form: no "Adding new Brand/LOB requires you to upload proof" line under the name
+    o = 'This name will be visible to users.<br>Adding new Brand/LOB requires you to upload proof</div>'
+    assert t.count(o) == 1, 'proof hint'
+    t = t.replace(o, 'This name will be visible to users.</div>')
     # Analytics: the State metrics panel is wider, and its total stays on one line (it wrapped "4.74 / L")
     t = t.replace('</head>', '<style>@media (min-width:821px){.mbody{grid-template-columns:minmax(0,1fr) 384px!important}}.sm .tot{white-space:nowrap;flex:none}</style></head>', 1)
     return t
