@@ -61,6 +61,36 @@ def screens(t):
     o = 'This name will be visible to users.<br>Adding new Brand/LOB requires you to upload proof</div>'
     assert t.count(o) == 1, 'proof hint'
     t = t.replace(o, 'This name will be visible to users.</div>')
+    t = wallet_preview(t)
     # Analytics: the State metrics panel is wider, and its total stays on one line (it wrapped "4.74 / L")
     t = t.replace('</head>', '<style>@media (min-width:821px){.mbody{grid-template-columns:minmax(0,1fr) 384px!important}}.sm .tot{white-space:nowrap;flex:none}</style></head>', 1)
+    return t
+
+
+def wallet_preview(t):
+    """Brands & LOBs > Add brand / Add LOB: View Preview shows the customer's Consent Wallet on a phone beside the list, kept in step with the form"""
+    import os
+    d = os.path.dirname(os.path.abspath(__file__))
+    js = open(os.path.join(d, 'wallet_preview.js'), encoding='utf-8').read()
+    css = open(os.path.join(d, 'wallet_preview.css'), encoding='utf-8').read()
+    def rep(o, n, c=1):
+        nonlocal t
+        assert t.count(o) == c, (o[:60], t.count(o))
+        t = t.replace(o, n)
+    # the preview helpers sit just before the Brands view
+    rep('function vBrands(){', js + 'function vBrands(){')
+    # list and phone side by side while the preview is on
+    rep('\n<div class="sum">${sumCard(\'Brands summary\',cb)}', '\n${B.form&&B.prev?\'<div class="bwrap"><div class="bmain">\':\'\'}<div class="sum">${sumCard(\'Brands summary\',cb)}')
+    rep('No brands or LOBs match this filter.</div>`}`}', 'No brands or LOBs match this filter.</div>`}${B.form&&B.prev?\'</div><aside class="wpane" id="wpanel" aria-label="Consent Wallet preview">\'+wallet()+\'</aside></div>\':\'\'}`}')
+    # View Preview / Hide Preview toggles the phone
+    eyeoff = '<svg class="i" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'
+    rep('<button class="lk" data-act="bprev">${ic(\'eye\')} View Preview</button>', '<button class="lk" data-act="bprev" aria-pressed="${S.br.prev?\'true\':\'false\'}">${S.br.prev?\'' + eyeoff + ' Hide Preview\':ic(\'eye\')+\' View Preview\'}</button>')
+    i = t.index(" case 'bprev':{"); j = t.index("\n", i)
+    t = t[:i] + " case 'bprev':B.prev=!B.prev;wSync.did=0;render();setTimeout(wSync);break;" + t[j:]
+    rep("logo:''};B.err={};render();", "logo:''};B.err={};B.prev=false;render();")
+    rep("proof:''};B.err={};B.open[d.b]=true;render();", "proof:''};B.err={};B.prev=false;B.open[d.b]=true;render();")
+    # typing updates the phone
+    rep("else if(id==='bf-name'){S.br.form.name=t.value;", "else if(id==='bf-name'){S.br.form.name=t.value;wSync();")
+    rep("else if(id==='bf-desc'){S.br.form.desc=t.value;", "else if(id==='bf-desc'){S.br.form.desc=t.value;wSync();")
+    t = t.replace('</head>', '<style id="walletCss">' + css + '</style></head>', 1)
     return t

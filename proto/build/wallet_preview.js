@@ -1,0 +1,13 @@
+/* Brands & LOBs: "View Preview" opens the customer's Consent Wallet on a phone beside the list (as in the live app), and it follows the form as you type */
+const WTIME=(()=>{const d=new Date();let h=d.getHours(),m=d.getMinutes();const ap=h<12?'am':'pm';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap})();
+function wLogo(n,img){return img?`<span class="wl"><img alt="" src="${img}"></span>`:`<span class="wl" style="background:${LOGO[n]||'#334155'}">${esc(ini(n||'?'))}</span>`}
+function wLob(name,isNew){return`<div class="wlob${isNew?' new':''}"><div class="wlt"><b>${name?esc(name):'<i>Your LOB name</i>'}</b><span class="wsw" aria-hidden="true"></span></div><small>Preferred channels</small><div class="wch"><span>SMS</span><span>Voice</span></div></div>`}
+function wallet(){const f=S.br.form;if(!f)return'';const nb=f.kind==='brand';const n=BRANDS.length+(nb?1:0);
+ const cards=[];
+ if(nb)cards.push(`<div class="wb new" id="wnew"><div class="wbh">${wLogo(f.name,f.logo)}<div class="wbn"><b>${f.name?esc(f.name):'<i>Your brand name</i>'}</b><small>${f.desc?esc(f.desc):'0 LOBs · add an LOB to show it here'}</small></div><span class="wcnt">0 LOBs</span></div></div>`);
+ BRANDS.forEach(b=>{const cur=!nb&&f.brand===b.n,lobs=b.lobs.length+(cur?1:0);
+  cards.push(`<div class="wb${cur?' open':''}"${cur?' id="wcur"':''}><div class="wbh">${wLogo(b.n)}<div class="wbn"><b>${esc(b.n)}</b><small>0/${lobs} active</small></div><span class="wcnt">${lobs} LOB${lobs===1?'':'s'} <svg class="i" style="transform:rotate(${cur?180:0}deg)"><use href="#ic-cd"/></svg></span></div>${cur?`<div class="wlobs">${wLob(f.name,true)}${b.lobs.map(l=>wLob(l.n,false)).join('')}</div>`:''}</div>`)});
+ return`<p class="wcap">A preview of what your customers see in their Consent Wallet.</p><div class="phone"><div class="pscr"><div class="pst"><b>${WTIME}</b><span class="isl"></span><span class="sig">5G <i></i><i></i><i></i><i></i></span></div>
+ <div class="phd"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span class="bag"><svg viewBox="0 0 24 24" class="i"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><div><b>${esc(ME.org)}</b><small>Consent across ${n} brand${n===1?'':'s'}</small></div><svg class="i"><use href="#ic-more"/></svg></div>
+ <div class="plist">${cards.join('')}</div></div></div>`}
+function wSync(){const w=document.getElementById('wpanel');if(!w)return;const sc=w.querySelector('.plist'),top=sc?sc.scrollTop:0;w.innerHTML=wallet();const l=w.querySelector('.plist'),t=w.querySelector('#wnew,#wcur');if(l){l.scrollTop=top;if(t&&!wSync.did){wSync.did=1;l.scrollTop=Math.max(0,t.offsetTop-l.offsetTop-8)}}}
