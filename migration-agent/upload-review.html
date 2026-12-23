@@ -468,6 +468,50 @@ body[data-iv="a1"] .iv>.vA1,body[data-iv="a2"] .iv>.vA2,body[data-iv="a3"] .iv>.
 :is(.vC1-b,.vC2-b p,.vC3-m p) .typing{display:none!important}
 :is(.vC1-b,.vC2-b p,.vC3-m p).is-typing .typing{display:inline-flex!important;vertical-align:middle;margin-right:4px}
 :is(.vC1-b,.vC2-b p,.vC3-m p).is-typing [data-once]:empty{display:none}
+/* ===== whisper variations ===== */
+body:is([data-iv="w1"],[data-iv="w2"],[data-iv="w3"],[data-iv="w4"]) .iv>div{display:none}
+body[data-iv="w1"] .iv>.vW1,body[data-iv="w2"] .iv>.vW2,body[data-iv="w3"] .iv>.vW3,body[data-iv="w4"] .iv>.vW4{display:flex}
+.vW{align-items:center;gap:11px;min-width:0;padding-right:14px}
+.vW-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vW-ti{font:650 13.5px var(--font);color:#0f1a33;white-space:nowrap}
+.vW-te{display:block;font:500 12px/16px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vW-m1{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.vW-tag{flex:none;font:700 10px var(--font);letter-spacing:.07em;text-transform:uppercase;color:#6d3fe0;background:#f1ecff;padding:3px 7px;border-radius:6px}
+.vW-m1 .vW-te{font-size:13px}
+.wc{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--font);color:#5b21b6;white-space:nowrap}
+.wc svg{width:12px;height:12px;fill:currentColor;flex:none}
+.wc-n{font-variant-numeric:tabular-nums}
+/* W1 · sheen chip: pops in, then a light sweeps across it */
+.wc1{position:relative;overflow:hidden;height:28px;padding:0 12px 0 10px;border-radius:999px;background:linear-gradient(90deg,#f3efff,#eaf1ff);box-shadow:0 0 0 1px #e4dcfd inset;animation:wcPop .6s cubic-bezier(.34,1.56,.64,1) both}
+.wc1 svg{animation:ivSpin 5s linear infinite}
+.wc1::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgb(255 255 255 / .9),transparent);animation:wcSheen 3.2s ease-in-out 1s infinite}
+@keyframes wcPop{0%{opacity:0;transform:scale(.6) translateX(10px)}100%{opacity:1;transform:none}}
+@keyframes wcSheen{0%{left:-50%}45%,100%{left:120%}}
+/* W2 · rolling chip: cycles through every finding so far */
+.wc2{height:28px;padding:0 12px 0 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e4dcfd inset,0 6px 14px -10px rgb(109 63 224 / .6);animation:wcPop .6s cubic-bezier(.34,1.56,.64,1) both}
+.wc2 svg{color:#8b5cf6;animation:wcTw 1.8s ease-in-out infinite}
+@keyframes wcTw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
+.wc2-w{height:18px;overflow:hidden}
+.wc2-r{display:flex;flex-direction:column}
+.wc2-r>span{height:18px;line-height:18px;display:flex;gap:6px;color:#1f4fd1}
+.wc2-r em{font-style:normal;font-weight:500;color:#8a95ab}
+/* W3 · glow chip: a light runs round its border */
+@property --wa{syntax:"<angle>";initial-value:0deg;inherits:false}
+.wc3{padding:1.5px;border-radius:999px;background:conic-gradient(from var(--wa),#8b5cf6,#2560f6,#c4b5fd 40%,#e9e3ff 60%,#8b5cf6);animation:wcRot 2.6s linear infinite,wcPop .6s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 6px 18px -10px rgb(109 63 224 / .7)}
+@keyframes wcRot{to{--wa:360deg}}
+.wc3-in{display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 12px 0 9px;border-radius:999px;background:#fff;color:#1f4fd1}
+.wc3-in svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;width:11px;height:11px}
+/* W4 · expanding chip: grows out of a sparkle, with a pulse ring */
+.wc4{position:relative;height:34px;padding:0 12px 0 4px;border-radius:999px;background:linear-gradient(135deg,#f6f3ff,#eef4ff);box-shadow:0 0 0 1px #e4dcfd inset;animation:wcGrow .9s cubic-bezier(.22,1,.36,1) both}
+.wc4-ring{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;animation:wcRing 2.2s ease-out 1s infinite}
+.wc4-ic{position:relative;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3b6ff7,#8b5cf6);color:#fff}
+.wc4-ic svg{width:13px;height:13px;animation:ivSpin 6s linear infinite}
+.wc4-t{display:flex;flex-direction:column;line-height:1.1;animation:wcFade .5s ease .45s both}
+.wc4-t small{font:600 9.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#8a95ab}
+.wc4-t>span{color:#1f4fd1}
+@keyframes wcGrow{0%{clip-path:inset(0 calc(100% - 34px) 0 0 round 999px);opacity:.4}100%{clip-path:inset(0 0 0 0 round 999px);opacity:1}}
+@keyframes wcFade{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes wcRing{0%{box-shadow:0 0 0 0 rgb(139 92 246 / .5)}100%{box-shadow:0 0 0 10px rgb(139 92 246 / 0)}}
 @media (prefers-reduced-motion:reduce){.iv *,.iv *::before,.iv *::after{animation:none!important;transition:none!important}.vH-cap>span{opacity:1}}
 
 </style></head><body>
@@ -3404,7 +3448,7 @@ span.r-pick{cursor:default}
 <div class="app">
   <aside class="sidebar">
     <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3.5v13.2l9-8.6z" fill="#4766ff"/><path d="M32 11.8l-9.6 8.4 12.4 3.6z" fill="#5b79ff"/><path d="M34.6 27.2l-12.2-3.9 0 12.3z" fill="#6f8bff"/><path d="M19 36.5V23.3l-9 8.6z" fill="#4766ff"/><path d="M8 28.2l9.6-8.4-12.4-3.6z" fill="#5b79ff"/><path d="M5.4 12.8l12.2 3.9 0-12.3z" fill="#6f8bff"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
-    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="Demo data"><span>Demo data</span><div class="seg2"><button type="button" class="chip-btn" id="protoReseed">↻ Repopulate demo files</button></div></div><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn" data-iv="a" aria-pressed="false">A · Whisper</button><button type="button" class="chip-btn" data-iv="a2" aria-pressed="false">A2 · Whisper hairline</button><button type="button" class="chip-btn" data-iv="i" aria-pressed="false">I · Run log</button><button type="button" class="chip-btn" data-iv="c" aria-pressed="false">C · Agent chat</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
+    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="Demo data"><span>Demo data</span><div class="seg2"><button type="button" class="chip-btn" id="protoReseed">↻ Repopulate demo files</button></div></div><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn" data-iv="a" aria-pressed="false">A · Whisper</button><button type="button" class="chip-btn" data-iv="a2" aria-pressed="false">A2 · Whisper hairline</button><button type="button" class="chip-btn" data-iv="w1" aria-pressed="false">W1 · Title + sheen chip</button><button type="button" class="chip-btn" data-iv="w2" aria-pressed="false">W2 · Tag + rolling chip</button><button type="button" class="chip-btn" data-iv="w3" aria-pressed="false">W3 · Title + glow chip</button><button type="button" class="chip-btn" data-iv="w4" aria-pressed="false">W4 · Title + expanding chip</button><button type="button" class="chip-btn" data-iv="i" aria-pressed="false">I · Run log</button><button type="button" class="chip-btn" data-iv="c" aria-pressed="false">C · Agent chat</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
   </aside>
 
   <main class="main">
@@ -4098,7 +4142,7 @@ span.r-pick{cursor:default}
     /* H · live captions: the blob speaks; words surface one by one, findings highlighted */
     const words = (i ? `${ivSentence(j, i - 1)}` : 'Got your file.').split(' ').filter(Boolean).map(w => [w, 1]);
     const H = `<div class="vH">${ivBlob(i, 'md', '<span class="vH-eq"><i></i><i></i><i></i><i></i></span>')}<p class="vH-cap">${words.map(([w, m], n) => `<span class="${m ? 'm' : ''}" style="--d:${n * 85}ms">${esc(w)}</span>`).join(' ')} <span class="vH-now" style="--d:${words.length * 85}ms">Now · ${ivSay(i)}<u class="cur"></u></span></p></div>`;
-    return `<div class="iv" data-iv-step="${i}">${A}${C}${ivHTML2(j, i, done)}${ivHTML3(j, i, done)}</div>`;
+    return `<div class="iv" data-iv-step="${i}">${A}${C}${ivHTML2(j, i, done)}${ivHTML3(j, i, done)}${ivWhisper(j, i, done)}</div>`;
   }
   setInterval(() => { const now = Date.now();
     document.querySelectorAll('.iv [data-say]').forEach(el => {
@@ -4207,6 +4251,23 @@ span.r-pick{cursor:default}
     const C3 = `<div class="vC3">${ivBlob(i, 'sm')}<div class="vC3-m"><div class="vC3-h"><b>DigiConsent agent</b><span class="vC3-live"><i></i>Live</span>${done.slice(-2).map(k => `<span class="vC3-rx">${IV_CHK}${ivChip(j, k)}</span>`).join('')}</div><p><span class="typing"><i></i><i></i><i></i></span>${ivOnce(IV_SAY[i])}</p></div></div>`;
     return A2;
   }
+  /* whisper variations: a titled telemetry line and a livelier finding chip */
+  const ivNL = (j, k) => k === 0 ? [j.total, 'records'] : k === 1 ? [j.fixed + j.manual, 'errors'] : k === 2 ? ((j.autofix || j.fixedApplied) ? [j.fixedApplied || j.fixed, 'fixed'] : [j.fixed, 'fixes']) : [j.failed || Math.round(j.total * .04), 'failed'];
+  const ivCount = (j, k) => { const [n, l] = ivNL(j, k); return `<span class="wc-n" data-count="${n}">${num(n)}</span> ${l}`; };
+  function ivWhisper(j, i, done) {
+    const tele = `<span class="vW-te shim">${ivSay(i)}</span>`, last = i - 1;
+    const W1 = `<div class="vW vW1">${ivBlob(i, 'sm')}<div class="vW-m"><b class="vW-ti">${AI_NOW[i]}</b>${tele}</div>${i ? `<span class="wc wc1" title="${esc(AI_STEPS[last] + ': ' + stepHead(j, last))}">${IV_SPARK}<span>${ivCount(j, last)}</span></span>` : ''}</div>`;
+    const rollItems = [...done].reverse(); if (rollItems.length > 1) rollItems.push(rollItems[0]);
+    const W2 = `<div class="vW vW2">${ivBlob(i, 'xs')}<div class="vW-m1"><span class="vW-tag">${AI_STEPS[i]}</span>${tele}</div>${i ? `<span class="wc wc2">${IV_SPARK}<span class="wc2-w"><span class="wc2-r"${done.length > 1 ? ' data-roll' : ''}>${rollItems.map(k => `<span title="${esc(AI_STEPS[k] + ": " + stepHead(j, k))}">${ivChip(j, k)}</span>`).join('')}</span></span></span>` : ''}</div>`;
+    const W3 = `<div class="vW vW3">${ivBlob(i, 'sm')}<div class="vW-m"><b class="vW-ti">${AI_NOW[i]}<span class="vJ-d"><i>.</i><i>.</i><i>.</i></span></b>${tele}</div>${i ? `<span class="wc wc3" title="${esc(AI_STEPS[last] + ': ' + stepHead(j, last))}"><span class="wc3-in">${IV_CHK}${ivCount(j, last)}</span></span>` : ''}</div>`;
+    const W4 = `<div class="vW vW4">${ivBlob(i, 'sm')}<div class="vW-m"><b class="vW-ti">${AI_NOW[i]}</b>${tele}</div>${i ? `<span class="wc wc4" title="${esc(AI_STEPS[last] + ': ' + stepHead(j, last))}"><i class="wc4-ring"></i><span class="wc4-ic">${IV_SPARK}</span><span class="wc4-t"><small>${AI_STEPS[last]}</small><span>${ivCount(j, last)}</span></span></span>` : ''}</div>`;
+    return W1 + W2 + W3 + W4;
+  }
+  /* finding numbers count up once when they first come into view */
+  setInterval(() => { document.querySelectorAll('.iv [data-count]').forEach(el => {
+    if (el._c || !el.offsetParent) return; el._c = 1; const to = +el.dataset.count, t0 = performance.now();
+    const f = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = num(Math.round(to * e)); if (p < 1 && el.isConnected) requestAnimationFrame(f); };
+    requestAnimationFrame(f); }); }, 200);
   function fileRow(j) {
     const pct = progress(j), st = stageInfo(j), a = aiState(j), res = aiResult(j);
     const act = j.phase==='ready' ? (j.appealed && !j.appealDone) ? `<button class="btn btn-sm" data-act="review">View appeal</button>` : `<button class="btn btn-pri btn-sm" data-act="review">Review &amp; submit</button>`
@@ -7623,7 +7684,7 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
     const put = () => { if (cv && cv.firstElementChild !== hd) cv.insertBefore(hd, cv.firstChild); }; put(); if (cv) new MutationObserver(put).observe(cv, { childList: true });
     setInterval(() => { if (B.dataset.lay !== 'board') return; const q = sel => document.querySelectorAll('#canvas .row-list>.file-row2' + sel).length, b = hd.querySelectorAll('b');
       b[0].textContent = q('.run'); b[1].textContent = q(':is(.attn,.needs)'); b[2].textContent = q(':is(.ok,.done,.cancelled)'); }, 500); }
-  { let v = 'i'; try { v = localStorage.getItem('dc-iv11') || 'i'; if (!['a', 'a2', 'i', 'c'].includes(v)) v = 'i'; } catch (e) {} B.dataset.iv = v;
+  { let v = 'i'; try { v = localStorage.getItem('dc-iv11') || 'i'; if (!['a', 'a2', 'w1', 'w2', 'w3', 'w4', 'i', 'c'].includes(v)) v = 'i'; } catch (e) {} B.dataset.iv = v;
     const sync = () => document.querySelectorAll('button[data-iv]').forEach(n => { const on = n.dataset.iv === B.dataset.iv; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv11', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
   document.querySelectorAll('button[data-es]').forEach(x => x.onclick = () => { B.dataset.es = x.dataset.es; document.querySelectorAll('button[data-es]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
