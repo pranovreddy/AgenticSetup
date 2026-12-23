@@ -512,6 +512,9 @@ body[data-iv="w1"] .iv>.vW1,body[data-iv="w2"] .iv>.vW2,body[data-iv="w3"] .iv>.
 @keyframes wcGrow{0%{clip-path:inset(0 calc(100% - 34px) 0 0 round 999px);opacity:.4}100%{clip-path:inset(0 0 0 0 round 999px);opacity:1}}
 @keyframes wcFade{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 @keyframes wcRing{0%{box-shadow:0 0 0 0 rgb(139 92 246 / .5)}100%{box-shadow:0 0 0 10px rgb(139 92 246 / 0)}}
+.vAC-ti{display:flex;align-items:center;gap:8px}
+.vAC-pc{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--font);color:#6d3fe0;font-variant-numeric:tabular-nums}
+.vAC-pc i{width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2560f6,#8b5cf6) 0/var(--p) 100% no-repeat,#ece8f8;transition:background-size .6s}
 body[data-iv="ac"] .iv>div{display:none}
 body[data-iv="ac"] .iv>.vAC{display:flex}
 .vAC{align-items:center;gap:11px;min-width:0;padding-right:14px}
@@ -4141,7 +4144,7 @@ span.r-pick{cursor:default}
     /* A · whisper: one quiet line; hover the row to swap the thought for every finding so far */
     const A = `<div class="vA">${ivBlob(i, 'xs')}<div class="vA-m"><div class="vA-roll"><span class="vA-t">${ivSay(i)}</span><span class="vA-all">${i ? done.map((k, n) => chip(k, n)).join('') : '<em>Findings show here as steps finish</em>'}</span></div></div>${i ? `<span class="vA-f">${IV_SPARK}${ivChip(j, i - 1)}</span>` : ''}</div>`;
     /* A copy · whisper with a title over the agent's text */
-    const AC = A.replace('<div class="vA">', '<div class="vAC">').replace('ivb ivb-xs', 'ivb ivb-sm').replace('<div class="vA-m">', `<div class="vAC-m"><b class="vAC-ti">${AI_NOW[i]}</b><div class="vA-m">`).replace('</span></div></div>', '</span></div></div></div>');
+    const AC = A.replace('<div class="vA">', '<div class="vAC">').replace('ivb ivb-xs', 'ivb ivb-sm').replace('<div class="vA-m">', `<div class="vAC-m"><b class="vAC-ti">${AI_NOW[i]}<span class="vAC-pc" title="${i} of 5 steps finished"><i style="--p:${i * 20}%"></i>${i * 20}%</span></b><div class="vA-m">`).replace('</span></div></div>', '</span></div></div></div>');
     /* B · spark & ring: blob with its step ring, a thinking line that rewrites itself, findings trail as chips */
     const B = `<div class="vB">${ivBlob(i, 'md')}<div class="vB-m"><div class="vB-h"><b>${AI_NOW[i]}</b><span class="ivtag"><i></i>thinking</span></div><p class="vB-s"><span class="shim">${ivSay(i)}</span><u class="cur"></u></p><div class="vB-tr">${done.map((k, n) => chip(k, n)).join('')}<span class="ivc next" style="--n:${i}">${IV_SHORT[i]}…</span></div></div></div>`;
     /* C · agent chat: the agent posts what the last step found, then types what it is on now */
