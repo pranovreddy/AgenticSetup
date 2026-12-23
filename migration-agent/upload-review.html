@@ -108,6 +108,65 @@ body #canvas .file-row2 .iv .ai-blob{width:calc(var(--bs) - 8px);height:calc(var
 .vB-tr{display:flex;gap:6px;margin-top:6px;overflow:hidden}
 .vB-m{min-width:0}
 .vB-h{display:flex;align-items:center;gap:8px}
+/* ===== A C H refinements ===== */
+.ivb-xs .ivr circle{stroke-width:4.5}
+.ivb-xs .ivr{inset:-3px}
+.vC{align-items:center}
+.vC-th{gap:3px}
+.vC-th p{padding:4px 11px;font-size:12px}
+.vC-old{font-size:11.5px!important;opacity:.9}
+.vH-cap .vH-now{color:#7c5cf0;font-weight:600}
+.vH-cap .vH-now [data-say]{color:#3a4660;font-weight:500}
+.vH-cap .cur{height:11px}
+/* ===== list layouts ===== */
+.lay-heads{display:none}
+/* mission board: agent working · needs you · done */
+body[data-lay="board"] .lay-heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 -2px}
+.lay-heads>div{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;font:600 12.5px var(--font);color:#0f1a33;background:#f6f8fb}
+.lay-heads>div i{width:8px;height:8px;border-radius:50%}
+.lay-heads>div b{margin-left:auto;font:700 12px var(--font);color:#5d6b8e;background:#fff;border-radius:999px;padding:1px 8px}
+.lay-heads>.h-run{background:linear-gradient(90deg,#f3efff,#eef4ff)}.lay-heads>.h-run i{background:#8b5cf6;animation:ivrN 1.4s ease-in-out infinite}
+.lay-heads>.h-you i{background:#e0a43a}.lay-heads>.h-done i{background:#1c9a63}
+body[data-lay][data-lay="board"] #canvas .row-list,body[data-lay][data-lay="tiles"] #canvas .row-list{display:grid!important;gap:12px!important;align-items:start!important}
+body[data-lay][data-lay="board"] #canvas .row-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row dense!important}
+body[data-lay][data-lay="board"] #canvas .row-list>.file-row2.run{grid-column:1!important}
+body[data-lay][data-lay="board"] #canvas .row-list>.file-row2:is(.attn,.needs){grid-column:2!important}
+body[data-lay][data-lay="board"] #canvas .row-list>.file-row2:is(.ok,.done,.cancelled){grid-column:3!important}
+body[data-lay][data-lay="tiles"] #canvas .row-list{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .row-list>.file-row2{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"file" "ai" "act"!important;padding:14px!important;row-gap:12px!important;min-height:0!important;height:auto!important;align-items:start!important;border-radius:14px!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2 .r-act{justify-self:stretch!important;width:auto!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2 .tile-row{justify-content:space-between!important;width:100%}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2 .r-act:empty,body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2.ok .r-act{display:none!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2 .iv{padding-right:0}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .file-row2.run{background:linear-gradient(180deg,#fbfaff,#fff 60%)!important;border-color:#e4e1fb!important}
+body[data-lay][data-lay="tiles"] #canvas .file-row2.run{box-shadow:0 10px 28px -20px rgba(109,40,217,.55)!important}
+/* agent timeline: one spine, a node per file, colour by state */
+body[data-lay][data-lay="timeline"] #canvas .row-list{position:relative;padding-left:40px!important}
+body[data-lay][data-lay="timeline"] #canvas .row-list::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;border-radius:2px;background:linear-gradient(180deg,#e0a43a,#8b5cf6 45%,#2560f6 65%,#1c9a63);opacity:.35}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2{position:relative;overflow:visible!important}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2::after{content:"";position:absolute;left:-31px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2.5px solid #c5ccd8;box-sizing:border-box;z-index:2;pointer-events:none}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2:is(.attn,.needs)::after{border-color:#e0a43a;background:#fff7e8}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2.run::after{border-color:#8b5cf6;background:#8b5cf6;box-shadow:0 0 0 0 rgba(139,92,246,.5);animation:tlPulse 1.6s ease-out infinite}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2:is(.ok,.done)::after{border-color:#1c9a63;background:#1c9a63}
+@keyframes tlPulse{to{box-shadow:0 0 0 8px rgba(139,92,246,0)}}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2.run{border-color:#e4e1fb!important;background:linear-gradient(90deg,#fbfaff,#fff 40%)!important}
+body[data-lay][data-lay="timeline"] #canvas .row-list>.file-row2:is(.ok,.done){opacity:.8}
+
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .row-list>.file-row2>.r-file{grid-area:1/1/2/2!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .row-list>.file-row2>.r-ai{grid-area:2/1/3/2!important}
+body[data-lay][data-lay]:is([data-lay="board"],[data-lay="tiles"]) #canvas#canvas .row-list>.file-row2>.r-act{grid-area:3/1/4/2!important}
+body[data-lay][data-lay="spot"] #canvas#canvas .row-list>.file-row2:first-child>.r-file{grid-area:1/1/2/2!important}
+body[data-lay][data-lay="spot"] #canvas#canvas .row-list>.file-row2:first-child>.r-act{grid-area:1/2/2/3!important}
+body[data-lay][data-lay="spot"] #canvas#canvas .row-list>.file-row2:first-child>.r-ai{grid-area:2/1/3/3!important}
+#canvas>.lay-heads{margin:0 0 12px!important}
+/* spotlight queue: the first file large, the rest as a compact queue */
+body[data-lay][data-lay="spot"] #canvas .row-list::before{content:"In focus";font:600 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#7a869f;margin:2px 0 -2px 2px}
+body[data-lay][data-lay="spot"] #canvas#canvas .row-list>.file-row2:first-child{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"file act" "ai ai"!important;row-gap:16px!important;padding:20px 22px!important;border-radius:16px!important;border-color:#d5e0fb!important;box-shadow:0 14px 34px -22px rgba(37,96,246,.55)!important;margin-bottom:22px;position:relative;overflow:visible!important}
+body[data-lay][data-lay="spot"] #canvas .row-list>.file-row2:first-child .r-file b{font-size:16.5px!important}
+body[data-lay][data-lay="spot"] #canvas .row-list>.file-row2:first-child::after{content:"Up next";position:absolute;left:2px;bottom:-23px;font:600 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#7a869f}
+body[data-lay][data-lay="spot"] #canvas .row-list>.file-row2:not(:first-child){padding-top:6px!important;padding-bottom:6px!important;min-height:0!important;border-radius:10px!important}
+body[data-lay][data-lay="spot"] #canvas .row-list{gap:6px!important}
+body[data-lay][data-lay="spot"] #canvas .row-list>.file-row2:not(:first-child) .r-ico{transform:scale(.82)}
 @media (prefers-reduced-motion:reduce){.iv *,.iv *::before,.iv *::after{animation:none!important;transition:none!important}.vH-cap>span{opacity:1}}
 
 </style></head><body>
@@ -3044,7 +3103,7 @@ span.r-pick{cursor:default}
 <div class="app">
   <aside class="sidebar">
     <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3.5v13.2l9-8.6z" fill="#4766ff"/><path d="M32 11.8l-9.6 8.4 12.4 3.6z" fill="#5b79ff"/><path d="M34.6 27.2l-12.2-3.9 0 12.3z" fill="#6f8bff"/><path d="M19 36.5V23.3l-9 8.6z" fill="#4766ff"/><path d="M8 28.2l9.6-8.4-12.4-3.6z" fill="#5b79ff"/><path d="M5.4 12.8l12.2 3.9 0-12.3z" fill="#6f8bff"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
-    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn" data-iv="a" aria-pressed="false">A · Whisper</button><button type="button" class="chip-btn" data-iv="b" aria-pressed="false">B · Spark & ring</button><button type="button" class="chip-btn" data-iv="c" aria-pressed="false">C · Agent chat</button><button type="button" class="chip-btn" data-iv="e" aria-pressed="false">E · Neural aura</button><button type="button" class="chip-btn" data-iv="h" aria-pressed="false">H · Live captions</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
+    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn" data-iv="a" aria-pressed="false">A · Whisper</button><button type="button" class="chip-btn" data-iv="c" aria-pressed="false">C · Agent chat</button><button type="button" class="chip-btn" data-iv="h" aria-pressed="false">H · Live captions</button></div></div><div class="view-sw" role="group" aria-label="List layout"><span>List layout</span><div class="seg2"><button type="button" class="chip-btn" data-lay="rows" aria-pressed="false">1 · Rows</button><button type="button" class="chip-btn" data-lay="board" aria-pressed="false">2 · Mission board</button><button type="button" class="chip-btn" data-lay="tiles" aria-pressed="false">3 · Tiles</button><button type="button" class="chip-btn" data-lay="timeline" aria-pressed="false">4 · Agent timeline</button><button type="button" class="chip-btn" data-lay="spot" aria-pressed="false">5 · Spotlight queue</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
   </aside>
 
   <main class="main">
@@ -3721,7 +3780,7 @@ span.r-pick{cursor:default}
   }
   /* the agent's own blob (the rotating particle sphere), with a ring that fills a fifth per step */
   function ivBlob(i, size, extra = '') {
-    const ring = size === 'xs' ? '' : `<svg class="ivr" viewBox="0 0 100 100" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => `<circle class="${k < i ? 'd' : k === i ? 'n' : ''}" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="16 84" stroke-dashoffset="${-(k * 20 + 2)}"/>`).join('')}</svg>`;
+    const ring = `<svg class="ivr" viewBox="0 0 100 100" aria-hidden="true">${[0, 1, 2, 3, 4].map(k => `<circle class="${k < i ? 'd' : k === i ? 'n' : ''}" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="16 84" stroke-dashoffset="${-(k * 20 + 2)}"/>`).join('')}</svg>`;
     return `<span class="ivb ivb-${size}"><span class="ai-blob" aria-hidden="true"><canvas></canvas><span class="mark">${AI_MARK}</span></span>${ring}${extra}</span>`;
   }
   function ivHTML(j, a) {
@@ -3732,13 +3791,13 @@ span.r-pick{cursor:default}
     /* B · spark & ring: blob with its step ring, a thinking line that rewrites itself, findings trail as chips */
     const B = `<div class="vB">${ivBlob(i, 'md')}<div class="vB-m"><div class="vB-h"><b>${AI_NOW[i]}</b><span class="ivtag"><i></i>thinking</span></div><p class="vB-s"><span class="shim">${ivSay(i)}</span><u class="cur"></u></p><div class="vB-tr">${done.map((k, n) => chip(k, n)).join('')}<span class="ivc next" style="--n:${i}">${IV_SHORT[i]}…</span></div></div></div>`;
     /* C · agent chat: the agent posts what the last step found, then types what it is on now */
-    const C = `<div class="vC">${ivBlob(i, 'sm')}<div class="vC-th"><span class="vC-who">DigiConsent agent<i></i>${i ? 'step ' + (i + 1) + ' of 5' : 'just started'}</span>${i ? `<p class="vC-old">${IV_CHK}${esc(last)}</p>` : ''}<p class="vC-now"><span class="typing"><i></i><i></i><i></i></span>${ivOnce(IV_SAY[i])}</p></div></div>`;
+    const C = `<div class="vC">${ivBlob(i, 'sm')}<div class="vC-th">${i ? `<p class="vC-old">${IV_CHK}${AI_STEPS[i - 1]} · ${esc(stepHead(j, i - 1))}</p>` : `<p class="vC-old">${IV_CHK}Got your file · starting now</p>`}<p class="vC-now"><span class="typing"><i></i><i></i><i></i></span>${ivOnce(IV_SAY[i])}</p></div></div>`;
     /* E · neural aura: a large blob with orbiting particles, a first-person headline, the live thought, and an insight card */
     const E = `<div class="vE">${ivBlob(i, 'lg', '<b class="p1"></b><b class="p2"></b><b class="p3"></b>')}<div class="vE-m"><p class="vE-h">${IV_SAY[i]}</p><p class="vE-s"><span class="shim">${ivSay(i)}</span></p><span class="vE-ins">${IV_SPARK}${i ? esc(last) : 'I’ll share what each step finds'}</span></div></div>`;
     /* H · live captions: the blob speaks; words surface one by one, findings highlighted */
-    const words = (i ? `${ivSentence(j, i - 1)} ` : '').split(' ').filter(Boolean).map(w => [w, 1]).concat(IV_SAY[i].replace(/^I’m/, 'Now I’m').replace(/\.$/, '').split(' ').map(w => [w, 0]));
-    const H = `<div class="vH">${ivBlob(i, 'md', '<span class="vH-eq"><i></i><i></i><i></i><i></i></span>')}<p class="vH-cap">${words.map(([w, m], n) => `<span class="${m ? 'm' : ''}" style="--d:${n * 85}ms">${esc(w)}</span>`).join(' ')}<span class="vH-more" style="--d:${words.length * 85}ms"><i></i><i></i><i></i></span></p></div>`;
-    return `<div class="iv" data-iv-step="${i}">${A}${B}${C}${E}${H}</div>`;
+    const words = (i ? `${ivSentence(j, i - 1)}` : 'Got your file.').split(' ').filter(Boolean).map(w => [w, 1]);
+    const H = `<div class="vH">${ivBlob(i, 'md', '<span class="vH-eq"><i></i><i></i><i></i><i></i></span>')}<p class="vH-cap">${words.map(([w, m], n) => `<span class="${m ? 'm' : ''}" style="--d:${n * 85}ms">${esc(w)}</span>`).join(' ')} <span class="vH-now" style="--d:${words.length * 85}ms">Now · ${ivSay(i)}<u class="cur"></u></span></p></div>`;
+    return `<div class="iv" data-iv-step="${i}">${A}${C}${H}</div>`;
   }
   setInterval(() => { const now = Date.now();
     document.querySelectorAll('.iv [data-say]').forEach(el => {
@@ -7160,7 +7219,15 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   };
   B.dataset.ps = 'f';
   B.dataset.cl = 'd'; B.dataset.es = 'f';
-  { let v = 'b'; try { v = localStorage.getItem('dc-iv10') || 'b'; if (!'abceh'.includes(v)) v = 'b'; } catch (e) {} B.dataset.iv = v;
+  { let v = 'rows'; try { v = localStorage.getItem('dc-lay') || 'rows'; } catch (e) {} B.dataset.lay = v;
+    const sync = () => document.querySelectorAll('button[data-lay]').forEach(n => { const on = n.dataset.lay === B.dataset.lay; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('button[data-lay]').forEach(x => x.onclick = () => { B.dataset.lay = x.dataset.lay; try { localStorage.setItem('dc-lay', x.dataset.lay); } catch (e) {} sync(); }); sync();
+    const cv = document.getElementById('canvas'), hd = document.createElement('div'); hd.className = 'lay-heads'; hd.id = 'layHeads'; hd.setAttribute('aria-hidden', 'true');
+    hd.innerHTML = '<div class="h-run"><i></i>Agent working<b>0</b></div><div class="h-you"><i></i>Needs you<b>0</b></div><div class="h-done"><i></i>Done<b>0</b></div>';
+    const put = () => { if (cv && cv.firstElementChild !== hd) cv.insertBefore(hd, cv.firstChild); }; put(); if (cv) new MutationObserver(put).observe(cv, { childList: true });
+    setInterval(() => { if (B.dataset.lay !== 'board') return; const q = sel => document.querySelectorAll('#canvas .row-list>.file-row2' + sel).length, b = hd.querySelectorAll('b');
+      b[0].textContent = q('.run'); b[1].textContent = q(':is(.attn,.needs)'); b[2].textContent = q(':is(.ok,.done,.cancelled)'); }, 500); }
+  { let v = 'c'; try { v = localStorage.getItem('dc-iv10') || 'b'; if (!'ach'.includes(v)) v = 'c'; } catch (e) {} B.dataset.iv = v;
     const sync = () => document.querySelectorAll('button[data-iv]').forEach(n => { const on = n.dataset.iv === B.dataset.iv; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv10', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
   document.querySelectorAll('button[data-es]').forEach(x => x.onclick = () => { B.dataset.es = x.dataset.es; document.querySelectorAll('button[data-es]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
