@@ -7693,9 +7693,9 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
     const put = () => { if (cv && cv.firstElementChild !== hd) cv.insertBefore(hd, cv.firstChild); }; put(); if (cv) new MutationObserver(put).observe(cv, { childList: true });
     setInterval(() => { if (B.dataset.lay !== 'board') return; const q = sel => document.querySelectorAll('#canvas .row-list>.file-row2' + sel).length, b = hd.querySelectorAll('b');
       b[0].textContent = q('.run'); b[1].textContent = q(':is(.attn,.needs)'); b[2].textContent = q(':is(.ok,.done,.cancelled)'); }, 500); }
-  { let v = 'i'; try { v = localStorage.getItem('dc-iv11') || 'i'; if (!['a', 'ac', 'a2', 'w1', 'w2', 'w3', 'w4', 'i', 'c'].includes(v)) v = 'i'; } catch (e) {} B.dataset.iv = v;
+  { let v = 'ac'; try { v = localStorage.getItem('dc-iv12') || 'ac'; if (!['a', 'ac', 'a2', 'w1', 'w2', 'w3', 'w4', 'i', 'c'].includes(v)) v = 'ac'; } catch (e) {} B.dataset.iv = v;
     const sync = () => document.querySelectorAll('button[data-iv]').forEach(n => { const on = n.dataset.iv === B.dataset.iv; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); });
-    document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv11', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
+    document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv12', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
   document.querySelectorAll('button[data-es]').forEach(x => x.onclick = () => { B.dataset.es = x.dataset.es; document.querySelectorAll('button[data-es]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const stg = () => { const pane = document.getElementById('rvPane'); if (!pane) return; if (!pane.dataset.stg) pane.dataset.stg = 'closed';
     pane.dataset.kind = pane.querySelector('.rv-body .sb-card') ? 'done' : pane.querySelector('.rv-body .rd-card') ? 'ready' : 'fix';
