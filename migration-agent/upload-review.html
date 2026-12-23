@@ -14,95 +14,146 @@
 .rs-wait p{margin:0;font-size:12.5px;line-height:1.5;color:#5d6b8e}
 @media (prefers-reduced-motion:reduce){.rs-steps i.now::after,.rs-wait .rs-shim{animation:none}}
 #s4Up .ux-trustcard{border-top:0!important}
-/* ===== in-progress intelligence: five concepts ===== */
-.iv{display:none}
+/* ===== in-progress intelligence: ten concepts ===== */
+.iv{display:none;min-width:0;max-width:100%;padding-right:20px;box-sizing:border-box}
 body[data-iv] #canvas .file-row2 .ai-body:has(.iv)>:not(.iv){display:none!important}
 body[data-iv] #canvas .file-row2 .ai-body:has(.iv)>.iv{display:block}
+body[data-iv] #canvas .file-row2 .r-ai,body[data-iv] #canvas .file-row2 .ai-body{min-width:0;overflow:visible}
 .iv>div{display:none}
-body[data-iv="1"] .iv>.iv1,body[data-iv="2"] .iv>.iv2,body[data-iv="3"] .iv>.iv3,body[data-iv="4"] .iv>.iv4,body[data-iv="5"] .iv>.iv5{display:block}
-body[data-iv="5"] .iv>.iv5{display:flex}
+body[data-iv="a"] .iv>.vA,body[data-iv="b"] .iv>.vB,body[data-iv="c"] .iv>.vC,body[data-iv="d"] .iv>.vD,body[data-iv="e"] .iv>.vE,body[data-iv="f"] .iv>.vF,body[data-iv="g"] .iv>.vG,body[data-iv="h"] .iv>.vH,body[data-iv="i"] .iv>.vI,body[data-iv="j"] .iv>.vJ{display:flex}
 @keyframes ivBlink{50%{opacity:0}}
 @keyframes ivSpin{to{transform:rotate(360deg)}}
-/* 1 · thought stream */
-.t1-h{display:flex;align-items:center;gap:8px;font:600 14px var(--font);color:#0f1a33;min-width:0}
-.t1-sp{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2560f6,#8b5cf6);animation:t1glow 2.2s ease-in-out infinite}
-.t1-sp svg{width:13px;height:13px;fill:currentColor;animation:ivSpin 7s linear infinite}
-@keyframes t1glow{0%,100%{box-shadow:0 0 0 0 rgba(124,92,240,.35)}50%{box-shadow:0 0 0 6px rgba(124,92,240,0)}}
-.t1-th{font:600 10.5px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#7c5cf0;background:#f3efff;border-radius:999px;padding:3px 8px}
-.t1-say{margin:5px 0 0;font:500 12.5px/18px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t1-say [data-say]{background:linear-gradient(90deg,#5d6b8e 0%,#5d6b8e 40%,#c4cde0 50%,#5d6b8e 60%,#5d6b8e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:t1sh 2.4s linear infinite}
-@keyframes t1sh{from{background-position:120% 0}to{background-position:-120% 0}}
-.t1-cur,.c3-cur{display:inline-block;width:6px;height:12px;margin-left:2px;vertical-align:-1px;background:#7c5cf0;text-decoration:none;animation:ivBlink 1s steps(1) infinite}
-.t1-tr{display:flex;gap:6px;margin-top:7px;overflow:hidden}
-.t1-c{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px 0 7px;border-radius:999px;font:600 11px var(--font);color:#1f4fd1;background:#eef3fe;white-space:nowrap}
-.t1-c svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.t1-c.next{color:#7c5cf0;background:#fff;border:1px dashed #c9b8fb;padding:0 9px}
-/* 2 · constellation */
-.iv2 svg{display:block;width:100%;max-width:400px;height:auto;overflow:visible}
-.c2-ln{fill:none;stroke:#e3e8f0;stroke-width:2;stroke-dasharray:2 4}
-.c2-ln.done{stroke:#2560f6;stroke-dasharray:none}
-.c2-ln.now{stroke:#2560f6;stroke-dasharray:3 4;animation:c2flow .7s linear infinite}
-@keyframes c2flow{to{stroke-dashoffset:-7}}
-.c2-n{fill:#fff;stroke:#cfd7e4;stroke-width:2}
-.c2-g.done .c2-n{fill:#2560f6;stroke:#2560f6;filter:drop-shadow(0 0 4px rgba(37,96,246,.45))}
-.c2-g.now .c2-n{stroke:#8b5cf6;stroke-width:2.5}
-.c2-ck{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c2-core{fill:#8b5cf6;animation:c2core 1.4s ease-in-out infinite}
-@keyframes c2core{50%{r:2}}
-.c2-pulse{fill:none;stroke:#8b5cf6;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:c2pulse 1.8s ease-out infinite}
-@keyframes c2pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.8);opacity:0}}
-.c2-orb{fill:#8b5cf6;transform-box:view-box;animation:ivSpin 3.2s linear infinite}
-.c2-lb{font:600 9px var(--font);fill:#9aa4b8;text-anchor:middle}
-.c2-g.done .c2-lb{fill:#3a4660}.c2-g.now .c2-lb{fill:#7c5cf0}
-.c2-r{font:700 9.5px var(--font);fill:#1f4fd1;text-anchor:middle}
-/* 3 · agent console */
-.iv3{max-width:420px;padding:7px 11px;border-radius:10px;background:#0f1a33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 6px 18px -10px rgba(15,26,51,.6);font:500 11px/17px "Geist Mono",ui-monospace,Menlo,monospace;color:#8fa1c4}
-.c3-l{display:flex;gap:8px;white-space:nowrap;min-width:0}
-.c3-l i{flex:none;width:10px;font-style:normal;color:#4ade80;display:grid;place-items:center}
-.c3-l b{flex:none;width:58px;font-weight:600;color:#dbe5ff}
-.c3-l span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.c3-l.sys i,.c3-l.sys b{color:#6b7da3}
-.c3-l.now b{color:#a5b4fc}.c3-l.now span{color:#e2e8ff}
-.c3-spin{width:8px;height:8px;border-radius:50%;border:1.5px solid #a5b4fc;border-right-color:transparent;animation:ivSpin .8s linear infinite}
-.c3-cur{background:#a5b4fc;width:6px;height:11px}
-/* 4 · data river */
-.r4-top{display:flex;align-items:baseline;gap:8px;min-width:0;font:600 13.5px var(--font);color:#0f1a33}
-.r4-top span{font:500 12px var(--font);color:#7a869f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r4-band{position:relative;height:16px;margin-top:8px;border-radius:8px;background:#f3f5f9;overflow:hidden}
-.r4-flow{position:absolute;left:0;top:0;bottom:0;background-image:radial-gradient(circle,#2560f6 1.3px,transparent 1.8px),radial-gradient(circle,#8fb3ff 1.1px,transparent 1.6px),radial-gradient(circle,#8b5cf6 1px,transparent 1.5px);background-size:14px 8px,10px 11px,22px 16px;animation:r4mv 1.4s linear infinite;-webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),rgba(0,0,0,.25) calc(100% - 10px),transparent);mask:linear-gradient(90deg,#000 0,#000 calc(100% - 46px),rgba(0,0,0,.25) calc(100% - 10px),transparent)}
-@keyframes r4mv{to{background-position:14px 0,20px 0,22px 0}}
-.r4-g{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;border-radius:1px;background:#d6dce7}
-.r4-g{width:1px!important;background:#dde2ea!important}.r4-g.past{background:rgba(255,255,255,.95)!important}
-.r4-head{position:absolute;top:1px;bottom:1px;width:3px;margin-left:-3px;border-radius:2px;background:#8b5cf6;box-shadow:0 0 10px 2px rgba(139,92,246,.6);animation:r4beat 1.2s ease-in-out infinite}
-@keyframes r4beat{50%{box-shadow:0 0 4px 0 rgba(139,92,246,.3)}}
-.r4-lb{display:grid;grid-template-columns:repeat(5,1fr);margin-top:5px}
-.r4-lb span{display:flex;align-items:center;justify-content:center;gap:3px;font:600 10.5px var(--font);color:#a3adbd;white-space:nowrap;overflow:hidden}
-.r4-lb span.done{color:#1f4fd1}.r4-lb span.now{color:#7c5cf0}
-.r4-lb svg{width:10px;height:10px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-/* 5 · live agent */
-.iv5{align-items:center;gap:12px;min-width:0}
-.p5-orb{position:relative;flex:none;width:44px;height:44px;border-radius:50%}
-.p5-orb::before,.p5-orb::after{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
-.p5-orb::before{background:var(--ring)}
-.p5-orb::after{background:var(--now);filter:drop-shadow(0 0 4px #8b5cf6);animation:p5now 1.6s ease-in-out infinite}
-@keyframes p5now{50%{opacity:.25}}
-.p5-orb i{position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from 0deg,#2560f6,#8b5cf6,#38bdf8,#2560f6);filter:blur(.4px);animation:ivSpin 4s linear infinite,p5br 3s ease-in-out infinite}
-.p5-orb i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 55%)}
-@keyframes p5br{50%{transform:scale(.88)}}
-.p5-bub{position:relative;min-width:0;padding:7px 11px;border-radius:12px 12px 12px 4px;background:linear-gradient(135deg,#f5f8ff,#f7f3ff);border:1px solid #e4e6fb}
-.p5-bub p{margin:0;font:500 12.5px/1.4 var(--font);color:#1c2742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p5-ins{display:flex;align-items:center;gap:5px;margin-top:3px;font:600 11px var(--font);color:#6d28d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p5-ins svg,.t1-sp svg{flex:none}
-.p5-ins svg{width:11px;height:11px;fill:currentColor}
-body[data-iv="5"] #canvas .file-row2.run{box-shadow:0 0 0 1px rgba(139,92,246,.16),0 8px 26px -16px rgba(109,40,217,.45)!important}
-@media (prefers-reduced-motion:reduce){.iv *,.iv *::before,.iv *::after{animation:none!important}}
-.iv{min-width:0;max-width:100%;padding-right:20px;box-sizing:border-box}
-body[data-iv] #canvas .file-row2 .r-ai,body[data-iv] #canvas .file-row2 .ai-body{min-width:0;overflow:hidden}
-.iv2 svg{max-width:330px}
-.iv3{max-width:100%;overflow:hidden}
-.r4-band,.r4-lb{max-width:360px}
-.r4-lb{column-gap:4px}.r4-lb span{font-size:10px;text-overflow:ellipsis}
-.iv5 .p5-bub{flex:0 1 auto}
+@keyframes ivShim{from{background-position:120% 0}to{background-position:-120% 0}}
+.iv .cur{display:inline-block;width:6px;height:12px;margin-left:2px;vertical-align:-1px;background:#7c5cf0;text-decoration:none;animation:ivBlink 1s steps(1) infinite}
+.iv .shim [data-say],.iv .shim{background:linear-gradient(90deg,#5d6b8e 0%,#5d6b8e 40%,#c4cde0 50%,#5d6b8e 60%,#5d6b8e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ivShim 2.4s linear infinite}
+.iv .shim .cur{-webkit-background-clip:border-box;background-clip:border-box;background:#7c5cf0;animation:ivBlink 1s steps(1) infinite}
+.ivtag{font:600 10px var(--font);letter-spacing:.05em;text-transform:uppercase;color:#7c5cf0;background:#f3efff;border-radius:999px;padding:3px 8px}
+.ivc{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px 0 7px;border-radius:999px;font:600 11px var(--font);color:#1f4fd1;background:#eef3fe;white-space:nowrap}
+.iv svg{flex:none}
+.ivc svg,.vA-f svg,.vC-old svg,.vD li.f svg,.vF-c small svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ivc.next{color:#7c5cf0;background:#fff;border:1px dashed #c9b8fb;padding:0 9px}
+/* the orb */
+.orb{--sz:40px;position:relative;flex:none;width:var(--sz);height:var(--sz);border-radius:50%}
+.orb.xs{--sz:22px}.orb.sm{--sz:32px}.orb.md{--sz:44px}.orb.lg{--sz:58px}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+.orb.xs::before,.orb.xs::after{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.orb::before{background:var(--ring)}
+.orb::after{background:var(--now);filter:drop-shadow(0 0 3px #8b5cf6);animation:orbNow 1.6s ease-in-out infinite}
+@keyframes orbNow{50%{opacity:.25}}
+.orb>i{position:absolute;inset:calc(var(--sz) * .17);border-radius:50%;background:conic-gradient(from 0deg,#2560f6,#8b5cf6,#38bdf8,#2560f6);animation:ivSpin 4s linear infinite,orbBr 3s ease-in-out infinite}
+.orb>i::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%)}
+@keyframes orbBr{50%{transform:scale(.86) rotate(180deg)}}
+/* A · whisper */
+.vA{align-items:center;gap:9px;min-width:0;height:28px}
+.vA-t{min-width:0;font:500 13px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#3a4660 0%,#3a4660 40%,#b9c3d8 50%,#3a4660 60%,#3a4660 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ivShim 2.6s linear infinite}
+.vA-f{flex:none;display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:600 11px var(--font);color:#1f4fd1;animation:vAin .6s cubic-bezier(.22,1,.36,1)}
+@keyframes vAin{from{opacity:0;transform:translateX(8px)}}
+/* B · spark & ring */
+.vB{align-items:center;gap:12px;min-width:0}
+.vB-m{min-width:0}
+.vB-h{display:flex;align-items:center;gap:8px;font:600 14px var(--font);color:#0f1a33}
+.vB-s{margin:4px 0 0;font:500 12.5px/18px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vB-tr{display:flex;gap:6px;margin-top:6px;overflow:hidden}
+/* C · agent chat */
+.vC{align-items:flex-end;gap:10px;min-width:0}
+.vC-th{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.vC-th p{margin:0;max-width:100%;padding:5px 10px;font:500 12px/1.4 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px 12px 12px 4px}
+.vC-old{display:flex;align-items:center;gap:5px;color:#1f4fd1;background:#eef3fe;opacity:.85}
+.vC-now{color:#1c2742;background:linear-gradient(135deg,#f5f8ff,#f4efff);border:1px solid #e4e6fb;animation:vCin .5s cubic-bezier(.22,1,.36,1)}
+@keyframes vCin{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.vC-now .typing{display:none;gap:3px;padding:3px 0}
+.vC-now.is-typing .typing{display:inline-flex}.vC-now.is-typing [data-once]:empty{display:none}
+.typing i{width:5px;height:5px;border-radius:50%;background:#8b5cf6;animation:tyB 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tyB{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-3px);opacity:1}}
+/* D · inner monologue */
+.vD{align-items:center;gap:11px;min-width:0}
+.vD-m{min-width:0}
+.vD-m>b{font:600 13.5px var(--font);color:#0f1a33}
+.vD-win{height:36px;overflow:hidden;margin-top:2px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 6px,#000 26px,transparent 36px);mask:linear-gradient(180deg,transparent 0,#000 6px,#000 26px,transparent 36px)}
+.vD-win ul{list-style:none;margin:0;padding:0}
+.vD-win li{height:18px;display:flex;align-items:center;gap:5px;font:500 12.5px var(--font);color:#5d6b8e;white-space:nowrap;overflow:hidden}
+.vD-win li.f{color:#1f4fd1;font-weight:600}
+/* E · neural aura */
+.vE{align-items:center;gap:14px;min-width:0}
+.orb.lg>em{position:absolute;inset:0;display:grid;place-items:center;font:700 15px var(--font);font-style:normal;color:#fff;text-shadow:0 1px 4px rgba(15,26,51,.4);z-index:1}
+.orb.lg>b{position:absolute;inset:-6px;border-radius:50%;animation:ivSpin 5s linear infinite}
+.orb.lg>b::before{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 6px #8b5cf6}
+.orb.lg>b.p2{inset:-10px;animation-duration:7s;animation-direction:reverse}.orb.lg>b.p2::before{background:#38bdf8;box-shadow:0 0 6px #38bdf8;width:3px;height:3px}
+.orb.lg>b.p3{inset:-3px;animation-duration:3.4s}.orb.lg>b.p3::before{background:#2560f6;width:3px;height:3px;top:auto;bottom:0}
+.vE{padding:6px 0 6px 6px}
+.vE-m{min-width:0}
+.vE-m p{margin:0;font:600 13.5px/1.35 var(--font);color:#0f1a33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vE-ins{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:6px;padding:4px 10px;border-radius:8px;font:600 11.5px var(--font);color:#5b21b6;background:linear-gradient(90deg,#f3efff,#eef4ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vE-ins svg{width:12px;height:12px;fill:currentColor}
+/* F · thought bubbles */
+.vF{align-items:flex-end;gap:0;min-width:0}
+.vF-d{position:relative;flex:none;width:16px;height:34px}
+.vF-d i{position:absolute;border-radius:50%;border:1.5px solid #d9d0fb;background:#faf8ff;animation:vFup 2.4s ease-in-out infinite}
+.vF-d i:first-child{width:6px;height:6px;left:2px;bottom:4px}
+.vF-d i:last-child{width:9px;height:9px;left:6px;bottom:15px;animation-delay:.3s}
+@keyframes vFup{50%{transform:translateY(-3px)}}
+.vF-c{position:relative;min-width:0;margin-bottom:8px;padding:7px 14px;border-radius:22px;background:#faf8ff;border:1.5px solid #e2dafc;box-shadow:0 4px 14px -8px rgba(124,92,240,.45)}
+.vF-c p{margin:0;font:500 12.5px/1.35 var(--font);color:#2e2a5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vF-c small{display:flex;align-items:center;gap:4px;margin-top:2px;font:600 11px var(--font);color:#7c5cf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* G · flip deck */
+.vG{min-width:0;perspective:700px;padding:2px 0 8px}
+.vG-card{position:relative;width:min(100%,340px);height:52px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.vG-card::before,.vG-card::after{content:"";position:absolute;left:8px;right:8px;bottom:-4px;height:10px;border-radius:0 0 10px 10px;background:#eef1f8;border:1px solid #e3e8f0;border-top:0;transform:translateZ(-1px)}
+.vG-card::after{left:16px;right:16px;bottom:-8px;background:#f5f7fb}
+#canvas .file-row2:hover .vG-card{transform:rotateX(180deg)}
+.vG-f,.vG-b{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vG-f{background:#fff;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ga,0deg),#2560f6,#8b5cf6,#38bdf8,#2560f6) border-box;animation:vGa 4s linear infinite;box-shadow:0 6px 18px -10px rgba(37,96,246,.5);z-index:1}
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes vGa{to{--ga:360deg}}
+.vG-f>div{min-width:0;flex:1}
+.vG-f b{display:block;font:600 13px var(--font);color:#0f1a33}
+.vG-f p{margin:1px 0 0;font:500 12px var(--font);color:#5d6b8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vG-sp{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2560f6,#8b5cf6)}
+.vG-sp svg{width:14px;height:14px;fill:currentColor;animation:ivSpin 7s linear infinite}
+.vG-hint{flex:none;min-width:20px;height:20px;padding:0 8px;white-space:nowrap;border-radius:999px;display:grid;place-items:center;font:700 10.5px var(--font);color:#1f4fd1;background:#eef3fe}
+.vG-b{transform:rotateX(180deg);background:linear-gradient(135deg,#0f1a33,#2a1f5c);color:#fff;justify-content:space-around;gap:4px}
+.vG-b span{display:flex;flex-direction:column;align-items:center;min-width:0}
+.vG-b small{font:600 9.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#a5b4fc}
+.vG-b b{font:700 12.5px var(--font);white-space:nowrap}
+.vG-b p{margin:0;font:500 12px var(--font);color:#c7d2fe}
+/* H · live captions */
+.vH{align-items:center;gap:12px;min-width:0}
+.vH-wave{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:2.5px;background:radial-gradient(circle at 30% 30%,#6d8dff,#2560f6 55%,#6d28d9);box-shadow:0 0 0 4px rgba(139,92,246,.12),0 6px 14px -6px rgba(37,96,246,.6)}
+.vH-wave i{width:3px;height:16px;border-radius:2px;background:#fff;animation:vHw 1s ease-in-out infinite}
+.vH-wave i:nth-child(1){animation-delay:-.4s;height:8px}.vH-wave i:nth-child(2){animation-delay:-.2s}.vH-wave i:nth-child(3){animation-delay:-.6s;height:20px}.vH-wave i:nth-child(4){animation-delay:-.1s}.vH-wave i:nth-child(5){animation-delay:-.5s;height:8px}
+@keyframes vHw{50%{transform:scaleY(.35)}}
+.vH-cap{margin:0;min-width:0;font:500 13px/1.45 var(--font);color:#1c2742;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vH-cap span{opacity:0;animation:vHword .35s ease forwards;animation-delay:var(--d)}
+.vH-cap span.m{font-weight:650;color:#1f4fd1}
+@keyframes vHword{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+/* I · storyline */
+.vI{align-items:flex-start;gap:9px;min-width:0}
+.vI .orb{margin-top:1px}
+.vI p{margin:0;min-width:0;font:500 13px/22px var(--font);color:#3a4660;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vI .cl b{font-weight:650;color:#0f1a33}
+.vI .ar{margin:0 6px;color:#b4bdcc}
+.vI .cl.now{font-weight:600;background:linear-gradient(90deg,#7c5cf0 0%,#7c5cf0 40%,#d6ccfb 50%,#7c5cf0 60%,#7c5cf0 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ivShim 2.2s linear infinite}
+/* J · agent HUD */
+.vJ{position:relative;flex-direction:column;gap:3px;width:min(100%,380px);padding:7px 12px 8px;border-radius:10px;overflow:hidden;font-family:"Geist Mono",ui-monospace,Menlo,monospace;background:linear-gradient(135deg,rgba(240,245,255,.95),rgba(246,241,255,.95));border:1px solid #dfe5f6;
+  background-image:linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(#2560f6,#2560f6),linear-gradient(135deg,#f0f5ff,#f6f1ff);
+  background-size:10px 1.5px,1.5px 10px,10px 1.5px,1.5px 10px,10px 1.5px,1.5px 10px,10px 1.5px,1.5px 10px,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%,0 0}
+.vJ-scan{position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.18),transparent);animation:vJs 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes vJs{from{transform:translateX(-80px)}to{transform:translateX(420px)}}
+.vJ-top{display:flex;align-items:center;justify-content:space-between;font:600 10px/1 inherit;letter-spacing:.08em;color:#2560f6}
+.vJ-code{font:700 10px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;color:#2560f6}
+.vJ-live{display:inline-flex;align-items:center;gap:5px;font:700 9.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.1em;color:#7c5cf0}
+.vJ-live i{width:6px;height:6px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 0 0 rgba(139,92,246,.6);animation:vJl 1.4s ease-out infinite}
+@keyframes vJl{to{box-shadow:0 0 0 6px rgba(139,92,246,0)}}
+.vJ-t{margin:0;font:500 11.5px/16px "Geist Mono",ui-monospace,monospace;color:#1c2742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vJ-r{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:2px}
+.vJ-r span{display:flex;flex-direction:column;padding:2px 0 0 6px;border-left:2px solid #dfe5f6}
+.vJ-r span.d{border-color:#2560f6}.vJ-r span.n{border-color:#8b5cf6}
+.vJ-r small{font:600 8.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;color:#8a94a8}
+.vJ-r b{font:700 11px "Geist Mono",ui-monospace,monospace;color:#0f1a33;white-space:nowrap}
+.vJ-r span.n b{color:#7c5cf0}.vJ-r span:not(.d):not(.n) b{color:#b4bdcc}
+@media (prefers-reduced-motion:reduce){.iv *,.iv *::before,.iv *::after{animation:none!important;transition:none!important}.vH-cap span{opacity:1}}
+
 </style></head><body>
 <meta charset="utf-8">
 <title>Upload Review</title>
@@ -3037,7 +3088,7 @@ span.r-pick{cursor:default}
 <div class="app">
   <aside class="sidebar">
     <div class="dn-head"><span class="dn-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 3.5v13.2l9-8.6z" fill="#4766ff"/><path d="M32 11.8l-9.6 8.4 12.4 3.6z" fill="#5b79ff"/><path d="M34.6 27.2l-12.2-3.9 0 12.3z" fill="#6f8bff"/><path d="M19 36.5V23.3l-9 8.6z" fill="#4766ff"/><path d="M8 28.2l9.6-8.4-12.4-3.6z" fill="#5b79ff"/><path d="M5.4 12.8l12.2 3.9 0-12.3z" fill="#6f8bff"/></svg><b>DigiConsent</b></span><button type="button" class="dn-col" aria-label="Collapse menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button></div><nav class="dn-nav" aria-label="Main"><div class="dn-lbl">Workspace</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Manage Assets</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Brands &amp; LOBs</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7 5.4M4 12l1.2 1.2L7 11.4M4 18l1.2 1.2L7 17.4"/></svg><span>Promo Template Mapping</span></a><div class="dn-lbl">Operate</div><a class="dn-item is-active" aria-current="page" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span>Migration</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Approvals</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l-4.5 4.5M15 9l4.5-4.5M7 13l4 4 2.5-2.5a3 3 0 000-4.2l-1.3-1.3a3 3 0 00-4.2 0zM10.5 9.5L12 8M14.5 13.5L16 12"/></svg><span>Integrations</span><svg class="dn-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5h9v15M14 9h5v11"/><path d="M8 8h3M8 11h3M8 14h3M3 20h18"/></svg><span>Consent Acquisition</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 010 5.6M17.5 14.6c1.6.6 2.7 2.2 3 4.4"/></svg><span>GTM Partners</span></a><div class="dn-lbl">Analyse</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Reports</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20H3"/></svg><span>Insights</span></a><div class="dn-lbl">Admin</div><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3 3-4.8 6-4.8 1.3 0 2.5.3 3.4.9M18 13v6M15 16h6"/></svg><span>User and Roles</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.3-4.5-2.3-2.6 0-4.3 1.3-4.3 3.1 0 4.4 9 2.4 9 6.9 0 1.9-1.9 3.3-4.7 3.3-2.3 0-4.1-1-4.8-2.6"/></svg><span>Finance</span></a><a class="dn-item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Audit Trail</span></a></nav>
-    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn is-on" data-iv="1" aria-pressed="true">1 · Thought stream</button><button type="button" class="chip-btn" data-iv="2" aria-pressed="false">2 · Constellation</button><button type="button" class="chip-btn" data-iv="3" aria-pressed="false">3 · Agent console</button><button type="button" class="chip-btn" data-iv="4" aria-pressed="false">4 · Data river</button><button type="button" class="chip-btn" data-iv="5" aria-pressed="false">5 · Live agent</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
+    <details class="dn-proto" open><summary>Prototype options</summary><div class="view-sw" role="group" aria-label="In-progress intelligence"><span>In-progress intelligence</span><div class="seg2"><button type="button" class="chip-btn" data-iv="a" aria-pressed="false">A · Whisper</button><button type="button" class="chip-btn" data-iv="b" aria-pressed="false">B · Spark & ring</button><button type="button" class="chip-btn" data-iv="c" aria-pressed="false">C · Agent chat</button><button type="button" class="chip-btn" data-iv="d" aria-pressed="false">D · Inner monologue</button><button type="button" class="chip-btn" data-iv="e" aria-pressed="false">E · Neural aura</button><button type="button" class="chip-btn" data-iv="f" aria-pressed="false">F · Thought bubbles</button><button type="button" class="chip-btn" data-iv="g" aria-pressed="false">G · Flip deck</button><button type="button" class="chip-btn" data-iv="h" aria-pressed="false">H · Live captions</button><button type="button" class="chip-btn" data-iv="i" aria-pressed="false">I · Storyline</button><button type="button" class="chip-btn" data-iv="j" aria-pressed="false">J · Agent HUD</button></div></div></details><div class="dn-user"><span class="dn-av">RM</span><span class="dn-who"><b>Ravi Menon</b><span class="dn-role">Super Admin</span></span></div>
   </aside>
 
   <main class="main">
@@ -3679,7 +3730,7 @@ span.r-pick{cursor:default}
   }
   const runSub = (j, a) => a.i > 0 ? `${AI_STEPS[a.i - 1]}: ${stepHead(j, a.i - 1)}` : 'Results arrive as each step finishes';
   const runSteps = (j, a) => `<div class="rs-steps" role="img" aria-label="Step ${a.i + 1} of 5, ${AI_STEPS[a.i]}">${AI_STEPS.map((t, k) => `<i class="${k < a.i ? 'done' : k === a.i ? 'now' : ''}" title="${t}"></i>`).join('')}</div>`;
-  /* five ways to show the agent working; each only knows the step it is on and what finished steps reported */
+  /* ten takes on the agent at work: built from the thought stream and the live agent; each only knows the step it is on and what finished steps reported */
   const ivCmp = n => n >= 1e5 ? `${(n / 1e5).toFixed(1).replace(/\.0$/, '')}L` : n >= 1e3 ? `${(n / 1e3).toFixed(1).replace(/\.0$/, '')}K` : String(n);
   const IV_SHORT = ['Analyze', 'Validate', 'Autofix', 'Verify', 'Prepare'];
   const IV_SAY = ['I’m reading your file and counting records.', 'I’m checking formats, required columns and duplicates.', 'I’m preparing fixes for the safe errors.', 'I’m checking every record for valid consent.', 'I’m putting your review summary together.'];
@@ -3690,33 +3741,68 @@ span.r-pick{cursor:default}
     if (k === 1) return `${ivCmp(j.fixed + j.manual)} errors`;
     if (k === 2) return j.autofix || j.fixedApplied ? `${ivCmp(j.fixedApplied || j.fixed)} fixed` : `${ivCmp(j.fixed)} fixes`;
     if (k === 3) return `${ivCmp(j.failed || Math.round(j.total * .04))} failed`;
-    return 'Summary';
+    return 'summary';
   }
-  const ivSt = (k, a) => k < a.i ? 'done' : k === a.i ? 'now' : 'todo';
+  function ivClause(j, k) {
+    if (k === 0) return ['found', `${ivCmp(j.total)} records`];
+    if (k === 1) return ['spotted', `${ivCmp(j.fixed + j.manual)} errors`];
+    if (k === 2) return j.autofix || j.fixedApplied ? ['fixed', `${ivCmp(j.fixedApplied || j.fixed)} errors`] : ['suggested', `${ivCmp(j.fixed)} fixes`];
+    if (k === 3) return ['flagged', `${ivCmp(j.failed || Math.round(j.total * .04))} failed consent`];
+    return ['built', 'the summary'];
+  }
+  function ivSentence(j, k) {
+    if (k === 0) return `I found ${num(j.total)} records.`;
+    if (k === 1) return `Validation turned up ${num(j.fixed + j.manual)} errors and ${num(j.dup)} duplicates.`;
+    if (k === 2) return j.autofix || j.fixedApplied ? `I fixed ${num(j.fixedApplied || j.fixed)} errors.` : `I prepared ${num(j.fixed)} fixes for you.`;
+    if (k === 3) return `${num(j.failed || Math.round(j.total * .04))} records failed the consent check.`;
+    return 'The summary is ready.';
+  }
   const ivSay = k => `<span data-say data-k="${k}">${AI_SUB[k][0]}</span>`;
-  function ivHTML(j, a) {
-    const i = Math.min(a.i, 4), done = [...Array(i).keys()];
-    /* 1 · thought stream: a thinking line that rewrites itself, findings trail behind as chips */
-    const v1 = `<div class="iv1"><div class="t1-h"><span class="t1-sp">${IV_SPARK}</span><b>${AI_NOW[i]}</b><span class="t1-th">thinking</span></div><p class="t1-say">${ivSay(i)}<u class="t1-cur"></u></p><div class="t1-tr">${done.map(k => `<span class="t1-c" title="${esc(AI_STEPS[k] + ': ' + stepHead(j, k))}">${IV_CHK}${ivChip(j, k)}</span>`).join('')}<span class="t1-c next">${IV_SHORT[i]}…</span></div></div>`;
-    /* 2 · constellation: five nodes, findings light up above them, the live node pulses with orbiting sparks */
-    const X = k => 30 + k * 60, Y = 30;
-    const v2 = `<div class="iv2"><svg viewBox="0 0 300 64" role="img" aria-label="Step ${i + 1} of 5, ${AI_STEPS[i]}">${[1, 2, 3, 4].map(k => `<path class="c2-ln ${ivSt(k, a)}" d="M${X(k - 1) + 7} ${Y} Q${(X(k - 1) + X(k)) / 2} ${k % 2 ? Y - 10 : Y + 10} ${X(k) - 7} ${Y}"/>`).join('')}${IV_SHORT.map((t, k) => { const st = ivSt(k, a); return `<g class="c2-g ${st}">${st === 'now' ? `<circle class="c2-pulse" cx="${X(k)}" cy="${Y}" r="7"/><g class="c2-orb" style="transform-origin:${X(k)}px ${Y}px"><circle cx="${X(k) + 12}" cy="${Y}" r="1.6"/><circle cx="${X(k) - 9}" cy="${Y - 8}" r="1.2"/><circle cx="${X(k) - 4}" cy="${Y + 11}" r="1"/></g>` : ''}<circle class="c2-n" cx="${X(k)}" cy="${Y}" r="${st === 'now' ? 7 : 6}"/>${st === 'done' ? `<path class="c2-ck" d="M${X(k) - 2.6} ${Y + .2}l1.8 1.8 3.4-3.8"/>` : st === 'now' ? `<circle class="c2-core" cx="${X(k)}" cy="${Y}" r="3"/>` : ''}${st === 'done' ? `<text class="c2-r" x="${X(k)}" y="${Y - 14}">${ivChip(j, k)}</text>` : ''}<text class="c2-lb" x="${X(k)}" y="${Y + 22}">${t}</text></g>`; }).join('')}</svg></div>`;
-    /* 3 · agent console: the agent's own log, finished steps print their findings, the live line types */
-    const lines = done.slice(-2).map(k => `<div class="c3-l done"><i>✓</i><b>${IV_SHORT[k].toLowerCase()}</b><span>${esc(stepHead(j, k))}</span></div>`);
-    if (lines.length < 2) lines.unshift(`<div class="c3-l sys"><i>›</i><b>agent</b><span>job MIG-2026-${String(j.id).padStart(4, '0')} started</span></div>`);
-    const v3 = `<div class="iv3">${lines.slice(-2).join('')}<div class="c3-l now"><i><span class="c3-spin"></span></i><b>${IV_SHORT[i].toLowerCase()}</b><span>${ivSay(i)}<u class="c3-cur"></u></span></div></div>`;
-    /* 4 · data river: records stream through five gates, piling up at the gate the agent is working on */
-    const v4 = `<div class="iv4"><div class="r4-top"><b>${AI_NOW[i]}</b><span>${STEP_DESC[i]}</span></div><div class="r4-band"><span class="r4-flow" style="width:${(i + 1) * 20}%"></span>${[1, 2, 3, 4].map(k => `<i class="r4-g ${k <= i ? 'past' : ''}" style="left:${k * 20}%"></i>`).join('')}<span class="r4-head" style="left:${(i + 1) * 20}%"></span></div><div class="r4-lb">${IV_SHORT.map((t, k) => { const st = ivSt(k, a); return `<span class="${st}">${st === 'done' ? IV_CHK + ivChip(j, k) : t}</span>`; }).join('')}</div></div>`;
-    /* 5 · live agent: an orb whose ring fills a fifth per step, speaking in the first person */
-    const seg = c => IV_SHORT.map((t, k) => `${k === c || c === -1 ? (k < i ? '#2560f6' : k === i ? '#8b5cf6' : '#e3e8f0') : 'transparent'} ${k * 72 + 4}deg ${k * 72 + 68}deg, transparent ${k * 72 + 68}deg ${(k + 1) * 72 + 4}deg`).join(', ');
-    const v5 = `<div class="iv5"><span class="p5-orb" style="--ring:conic-gradient(from -2deg, transparent 0deg 4deg, ${seg(-1)});--now:conic-gradient(from -2deg, transparent 0deg 4deg, ${seg(i)})" aria-hidden="true"><i></i></span><div class="p5-bub"><p>${IV_SAY[i]}</p><span class="p5-ins">${i ? `${IV_SPARK}${AI_STEPS[i - 1]}: ${esc(stepHead(j, i - 1))}` : `${IV_SPARK}I’ll share what each step finds`}</span></div></div>`;
-    return `<div class="iv" data-iv-step="${i}">${v1}${v2}${v3}${v4}${v5}</div>`;
+  const ivOnce = t => `<span data-once data-text="${esc(t)}">${esc(t)}</span>`;
+  function ivOrb(i, cls = '', inner = '') {
+    const seg = c => IV_SHORT.map((t, k) => `${k === c || c === -1 ? (k < i ? '#2560f6' : k === i ? '#8b5cf6' : '#e3e8f0') : 'transparent'} ${k * 72 + 5}deg ${k * 72 + 67}deg, transparent ${k * 72 + 67}deg ${(k + 1) * 72 + 5}deg`).join(', ');
+    return `<span class="orb ${cls}" style="--ring:conic-gradient(from -2deg, transparent 0deg 5deg, ${seg(-1)});--now:conic-gradient(from -2deg, transparent 0deg 5deg, ${seg(i)})" aria-hidden="true"><i></i>${inner}</span>`;
   }
-  let ivT = 0;
-  setInterval(() => { const now = Date.now(); document.querySelectorAll('.iv [data-say]').forEach(el => {
-    if (!el.offsetParent) return; if (!el._t) { el._t = now; return; } if (el._busy || now - el._t < 3200) return;
-    const L = AI_SUB[+el.dataset.k] || []; if (!L.length) return; el._n = ((el._n || 0) + 1) % L.length; const tx = L[el._n]; let c = 0; el._busy = 1;
-    const ty = () => { if (!el.isConnected) return; el.textContent = tx.slice(0, ++c); if (c < tx.length) setTimeout(ty, 26); else { el._busy = 0; el._t = Date.now(); } }; ty(); }); }, 400);
+  function ivHTML(j, a) {
+    const i = Math.min(a.i, 4), done = [...Array(i).keys()], last = i ? `${AI_STEPS[i - 1]}: ${stepHead(j, i - 1)}` : '';
+    const chips = done.map(k => `<span class="ivc" title="${esc(AI_STEPS[k] + ': ' + stepHead(j, k))}">${IV_CHK}${ivChip(j, k)}</span>`).join('');
+    /* A · whisper: one quiet line, a tiny orb, the newest finding at the end */
+    const A = `<div class="vA">${ivOrb(i, 'xs')}<span class="vA-t">${ivSay(i)}</span>${i ? `<span class="vA-f">${IV_CHK}${ivChip(j, i - 1)}</span>` : ''}</div>`;
+    /* B · spark & ring: the orb beside a thinking line, findings trail as chips */
+    const B = `<div class="vB">${ivOrb(i, 'md')}<div class="vB-m"><div class="vB-h"><b>${AI_NOW[i]}</b><span class="ivtag">thinking</span></div><p class="vB-s shim">${ivSay(i)}<u class="cur"></u></p><div class="vB-tr">${chips}<span class="ivc next">${IV_SHORT[i]}…</span></div></div></div>`;
+    /* C · agent chat: the agent posts what the last step found, then types what it is on now */
+    const C = `<div class="vC">${ivOrb(i, 'sm')}<div class="vC-th">${i ? `<p class="vC-old">${IV_CHK}${esc(last)}</p>` : `<p class="vC-old">Got your file. Starting now.</p>`}<p class="vC-now"><span class="typing"><i></i><i></i><i></i></span>${ivOnce(IV_SAY[i])}</p></div></div>`;
+    /* D · inner monologue: thoughts roll upward through a two-line window; findings pass by in blue */
+    const roll = [...done.map(k => `<li class="f">${IV_CHK}${esc(AI_STEPS[k])}: ${esc(stepHead(j, k))}</li>`), ...AI_SUB[i].map(t => `<li>${esc(t)}…</li>`)];
+    const D = `<div class="vD">${ivOrb(i, 'sm')}<div class="vD-m"><b>${AI_NOW[i]}</b><div class="vD-win"><ul data-roll>${roll.join('')}${roll[0]}</ul></div></div></div>`;
+    /* E · neural aura: a larger orb with orbiting particles and the step number at its core */
+    const E = `<div class="vE">${ivOrb(i, 'lg', `<em>${i + 1}</em><b class="p1"></b><b class="p2"></b><b class="p3"></b>`)}<div class="vE-m"><p>${IV_SAY[i]}</p>${i ? `<span class="vE-ins">${IV_SPARK}${esc(last)}</span>` : `<span class="vE-ins">${IV_SPARK}I’ll share what each step finds</span>`}</div></div>`;
+    /* F · thought bubbles: thoughts float up from the orb in a cloud */
+    const F = `<div class="vF">${ivOrb(i, 'sm')}<span class="vF-d"><i></i><i></i></span><div class="vF-c"><p>${ivSay(i)}</p>${i ? `<small>${IV_CHK}${esc(last)}</small>` : '<small>Results arrive as each step finishes</small>'}</div></div>`;
+    /* G · flip deck: the current thought on top; hover flips it to every finding so far */
+    const G = `<div class="vG"><div class="vG-card"><div class="vG-f"><span class="vG-sp">${IV_SPARK}</span><div><b>${AI_NOW[i]}</b><p>${ivSay(i)}</p></div><span class="vG-hint" title="Hover to see findings">${i ? `${i} result${i > 1 ? 's' : ''} ↻` : '↻'}</span></div><div class="vG-b">${i ? done.map(k => `<span><small>${IV_SHORT[k]}</small><b>${ivChip(j, k)}</b></span>`).join('') : '<p>Findings appear here as steps finish</p>'}</div></div></div>`;
+    /* H · live captions: the agent speaks, words appear one by one, findings highlighted */
+    const words = (i ? `${ivSentence(j, i - 1)} ` : '').split(' ').filter(Boolean).map(w => `<span class="m">${esc(w)}</span>`).concat(IV_SAY[i].replace(/^I’m/, 'Now I’m').split(' ').map(w => `<span>${esc(w)}</span>`));
+    const H = `<div class="vH"><span class="vH-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p class="vH-cap">${words.map((w, n) => w.replace('<span', `<span style="--d:${n * 90}ms"`)).join(' ')}</p></div>`;
+    /* I · storyline: one sentence that grows as each step reports back */
+    const I = `<div class="vI">${ivOrb(i, 'xs')}<p>${i > 2 ? '<span class="ar">…</span>' : ''}${done.slice(-2).map((k, n) => { const [v, x] = ivClause(j, k); return `<span class="cl">${n || i > 2 ? v : v[0].toUpperCase() + v.slice(1)} <b>${x}</b></span><span class="ar">→</span>`; }).join('')}<span class="cl now">${i ? 'now' : 'Now'} ${AI_NOW[i].toLowerCase()}…</span></p></div>`;
+    /* J · agent HUD: a glass panel with a scan line, step code, typed telemetry and finding readouts */
+    const J = `<div class="vJ"><span class="vJ-scan"></span><div class="vJ-top"><span class="vJ-code">${String(i + 1).padStart(2, '0')}/05 · ${IV_SHORT[i].toUpperCase()}</span><span class="vJ-live"><i></i>LIVE</span></div><p class="vJ-t">&gt; ${ivSay(i)}<u class="cur"></u></p><div class="vJ-r">${IV_SHORT.map((t, k) => `<span class="${k < i ? 'd' : k === i ? 'n' : ''}"><small>${t.slice(0, 3).toUpperCase()}</small><b>${k < i ? ivChip(j, k).split(' ')[0] : k === i ? '···' : '—'}</b></span>`).join('')}</div></div>`;
+    return `<div class="iv" data-iv-step="${i}">${A}${B}${C}${D}${E}${F}${G}${H}${I}${J}</div>`;
+  }
+  setInterval(() => { const now = Date.now();
+    document.querySelectorAll('.iv [data-say]').forEach(el => {
+      if (!el.offsetParent) return; if (!el._t) { el._t = now; return; } if (el._busy || now - el._t < 3200) return;
+      const L = AI_SUB[+el.dataset.k] || []; if (!L.length) return; el._n = ((el._n || 0) + 1) % L.length; const tx = L[el._n]; let c = 0; el._busy = 1;
+      const ty = () => { if (!el.isConnected) return; el.textContent = tx.slice(0, ++c); if (c < tx.length) setTimeout(ty, 26); else { el._busy = 0; el._t = Date.now(); } }; ty(); });
+    document.querySelectorAll('.iv [data-once]').forEach(el => {
+      if (!el.offsetParent || el._done) return; el._done = 1; const tx = el.dataset.text; let c = 0; el.textContent = ''; el.closest('p').classList.add('is-typing');
+      setTimeout(function ty() { if (!el.isConnected) return; el.textContent = tx.slice(0, ++c); if (c < tx.length) setTimeout(ty, 24); else el.closest('p').classList.remove('is-typing'); }, 900); });
+    document.querySelectorAll('.iv [data-roll]').forEach(el => {
+      if (!el.offsetParent) return; if (!el._t) { el._t = now; el._r = 0; return; } if (now - el._t < 2400) return; el._t = now;
+      const n = el.children.length; el._r++; el.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1)'; el.style.transform = `translateY(${-el._r * 18}px)`;
+      if (el._r === n - 1) setTimeout(() => { el.style.transition = 'none'; el.style.transform = 'translateY(0)'; el._r = 0; }, 520); });
+  }, 400);
   function fileRow(j) {
     const pct = progress(j), st = stageInfo(j), a = aiState(j), res = aiResult(j);
     const act = j.phase==='ready' ? (j.appealed && !j.appealDone) ? `<button class="btn btn-sm" data-act="review">View appeal</button>` : `<button class="btn btn-pri btn-sm" data-act="review">Review &amp; submit</button>`
@@ -7124,9 +7210,9 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   };
   B.dataset.ps = 'f';
   B.dataset.cl = 'd'; B.dataset.es = 'f';
-  { let v = '1'; try { v = localStorage.getItem('dc-iv') || '1'; } catch (e) {} B.dataset.iv = v;
+  { let v = 'b'; try { v = localStorage.getItem('dc-iv10') || 'b'; } catch (e) {} B.dataset.iv = v;
     const sync = () => document.querySelectorAll('button[data-iv]').forEach(n => { const on = n.dataset.iv === B.dataset.iv; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); });
-    document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
+    document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv10', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
   document.querySelectorAll('button[data-es]').forEach(x => x.onclick = () => { B.dataset.es = x.dataset.es; document.querySelectorAll('button[data-es]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const stg = () => { const pane = document.getElementById('rvPane'); if (!pane) return; if (!pane.dataset.stg) pane.dataset.stg = 'closed';
     pane.dataset.kind = pane.querySelector('.rv-body .sb-card') ? 'done' : pane.querySelector('.rv-body .rd-card') ? 'ready' : 'fix';
