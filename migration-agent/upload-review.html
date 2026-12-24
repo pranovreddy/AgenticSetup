@@ -4094,10 +4094,14 @@ span.r-pick{cursor:default}
   const teleShowNow = root => { const n = root.querySelector('.xsl-i.now, .xsl-i.wait'); if (n) n.open = true; };
   const teleCaret = j => `<button type="button" class="tele-caret" data-tele-caret="${j.id}" aria-expanded="${teleOpen.has(j.id)}" aria-label="Show what the agent is doing for ${esc(j.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
   const teleInner = j => `<div class="auth-lbl">What the agent is doing</div>${xStageList(j)}<p class="x-fine tele-fine">You can leave this page. The agent keeps going and will tell you if it needs you.</p>`;
+  window.__dcTele = id => { const j = jobs.find(x => x.id === id); if (!j || !isRunning(j)) return null; return { step: aiState(j).i, html: teleInner(j) }; };
   const teleMore = j => `<div class="tele-more${teleOpen.has(j.id) ? ' open' : ''}"><div><div class="tele-in">${teleInner(j)}</div></div></div>`;
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-tele-caret]'); if (!b) return;
+    const b = e.target.closest && e.target.closest('[data-tele-caret]');
+    if (!b && window.__dcTeleOpen && e.target.closest) { const r = e.target.closest('#canvas .file-row2.run'); if (r && !e.target.closest('button, a, input, label, select, textarea, .r-hov')) { window.__dcTeleOpen(+r.dataset.id); } return; }
+    if (!b) return;
     e.stopPropagation(); e.preventDefault();
+    if (window.__dcTeleOpen) { window.__dcTeleOpen(+b.dataset.teleCaret); return; }
     const id = +b.dataset.teleCaret, row = b.closest('.file-row2'), open = !teleOpen.has(id);
     open ? teleOpen.add(id) : teleOpen.delete(id);
     b.setAttribute('aria-expanded', String(open));
@@ -6908,7 +6912,9 @@ span.r-pick{cursor:default}
     const body = pane.querySelector('.rv-body'), side = () => B.dataset.rv === 'side' && B.dataset.pos !== 'bottom';
     const toggleOf = a => a.querySelector('.r-chev, [data-act="toggle"], button[aria-label*="xpand"], button[aria-label*="ollapse"], [aria-expanded]');
     let cur = null, sig = '', prevOpen = [];
-    const close = () => { const a = cur && cur.isConnected ? cur : $('#canvas article.open'); if (a) { const t = toggleOf(a); if (t) t.click(); } };
+    let teleId = null, teleAt = 0;
+    const close = () => { if (teleId != null) { teleId = null; sig = ''; sync(); return; } const a = cur && cur.isConnected ? cur : $('#canvas article.open'); if (a) { const t = toggleOf(a); if (t) t.click(); } };
+    window.__dcTeleOpen = id => { if (teleId === id) { teleId = null; sig = ''; sync(); return; } document.querySelectorAll('#canvas article.open').forEach(a => { const t = toggleOf(a); if (t) t.click(); }); teleId = id; teleAt = Date.now(); sig = ''; sync(); };
     pane.querySelector('.rv-x').onclick = close; pane.querySelector('.rv-back').onclick = close;
     const targets = root => [...root.querySelectorAll('[data-do], [data-act], input, select, textarea')];
     /* forward actions from the mirrored panel to the real card, so the app logic stays in one place */
@@ -6921,6 +6927,23 @@ span.r-pick{cursor:default}
     const sync = () => {
       const open = [...document.querySelectorAll('#canvas article.open')];
       if (side() && open.length > 1) { const fresh = open.find(a => !prevOpen.includes(a)) || open[open.length - 1]; open.filter(a => a !== fresh).forEach(a => { const t = toggleOf(a); if (t) t.click(); }); prevOpen = [fresh]; return; }
+      if (teleId != null && open.length && Date.now() - teleAt > 400) teleId = null;
+      if (teleId != null) {
+        const t = window.__dcTele && window.__dcTele(teleId), row = document.querySelector(`#canvas .file-row2[data-id="${teleId}"]`);
+        if (t && row && side()) {
+          document.querySelectorAll('#canvas article.rv-sel').forEach(x => x !== row && x.classList.remove('rv-sel')); row.classList.add('rv-sel');
+          if (!B.classList.contains('rv-on')) { B.classList.add('rv-on'); if (B.classList.contains('s4-railed')) $('#s4Col').click(); pane.classList.remove('rv-in'); void pane.offsetWidth; pane.classList.add('rv-in'); }
+          const k = `tele${teleId}:${t.step}`;
+          if (k !== sig || cur !== row) { cur = row; sig = k; pane.dataset.kind = 'run'; body.innerHTML = `<div class="rv-tele">${t.html}</div>`;
+            const n = body.querySelector('.xsl-i.now, .xsl-i.wait'); if (n) n.open = true;
+            pane.querySelector('.rv-name').textContent = (row.querySelector('.r-file b') || {}).textContent || '';
+            pane.querySelector('.rv-meta').textContent = [...(row.querySelector('.r-meta') || { children: [] }).children].map(x => x.textContent.trim()).filter(Boolean).join(' · ');
+            pane.querySelector('.rv-status').innerHTML = ''; { const ic = row.querySelector('.r-ico'); pane.querySelector('.rv-ico').innerHTML = ic ? ic.outerHTML : ''; }
+            const f = pane.querySelector('.rv-foot'); if (f) f.hidden = true; const q = pane.querySelector('.rv-q'); if (q) q.hidden = true; }
+          prevOpen = open; return;
+        }
+        teleId = null; sig = '';
+      }
       prevOpen = open; const a = side() ? open[0] : null;
       document.querySelectorAll('#canvas article.rv-sel').forEach(x => x !== a && x.classList.remove('rv-sel'));
       if (!a) { if (B.classList.contains('rv-on')) { B.classList.remove('rv-on'); cur = null; sig = ''; } return; }
@@ -7716,7 +7739,7 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
     document.querySelectorAll('button[data-iv]').forEach(x => x.onclick = () => { B.dataset.iv = x.dataset.iv; try { localStorage.setItem('dc-iv12', x.dataset.iv); } catch (e) {} sync(); }); sync(); }
   document.querySelectorAll('button[data-es]').forEach(x => x.onclick = () => { B.dataset.es = x.dataset.es; document.querySelectorAll('button[data-es]').forEach(n => { const on = n === x; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', String(on)); }); });
   const stg = () => { const pane = document.getElementById('rvPane'); if (!pane) return; if (!pane.dataset.stg) pane.dataset.stg = 'closed';
-    pane.dataset.kind = pane.querySelector('.rv-body .sb-card') ? 'done' : pane.querySelector('.rv-body .rd-card') ? 'ready' : 'fix';
+    pane.dataset.kind = pane.querySelector('.rv-body .rv-tele') ? 'run' : pane.querySelector('.rv-body .sb-card') ? 'done' : pane.querySelector('.rv-body .rd-card') ? 'ready' : 'fix';
     const lbl = pane.querySelector('.x-main>.auth-lbl'); if (!lbl) return; const all = pane.querySelectorAll('.xsl-i').length, done = pane.querySelectorAll('.xsl-i.done').length;
     const wait = pane.querySelector('.xsl-i.wait summary b');
     lbl.dataset.n = wait ? `${done} of ${all} done · ${wait.textContent.trim()} waiting` : `${done} of ${all} done`;
@@ -7766,15 +7789,18 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
   /* bulk selection lives in the right tray, not above the list */
   (() => { const ai = document.getElementById('sb4Ai'), bulk = document.getElementById('bulk'); if (!ai || !bulk) return;
     const bp = document.createElement('div'); bp.id = 'bkPane'; bp.className = 'bk-pane'; bp.setAttribute('role', 'region'); bp.setAttribute('aria-label', 'Bulk submit');
-    bp.innerHTML = '<div class="bk-hd"><div><small>Bulk submit</small><b class="bk-n"></b></div><button type="button" class="bk-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bk-scroll"><section class="bk-sum"></section><div class="bk-lh">Files</div><ul class="bk-list"></ul></div>';
+    bp.innerHTML = '<div class="bk-hd"><div><small>Bulk submit</small><b class="bk-n"></b></div><button type="button" class="bk-x" aria-label="Clear selection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bk-scroll"><div class="bk-pills" role="group" aria-label="Files to include"></div><section class="bk-sum"></section><div class="bk-lh">Files</div><ul class="bk-list"></ul></div>';
     ai.appendChild(bp); bp.appendChild(bulk);
     bp.querySelector('.bk-x').onclick = () => { const c = bulk.querySelector('[data-bulk="clear"]') || bulk.querySelector('[data-bulk="cancel"]'); if (c) c.click(); const c2 = bulk.querySelector('[data-bulk="clear"]'); if (c2) c2.click(); };
     let sig = '';
     const tick = () => { const on = !bulk.hidden && bulk.innerHTML.trim() !== '';
       if (on && !B.classList.contains('bk-on')) { const x = document.querySelector('#rvPane .rv-x'); if (B.classList.contains('rv-on') && x) x.click(); if (B.classList.contains('s4-railed')) { const c = document.getElementById('s4Col'); if (c) c.click(); } bp.classList.remove('bk-in'); void bp.offsetWidth; bp.classList.add('bk-in'); }
       B.classList.toggle('bk-on', on); if (!on) { sig = ''; return; }
-      const rows = [...document.querySelectorAll('#canvas article')].filter(r => { const c = r.querySelector('.r-pick input'); return c && c.checked; });
-      const s = rows.map(r => r.dataset.id).join(','); if (s === sig) return; sig = s;
+      const pickRows = [...document.querySelectorAll('#canvas article')].filter(r => r.querySelector('.r-pick input'));
+      const rows = pickRows.filter(r => r.querySelector('.r-pick input').checked);
+      const s = rows.map(r => r.dataset.id).join(',') + '|' + pickRows.map(r => r.dataset.id).join(','); if (s === sig) return; sig = s;
+      bp.querySelector('.bk-pills').innerHTML = pickRows.map(r => { const on = r.querySelector('.r-pick input').checked, nm = ((r.querySelector('.r-file b') || {}).textContent || '').replace(/\.csv$/i, '');
+        return `<button type="button" class="bk-pill${on ? ' on' : ''}" data-pick="${r.dataset.id}" aria-pressed="${on}"><i>${on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</i>${nm}</button>`; }).join('');
       bp.querySelector('.bk-n').textContent = `${rows.length} file${rows.length > 1 ? 's' : ''} selected`;
       const N = t => parseFloat(String(t || '').replace(/[^0-9.]/g, '')) || 0, fmt = n => Math.round(n).toLocaleString('en-IN');
       const data = rows.map(r => { const c = r.querySelector('.r-more .rd-card'); if (!c) return null; const big = c.querySelector('.vb-big>b'), sm = c.querySelector('.vb-big small'), cost = c.querySelector('.rd-cost b');
@@ -7791,6 +7817,7 @@ body[data-pl="d"] .rv-body .vb-h .auth-lbl::after{content:" · details"}
       bp.querySelector('.bk-list').innerHTML = rows.map(r => { const ico = r.querySelector('.r-ico'); const nm = (r.querySelector('.r-file b') || {}).textContent || ''; const meta = [...(r.querySelector('.r-meta') || { children: [] }).children].map(x => x.textContent.trim()).filter(Boolean).join(' · ');
         return `<li data-id="${r.dataset.id}"><span class="bk-ico">${ico ? ico.innerHTML : ''}</span><span class="bk-t"><b>${nm}</b><small>${meta}</small></span>${r._bk ? `<span class="bk-rc"><b>${fmt(r._bk.ready)}</b><small>${fmt(r._bk.total - r._bk.ready)} errors</small></span>` : ''}<button type="button" class="bk-rm" aria-label="Remove ${nm}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`; }).join('');
     };
+    bp.querySelector('.bk-pills').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const ons = bp.querySelectorAll('.bk-pill.on').length; if (b.classList.contains('on') && ons === 1) return; const r = document.querySelector(`#canvas article[data-id="${b.dataset.pick}"] .r-pick input`); if (r) r.click(); setTimeout(tick, 30); });
     bp.querySelector('.bk-list').addEventListener('click', e => { const b = e.target.closest('.bk-rm'); if (!b) return; const r = document.querySelector(`#canvas article[data-id="${b.closest('li').dataset.id}"] .r-pick input`); if (r) r.click(); setTimeout(tick, 30); });
     setInterval(tick, 150); })();
   
@@ -8280,5 +8307,23 @@ body[data-ms="flush"] #agentView>#s4Bar{margin-top:18px!important}
 .ux-trustcard .tb-t b{display:block!important;font-size:12.5px!important;color:#14305a!important}
 .ux-trustcard .tb-t b::after{content:none!important}
 .ux-trustcard .tb-t small{display:block!important;font-size:11px!important;line-height:1.35!important;color:#7a86a1!important;margin-top:2px}
+
+/* telemetry in the side panel while the agent works */
+body:is([data-ps="f"],[data-ps="g"]).rv-on #rvPane[data-kind="run"] .rv-t small::before{content:"Agent working";background:#f1ecff;color:#6d3fe0}
+#rvPane[data-kind="run"] .rv-hd{box-shadow:inset 0 3px 0 #8b5cf6!important}
+#rvPane .rv-tele>.auth-lbl{font:600 11px var(--font);letter-spacing:.07em;text-transform:uppercase;color:#7a869f;margin:0 0 10px}
+#rvPane .rv-tele .xsl{display:block!important}
+#rvPane .rv-tele .tele-fine{margin-top:16px;font:500 12.5px/1.5 var(--font);color:#6b7487}
+#canvas .file-row2.run{cursor:pointer}
+#canvas .file-row2.run.rv-sel{border-color:#cfc3fb!important;box-shadow:0 0 0 3px rgb(139 92 246 / .12)!important}
+#bkPane #bulk .declare,#bulk>label.declare{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body.rv-on #rvPane[data-kind="run"] .rv-q{display:none!important}
+#bkPane .bk-pills{display:flex;flex-wrap:wrap;gap:6px;padding:16px 20px 2px}
+#bkPane .bk-pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 8px;border:1px solid #dfe4ee;border-radius:99px;background:#fff;font:550 12.5px var(--font);color:#4b5568;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#bkPane .bk-pill:hover{border-color:#b9c8ef}
+#bkPane .bk-pill i{width:16px;height:16px;border-radius:50%;border:1.5px solid #c9d0dd;display:grid;place-items:center;flex:none}
+#bkPane .bk-pill.on{background:#eef3ff;border-color:#b5c9fb;color:#1d4fc4}
+#bkPane .bk-pill.on i{background:#2560f6;border-color:#2560f6}
+#bkPane .bk-pill svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </body></html>
