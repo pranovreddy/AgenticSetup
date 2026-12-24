@@ -517,7 +517,12 @@ body[data-iv="w1"] .iv>.vW1,body[data-iv="w2"] .iv>.vW2,body[data-iv="w3"] .iv>.
 .vAC-pc i{width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2560f6,#8b5cf6) 0/var(--p) 100% no-repeat,#ece8f8;transition:background-size .6s}
 .rs-pc{display:none}
 body[data-iv="ac"] #canvas .rs-n{display:none!important}
-body[data-iv="ac"] #canvas .rs-pc{display:inline;font-weight:650;color:#6d3fe0;font-variant-numeric:tabular-nums}
+body[data-iv="ac"] #canvas .rs-pc{display:inline-grid;place-items:center;position:relative;width:38px;height:38px}
+.rs-pc svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rs-pc circle{fill:none;stroke-width:3;stroke-linecap:round}
+.rs-pc circle.t{stroke:#ebe7f8}
+.rs-pc circle.p{stroke:#7c5cf0;transition:stroke-dasharray .8s cubic-bezier(.22,1,.36,1)}
+.rs-pc b{position:relative;font:700 10.5px var(--font);color:#6d3fe0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .ivr-pc{transform:rotate(-90deg)}
 .ivr-pc circle{fill:none;stroke-width:4.5;stroke-linecap:round}
 .ivr-pc circle.t{stroke:#e2ddf3;stroke-dasharray:none}
@@ -4151,7 +4156,7 @@ span.r-pick{cursor:default}
     /* A · whisper: one quiet line; hover the row to swap the thought for every finding so far */
     const A = `<div class="vA">${ivBlob(i, 'xs')}<div class="vA-m"><div class="vA-roll"><span class="vA-t">${ivSay(i)}</span><span class="vA-all">${i ? done.map((k, n) => chip(k, n)).join('') : '<em>Findings show here as steps finish</em>'}</span></div></div>${i ? `<span class="vA-f">${IV_SPARK}${ivChip(j, i - 1)}</span>` : ''}</div>`;
     /* A copy · whisper with a title over the agent's text */
-    const AC = A.replace('<div class="vA">', '<div class="vAC">').replace(ivBlob(i, 'xs'), ivBlob(i, 'sm').replace(/<svg class="ivr"[\s\S]*?<\/svg>/, `<svg class="ivr ivr-pc" viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="46"/><circle class="p" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="${Math.max(i * 20, 2)} 100"/></svg>`)).replace('<div class="vA-m">', `<div class="vAC-m"><b class="vAC-ti">${AI_NOW[i]}</b><div class="vA-m">`).replace('</span></div></div>', '</span></div></div></div>');
+    const AC = A.replace('<div class="vA">', '<div class="vAC">').replace(ivBlob(i, 'xs'), ivBlob(i, 'sm').replace(/<svg class="ivr"[\s\S]*?<\/svg>/, '')).replace('<div class="vA-m">', `<div class="vAC-m"><b class="vAC-ti">${AI_NOW[i]}</b><div class="vA-m">`).replace('</span></div></div>', '</span></div></div></div>');
     /* B · spark & ring: blob with its step ring, a thinking line that rewrites itself, findings trail as chips */
     const B = `<div class="vB">${ivBlob(i, 'md')}<div class="vB-m"><div class="vB-h"><b>${AI_NOW[i]}</b><span class="ivtag"><i></i>thinking</span></div><p class="vB-s"><span class="shim">${ivSay(i)}</span><u class="cur"></u></p><div class="vB-tr">${done.map((k, n) => chip(k, n)).join('')}<span class="ivc next" style="--n:${i}">${IV_SHORT[i]}…</span></div></div></div>`;
     /* C · agent chat: the agent posts what the last step found, then types what it is on now */
@@ -4313,7 +4318,7 @@ span.r-pick{cursor:default}
         ${a4 ? a4m.html : s4bar}<div class="ai-seg${a4 || s4 || j.phase === 'submitted' || j.phase === 'cancelled' ? ' is-hidden' : ''}" role="progressbar" aria-label="Progress for ${esc(j.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">${AI_STEPS.map((t, k) => `<i class="${j.phase === 'fix_review' && k === 2 ? 'paused' : ''}"><b style="width:${j.phase === 'fix_review' && k === 2 ? 30 : segFill(j, k)}%"></b></i>`).join('')}</div>${tele ? `<p class="ai-sub" data-live-sub="${j.id}" data-dots>${res || esc(runSub(j, a))}</p>` : ''}${tele ? ivHTML(j, a) : ''}
         </div>
       </div>
-      <div class="r-act"><div class="tile-row">${isRunning(j) && !j.cancelAsk ? `${a51On() ? `<span class="a51-eta" data-a51-eta="${j.id}"></span>` : ''}${s4 ? `<span class="tile-pct rs-n" data-live-stepno="${j.id}">Step ${a.i + 1} of 5</span><span class="tile-pct rs-pc" data-live-pc="${j.id}" title="${Math.min(a.i, 5)} of 5 steps finished">${Math.min(a.i, 5) * 20}%</span>` : `<span class="tile-pct" data-live-pct="${j.id}">${pct}%</span>`}` : ''}<span class="r-hov">${a4 && a4m.act ? a4m.act : a5 ?? act}${cancelUI}</span>${tele ? teleCaret(j) : ''}${V3 && canExpand(j) ? `<button type="button" class="x-caret" data-caret aria-expanded="${isOpen}" aria-label="Details for ${esc(j.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}</div></div>
+      <div class="r-act"><div class="tile-row">${isRunning(j) && !j.cancelAsk ? `${a51On() ? `<span class="a51-eta" data-a51-eta="${j.id}"></span>` : ''}${s4 ? `<span class="tile-pct rs-n" data-live-stepno="${j.id}">Step ${a.i + 1} of 5</span><span class="tile-pct rs-pc" data-live-pc="${j.id}" title="${Math.min(a.i, 5)} of 5 steps finished"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="p" cx="18" cy="18" r="15.5" pathLength="100" stroke-dasharray="${Math.max(Math.min(a.i, 5) * 20, 1)} 100"/></svg><b>${Math.min(a.i, 5) * 20}%</b></span>` : `<span class="tile-pct" data-live-pct="${j.id}">${pct}%</span>`}` : ''}<span class="r-hov">${a4 && a4m.act ? a4m.act : a5 ?? act}${cancelUI}</span>${tele ? teleCaret(j) : ''}${V3 && canExpand(j) ? `<button type="button" class="x-caret" data-caret aria-expanded="${isOpen}" aria-label="Details for ${esc(j.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}</div></div>
       ${V3 && canExpand(j) ? xDetails(j) : ''}${tele ? teleMore(j) : ''}
     </article>`;
   }
@@ -4332,7 +4337,7 @@ span.r-pick{cursor:default}
       const rs = $('.rs-steps', row); if (rs && isRunning(j)) rs.outerHTML = runSteps(j, a);
       const iv = $('.iv', row); if (iv && isRunning(j)) iv.outerHTML = ivHTML(j, a);
       const se = $('[data-live-stepno]', row); if (se) se.textContent = a.i >= 5 ? 'All 5 steps done' : `Step ${a.i + 1} of 5`;
-      const pe = $('[data-live-pc]', row); if (pe) { pe.textContent = `${Math.min(a.i, 5) * 20}%`; pe.title = `${Math.min(a.i, 5)} of 5 steps finished`; }
+      const pe = $('[data-live-pc]', row); if (pe) { const v = Math.min(a.i, 5); pe.querySelector('b').textContent = `${v * 20}%`; pe.querySelector('.p').setAttribute('stroke-dasharray', `${Math.max(v * 20, 1)} 100`); pe.title = `${Math.min(a.i, 5)} of 5 steps finished`; }
       if (V3) {
         const m = $('.r-more', row);
         if (m) { m.outerHTML = xDetails(j); mountXaLoaders(row); }
